@@ -299,7 +299,7 @@ html[data-motion='reduced'] .thara-home-v3 .brand-story-stage { position: relati
 .thara-home-v3 .why-card { background: transparent; border: 0; border-radius: 0; padding: 16px 35px 0; box-shadow: none; }
 .thara-home-v3 .why-card + .why-card { border-inline-start: 1px solid #c6cebc; }
 .thara-home-v3 .why-card:hover { background: transparent; transform: none; box-shadow: none; }
-.thara-home-v3 .why-number { color: #8d7d56; font-size: .74rem; }
+.thara-home-v3 .why-number { color: #675534; font-size: .74rem; }
 .thara-home-v3 .why-icon { width: 44px; height: 44px; color: #365d49; border: 0; background: transparent; margin: 15px 0 24px; }
 .thara-home-v3 .why-card h3 { color: #173b35; font-size: 1.2rem; margin-bottom: 15px; }
 .thara-home-v3 .why-card p { color: #606e5b; font-size: .84rem; line-height: 2; max-width: 300px; }

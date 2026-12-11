@@ -10,8 +10,6 @@
   const progress = document.querySelector('.reading-progress');
   const deck = document.querySelector('.discovery-deck');
   const header = document.getElementById('siteHeader') || document.querySelector('.site-header');
-  const menu = document.getElementById('mainNav');
-  const menuButton = document.getElementById('menuButton');
   let frame = 0;
 
   if (!reduced.matches) document.documentElement.classList.add('motion-ready');
@@ -52,32 +50,6 @@
   systemMotion.addEventListener('change', updateMotion);
   document.addEventListener('thara:motionchange', updateMotion);
   updateMotion();
-
-  if (menuButton && menu) {
-    menuButton.setAttribute('aria-label', 'فتح القائمة الرئيسية');
-    menuButton.setAttribute('aria-controls', menu.id);
-    menuButton.setAttribute('aria-expanded', String(menu.classList.contains('active')));
-    menu.setAttribute('aria-label', 'القائمة الرئيسية');
-    menu.querySelectorAll('a').forEach(link => {
-      const current = new URL(link.href).pathname;
-      const here = location.pathname.endsWith('/') ? `${location.pathname}index.html` : location.pathname;
-      if (current === here && !new URL(link.href).hash) link.setAttribute('aria-current', 'page');
-    });
-    function closeMenu(returnFocus = false) {
-      menu.classList.remove('active');
-      menuButton.classList.remove('active');
-      document.body.classList.remove('menu-open');
-      menuButton.setAttribute('aria-expanded', 'false');
-      if (returnFocus) menuButton.focus();
-    }
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && menu.classList.contains('active')) closeMenu(true);
-    });
-    document.addEventListener('click', event => {
-      if (menu.classList.contains('active') && !header?.contains(event.target)) closeMenu();
-    });
-    addEventListener('resize', () => { if (innerWidth > 979 && menu.classList.contains('active')) closeMenu(); });
-  }
 
   // Add focus management while keeping the existing viewer's open/close handlers.
   const lightbox = document.getElementById('homeLightbox');

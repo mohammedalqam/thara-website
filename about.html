@@ -4,18 +4,14 @@
 <head>
 
   <meta charset="UTF-8">
+    <script>document.documentElement.classList.add("public-js")</script>
 
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1.0"
   >
 
-  <meta
-    name="description"
-    content="تعرف على THARA Real Estates ورؤيتنا في تقديم فلل مختارة للإيجار في أريحا."
-  >
-
-  <title>من نحن | THARA Real Estates</title>
+  <title>من نحن | ثرا لإدارة وتسويق الفلل في أريحا</title>
 
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,87 +28,43 @@
   <link rel="stylesheet" href="pages.css">
 
     <link rel="stylesheet" href="premium.css?v=20261007" />
-  </head>
+    <!-- public:seo -->
+  <meta name="theme-color" content="#f3efe6" />
+  <meta name="description" content="تعرّف إلى فريق ثرا وطريقة اختيار الفلل والتنسيق بين الضيوف وأصحابها في أريحا." />
+  <link rel="canonical" href="https://thararealestates.com/about.html" />
+  <meta property="og:locale" content="ar_PS" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ثرا" />
+  <meta property="og:title" content="من نحن | ثرا لإدارة وتسويق الفلل في أريحا" />
+  <meta property="og:description" content="تعرّف إلى فريق ثرا وطريقة اختيار الفلل والتنسيق بين الضيوف وأصحابها في أريحا." />
+  <meta property="og:image" content="https://thararealestates.com/assets/IMG_4601.webp" />
+  <meta property="og:url" content="https://thararealestates.com/about.html" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- /public:seo -->
+  <link rel="stylesheet" href="public-site.css" />
+  <script src="public-site.js" defer></script>
+</head>
 
 
-<body class="inner-page thara-premium">
+<body class="public-site inner-page thara-premium">
     <a class="skip-link" href="#mainContent">انتقل إلى المحتوى</a>
     <div class="reading-progress" aria-hidden="true"></div>
 
 
-  <header
-    class="site-header"
-    id="siteHeader"
-  >
-
-    <a
-      href="index.html"
-      class="brand"
-    >
-        <img
-          class="header-brand-logo"
-          src="assets/logo.jpeg"
-          alt=""
-          width="30"
-          height="30"
-          aria-hidden="true"
-        />
-        <span class="brand-copy">
-
-      <span class="brand-main">
-        THARA
-      </span>
-
-      <span class="brand-small">
-        REAL ESTATES
-      </span>
-
-    </span>
-      </a>
-
-
-    <button
-      class="menu-button"
-      id="menuButton"
-      type="button"
-      aria-expanded="false"
-    >
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-
-
-    <nav
-      class="main-nav"
-      id="mainNav"
-    >
-
-      <a href="index.html">
-        الرئيسية
-      </a>
-
-      <a href="villas.html">
-        الفلل
-      </a>
-
-      <a
-        href="about.html"
-        class="nav-highlight"
-      >
-        من نحن
-      </a>
-
-      <a href="faq.html">
-        الأسئلة الشائعة
-      </a>
-
-      <a href="contact.html">
-        خدمات الملاك
-      </a>
-
+  <header class="site-header public-header" id="siteHeader">
+    <a href="index.html" class="brand public-wordmark">
+      <span class="brand-title" dir="ltr">THARA</span>
+      <span class="public-wordmark-caption" dir="ltr">REAL ESTATES</span>
+      <span class="public-sr">الصفحة الرئيسية</span>
+    </a>
+    <button class="menu-button" id="menuButton" type="button" aria-label="القائمة الرئيسية" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
+      <a href="index.html">الرئيسية</a>
+      <a href="villas.html">الفلل</a>
+      <a href="contact.html">خدمات الملاك</a>
+      <a href="about.html" class="active-page" aria-current="page">من نحن</a>
     </nav>
-
+    <a class="public-header-contact" href="index.html#homeInquiry">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
   </header>
 
 
@@ -143,6 +95,14 @@
       </div>
 
     </section>
+<section class="public-wrap public-about-team" aria-labelledby="aboutTeam">
+        <h2 id="aboutTeam">فريق ثرا</h2>
+        <div class="public-card-grid">
+          <article><img src="assets/mohammad.webp" width="360" height="360" loading="lazy" alt="محمد" /><h3>محمد</h3><p>إدارة التسويق والإعلان</p></article>
+          <article><img src="assets/naeem.webp" width="360" height="360" loading="lazy" alt="نعيم" /><h3>نعيم</h3><p>نائب إدارة الشركة</p></article>
+          <article><img src="assets/majd.webp" width="360" height="360" loading="lazy" alt="مجد" /><h3>مجد</h3><p>إدارة الحجوزات</p></article>
+        </div>
+      </section>
 
 
 
@@ -313,81 +273,27 @@
 
 
 
-  <footer class="site-footer">
-
-    <div class="footer-main">
-
-      <div class="footer-brand">
-
-        <img
-          src="assets/logo.jpeg"
-          class="footer-logo"
-          alt="THARA"
-        >
-
-        <p>
-          فلل مختارة بعناية لتجارب مميزة في أريحا.
-        </p>
-
+  <footer class="site-footer public-footer">
+    <div class="public-wrap public-footer-grid">
+      <div class="public-footer-brand">
+        <a href="index.html" class="public-wordmark"><span class="brand-title" dir="ltr">THARA</span><span class="public-wordmark-caption" dir="ltr">REAL ESTATES</span></a>
+        <p>فلل بمسابح خاصة في أريحا.</p>
       </div>
-
-
-      <div class="footer-column">
-
-        <h3>THARA</h3>
-
-        <a href="index.html">الرئيسية</a>
+      <div class="footer-column"><h2>استكشف</h2>
         <a href="villas.html">الفلل</a>
-        <a href="about.html">من نحن</a>
-
-      </div>
-
-
-      <div class="footer-column">
-
-        <h3>معلومات</h3>
-
         <a href="contact.html">خدمات الملاك</a>
+        <a href="about.html">من نحن</a>
+      </div>
+      <div class="footer-column"><h2>معلومات الحجز</h2>
         <a href="faq.html">الأسئلة الشائعة</a>
-        <a href="privacy.html">سياسة الخصوصية</a>
         <a href="terms.html">الشروط والأحكام</a>
-
+        <a href="privacy.html">الخصوصية</a>
       </div>
-
-
-      <div class="footer-column">
-
-        <h3>تواصل</h3>
-
-        <a
-          href="#"
-          class="page-whatsapp"
-        >
-          WhatsApp
-        </a>
-
-        <span>
-          أريحا، فلسطين
-        </span>
-
+      <div class="footer-column"><h2>تواصل معنا</h2>
+        <a href="https://wa.me/972584429998" rel="noopener noreferrer">فريق الحجوزات على واتساب</a>
+        <a href="https://www.instagram.com/thararealestates/" rel="noopener noreferrer">إنستغرام</a>
       </div>
-
     </div>
-
-
-    <div class="footer-bottom">
-
-      <span>
-        © <span class="page-current-year"></span>
-        THARA Real Estates
-      </span>
-
-      <span>
-        جميع الحقوق محفوظة
-      </span>
-
-    </div>
-
   </footer>
 
 

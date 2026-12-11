@@ -2409,44 +2409,6 @@ a {
 }
 
 
-/* TOAST */
-
-.site-toast {
-  position: fixed;
-
-  z-index: 9999;
-
-  bottom: 80px;
-  left: 50%;
-
-  transform: translate(-50%, 15px);
-
-  padding: 10px 16px;
-
-  border-radius: 999px;
-
-  background: rgba(38,34,28,.92);
-
-  color: white;
-
-  font-size: .72rem;
-
-  opacity: 0;
-
-  pointer-events: none;
-
-  transition:
-    opacity .3s ease,
-    transform .3s ease;
-}
-
-.site-toast.active {
-  opacity: 1;
-
-  transform: translate(-50%, 0);
-}
-
-
 /* REVEAL */
 
 .reveal {
