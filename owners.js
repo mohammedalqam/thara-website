@@ -122,8 +122,10 @@ if (document.body.classList.contains("owners-page")) {
     ownersCounters.forEach(showOwnersFinalCount);
   }
 
-    const ownersForm = document.getElementById("ownersForm");
+  const ownersForm = document.getElementById("ownersForm");
   const ownersContactPicker = document.getElementById("ownersContactPicker");
+
+  if (ownersForm) ownersForm.hidden = false;
 
   ownersForm?.addEventListener("input", () => {
     if (ownersContactPicker) ownersContactPicker.hidden = true;

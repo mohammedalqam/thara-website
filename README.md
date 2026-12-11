@@ -2,6 +2,20 @@
 
 Arabic villa catalog and owner services website, served directly from `main` by GitHub Pages.
 
+## Public site redesign
+
+The site keeps its GitHub Pages URLs. The catalog at `/villas.html` links to generated, indexable pages under `/villas/<slug>/`. Update `src/public-villas.js` and run `npm run build:site` to regenerate pages, shared navigation, metadata and the sitemap. Commit the generated HTML alongside source changes. The visitor does not need to run a build.
+
+Filters use the URL so they survive navigation. A guest can generate or copy a draft WhatsApp message; THARA's team confirms availability and price. The site uses the existing published contact numbers. Scope and follow-up ownership should be confirmed before publishing.
+
+### Release verification
+
+- Confirm the current name, capacity, facilities and image assignment for each villa. Some existing images depict the same location across multiple catalog records. The preview features Al Hudoo with its published 7-guest capacity. The previous featured name, Al Atefah, needs an approved catalog assignment before it can point to its own page.
+- Confirm the bookings and owners contact destinations and validate Safari on iPhone, Chrome on Android and WhatsApp/Instagram on a physical device. Review the existing policy copy against actual business procedures before changing it.
+- Run `npm ci`, `npm run build`, `npm run check` and `npm test`. Review the home, catalog, one villa and owner-services page on the candidate branch. After release verify the public domain, redirects, metadata, share links, sitemap and indexing in the site's Search Console account.
+- The page dispatches `thara:engagement` for catalog and WhatsApp clicks. It carries the action and an optional public villa slug. Connect an approved measurement provider if those events need collection. An actual inquiry or booking is counted from the team's operating records.
+- Roll back by reverting the redesign merge in Git and verifying the restored Pages deployment. Keep the booking pilot in its separate project until its first villa and hosted accounts are approved.
+
 ## Homepage design V3
 
 `home-design.css` scopes the stone, deep green and bronze composition to the homepage. It restyles every existing section while preserving property information, forms, contact choices and real photographs. The full section map, material direction, motion rules and staged acceptance criteria are in `docs/homepage-design-plan-v3.md`.

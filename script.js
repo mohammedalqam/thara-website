@@ -29,69 +29,30 @@ const mainNav =
 
 
 if (menuButton && mainNav) {
+  const header = siteHeader || menuButton.closest("header");
+  const isOpen = () => mainNav.classList.contains("active");
+  function setMenu(open, returnFocus = false) {
+    mainNav.classList.toggle("active", open);
+    menuButton.classList.toggle("active", open);
+    document.body.classList.toggle("menu-open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+    if (returnFocus) menuButton.focus();
+  }
 
-  menuButton.addEventListener(
-    "click",
-    () => {
-
-      const open =
-        mainNav.classList.toggle("active");
-
-
-      menuButton.classList.toggle(
-        "active",
-        open
-      );
-
-
-      menuButton.setAttribute(
-        "aria-expanded",
-        String(open)
-      );
-
-
-      document.body.classList.toggle(
-        "menu-open",
-        open
-      );
-
-    }
-  );
-
-
-  mainNav
-    .querySelectorAll("a")
-    .forEach((link) => {
-
-      link.addEventListener(
-        "click",
-        () => {
-
-          mainNav.classList.remove(
-            "active"
-          );
-
-          menuButton.classList.remove(
-            "active"
-          );
-
-          document.body.classList.remove(
-            "menu-open"
-          );
-
-          menuButton.setAttribute(
-            "aria-expanded",
-            "false"
-          );
-
-        }
-      );
-
-    });
-
+  menuButton.addEventListener("click", () => setMenu(!isOpen()));
+  mainNav.addEventListener("click", event => {
+    if (event.target.closest("a")) setMenu(false);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) setMenu(false, true);
+  });
+  document.addEventListener("click", event => {
+    if (isOpen() && !header?.contains(event.target)) setMenu(false);
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 704 && isOpen()) setMenu(false);
+  });
 }
-
-
 
 window.addEventListener(
   "scroll",
@@ -671,6 +632,17 @@ if (
     document.getElementById(
       "homeInquiryContacts"
     );
+
+  if (homeInquiryForm) {
+    const inquiryDate = document.getElementById("homeInquiryDate");
+    const syncInquiryDate = () => {
+      inquiryDate.min = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jerusalem" }).format(new Date());
+    };
+    syncInquiryDate();
+    homeInquiryForm.hidden = false;
+    homeInquiryForm.addEventListener("focusin", syncInquiryDate);
+    homeInquiryForm.addEventListener("submit", syncInquiryDate, { capture: true });
+  }
 
   homeInquiryForm?.addEventListener(
     "input",

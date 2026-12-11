@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
+import { featuredVilla } from '../src/public-villas.js';
 import { mountPortalScene, mountScrollSculpture } from '../src/home-scenes.js';
 
 const root = new URL('../', import.meta.url);
@@ -56,9 +57,12 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
   };
 }
 
+const inquiryDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jerusalem' }).format(new Date(Date.now() + 86400000));
+const featuredCounts = [String(featuredVilla.rooms), String(featuredVilla.capacity)];
+
 function fillHome(p) {
   p.input('homeInquiryName', 'أبو يوسف & العائلة');
-  p.input('homeInquiryDate', '2026-10-20');
+  p.input('homeInquiryDate', inquiryDate);
   p.input('homeInquiryGuests', '8');
   p.input('homeInquiryRooms', '4 غرف');
   p.input('homeInquiryNotes', 'هل المسبح مُدفأ؟ + موعد الوصول 15:00');
@@ -85,7 +89,7 @@ test('home inquiry validates, builds three encoded contact choices, focuses them
   p.submit('homeInquiryForm'); assert.equal(contacts.hidden, true);
   p.input('homeInquiryGuests', '8'); p.submit('homeInquiryForm');
   assert.equal(contacts.hidden, false);
-  assertContacts(contacts, 'data-whatsapp-number', ['أبو يوسف & العائلة', '2026-10-20', '8', '4 غرف', 'مُدفأ؟ + موعد الوصول 15:00']);
+  assertContacts(contacts, 'data-whatsapp-number', ['أبو يوسف & العائلة', inquiryDate, '8', '4 غرف', 'مُدفأ؟ + موعد الوصول 15:00']);
   assert.equal(p.d.activeElement, contacts.querySelector('a'));
   assert.equal(p.scrolls.at(-1).options.behavior, 'smooth');
   assert.equal(p.opened.length, 0);
@@ -97,7 +101,7 @@ test('missing intersection/resize APIs do not disable the home form or hide cont
   fillHome(p); p.submit('homeInquiryForm');
   assert.equal(p.d.getElementById('homeInquiryContacts').hidden, false);
   assert.ok([...p.d.querySelectorAll('.reveal')].every(element => element.classList.contains('visible')));
-  assert.deepEqual([...p.d.querySelectorAll('.count-up')].map(el => el.textContent.trim()), ['3', '10']);
+  assert.deepEqual([...p.d.querySelectorAll('.count-up')].map(el => el.textContent.trim()), featuredCounts);
 });
 
 for (const preference of ['system', 'saved', 'toggle']) {
@@ -111,7 +115,7 @@ for (const preference of ['system', 'saved', 'toggle']) {
       for (const counter of [...observer.targets].filter(el => el.matches('.count-up'))) observer.show(counter);
     }
     assert.equal(p.frames.size, 0, 'reduced motion must not start count-up frames');
-    assert.deepEqual([...p.d.querySelectorAll('.count-up')].map(el => el.textContent.trim()), ['3', '10']);
+    assert.deepEqual([...p.d.querySelectorAll('.count-up')].map(el => el.textContent.trim()), featuredCounts);
     assert.equal(p.opened.length, 0);
   });
 }
@@ -139,14 +143,15 @@ test('mobile navigation closes with Escape, outside clicks and desktop resize', 
   assert.ok(!nav.classList.contains('active')); assert.ok(!p.d.body.classList.contains('menu-open'));
 });
 
-test('WhatsApp pickers are exclusive, dismissable and preserve the correct person/message', t => {
-  const p = page(t), pickers = [...p.d.querySelectorAll('.whatsapp-picker')];
-  pickers[0].querySelector('button').click(); assert.ok(pickers[0].classList.contains('active'));
-  pickers[1].querySelector('button').click(); assert.ok(!pickers[0].classList.contains('active'));
-  assert.ok(pickers[1].classList.contains('active'));
-  p.key('Escape'); assert.ok(pickers.every(el => !el.classList.contains('active')));
-  pickers[0].querySelector('button').click(); p.d.querySelector('main').click();
-  assert.ok(pickers.every(el => !el.classList.contains('active')));
+test('the WhatsApp team picker dismisses and preserves the correct person/message', t => {
+  const p = page(t), picker = p.d.querySelector('.whatsapp-picker');
+  picker.querySelector('button').click();
+  assert.ok(picker.classList.contains('active'));
+  p.key('Escape');
+  assert.ok(!picker.classList.contains('active'));
+  picker.querySelector('button').click();
+  p.d.querySelector('main').click();
+  assert.ok(!picker.classList.contains('active'));
   for (const link of p.d.querySelectorAll('.whatsapp-link')) {
     link.click();
     const [href, target, features] = p.opened.at(-1), url = new URL(href);
