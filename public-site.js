@@ -51,7 +51,6 @@
       renderCatalog();
     }
 
-    filters.hidden = false;
     restoreCatalog();
     filters.addEventListener("change", saveCatalog);
     filters.addEventListener("reset", () => queueMicrotask(saveCatalog));

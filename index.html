@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="UTF-8" />
+    <script>document.documentElement.classList.add("public-js")</script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -50,8 +51,10 @@
   ====================================================== -->
 
     <header class="site-header public-header" id="siteHeader">
-    <a href="index.html" class="brand public-wordmark" aria-label="ثرا، الصفحة الرئيسية">
-      <span class="brand-title" dir="ltr">THARA</span><span class="public-wordmark-caption" dir="ltr">REAL ESTATES</span>
+    <a href="index.html" class="brand public-wordmark">
+      <span class="brand-title" dir="ltr">THARA</span>
+      <span class="public-wordmark-caption" dir="ltr">REAL ESTATES</span>
+      <span class="public-sr">الصفحة الرئيسية</span>
     </a>
     <button class="menu-button" id="menuButton" type="button" aria-label="القائمة الرئيسية" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
@@ -102,11 +105,11 @@
                       <div class="portal-wall-plaque" dir="ltr" aria-hidden="true">THARA</div>
                     </div>
                     <div class="portal-photo portal-photo-back">
-                      <img src="assets/IMG_6875.webp" alt="تفاصيل الضيافة من داخل فلل ثرى" width="900" height="1200" />
+                      <img src="assets/IMG_6875.webp" alt="تفاصيل الضيافة من داخل فلل ثرى" width="900" height="1200" loading="lazy" decoding="async" fetchpriority="low" />
                       <span>التفاصيل الصغيرة.</span>
                     </div>
                     <div class="portal-photo portal-photo-front">
-                      <img src="assets/IMG_4623.webp" alt="مساحة داخلية من إحدى فلل ثرى" width="900" height="1200" />
+                      <img src="assets/IMG_4623.webp" alt="مساحة داخلية من إحدى فلل ثرى" width="900" height="1200" loading="lazy" decoding="async" fetchpriority="low" />
                       <span>مساحة إلك.</span>
                     </div>
                     <div class="portal-plinth" aria-hidden="true"><span class="portal-plinth-face"></span><span class="portal-plinth-side"></span><span class="portal-plinth-top"></span></div>
@@ -798,8 +801,6 @@
         ›
       </button>
     </div>
-
-    <div class="site-toast" id="siteToast">هذه الصفحة قريباً</div>
 
     <script src="script.js?v=3.2"></script>
     <script src="premium.js?v=3.0" defer></script>

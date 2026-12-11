@@ -104,6 +104,7 @@
 .public-card-content h3 a { color: inherit; }
 .public-card-facts { margin: .35rem 0 .6rem; color: var(--thara-muted); }
 .public-card-facts span { padding-inline: .24em; }
+html:not(.public-js) .public-filters { display: none; }
 .public-filters {
   background: var(--thara-surface); border: 1px solid var(--thara-line); border-radius: var(--thara-radius);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end;
@@ -178,6 +179,10 @@
 .public-site .inner-main, .public-site .owners-main { padding-top: 0; background: var(--thara-paper); }
 .public-site .inner-hero { margin-top: 0; }
 .public-site .faq-wrap, .public-site .legal-hero, .public-site .legal-content { color: var(--thara-ink); }
+.public-site .about-copy p,
+.public-site .faq-hero-text-only .inner-hero-description,
+.public-site .legal-card .legal-highlight-section li { color: var(--thara-muted); }
+.public-site .value-card .value-number { color: var(--thara-bronze); }
 .public-site.thara-home-v3 .hero.immersive-hero { padding-top: clamp(1.6rem, 6vw, 5rem); min-height: 0; }
 .public-site .hero-footnote { justify-content: flex-end; }
 .public-site.thara-home-v3 .featured-gallery {

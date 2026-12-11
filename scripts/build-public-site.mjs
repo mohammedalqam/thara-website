@@ -7,6 +7,7 @@ const site = "https://thararealestates.com";
 const root = new URL("../", import.meta.url);
 const asset = "assets/";
 const primaryPhoto = "IMG_4601.webp";
+const mobileNavSetup = `<script>document.documentElement.classList.add("public-js")</script>`;
 const ar = new Intl.NumberFormat("ar-PS-u-nu-arab");
 const navigation = [
   { key: "home", path: "", label: "الرئيسية" },
@@ -26,17 +27,19 @@ const whatsapp = (number, message) => "https://wa.me/" + number + "?text=" + enc
 const homepage = level => level ? "../../index.html" : "index.html";
 const prefixFor = level => level ? "../../" : "";
 
-function header(active, level) {
+function header(active, level, inquiryHref = `${homepage(level)}#homeInquiry`) {
   const prefix = prefixFor(level);
   return `<header class="site-header public-header" id="siteHeader">
-    <a href="${homepage(level)}" class="brand public-wordmark" aria-label="ثرا، الصفحة الرئيسية">
-      <span class="brand-title" dir="ltr">THARA</span><span class="public-wordmark-caption" dir="ltr">REAL ESTATES</span>
+    <a href="${homepage(level)}" class="brand public-wordmark">
+      <span class="brand-title" dir="ltr">THARA</span>
+      <span class="public-wordmark-caption" dir="ltr">REAL ESTATES</span>
+      <span class="public-sr">الصفحة الرئيسية</span>
     </a>
     <button class="menu-button" id="menuButton" type="button" aria-label="القائمة الرئيسية" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
       ${navigation.map(({key,path,label}) => `<a href="${path ? prefix + path : homepage(level)}"${active === key ? ' class="active-page" aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
     </nav>
-    <a class="public-header-contact" href="${homepage(level)}#homeInquiry">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
+    <a class="public-header-contact" href="${inquiryHref}">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
   </header>`;
 }
 
@@ -100,12 +103,13 @@ function villaCard(villa, { eager = false } = {}) {
   </article>`;
 }
 
-function shell({ title, description, path, photo, active, body, level = 0, index = true }) {
+function shell({ title, description, path, photo, active, body, inquiryHref, level = 0, index = true }) {
   const prefix = prefixFor(level);
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
+  ${mobileNavSetup}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escape(title)}</title>
   ${head({ title, description, path, photo, index })}
@@ -119,7 +123,7 @@ function shell({ title, description, path, photo, active, body, level = 0, index
 </head>
 <body class="public-site public-standalone">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
-  ${header(active, level)}
+  ${header(active, level, inquiryHref)}
   <main class="public-main" id="mainContent" tabindex="-1">
     ${body}
   </main>
@@ -143,7 +147,7 @@ function catalog() {
     </section>
     <section class="public-wrap public-catalog" aria-labelledby="catalogTitle">
       <h2 class="public-sr" id="catalogTitle">قائمة الفلل</h2>
-      <form class="public-filters" data-villa-filters hidden>
+      <form class="public-filters" data-villa-filters>
         <label>عدد الضيوف<select name="guests"><option value="">الكل</option>${options(Array.from({ length: Math.max(...villas.map(v => v.capacity)) }, (_, index) => index + 1))}</select></label>
         <label>غرف النوم<select name="rooms"><option value="">الكل</option>${options([...new Set(villas.map(v => v.rooms))].sort((a,b) => a-b))}</select></label>
         <label>المرافق<select name="feature"><option value="">الكل</option>${options(features)}</select></label>
@@ -170,7 +174,7 @@ function detail(villa) {
   </ul>`;
   return shell({
     title: villa.name + " للإيجار في أريحا | ثرا", description: villa.description, path,
-    photo: villa.photos[0].file, active: "villas", level: 2,
+    photo: villa.photos[0].file, active: "villas", level: 2, inquiryHref: "#inquire",
     body: `<article class="public-wrap public-detail" data-villa-slug="${villa.slug}">
       <nav class="public-breadcrumb" aria-label="مسار الصفحة"><a href="../../villas.html" data-back-to-villas>كل الفلل</a><span aria-hidden="true">/</span><span aria-current="page">${escape(villa.name)}</span></nav>
       <div class="public-detail-title">
@@ -239,6 +243,9 @@ function replaceSection(html, regex, replacement, name) {
 async function updateExisting(page) {
   const path = new URL(page.file, root);
   let html = await readFile(path, "utf8");
+  if (!html.includes(mobileNavSetup)) {
+    html = html.replace(/<head>\s*<meta charset="UTF-8"\s*\/?\s*>/i, opening => opening + `\n    ${mobileNavSetup}`);
+  }
   html = replaceSection(html, /<header\b[^>]*>[\s\S]*?<\/header>/i, header(page.active, 0), page.file + " header");
   html = replaceSection(html, /<footer\b[^>]*>[\s\S]*?<\/footer>/i, footer(0), page.file + " footer");
   const seo = `<!-- public:seo -->\n  ${head(page)}\n  <!-- /public:seo -->`;

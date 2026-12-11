@@ -1185,66 +1185,6 @@ ${fieldValue("homeInquiryNotes", "لا يوجد")}
 
 
 
-  /* =======================================================
-     FUTURE LINKS
-  ======================================================= */
-
-  const toast =
-    document.getElementById(
-      "siteToast"
-    );
-
-
-  let toastTimer;
-
-
-  document
-    .querySelectorAll(
-      ".footer-future-link"
-    )
-    .forEach((link) => {
-
-      link.addEventListener(
-        "click",
-        (event) => {
-
-          event.preventDefault();
-
-
-          if (!toast) {
-            return;
-          }
-
-
-          toast.classList.add(
-            "active"
-          );
-
-
-          clearTimeout(
-            toastTimer
-          );
-
-
-          toastTimer =
-            setTimeout(
-              () => {
-
-                toast.classList.remove(
-                  "active"
-                );
-
-              },
-              2000
-            );
-
-        }
-      );
-
-    });
-
-
-
   /* YEAR */
 
   const currentYear =
