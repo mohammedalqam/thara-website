@@ -18,7 +18,7 @@ Filters use the URL so they survive navigation. A guest can generate or copy a d
 
 ## Homepage 2027
 
-The homepage and catalog share `public-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow. The [catalog review notes](docs/catalog-2027-review.md) cover the second batch and filter behavior. See [the villa details review notes](docs/villa-details-2027-review.md) for the gallery, inquiry panel and detail photo workflow. The [inquiry review notes](docs/inquiry-2027-review.md) cover draft validation, WhatsApp, and the proposed operator workflow.
+The homepage and catalog share `public-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow. The [catalog review notes](docs/catalog-2027-review.md) cover the second batch and filter behavior. See [the villa details review notes](docs/villa-details-2027-review.md) for the gallery, inquiry panel and detail photo workflow. The [inquiry review notes](docs/inquiry-2027-review.md) cover draft validation, WhatsApp, and the proposed operator workflow. The [support pages review notes](docs/support-pages-2027-review.md) cover the owner form, FAQ, policies and error page.
 
 ## Previous homepage design V3
 
@@ -59,7 +59,7 @@ Check homepage crops and image fallback, reduced motion, mobile navigation, all 
 
 Current verification status is recorded in `docs/homepage-design-plan-v3.md`. The browser release checks passed at 320/390/768/1180px: no-script navigation, scene controls and reduced motion, gallery focus return, generated inquiry links, owner form, catalog filters and contact chooser. Narrow screens were tested in desktop Chrome frames, not on physical mobile devices. The temporary `design-preview.html` harness has been removed from the release; the last immutable review commit is recorded in the plan. PR #5 was merged as `29449030fb97b95a8d8099f9fe23203dad625b9f`; GitHub Pages run `37605560842` succeeded. The live domain was checked for the new scene/style, THARA pin/pose changes, real images, owners-section sizing, gallery focus/labels and the three inquiry links. The earlier deployment record is in `docs/design-development-plan.md`.
 
-`tests/home-flows.test.js` runs the actual home and owner-page scripts against local HTML in an offline jsdom environment. It checks validation, encoded WhatsApp choices, editing requests, reduced motion, missing observer APIs, menu dismissal, gallery focus return, and the portal/THARA control handlers. External resources are disabled and `window.open` is intercepted. Synthetic scene geometry tests event behavior, not CSS layout; these tests do not replace the browser release checks. `owners.js` uses the motion preference helper from `script.js`, which loads first on the owner page.
+`tests/home-flows.test.js` runs the actual home and owner-page scripts against local HTML in an offline jsdom environment. It checks validation, encoded WhatsApp choices, editing requests, reduced motion, missing observer APIs, menu dismissal, gallery focus return, and the portal/THARA control handlers. External resources are disabled and `window.open` is intercepted. Synthetic scene geometry tests event behavior, not CSS layout; these tests do not replace the browser release checks.
 
 ## Rollback
 

@@ -13,6 +13,31 @@ const documents = [
 const read = path => readFileSync(new URL(path, root), "utf8");
 const render = path => new JSDOM(read(path), { url: site + "/" + path }).window.document;
 
+test("FAQ deep links expand their answer and nested 404 links stay rooted", t => {
+  const faq = new JSDOM(read("faq.html"), {
+    url: site + "/faq.html#guest-cancellation",
+    runScripts: "outside-only",
+  });
+  t.after(() => faq.window.close());
+  faq.window.HTMLElement.prototype.scrollIntoView = () => {};
+  const answer = faq.window.document.getElementById("guest-cancellation");
+  assert.equal(answer.open, false);
+  faq.window.eval(read("support.js"));
+  assert.equal(answer.open, true);
+  assert.equal(answer.querySelector("a").href, site + "/terms.html#cancellation");
+
+  const missing = new JSDOM(read("404.html"), { url: site + "/unavailable/nested/page" });
+  t.after(() => missing.window.close());
+  const doc = missing.window.document;
+  assert.equal(doc.querySelector('meta[name="robots"]').content, "noindex");
+  assert.equal(doc.querySelector('link[rel="canonical"]'), null);
+  assert.equal(doc.querySelector("main .public-action").href, site + "/villas.html");
+  for (const item of doc.querySelectorAll("link[href], script[src], a[href]")) {
+    const url = new URL(item.href || item.src);
+    if (url.origin === site && !url.hash) assert.ok(!url.pathname.startsWith("/unavailable/"));
+  }
+});
+
 test("public cards, feature and detail pages share the same villa records and capacities", () => {
   const home = render("index.html");
   const catalog = render("villas.html");

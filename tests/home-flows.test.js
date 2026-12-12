@@ -42,7 +42,7 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
     };
     w.ResizeObserver = class { observe() {} disconnect() {} };
   }
-  const scripts = file === 'contact.html' ? ['script.js', 'pages.js', 'owners.js', 'premium.js'] : ['script.js', 'premium.js', 'public-site.js', 'inquiry.js'];
+  const scripts = file === 'contact.html' ? ['script.js', 'public-site.js', 'owners.js', 'support.js'] : ['script.js', 'premium.js', 'public-site.js', 'inquiry.js'];
   for (const script of scripts) w.eval(readFileSync(new URL(script, root), 'utf8'));
   return {
     w, d, media, frames, timers, intersections, scrolls, opened,
@@ -186,10 +186,31 @@ for (const reduced of [false, true]) {
     p.submit('ownersForm'); assert.equal(contacts.hidden, false);
     assertContacts(contacts, 'data-owner-number', ['أبو يوسف', '+972 53 000 0000', 'أريحا', 'تصوير، إدارة حجوزات', 'فيلا & مسبح + حديقة']);
     assert.equal(p.scrolls.at(-1).options.behavior, reduced ? 'auto' : 'smooth');
-    assert.equal(p.d.activeElement, contacts.querySelector('a')); assert.equal(p.opened.length, 0);
+    assert.equal(p.d.activeElement, contacts.querySelector('[data-owner-preview-title]')); assert.equal(p.opened.length, 0);
+    const draft = contacts.querySelector('textarea');
+    assert.equal(draft.value, new URL(contacts.querySelector('a').href).searchParams.get('text'));
     p.input('ownersDetails', 'معلومات أحدث'); assert.equal(contacts.hidden, true);
+    assert.equal(contacts.querySelector('a').hasAttribute('href'), false);
   });
 }
+
+test('owner inquiry keeps a selectable draft when Clipboard is unavailable', async t => {
+  const p = page(t, { file: 'contact.html' });
+  p.input('ownersName', 'مالك تجريبي');
+  p.input('ownersLocation', 'أريحا');
+  p.d.querySelector('input[value="تسويق"]').checked = true;
+  p.submit('ownersForm');
+  const message = p.d.querySelector('[data-owner-message]');
+  p.d.querySelector('[data-owner-copy]').click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(p.d.activeElement, message);
+  assert.equal(message.selectionEnd, message.value.length);
+  assert.match(p.d.querySelector('[data-owner-copy-status]').textContent, /انسخها/);
+  p.d.querySelector('[data-owner-edit]').click();
+  assert.equal(p.d.activeElement.id, 'ownersName');
+  assert.equal(p.d.getElementById('ownersLocation').value, 'أريحا');
+  assert.equal(p.opened.length, 0);
+});
 
 function withSceneGlobals(p, work) {
   const names = ['window', 'document', 'matchMedia', 'getComputedStyle', 'addEventListener',
