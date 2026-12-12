@@ -7,6 +7,7 @@ const site = "https://thararealestates.com";
 const root = new URL("../", import.meta.url);
 const asset = "assets/";
 const primaryPhoto = "IMG_4601.webp";
+const homeMedia = JSON.parse(await readFile(new URL("src/home-media.json", root), "utf8"));
 const mobileNavSetup = `<script>document.documentElement.classList.add("public-js")</script>`;
 const ar = new Intl.NumberFormat("ar-PS-u-nu-arab");
 const navigation = [
@@ -29,6 +30,12 @@ const prefixFor = level => level ? "../../" : "";
 
 function header(active, level, inquiryHref = `${homepage(level)}#homeInquiry`) {
   const prefix = prefixFor(level);
+  const links = active === "home" ? [
+    navigation[1],
+    { path: "#homeInquiry", label: "طريقة الاستفسار" },
+    navigation[2],
+  ] : navigation;
+  if (active === "home") inquiryHref = "#homeInquiry";
   return `<header class="site-header public-header" id="siteHeader">
     <a href="${homepage(level)}" class="brand public-wordmark">
       <span class="brand-title" dir="ltr">THARA</span>
@@ -37,7 +44,7 @@ function header(active, level, inquiryHref = `${homepage(level)}#homeInquiry`) {
     </a>
     <button class="menu-button" id="menuButton" type="button" aria-label="القائمة الرئيسية" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
-      ${navigation.map(({key,path,label}) => `<a href="${path ? prefix + path : homepage(level)}"${active === key ? ' class="active-page" aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
+      ${links.map(({key,path,label}) => `<a href="${path ? prefix + path : homepage(level)}"${active === key ? ' class="active-page" aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
     </nav>
     <a class="public-header-contact" href="${inquiryHref}">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
   </header>`;
@@ -89,16 +96,55 @@ function photo(image, level = 0, options = {}) {
   return `<img src="${prefixFor(level) + asset + image.file}" alt="${emptyAlt ? "" : escape(image.alt)}" width="${image.width}" height="${image.height}" ${eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'} />`;
 }
 
-function villaCard(villa, { eager = false } = {}) {
+const homePhoto = name => {
+  const [width, height] = homeMedia.images[name].size;
+  return { file: `home-2027/${name}.webp`, alt: "", width, height };
+};
+const guestCounts = Array.from({ length: Math.max(...villas.map(villa => villa.capacity)) }, (_, index) => index + 1);
+
+function homeHeroMedia() {
+  const wide = homePhoto("hero-wide");
+  const wideSmall = homePhoto("hero-wide-small");
+  const mobile = homePhoto("hero-mobile");
+  const mobileSmall = homePhoto("hero-mobile-small");
+  return `<figure class="home-hero-figure">
+        <picture>
+          <source media="(max-width: 704px)" srcset="${asset + mobileSmall.file} ${mobileSmall.width}w, ${asset + mobile.file} ${mobile.width}w" sizes="calc(100vw - 2.3rem)" width="${mobile.width}" height="${mobile.height}" />
+          <img src="${asset + wide.file}" srcset="${asset + wideSmall.file} ${wideSmall.width}w, ${asset + wide.file} ${wide.width}w"
+            sizes="(max-width: 1023px) 51vw, (max-width: 1440px) 53vw, 765px"
+            alt="${escape(homeMedia.heroAlt)}" width="${wide.width}" height="${wide.height}" fetchpriority="high" />
+        </picture>${homeMedia.preview ? '\n        <figcaption>صور تجريبية للمعاينة</figcaption>' : ""}
+      </figure>`;
+}
+
+function homeExplore() {
+  return `<form class="home-explore home-wrap" action="villas.html" method="get">
+      <p class="home-explore-title">اختار فيلا على مقاس جمعتك</p>
+      <label for="homeExploreGuests">عدد الضيوف</label>
+      <select name="guests" id="homeExploreGuests">
+        <option value="">أي عدد</option>
+        ${guestCounts.map(count => `<option value="${count}">${ar.format(count)}</option>`).join("\n        ")}
+      </select>
+      <button class="home-button" type="submit">اعرض الفلل <span aria-hidden="true">←</span></button>
+    </form>`;
+}
+
+function homeGallery(photos, className) {
+  return photos.map(image => `<button class="home-photo-button ${className(image)}gallery-viewer" type="button" data-full="${asset + image.file}" aria-label="كبّر الصورة · ${escape(image.alt)}">${photo(image)}</button>`).join("\n        ");
+}
+
+function villaCard(villa, { eager = false, home = false } = {}) {
+  const feature = home ? villa.features.find(item => ["طاولة بلياردو", "جلسات"].includes(item)) ?? villa.features[0] : villa.features[0];
+  const image = home ? homePhoto(villa.slug) : villa.photos[0];
   return `<article class="public-villa-card" data-villa-slug="${villa.slug}" data-rooms="${villa.rooms}" data-capacity="${villa.capacity}" data-features="${escape(villa.features.join("|"))}">
     <a class="public-card-image" href="${detailsPath(villa)}" tabindex="-1" aria-hidden="true" data-track="villa_open">
-      ${photo(villa.photos[0], 0, { emptyAlt: true, eager })}
+      ${photo(image, 0, { emptyAlt: true, eager })}
     </a>
     <div class="public-card-content">
-      <p class="public-kicker">أريحا · ${escape(villa.features[0])}</p>
+      <p class="public-kicker">${home ? "" : "أريحا · "}${escape(feature)}</p>
       <h3><a href="${detailsPath(villa)}" data-track="villa_open">${escape(villa.name)}</a></h3>
-      <p class="public-card-facts">${ar.format(villa.rooms)} غرف نوم <span aria-hidden="true">·</span> حتى ${ar.format(villa.capacity)} ضيوف</p>
-      <a class="public-text-link" href="${detailsPath(villa)}" data-track="villa_open" aria-label="تفاصيل ${escape(villa.name)}">تفاصيل الفيلا <span aria-hidden="true">↖</span></a>
+      <p class="public-card-facts">${ar.format(villa.rooms)} غرف نوم <span aria-hidden="true">·</span> حتى ${ar.format(villa.capacity)} ضيوف</p>${home ? "" : `
+      <a class="public-text-link" href="${detailsPath(villa)}" data-track="villa_open" aria-label="تفاصيل ${escape(villa.name)}">تفاصيل الفيلا <span aria-hidden="true">↖</span></a>`}
     </div>
   </article>`;
 }
@@ -148,7 +194,7 @@ function catalog() {
     <section class="public-wrap public-catalog" aria-labelledby="catalogTitle">
       <h2 class="public-sr" id="catalogTitle">قائمة الفلل</h2>
       <form class="public-filters" data-villa-filters>
-        <label>عدد الضيوف<select name="guests"><option value="">الكل</option>${options(Array.from({ length: Math.max(...villas.map(v => v.capacity)) }, (_, index) => index + 1))}</select></label>
+        <label>عدد الضيوف<select name="guests"><option value="">الكل</option>${options(guestCounts)}</select></label>
         <label>غرف النوم<select name="rooms"><option value="">الكل</option>${options([...new Set(villas.map(v => v.rooms))].sort((a,b) => a-b))}</select></label>
         <label>المرافق<select name="feature"><option value="">الكل</option>${options(features)}</select></label>
         <button class="public-btn public-btn-outline" type="reset">مسح الفلاتر</button>
@@ -243,7 +289,7 @@ function replaceSection(html, regex, replacement, name) {
 async function updateExisting(page) {
   const path = new URL(page.file, root);
   let html = await readFile(path, "utf8");
-  if (!html.includes(mobileNavSetup)) {
+  if (page.active !== "home" && !html.includes(mobileNavSetup)) {
     html = html.replace(/<head>\s*<meta charset="UTF-8"\s*\/?\s*>/i, opening => opening + `\n    ${mobileNavSetup}`);
   }
   html = replaceSection(html, /<header\b[^>]*>[\s\S]*?<\/header>/i, header(page.active, 0), page.file + " header");
@@ -259,10 +305,24 @@ async function updateExisting(page) {
   html = html.replace(/<body class="(?!public-site\b)/, '<body class="public-site ');
   if (page.active === "home") {
     const v = featuredVilla;
+    html = replaceSection(html, /<!-- public:home-hero-media -->[\s\S]*?<!-- \/public:home-hero-media -->/,
+      `<!-- public:home-hero-media -->${homeHeroMedia()}<!-- /public:home-hero-media -->`, "home hero media");
+    html = replaceSection(html, /<!-- public:home-explore -->[\s\S]*?<!-- \/public:home-explore -->/,
+      `<!-- public:home-explore -->${homeExplore()}<!-- /public:home-explore -->`, "home catalog entry");
+    const inquiryLink = whatsapp(contacts.bookings.number, "مرحبًا ثرا، بدي أستفسر عن فلل أريحا.");
+    html = replaceSection(html, /<!-- public:home-whatsapp -->[\s\S]*?<!-- \/public:home-whatsapp -->/,
+      `<!-- public:home-whatsapp --><a class="home-button home-button-light" href="${inquiryLink}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">تواصل مباشرة على واتساب <span aria-hidden="true">↖</span></a><!-- /public:home-whatsapp -->`, "home direct inquiry");
+    html = replaceSection(html, /<!-- public:home-gallery -->[\s\S]*?<!-- \/public:home-gallery -->/,
+      `<!-- public:home-gallery --><div class="home-gallery-grid">
+        ${homeGallery(homeMedia.gallery, () => "")}
+      </div><!-- /public:home-gallery -->`, "home gallery");
     const cards = `<!-- public:home-villas -->
-      <section class="public-wrap public-home-villas" aria-labelledby="homeVillas">
-        <div class="public-section-title"><h2 id="homeVillas">فلل ثرا في أريحا</h2><a class="public-text-link" href="villas.html">عرض كل الفلل <span aria-hidden="true">↖</span></a></div>
-        <div class="public-card-grid">${villas.map(villa => villaCard(villa)).join("\n")}</div>
+      <section class="home-wrap public-home-villas" aria-labelledby="homeVillas">
+        <div class="public-section-title">
+          <div><h2 id="homeVillas">فلل مختارة في أريحا</h2><p>قارن السعة والغرف قبل ما تختار.</p></div>
+          <a class="home-link" href="villas.html">عرض كل الفلل <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="public-card-grid">${villas.map(villa => villaCard(villa, { home: true })).join("\n")}</div>
       </section>
       <!-- /public:home-villas -->`;
     html = replaceSection(html, /<!-- public:home-villas -->[\s\S]*?<!-- \/public:home-villas -->/, cards, "home catalog");
@@ -270,17 +330,12 @@ async function updateExisting(page) {
       `<!-- public:featured-title --><h3>${escape(v.name)}</h3><!-- /public:featured-title -->`, "featured title");
     html = replaceSection(html, /<!-- public:featured-desc -->[\s\S]*?<!-- \/public:featured-desc -->/,
       `<!-- public:featured-desc --><p class="featured-description">${escape(v.description)}</p><!-- /public:featured-desc -->`, "featured description");
-    html = replaceSection(html, /<!-- public:featured-facts -->[\s\S]*?<!-- \/public:featured-facts -->/,
-      `<!-- public:featured-facts -->
-            <div class="featured-specs">
-              <div><strong class="count-up" data-count="${v.rooms}">${v.rooms}</strong><span>غرف نوم</span></div>
-              <div><strong class="count-up" data-count="${v.capacity}">${v.capacity}</strong><span>ضيوف كحد أقصى</span></div>
-            </div>
-            <!-- /public:featured-facts -->`, "featured facts");
     html = replaceSection(html, /<!-- public:featured-actions -->[\s\S]*?<!-- \/public:featured-actions -->/,
-      `<!-- public:featured-actions --><div class="featured-actions" data-villa-slug="${v.slug}"><a href="${detailsPath(v)}" class="button button-gold" data-track="villa_open">استكشف الفيلا <span aria-hidden="true">↖</span></a><a href="${detailsPath(v)}#inquire" class="button button-light">استفسر عن التوفر</a></div><!-- /public:featured-actions -->`, "featured actions");
+      `<!-- public:featured-actions --><div class="featured-actions" data-villa-slug="${v.slug}"><a href="${detailsPath(v)}" class="home-button" data-track="villa_open">استكشف الفيلا <span aria-hidden="true">↖</span></a><a href="${detailsPath(v)}#inquire" class="home-link">استفسر عن توفرها</a></div><!-- /public:featured-actions -->`, "featured actions");
     html = replaceSection(html, /<!-- public:featured-gallery -->[\s\S]*?<!-- \/public:featured-gallery -->/,
-      `<!-- public:featured-gallery --><div class="featured-gallery">${v.photos.map((image, index) => `<button class="${index === 0 ? "featured-gallery-main" : "featured-thumb"} gallery-viewer" type="button" data-full="assets/${image.file}" aria-label="كبّر الصورة · ${escape(image.alt)}">${photo(image)}</button>`).join("\n")}</div><!-- /public:featured-gallery -->`, "featured pictures");
+      `<!-- public:featured-gallery --><div class="featured-gallery">
+        ${homeGallery(v.photos, image => image === v.photos[0] ? "featured-gallery-main " : "")}
+      </div><!-- /public:featured-gallery -->`, "featured pictures");
   }
   await writeFile(path, html);
 }

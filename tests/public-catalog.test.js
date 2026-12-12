@@ -36,6 +36,20 @@ test("public cards, feature and detail pages share the same villa records and ca
   assert.equal(home.querySelector(".featured-actions a").href, site + "/villas/" + featuredVilla.slug + "/");
 });
 
+test("homepage sends the catalog's guest filter and exposes a static inquiry path", () => {
+  const home = render("index.html");
+  const catalog = render("villas.html");
+  const form = home.querySelector(".home-explore");
+  assert.equal(form.action, site + "/villas.html");
+  assert.equal(form.method, "get");
+  const options = doc => [...doc.querySelectorAll('select[name="guests"] option')].map(option => option.value);
+  assert.deepEqual(options(home), options(catalog));
+  assert.equal(home.querySelector(".public-header-contact").hash, "#homeInquiry");
+  const whatsapp = new URL(home.querySelector("#contact a").href);
+  assert.equal(whatsapp.host, "wa.me");
+  assert.ok(whatsapp.searchParams.get("text"));
+});
+
 test("public pages have a single main heading and valid static links and assets", () => {
   const cache = new Map(documents.map(path => [path, render(path)]));
   for (const [path, doc] of cache) {

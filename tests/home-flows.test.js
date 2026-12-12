@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { featuredVilla } from '../src/public-villas.js';
 import { mountPortalScene, mountScrollSculpture } from '../src/home-scenes.js';
 
 const root = new URL('../', import.meta.url);
@@ -58,7 +57,6 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
 }
 
 const inquiryDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Jerusalem' }).format(new Date(Date.now() + 86400000));
-const featuredCounts = [String(featuredVilla.rooms), String(featuredVilla.capacity)];
 
 function fillHome(p) {
   p.input('homeInquiryName', 'أبو يوسف & العائلة');
@@ -100,35 +98,30 @@ test('missing intersection/resize APIs do not disable the home form or hide cont
   const p = page(t, { observers: false });
   fillHome(p); p.submit('homeInquiryForm');
   assert.equal(p.d.getElementById('homeInquiryContacts').hidden, false);
-  assert.ok([...p.d.querySelectorAll('.reveal')].every(element => element.classList.contains('visible')));
-  assert.deepEqual([...p.d.querySelectorAll('.count-up')].map(el => el.textContent.trim()), featuredCounts);
+  assert.equal(p.d.querySelector('.home-hero-copy').hidden, false);
+  assert.equal(p.d.querySelectorAll('.public-villa-card:not([hidden])').length, 3);
 });
 
 for (const preference of ['system', 'saved', 'toggle']) {
-  test(`home inquiry respects ${preference} reduced motion and leaves property counts stable`, t => {
+  test(`home inquiry respects ${preference} reduced motion`, t => {
     const p = page(t, { systemReduced: preference === 'system', savedReduced: preference === 'saved' });
     if (preference === 'toggle') p.d.querySelector('[data-motion-toggle]').click();
     fillHome(p); p.submit('homeInquiryForm');
     assert.equal(p.scrolls.at(-1).options.behavior, 'auto');
-    p.frames.clear();
-    for (const observer of p.intersections) {
-      for (const counter of [...observer.targets].filter(el => el.matches('.count-up'))) observer.show(counter);
-    }
-    assert.equal(p.frames.size, 0, 'reduced motion must not start count-up frames');
-    assert.deepEqual([...p.d.querySelectorAll('.count-up')].map(el => el.textContent.trim()), featuredCounts);
+    assert.equal(p.d.documentElement.classList.contains('motion-ready'), false);
+    assert.equal(p.d.querySelector('[data-motion-toggle]').getAttribute('aria-pressed'), 'true');
     assert.equal(p.opened.length, 0);
   });
 }
 
-test('a system preference change stops an already running property counter', t => {
-  const p = page(t), counter = p.d.querySelector('.count-up');
-  p.frames.clear();
-  p.intersections.find(observer => observer.targets.has(counter)).show(counter);
-  assert.equal(p.frames.size, 1);
+test('a system preference change disables homepage transitions without hiding content', t => {
+  const p = page(t);
+  assert.ok(p.d.documentElement.classList.contains('motion-ready'));
   p.media.matches = true; p.media.dispatchEvent(new p.w.Event('change'));
-  p.flushFrames();
-  assert.equal(counter.textContent.trim(), counter.dataset.count);
-  assert.equal(p.frames.size, 0);
+  assert.ok(!p.d.documentElement.classList.contains('motion-ready'));
+  assert.equal(p.d.querySelector('.home-actions a').hash, '#homeVillas');
+  p.media.matches = false; p.media.dispatchEvent(new p.w.Event('change'));
+  assert.ok(p.d.documentElement.classList.contains('motion-ready'));
 });
 
 test('mobile navigation closes with Escape, outside clicks and desktop resize', t => {
@@ -218,6 +211,13 @@ function withSceneGlobals(p, work) {
 
 test('actual portal controls keep a paused viewpoint, change manual angles and honor reduced motion', t => {
   const p = page(t);
+  // The legacy scene is tested independently of the homepage that replaced it.
+  p.d.body.insertAdjacentHTML('beforeend', `
+    <div data-portal-scene>
+      <div data-portal-camera><div data-portal-world><div data-portal-orbit></div></div></div>
+      <button data-scene-theme="day"></button><button data-scene-theme="night"></button>
+      <button data-scene-pause></button><button data-scene-turn></button>
+    </div>`);
   withSceneGlobals(p, () => {
     const host = p.d.querySelector('[data-portal-scene]'), camera = host.querySelector('[data-portal-camera]');
     const orbit = host.querySelector('[data-portal-orbit]'), pause = host.querySelector('[data-scene-pause]');
@@ -250,6 +250,12 @@ test('actual portal controls keep a paused viewpoint, change manual angles and h
 
 test('THARA layers mount once, follow scroll and settle when motion is reduced', t => {
   const p = page(t);
+  p.d.body.insertAdjacentHTML('beforeend', `
+    <div data-brand-story><div class="brand-story-stage">
+      <div data-scroll-sculpture><div data-brand-orbit>
+        <div data-brand-letters><span class="brand-metal-face">THARA</span></div>
+      </div></div>
+    </div></div>`);
   withSceneGlobals(p, () => {
     const host = p.d.querySelector('[data-scroll-sculpture]'), story = host.closest('[data-brand-story]');
     const stage = story.querySelector('.brand-story-stage'), orbit = host.querySelector('[data-brand-orbit]');
