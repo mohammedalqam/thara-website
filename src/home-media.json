@@ -1,0 +1,21 @@
+{
+  "preview": true,
+  "heroAlt": "مسبح بإضاءة زرقاء تحت سقف زجاجي مقوّس",
+  "images": {
+    "hero-wide": { "source": "IMG_4602.webp", "size": [1200, 870], "center": [0.5, 0.36] },
+    "hero-wide-small": { "source": "IMG_4602.webp", "size": [800, 580], "center": [0.5, 0.36] },
+    "hero-mobile": { "source": "IMG_4602.webp", "size": [768, 960], "center": [0.5, 0.46] },
+    "hero-mobile-small": { "source": "IMG_4602.webp", "size": [384, 480], "center": [0.5, 0.46] },
+    "al-hudoo": { "source": "IMG_4596.webp", "size": [640, 800], "center": [0.5, 0.43] },
+    "al-anaqa": { "source": "IMG_4601.webp", "size": [640, 800], "center": [0.5, 0.5] },
+    "al-reef": { "source": "IMG_4623.webp", "size": [640, 800], "center": [0.5, 0.46] }
+  },
+  "gallery": [
+    {"file": "IMG_4601.webp", "alt": "مسبح فيلا", "width": 2142, "height": 2856},
+    {"file": "IMG_6875.webp", "alt": "غرفة نوم مطلة على المسبح", "width": 1512, "height": 2016},
+    {"file": "IMG_6859.webp", "alt": "مستلزمات الضيافة والعناية", "width": 1512, "height": 2016},
+    {"file": "IMG_6862.webp", "alt": "مناشف ثرى وتفاصيل غرفة النوم", "width": 1512, "height": 2016},
+    {"file": "IMG_6879.webp", "alt": "غرفة نوم مع حمام داخلي", "width": 1512, "height": 2016},
+    {"file": "IMG_4621.webp", "alt": "درج داخلي بإضاءة دافئة", "width": 2142, "height": 2856}
+  ]
+}

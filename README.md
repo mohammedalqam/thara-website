@@ -16,7 +16,11 @@ Filters use the URL so they survive navigation. A guest can generate or copy a d
 - The page dispatches `thara:engagement` for catalog and WhatsApp clicks. It carries the action and an optional public villa slug. Connect an approved measurement provider if those events need collection. An actual inquiry or booking is counted from the team's operating records.
 - Roll back by reverting the redesign merge in Git and verifying the restored Pages deployment. Keep the booking pilot in its separate project until its first villa and hosted accounts are approved.
 
-## Homepage design V3
+## Homepage 2027
+
+The review version uses `homepage-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow.
+
+## Previous homepage design V3
 
 `home-design.css` scopes the stone, deep green and bronze composition to the homepage. It restyles every existing section while preserving property information, forms, contact choices and real photographs. The full section map, material direction, motion rules and staged acceptance criteria are in `docs/homepage-design-plan-v3.md`.
 
@@ -51,7 +55,7 @@ Commit `assets/home-scenes.js` alongside its source changes. The build also reta
 
 ## Browser checks before publishing
 
-Check home lighting/pause/angle controls, fallback image, reduced motion, mobile navigation, all catalog filters and villa dialogs, gallery opening/closing, FAQs, and both inquiry forms. Form checks should stop at the generated WhatsApp contact links; do not send test messages to the team.
+Check homepage crops and image fallback, reduced motion, mobile navigation, all catalog filters and villa dialogs, gallery opening/closing, FAQs, and both inquiry forms. Form checks should stop at the generated WhatsApp contact links; do not send test messages to the team.
 
 Current verification status is recorded in `docs/homepage-design-plan-v3.md`. The browser release checks passed at 320/390/768/1180px: no-script navigation, scene controls and reduced motion, gallery focus return, generated inquiry links, owner form, catalog filters and contact chooser. Narrow screens were tested in desktop Chrome frames, not on physical mobile devices. The temporary `design-preview.html` harness has been removed from the release; the last immutable review commit is recorded in the plan. PR #5 was merged as `29449030fb97b95a8d8099f9fe23203dad625b9f`; GitHub Pages run `37605560842` succeeded. The live domain was checked for the new scene/style, THARA pin/pose changes, real images, owners-section sizing, gallery focus/labels and the three inquiry links. The earlier deployment record is in `docs/design-development-plan.md`.
 
