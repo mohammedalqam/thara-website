@@ -199,30 +199,17 @@
 }
 .home-inquiry-form label { display: grid; min-inline-size: 0; gap: .28rem; font-size: .9rem; font-weight: 700; }
 .home-inquiry-form :is(input, select, textarea) { font-weight: 400; font-size: 1rem; }
-.home-inquiry-form :is(input[type="date"], input[type="number"]) { direction: ltr; text-align: right; }
+.home-inquiry-form :is(input[type="date"], input[inputmode="numeric"]) { direction: ltr; text-align: right; }
 .home-inquiry-form textarea { min-block-size: 5.1rem; resize: vertical; }
 .home-inquiry-form input::placeholder, .home-inquiry-form textarea::placeholder { color: var(--muted); opacity: 1; }
 .home-inquiry-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; }
-.home-inquiry-contacts {
-  display: grid;
-  gap: .65rem;
-  padding-block-start: .65rem;
-  border-block-start: 1px solid var(--line);
-}
-.home-inquiry-contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
-  gap: .5rem;
-}
-.home-inquiry-contact, .whatsapp-picker-menu a {
+.whatsapp-picker-menu a {
   display: grid;
   padding: .4rem .65rem;
   min-block-size: 2.75rem;
   border: 1px solid var(--line);
   text-decoration: none;
 }
-.home-inquiry-contact span { font-size: .81rem; text-align: start; }
-.home-inquiry-contact:hover { background: var(--stone); }
 
 .whatsapp-picker { margin-block-start: .5rem; }
 .whatsapp-picker-toggle, [data-motion-toggle] {

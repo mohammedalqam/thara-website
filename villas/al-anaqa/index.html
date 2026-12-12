@@ -17,8 +17,10 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../../public-2027.css" />
   <link rel="stylesheet" href="../../villa-2027.css" />
+  <link rel="stylesheet" href="../../inquiry-2027.css" />
   <script src="../../script.js" defer></script>
   <script src="../../public-site.js" defer></script>
+  <script src="../../inquiry.js" defer></script>
 </head>
 <body class="public-site villa-page">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
@@ -100,28 +102,37 @@
           </details>
         </div>
 
-        <section class="villa-inquiry" id="inquire" aria-labelledby="villaInquiryTitle">
+        <section class="villa-inquiry" id="inquire" data-inquiry-region aria-labelledby="villaInquiryTitle">
           <h2 id="villaInquiryTitle">استفسر عن التوفر والسعر</h2>
           <p>حدّد موعد الزيارة وعدد الضيوف، وجهّز رسالة لفريق ثرا.</p>
-          <form data-villa-inquiry data-villa-name="فيلا الأناقة" data-primary-number="972584429998" data-alt-number="972532121036" hidden>
+          <form data-guest-inquiry data-villa-inquiry data-villa-name="فيلا الأناقة" data-capacity="10" hidden>
             <div class="villa-form-dates">
-              <label>تاريخ الزيارة<input type="date" name="arrival" required aria-describedby="inquiryError" /></label>
-              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" aria-describedby="inquiryError" /></label>
+              <label>تاريخ الزيارة<input type="date" name="arrival" required /></label>
+              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" /></label>
             </div>
-            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ١٠</span></span><input type="number" name="guests" min="1" max="10" inputmode="numeric" required value="2" aria-describedby="inquiryError" /></label>
-            <p class="villa-form-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
+            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ١٠</span></span><input type="text" name="guests" inputmode="numeric" required value="2" /></label>
+            <p class="inquiry-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
+            <p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="../../terms.html">شروط الحجز والإلغاء</a></p>
             <button class="public-action" type="submit">جهّز رسالة واتساب</button>
           </form>
-          <div class="villa-inquiry-result" data-inquiry-result hidden>
-            <a class="public-action" data-inquiry-primary data-track="whatsapp_open" href="https://wa.me/972584429998?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AB%D8%B1%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D9%81%D9%8A%D9%84%D8%A7%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9%20%D9%81%D9%8A%20%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7." target="_blank" rel="noopener noreferrer">افتح واتساب للاستفسار <span aria-hidden="true">↖</span></a>
-            <button type="button" class="public-action villa-outline" data-inquiry-copy>انسخ الرسالة</button>
-            <label data-inquiry-copy-fallback hidden>نص الرسالة<textarea rows="5" readonly></textarea></label>
-            <p class="villa-status" data-inquiry-copy-status role="status"></p>
-          </div>
+          <section class="inquiry-preview" id="villaInquiryPreview" data-inquiry-result aria-labelledby="villaInquiryPreviewTitle" hidden>
+      <h3 id="villaInquiryPreviewTitle" tabindex="-1" data-inquiry-focus>معاينة رسالة الاستفسار</h3>
+      <label>نص الرسالة<textarea dir="rtl" rows="6" data-inquiry-message readonly></textarea></label>
+      <div class="inquiry-actions">
+        <button type="button" class="public-action inquiry-outline" data-inquiry-copy>انسخ الرسالة</button>
+        <button type="button" class="public-action inquiry-outline" data-inquiry-edit>عدّل التفاصيل</button>
+      </div>
+      <p class="inquiry-status" role="status" data-inquiry-copy-status></p>
+      <p class="inquiry-note">اختار جهة التواصل وافتح واتساب. الإرسال من عندك.</p>
+      <div class="inquiry-actions">
+        <a class="public-action" data-inquiry-primary data-track="whatsapp_open" data-whatsapp-number="972584429998" target="_blank" rel="noopener noreferrer">واتساب مع مجد <span aria-hidden="true">↖</span></a>
+        <a class="public-action inquiry-outline" data-track="whatsapp_open" data-whatsapp-number="972532121036" target="_blank" rel="noopener noreferrer">واتساب مع محمد <span aria-hidden="true">↖</span></a>
+      </div>
+    </section>
           <div class="villa-inquiry-links">
             <a class="public-link" data-inquiry-direct data-track="whatsapp_open" href="https://wa.me/972584429998?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AB%D8%B1%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D9%81%D9%8A%D9%84%D8%A7%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9%20%D9%81%D9%8A%20%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7." target="_blank" rel="noopener noreferrer">تواصل مباشرة مع الحجوزات</a>
             <a class="public-link" data-inquiry-alternate data-track="whatsapp_open" href="https://wa.me/972532121036?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AB%D8%B1%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%88%D9%81%D8%B1%20%D9%81%D9%8A%D9%84%D8%A7%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9%20%D9%81%D9%8A%20%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7." target="_blank" rel="noopener noreferrer">جهة تواصل بديلة</a>
-            <a class="public-link" href="../../terms.html">راجع الشروط</a>
+            <a class="public-link" href="tel:+972584429998">اتصل بفريق ثرا</a>
           </div>
         </section>
       </div>

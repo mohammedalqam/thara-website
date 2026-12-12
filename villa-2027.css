@@ -166,7 +166,7 @@
 
 .villa-inquiry h2 { font-size: clamp(1.9rem, 3.55vw, 3rem); text-wrap: initial; }
 .villa-inquiry > p { margin-block: .5rem .85rem; color: var(--muted); }
-.villa-inquiry form, .villa-inquiry-result { display: grid; gap: .7rem; }
+.villa-inquiry form { display: grid; gap: .7rem; }
 
 .villa-form-dates {
   display: grid;
@@ -199,9 +199,6 @@
 .villa-inquiry input { direction: ltr; text-align: right; }
 .villa-inquiry textarea { resize: vertical; }
 .villa-field-hint { color: var(--muted); font-weight: 400; }
-.villa-form-error { color: #8c321b; font-size: .86rem; }
-.villa-inquiry input[aria-invalid="true"] { border-color: #8c321b; }
-.villa-inquiry-result { margin-block-start: .8rem; padding-block-start: .8rem; border-block-start: 1px solid var(--line); }
 .villa-status { color: var(--muted); font-size: .85rem; }
 .villa-status:empty { margin: 0; }
 .villa-inquiry-links { margin-block-start: .55rem; }

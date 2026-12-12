@@ -19,9 +19,11 @@
   <!-- /public:seo -->
   <link rel="stylesheet" href="public-2027.css" />
   <link rel="stylesheet" href="homepage-2027.css" />
+  <link rel="stylesheet" href="inquiry-2027.css" />
   <script src="script.js" defer></script>
   <script src="premium.js" defer></script>
   <script src="public-site.js" defer></script>
+  <script src="inquiry.js" defer></script>
 </head>
 <body class="public-site home-page">
   <a class="public-skip" href="#mainContent">انتقل إلى المحتوى</a>
@@ -135,7 +137,7 @@
       </div>
     </section>
 
-    <section class="home-inquiry" id="homeInquiry" aria-labelledby="homeInquiryTitle">
+    <section class="home-inquiry" id="homeInquiry" data-inquiry-region aria-labelledby="homeInquiryTitle">
       <div class="home-wrap home-inquiry-layout">
         <div class="home-inquiry-heading">
           <h2 id="homeInquiryTitle">استفسر عن التوفر والسعر</h2>
@@ -145,7 +147,8 @@
             <li>فريق ثرا بيردّ عليك بالسعر والتوفر.</li>
           </ol>
           <div class="home-inquiry-links" id="contact">
-            <!-- public:home-whatsapp --><a class="home-button home-button-light" href="https://wa.me/972584429998?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AB%D8%B1%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%84%D9%84%20%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7." target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">تواصل مباشرة على واتساب <span aria-hidden="true">↖</span></a><!-- /public:home-whatsapp -->
+            <!-- public:home-whatsapp --><a class="home-button home-button-light" href="https://wa.me/972584429998?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AB%D8%B1%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1%20%D8%B9%D9%86%20%D9%81%D9%84%D9%84%20%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7." target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">تواصل مباشرة على واتساب <span aria-hidden="true">↖</span></a>
+            <a class="home-link" href="tel:+972584429998">اتصل بفريق ثرا</a><!-- /public:home-whatsapp -->
             <a class="home-link" href="faq.html">الأسئلة الشائعة <span aria-hidden="true">←</span></a>
           </div>
           <div class="whatsapp-picker">
@@ -172,101 +175,52 @@
             </div>
           </div>
         </div>
-        <form class="home-inquiry-form" id="homeInquiryForm" hidden>
-          <label>
-            <span>الاسم</span>
-            <input
-              id="homeInquiryName"
-              type="text"
-              placeholder="اسمك (اختياري)"
-              autocomplete="name"
-              maxlength="100"
-            />
-          </label>
-
-          <div class="home-inquiry-row">
-            <label>
-              <span>التاريخ</span>
-              <input id="homeInquiryDate" type="date" required />
-            </label>
-
-            <label>
-              <span>عدد الضيوف</span>
-              <input
-                id="homeInquiryGuests"
-                type="number"
-                min="1" required
-                placeholder="مثلاً ٨"
-                inputmode="numeric"
-              />
-            </label>
-          </div>
-
-          <label>
-            <span>عدد الغرف</span>
-            <select id="homeInquiryRooms">
-              <option value="">مش محدد</option>
-              <option value="3 غرف">3 غرف</option>
-              <option value="4 غرف">4 غرف</option>
+        <!-- public:home-inquiry --><form class="home-inquiry-form" id="homeInquiryForm" data-guest-inquiry hidden>
+          <label>الفيلا (اختياري)
+            <select name="villa" id="homeInquiryVilla">
+              <option value="">أي فيلا تناسبني</option>
+              <option value="al-hudoo" data-capacity="7">فيلا الهدوء</option>
+              <option value="al-anaqa" data-capacity="10">فيلا الأناقة</option>
+              <option value="al-reef" data-capacity="4">فيلا الريف</option>
             </select>
           </label>
-
-          <label>
-            <span>ملاحظات (اختياري)</span>
-            <textarea
-              id="homeInquiryNotes" maxlength="500"
-              placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"
-            ></textarea>
-          </label>
-
-          <button class="home-inquiry-submit" type="submit">
-            جهّز رسالة واتساب
-          </button>
-
-          <div
-            class="home-inquiry-contacts"
-            id="homeInquiryContacts"
-            aria-live="polite"
-            hidden
-          >
-            <p>اختر عضو الفريق لإرسال الاستفسار:</p>
-
-            <div class="home-inquiry-contact-grid">
-              <a
-                href="#"
-                class="home-inquiry-contact" data-track="whatsapp_open"
-                data-whatsapp-number="972532121036"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>محمد</strong>
-                <span dir="ltr">+972 53-212-1036</span>
-              </a>
-
-              <a
-                href="#"
-                class="home-inquiry-contact" data-track="whatsapp_open"
-                data-whatsapp-number="972584003302"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>نعيم</strong>
-                <span dir="ltr">+972 58-400-3302</span>
-              </a>
-
-              <a
-                href="#"
-                class="home-inquiry-contact" data-track="whatsapp_open"
-                data-whatsapp-number="972584429998"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>مجد</strong>
-                <span dir="ltr">+972 58-442-9998</span>
-              </a>
-            </div>
+          <div class="home-inquiry-row">
+            <label>تاريخ الزيارة<input id="homeInquiryDate" name="arrival" type="date" required /></label>
+            <label>تاريخ المغادرة (اختياري)<input id="homeInquiryDeparture" name="departure" type="date" /></label>
           </div>
-        </form>
+          <div class="home-inquiry-row">
+            <label><span>عدد الضيوف <span class="inquiry-note" data-inquiry-capacity-label hidden></span></span>
+              <input id="homeInquiryGuests" name="guests" type="text" inputmode="numeric" required placeholder="مثلاً ٨" />
+            </label>
+            <label>غرف النوم المفضلة (اختياري)
+              <select id="homeInquiryRooms" name="rooms">
+                <option value="">مش محدد</option>
+                <option value="3 غرف">٣ غرف</option>
+                <option value="4 غرف">٤ غرف</option>
+              </select>
+            </label>
+          </div>
+          <label>الاسم (اختياري)<input id="homeInquiryName" name="guestName" type="text" autocomplete="name" maxlength="100" /></label>
+          <label>ملاحظات (اختياري)<textarea id="homeInquiryNotes" name="notes" maxlength="500" placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"></textarea></label>
+          <p class="inquiry-error" id="homeInquiryError" data-inquiry-error role="alert" hidden></p>
+          <p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="terms.html">شروط الحجز والإلغاء</a></p>
+          <button class="home-inquiry-submit" type="submit">جهّز رسالة واتساب</button>
+          <section class="inquiry-preview" id="homeInquiryContacts" data-inquiry-result aria-labelledby="homeInquiryContactsTitle" hidden>
+      <h3 id="homeInquiryContactsTitle" tabindex="-1" data-inquiry-focus>معاينة رسالة الاستفسار</h3>
+      <label>نص الرسالة<textarea dir="rtl" rows="6" data-inquiry-message readonly></textarea></label>
+      <div class="inquiry-actions">
+        <button type="button" class="public-action inquiry-outline" data-inquiry-copy>انسخ الرسالة</button>
+        <button type="button" class="public-action inquiry-outline" data-inquiry-edit>عدّل التفاصيل</button>
+      </div>
+      <p class="inquiry-status" role="status" data-inquiry-copy-status></p>
+      <p class="inquiry-note">اختار جهة التواصل وافتح واتساب. الإرسال من عندك.</p>
+      <div class="inquiry-actions">
+        <a class="public-action" data-inquiry-primary data-track="whatsapp_open" data-whatsapp-number="972584429998" target="_blank" rel="noopener noreferrer">واتساب مع مجد <span aria-hidden="true">↖</span></a>
+        <a class="public-action inquiry-outline" data-track="whatsapp_open" data-whatsapp-number="972532121036" target="_blank" rel="noopener noreferrer">واتساب مع محمد <span aria-hidden="true">↖</span></a>
+        <a class="public-action inquiry-outline" data-track="whatsapp_open" data-whatsapp-number="972584003302" target="_blank" rel="noopener noreferrer">واتساب مع نعيم <span aria-hidden="true">↖</span></a>
+      </div>
+    </section>
+        </form><!-- /public:home-inquiry -->
       </div>
     </section>
 

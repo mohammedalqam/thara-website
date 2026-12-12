@@ -45,6 +45,7 @@ export const featuredVilla = villas[0];
 export const contacts = {
   bookings: { name: "مجد", number: "972584429998" },
   alternate: { name: "محمد", number: "972532121036" },
+  support: { name: "نعيم", number: "972584003302" },
   owners: { name: "محمد", number: "972532121036" },
   instagram: "https://www.instagram.com/thararealestates/",
 };
