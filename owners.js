@@ -1,173 +1,75 @@
+(() => {
+  const form = document.getElementById("ownersForm");
+  if (!form) return;
+  const preview = document.getElementById("ownersContactPicker");
+  const previewTitle = preview.querySelector("[data-owner-preview-title]");
+  const messageField = preview.querySelector("[data-owner-message]");
+  const copyStatus = preview.querySelector("[data-owner-copy-status]");
+  const destinations = [...preview.querySelectorAll("[data-owner-number]")];
+  let draft;
 
-/* =========================================================
-   OWNER SERVICES PAGE
-========================================================= */
+  form.hidden = false;
+  form.addEventListener("invalid", event => {
+    const extra = event.target.closest("details");
+    if (extra) extra.open = true;
+  }, true);
 
-if (document.body.classList.contains("owners-page")) {
-  const ownersHero = document.querySelector(".owners-hero");
-  const ownersHeroImage = document.querySelector(".owners-hero-image");
-  let ownersParallaxFrame = null;
-
-  function updateOwnersParallax() {
-    ownersParallaxFrame = null;
-    if (!ownersHero || !ownersHeroImage) {
-      return;
-    }
-
-    if (tharaReducedMotion()) {
-      ownersHeroImage.style.removeProperty("--owners-parallax");
-      return;
-    }
-
-    const rect = ownersHero.getBoundingClientRect();
-    const movement = Math.max(-24, Math.min(24, rect.top * -0.035));
-    ownersHeroImage.style.setProperty("--owners-parallax", `${movement}px`);
-  }
-
-  window.addEventListener("scroll", () => {
-    if (ownersParallaxFrame) return;
-    ownersParallaxFrame = requestAnimationFrame(updateOwnersParallax);
-  }, { passive: true });
-  updateOwnersParallax();
-  document.addEventListener("thara:motionchange", updateOwnersParallax);
-  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", updateOwnersParallax);
-
-  document.querySelectorAll(".owners-faq-item").forEach((item) => {
-    const button = item.querySelector("button");
-    const answer = item.querySelector(".owners-faq-answer");
-    if (!button || !answer) return;
-
-    button.addEventListener("click", () => {
-      const willOpen = !item.classList.contains("active");
-
-      document.querySelectorAll(".owners-faq-item.active").forEach((openItem) => {
-        if (openItem === item) return;
-        openItem.classList.remove("active");
-        openItem.querySelector("button")?.setAttribute("aria-expanded", "false");
-        const openAnswer = openItem.querySelector(".owners-faq-answer");
-        if (openAnswer) openAnswer.style.maxHeight = "0px";
-      });
-
-      item.classList.toggle("active", willOpen);
-      button.setAttribute("aria-expanded", String(willOpen));
-      answer.style.maxHeight = willOpen ? `${answer.scrollHeight}px` : "0px";
-    });
+  form.addEventListener("input", event => {
+    event.target.setCustomValidity?.("");
+    draft = undefined;
+    preview.hidden = true;
+    messageField.value = "";
+    copyStatus.textContent = "";
+    for (const link of destinations) link.removeAttribute("href");
   });
 
-  const ownersCounters = Array.from(document.querySelectorAll(".owners-count"));
-  const ownersReduceMotion = tharaReducedMotion();
-  const ownersNumberFormatter = new Intl.NumberFormat("en-US");
-
-  function formatOwnersCount(counter, value) {
-    const prefix = counter.dataset.prefix || "";
-    const suffix = counter.dataset.suffix || "";
-    return `${prefix}${ownersNumberFormatter.format(value)}${suffix}`;
-  }
-
-  function showOwnersFinalCount(counter) {
-    counter.textContent = formatOwnersCount(counter, Number(counter.dataset.count || 0));
-    counter.dataset.counted = "true";
-  }
-
-  function animateOwnersCount(counter, index) {
-    if (counter.dataset.counted === "true") return;
-    counter.dataset.counted = "true";
-
-    const target = Number(counter.dataset.count || 0);
-    const requestedDuration = Number(counter.dataset.duration || 3000);
-    const duration = Math.round(requestedDuration * 0.68);
-    const staggerDelay = 220 + (index * 90);
-
-    window.setTimeout(() => {
-      const startedAt = performance.now();
-
-      function updateCount(now) {
-        if (tharaReducedMotion()) {
-          showOwnersFinalCount(counter);
-          return;
-        }
-        const progress = Math.min((now - startedAt) / duration, 1);
-        const eased = 1 - Math.pow(1 - progress, 3);
-        const current = Math.round(target * eased);
-        counter.textContent = formatOwnersCount(counter, current);
-
-        if (progress < 1) {
-          requestAnimationFrame(updateCount);
-        } else {
-          counter.textContent = formatOwnersCount(counter, target);
-        }
-      }
-
-      requestAnimationFrame(updateCount);
-    }, staggerDelay);
-  }
-
-  if (ownersReduceMotion) {
-    ownersCounters.forEach(showOwnersFinalCount);
-  } else if ("IntersectionObserver" in window) {
-    const ownersCounterObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const counter = entry.target;
-        animateOwnersCount(counter, ownersCounters.indexOf(counter));
-        observer.unobserve(counter);
-      });
-    }, { threshold: .35 });
-
-    ownersCounters.forEach((counter) => {
-      counter.textContent = formatOwnersCount(counter, 0);
-      ownersCounterObserver.observe(counter);
-    });
-  } else {
-    ownersCounters.forEach(showOwnersFinalCount);
-  }
-
-  const ownersForm = document.getElementById("ownersForm");
-  const ownersContactPicker = document.getElementById("ownersContactPicker");
-
-  if (ownersForm) ownersForm.hidden = false;
-
-  ownersForm?.addEventListener("input", () => {
-    if (ownersContactPicker) ownersContactPicker.hidden = true;
-  });
-
-  ownersForm?.addEventListener("submit", (event) => {
+  form.addEventListener("submit", event => {
     event.preventDefault();
-    if (!ownersForm.reportValidity()) return;
+    for (const field of [form.elements.name, form.elements.location]) {
+      field.setCustomValidity(field.value.trim() ? "" : "عبّي هذا الحقل قبل تجهيز الرسالة.");
+    }
+    if (!form.reportValidity()) return;
 
-    const value = (id, fallback = "غير محدد") => {
-      const element = document.getElementById(id);
-      return element?.value?.trim() || fallback;
-    };
-
-    const services = Array.from(
-      ownersForm.querySelectorAll('input[name="ownersService"]:checked')
-    ).map((input) => input.value);
-
+    const value = (name, fallback = "غير محدد") => form.elements[name].value.trim() || fallback;
+    const services = new FormData(form).getAll("ownersService").join("، ");
     const message = `مرحباً THARA،
-أريد الاستفسار عن التعاون بخصوص فيلا.
+بدي أستفسر عن التعاون بخصوص فيلا.
 
-الاسم: ${value("ownersName")}
-رقم الهاتف: ${value("ownersPhone")}
-اسم الفيلا: ${value("ownersVillaName")}
-الموقع: ${value("ownersLocation")}
-عدد الغرف: ${value("ownersRooms")}
-حالة الفيلا: ${value("ownersStatus")}
-الخدمات المطلوبة: ${services.length ? services.join("، ") : "غير محدد"}
-رابط الفيلا: ${value("ownersSocial")}
+الاسم: ${value("name")}
+رقم الهاتف: ${value("phone")}
+اسم الفيلا: ${value("villaName")}
+الموقع: ${value("location")}
+عدد الغرف: ${value("rooms")}
+حالة الفيلا: ${value("status")}
+الخدمات المطلوبة: ${services || "غير محدد"}
+رابط الفيلا: ${value("social")}
 
 التفاصيل:
-${value("ownersDetails", "لا توجد تفاصيل إضافية")}`;
+${value("details", "لا توجد تفاصيل إضافية")}`;
 
-    ownersContactPicker?.querySelectorAll("[data-owner-number]").forEach((link) => {
-      const number = String(link.dataset.ownerNumber || "").replace(/\D/g, "");
-      link.href = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
-    });
+    draft = { message };
+    messageField.value = draft.message;
+    copyStatus.textContent = "";
+    for (const link of destinations) {
+      link.href = "https://wa.me/" + link.dataset.ownerNumber + "?text=" + encodeURIComponent(draft.message);
+    }
+    preview.hidden = false;
+    previewTitle.scrollIntoView({ behavior: tharaReducedMotion() ? "auto" : "smooth", block: "nearest" });
+    previewTitle.focus({ preventScroll: true });
+  });
 
-    if (ownersContactPicker) {
-      ownersContactPicker.hidden = false;
-      ownersContactPicker.scrollIntoView({ behavior: tharaReducedMotion() ? "auto" : "smooth", block: "nearest" });
-      ownersContactPicker.querySelector("a")?.focus({ preventScroll: true });
+  preview.querySelector("[data-owner-edit]").addEventListener("click", () => form.elements.name.focus());
+  preview.querySelector("[data-owner-copy]").addEventListener("click", async () => {
+    const attempt = draft;
+    if (!attempt) return;
+    try {
+      await navigator.clipboard.writeText(attempt.message);
+      if (draft === attempt) copyStatus.textContent = "تم نسخ رسالة التعاون.";
+    } catch {
+      if (draft !== attempt) return;
+      messageField.focus();
+      messageField.select();
+      copyStatus.textContent = "الرسالة محدّدة. انسخها من الحقل.";
     }
   });
-}
+})();

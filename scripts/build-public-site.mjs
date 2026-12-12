@@ -8,7 +8,6 @@ const root = new URL("../", import.meta.url);
 const asset = "assets/";
 const primaryPhoto = "IMG_4601.webp";
 const homeMedia = JSON.parse(await readFile(new URL("src/home-media.json", root), "utf8"));
-const mobileNavSetup = `<script>document.documentElement.classList.add("public-js")</script>`;
 const ar = new Intl.NumberFormat("ar-PS-u-nu-arab");
 const navigation = [
   { key: "home", path: "", label: "الرئيسية" },
@@ -46,7 +45,7 @@ function header(active, level, inquiryHref = `${homepage(level)}#homeInquiry`) {
     <nav class="main-nav" id="mainNav" aria-label="القائمة الرئيسية">
       ${links.map(({key,path,label}) => `<a href="${path ? prefix + path : homepage(level)}"${active === key ? ' class="active-page" aria-current="page"' : ""}>${label}</a>`).join("\n      ")}
     </nav>
-    <a class="public-header-contact" href="${inquiryHref}">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
+    <a class="public-header-contact" href="${inquiryHref}">${active === "owners" ? "طلب تعاون" : "استفسر عن التوفر"} <span aria-hidden="true">↖</span></a>
   </header>`;
 }
 
@@ -156,24 +155,21 @@ function shell({ title, description, path, photo, active, body, inquiryHref, lev
   const prefix = prefixFor(level);
   const catalogPage = path === "villas.html";
   const detailPage = level === 2;
-  const style2027 = catalogPage || detailPage;
+  const styles = detailPage ? "villa-2027" : catalogPage ? "catalog-2027" : "support-2027";
+  const pageClass = detailPage ? "villa-page" : catalogPage ? "catalog-page" : "support-page";
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />${style2027 ? "" : "\n  " + mobileNavSetup}
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escape(title)}</title>
   ${head({ title, description, path, photo, index })}
-  ${style2027 ? `<link rel="stylesheet" href="${prefix}public-2027.css" />
-  <link rel="stylesheet" href="${prefix}${detailPage ? "villa-2027.css" : "catalog-2027.css"}" />${detailPage ? '\n  <link rel="stylesheet" href="../../inquiry-2027.css" />' : ""}` : `<link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="${prefix}style.css" />
-  <link rel="stylesheet" href="${prefix}public-site.css" />`}
+  <link rel="stylesheet" href="${prefix}public-2027.css" />
+  <link rel="stylesheet" href="${prefix}${styles}.css" />${detailPage ? '\n  <link rel="stylesheet" href="../../inquiry-2027.css" />' : ""}
   <script src="${prefix}script.js" defer></script>
   <script src="${prefix}public-site.js" defer></script>${catalogPage ? '\n  <script src="catalog.js" defer></script>' : ""}${detailPage ? '\n  <script src="../../inquiry.js" defer></script>' : ""}
 </head>
-<body class="public-site ${detailPage ? "villa-page" : catalogPage ? "catalog-page" : "public-standalone"}">
+<body class="public-site ${pageClass}">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
   ${header(active, level, inquiryHref)}
   <main class="public-main" id="mainContent" tabindex="-1">
@@ -270,7 +266,7 @@ function villaGallery(villa) {
 }
 
 const bookingPhone = "tel:+" + contacts.bookings.number;
-const inquiryPolicy = prefix => `<p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="${prefix}terms.html">شروط الحجز والإلغاء</a></p>`;
+const inquiryPolicy = prefix => `<p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="${prefix}terms.html#booking">شروط الحجز والإلغاء</a> · <a href="${prefix}privacy.html#whatsapp">خصوصية الاستفسار</a></p>`;
 
 function inquiryPreview(id, recipients) {
   return `<section class="inquiry-preview" id="${id}" data-inquiry-result aria-labelledby="${id}Title" hidden>
@@ -365,7 +361,7 @@ function detail(villa) {
           <section class="villa-section" aria-labelledby="villaRules">
             <h2 id="villaRules">قبل الحجز</h2>
             <p>اسأل فريق ثرا عن قواعد الفيلا وأوقات الدخول والخروج وشروط استخدام المسبح. الفريق بيوضّح السعر والتوفر قبل دفع العربون.</p>
-            <div class="villa-links"><a class="public-link" href="../../terms.html">شروط الحجز والإلغاء</a><a class="public-link" href="../../faq.html">الأسئلة الشائعة</a></div>
+            <div class="villa-links"><a class="public-link" href="../../terms.html#booking">شروط الحجز والإلغاء</a><a class="public-link" href="../../faq.html#stay">أسئلة الإقامة</a></div>
           </section>
           <section class="villa-section" aria-labelledby="villaLocation">
             <h2 id="villaLocation">الموقع والوصول</h2>
@@ -441,11 +437,18 @@ function notFound() {
   return shell({
     title: "الصفحة غير موجودة | ثرا", description: "ارجع إلى الرئيسية أو تصفّح فلل ثرا في أريحا.",
     path: "404.html", index: false,
-    body: `<section class="public-band public-not-found"><div class="public-wrap">
-      <h1>الصفحة غير موجودة</h1><p>إذا كنت تدور على فيلا، بتلاقي القائمة وروابطها الحالية هون.</p>
-      <div class="public-actions"><a class="public-btn" href="/villas.html">شوف الفلل</a><a class="public-btn public-btn-outline" href="/">الرئيسية</a></div>
-    </div></section>`,
-  }).replace(/(href|src)="(?=(?:index\.html|villas\.html|contact\.html|about\.html|faq\.html|terms\.html|privacy\.html|style\.css|public-site\.(?:css|js)|script\.js))/g, '$1="/');
+    body: `<section class="support-hero support-not-found">
+      <div class="public-wrap support-hero-copy">
+        <h1>الصفحة غير موجودة</h1>
+        <p>افتح كتالوج الفلل أو ارجع للرئيسية للعثور على الصفحة المطلوبة.</p>
+        <div class="support-actions">
+          <a class="public-action" href="/villas.html">تصفّح الفلل <span aria-hidden="true">←</span></a>
+          <a class="public-link" href="/">الرئيسية</a>
+          <a class="public-link" href="/faq.html">الأسئلة الشائعة</a>
+        </div>
+      </div>
+    </section>`,
+  }).replace(/(href|src)="(?=[a-z0-9-]+\.(?:html|js|css)\b)/gi, '$1="/');
 }
 
 function replaceSection(html, regex, replacement, name) {
@@ -456,10 +459,7 @@ function replaceSection(html, regex, replacement, name) {
 async function updateExisting(page) {
   const path = new URL(page.file, root);
   let html = await readFile(path, "utf8");
-  if (page.active !== "home" && !html.includes(mobileNavSetup)) {
-    html = html.replace(/<head>\s*<meta charset="UTF-8"\s*\/?\s*>/i, opening => opening + `\n    ${mobileNavSetup}`);
-  }
-  html = replaceSection(html, /<header\b[^>]*>[\s\S]*?<\/header>/i, header(page.active, 0), page.file + " header");
+  html = replaceSection(html, /<header\b[^>]*>[\s\S]*?<\/header>/i, header(page.active, 0, page.active === "owners" ? "#owners-form" : undefined), page.file + " header");
   html = replaceSection(html, /<footer\b[^>]*>[\s\S]*?<\/footer>/i, footer(0), page.file + " footer");
   const seo = `<!-- public:seo -->\n  ${head(page)}\n  <!-- /public:seo -->`;
   if (html.includes("<!-- public:seo -->")) {
@@ -470,6 +470,13 @@ async function updateExisting(page) {
   }
   html = replaceSection(html, /<title>[\s\S]*?<\/title>/i, "<title>" + escape(page.title) + "</title>", page.file + " title");
   html = html.replace(/<body class="(?!public-site\b)/, '<body class="public-site ');
+  if (page.file === "faq.html") {
+    const photoNote = homeMedia.preview
+      ? "صور المعاينة موسومة في صفحات الفلل. اسأل الفريق عن صور الفيلا والمرافق اللي بدك تتأكد منها قبل تثبيت الحجز."
+      : "شوف الصور المرفقة بصفحة الفيلا واسأل فريق ثرا عن أي تفصيل مهم إلك قبل تثبيت الحجز.";
+    html = replaceSection(html, /<!-- public:faq-photo-note -->[\s\S]*?<!-- \/public:faq-photo-note -->/,
+      `<!-- public:faq-photo-note -->${photoNote}<!-- /public:faq-photo-note -->`, "FAQ photo note");
+  }
   if (page.active === "home") {
     const v = featuredVilla;
     html = replaceSection(html, /<!-- public:home-hero-media -->[\s\S]*?<!-- \/public:home-hero-media -->/,
