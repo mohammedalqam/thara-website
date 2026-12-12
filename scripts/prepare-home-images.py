@@ -16,4 +16,12 @@ for name, crop in media["images"].items():
         image = ImageOps.exif_transpose(source).convert("RGB")
         image = ImageOps.fit(image, tuple(crop["size"]), Image.Resampling.LANCZOS,
                              centering=tuple(crop["center"]))
-        image.save(output / f"{name}.webp", quality=81, method=6)
+        image.save(output / f"{name}.webp", quality=crop.get("quality", 81), method=6)
+
+share_dir = assets / "share-2027"
+share_dir.mkdir(exist_ok=True)
+cover = media["images"]["hero-wide"]
+with Image.open(assets / cover["source"]) as source:
+    image = ImageOps.exif_transpose(source).convert("RGB")
+    share = ImageOps.fit(image, (1200, 630), Image.Resampling.LANCZOS, centering=tuple(cover["center"]))
+    share.save(share_dir / "thara.jpg", quality=83, optimize=True, progressive=True)

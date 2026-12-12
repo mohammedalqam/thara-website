@@ -212,8 +212,8 @@
 }
 
 .whatsapp-picker { margin-block-start: .5rem; }
-.whatsapp-picker-toggle, [data-motion-toggle] {
-  display: none;
+.whatsapp-picker-toggle { display: list-item; }
+[data-motion-toggle] {
   padding: 0;
   border: 0;
   background: transparent;
@@ -221,7 +221,6 @@
   text-align: start;
   cursor: pointer;
 }
-.js-enhanced :is(.whatsapp-picker-toggle, [data-motion-toggle]) { display: inline-flex; }
 .whatsapp-picker-menu {
   display: flex;
   flex-wrap: wrap;
@@ -229,7 +228,6 @@
   color: var(--paper);
   font-size: .92rem;
 }
-.js-enhanced .whatsapp-picker:not(.active) .whatsapp-picker-menu { display: none; }
 .whatsapp-picker-menu a { display: flex; align-items: center; gap: .35rem; border-color: #a79e87; }
 .whatsapp-picker-menu a:hover { background: var(--olive); }
 

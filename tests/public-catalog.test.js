@@ -162,3 +162,46 @@ test("public pages have a single main heading and valid static links and assets"
     }
   }
 });
+
+test("canonical metadata, sitemap and structured data describe the same public routes", () => {
+  const canonicals = new Set(), titles = new Set(), descriptions = new Set();
+  for (const path of documents.filter(file => file !== "404.html")) {
+    const doc = render(path);
+    const canonical = doc.querySelector('link[rel="canonical"]').href;
+    const expected = new URL(path.replace(/index\.html$/, ""), site + "/").href;
+    assert.equal(canonical, expected);
+    assert.equal(doc.querySelector('meta[property="og:url"]').content, canonical);
+    assert.equal(doc.querySelector('meta[property="og:title"]').content, doc.title);
+    const description = doc.querySelector("meta[name=description]").content;
+    assert.equal(doc.querySelector('meta[property="og:description"]').content, description);
+    const image = new URL(doc.querySelector('meta[property="og:image"]').content);
+    assert.equal(image.origin, site);
+    assert.match(image.pathname, /^\/assets\/share-2027\/.+\.jpg$/);
+    assert.ok(existsSync(new URL(image.pathname.slice(1), root)));
+    assert.equal(doc.querySelector('meta[property="og:image:width"]').content, "1200");
+    assert.equal(doc.querySelector('meta[property="og:image:height"]').content, "630");
+    assert.ok(doc.querySelector('meta[property="og:image:alt"]').content);
+    assert.equal(doc.querySelectorAll('link[rel="preload"][as="font"]').length, 1);
+    assert.equal(doc.querySelectorAll("a:not([href])").length, 0);
+    assert.equal(doc.querySelectorAll('script[src$="script.js"], script[src$="premium.js"]').length, 0);
+    canonicals.add(canonical); titles.add(doc.title); descriptions.add(description);
+  }
+  assert.equal(titles.size, canonicals.size);
+  assert.equal(descriptions.size, canonicals.size);
+  const sitemap = new JSDOM(read("sitemap.xml"), { contentType: "application/xml" }).window.document;
+  assert.equal(sitemap.querySelectorAll("loc").length, canonicals.size);
+  assert.deepEqual(new Set([...sitemap.querySelectorAll("loc")].map(loc => loc.textContent)), canonicals);
+  assert.ok(read("robots.txt").includes("Sitemap: " + site + "/sitemap.xml"));
+  const schema = path => JSON.parse(render(path).querySelector('script[type="application/ld+json"]').textContent);
+  const [organization, website] = schema("index.html")["@graph"];
+  assert.equal(organization["@type"], "Organization");
+  assert.equal(website.publisher["@id"], organization["@id"]);
+  assert.ok(existsSync(new URL(new URL(organization.logo).pathname.slice(1), root)));
+  for (const villa of villas) {
+    const path = "villas/" + villa.slug + "/";
+    const breadcrumbs = schema(path + "index.html");
+    assert.equal(breadcrumbs["@type"], "BreadcrumbList");
+    assert.deepEqual(breadcrumbs.itemListElement.map(({ position, item }) => [position, item]),
+      [[1, site + "/villas.html"], [2, site + "/" + path]]);
+  }
+});

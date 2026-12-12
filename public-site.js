@@ -1,5 +1,85 @@
 (() => {
-  document.documentElement.classList.add("public-js");
+  const root = document.documentElement;
+  root.classList.add("public-js");
+  const motion = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const motionToggle = document.querySelector("[data-motion-toggle]");
+  try {
+    if (localStorage.getItem("thara-motion") === "reduced") root.dataset.motion = "reduced";
+  } catch { /* The setting works for the current page without storage. */ }
+  window.tharaReducedMotion = () => Boolean(motion?.matches || root.dataset.motion === "reduced");
+  if (motionToggle) {
+    function updateMotion() {
+      const reduced = window.tharaReducedMotion();
+      root.classList.toggle("motion-ready", !reduced);
+      motionToggle.setAttribute("aria-pressed", String(reduced));
+      motionToggle.disabled = Boolean(motion?.matches);
+      motionToggle.textContent = motion?.matches ? "الحركة مخففة" : reduced ? "تفعيل الحركة" : "تقليل الحركة";
+      document.dispatchEvent(new Event("thara:motionchange"));
+    }
+    motionToggle.addEventListener("click", () => {
+      const choice = window.tharaReducedMotion() ? "full" : "reduced";
+      root.dataset.motion = choice;
+      try { localStorage.setItem("thara-motion", choice); } catch { /* Keep the current choice. */ }
+      updateMotion();
+    });
+    motion?.addEventListener?.("change", updateMotion);
+    motionToggle.hidden = false;
+    updateMotion();
+  }
+
+  const menuButton = document.getElementById("menuButton");
+  const nav = document.getElementById("mainNav");
+  if (menuButton && nav) {
+    const header = menuButton.closest("header");
+    const menuOpen = () => nav.classList.contains("active");
+    function setMenu(open) {
+      nav.classList.toggle("active", open);
+      menuButton.classList.toggle("active", open);
+      document.body.classList.toggle("menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+    }
+    menuButton.addEventListener("click", () => setMenu(!menuOpen()));
+    nav.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenu(false);
+    });
+    header.addEventListener("focusout", event => {
+      if (event.relatedTarget && !header.contains(event.relatedTarget) && menuOpen()) setMenu(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && menuOpen()) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    document.addEventListener("click", event => {
+      if (menuOpen() && !header.contains(event.target)) setMenu(false);
+    });
+    addEventListener("resize", () => {
+      if (innerWidth > 704 && menuOpen()) setMenu(false);
+    });
+  }
+
+  const otherContacts = document.querySelector("details.whatsapp-picker");
+  if (otherContacts) {
+    document.addEventListener("click", event => {
+      if (otherContacts.open && !otherContacts.contains(event.target)) otherContacts.open = false;
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && otherContacts.open) {
+        otherContacts.open = false;
+        if (otherContacts.contains(document.activeElement)) otherContacts.querySelector("summary").focus();
+      }
+    });
+  }
+
+  const actions = new Set(["catalog_open", "villa_open", "inquiry_draft", "whatsapp_open", "owner_whatsapp_open"]);
+  window.tharaEngagement = (action, villa) => {
+    if (!actions.has(action)) return;
+    const detail = { action };
+    if (villa) detail.villa = villa;
+    document.dispatchEvent(new CustomEvent("thara:engagement", { detail }));
+  };
+
   const number = new Intl.NumberFormat("ar-PS-u-nu-arab");
   const back = document.querySelector("[data-back-to-villas]");
   if (back && document.referrer) {
@@ -71,7 +151,6 @@
     const error = gallery.querySelector("[data-gallery-error]");
     const stage = gallery.querySelector("[data-gallery-stage]");
     const expand = document.querySelector("[data-gallery-open]");
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const fadeDuration = Number.parseFloat(getComputedStyle(gallery).getPropertyValue("--motion-feedback"));
     let index = 0;
     let revision = 0;
@@ -110,8 +189,7 @@
       if (!source) return;
       image.src = source;
       image.alt = preview.alt;
-      const reduced = window.tharaReducedMotion?.() || motion.matches;
-      if (wasShowing && !reduced && !document.hidden && fadeDuration > 0) {
+      if (wasShowing && !window.tharaReducedMotion() && !document.hidden && fadeDuration > 0) {
         fade = image.animate?.([{ opacity: .7 }, { opacity: 1 }], { duration: fadeDuration });
       }
     }
@@ -142,7 +220,7 @@
       });
     });
     function stopFade() { fade?.cancel(); }
-    motion.addEventListener("change", stopFade);
+    motion?.addEventListener?.("change", stopFade);
     document.addEventListener("thara:motionchange", stopFade);
     document.addEventListener("visibilitychange", stopFade);
     addEventListener("pagehide", stopFade);
@@ -182,12 +260,17 @@
     });
   }
 
-  // The event payload contains only the action and the catalog slug. No analytics service is called here.
+  // Emit only the action and a public catalog slug. Nothing is sent to an analytics service.
   document.addEventListener("click", event => {
-    const link = event.target.closest?.("a[data-track]");
+    const link = event.target.closest?.("a[href]");
     if (event.defaultPrevented || !link) return;
-    document.dispatchEvent(new CustomEvent("thara:engagement", {
-      detail: { action: link.dataset.track, villa: link.closest("[data-villa-slug]")?.dataset.villaSlug },
-    }));
+    let action = link.dataset.track;
+    if (!action && link.origin === location.origin && link.pathname.endsWith("/villas.html")) action = "catalog_open";
+    window.tharaEngagement(action, link.closest("[data-villa-slug]")?.dataset.villaSlug);
+  });
+  document.addEventListener("submit", event => {
+    if (!event.defaultPrevented && event.target.matches("form[data-catalog-entry]")) {
+      window.tharaEngagement("catalog_open");
+    }
   });
 })();

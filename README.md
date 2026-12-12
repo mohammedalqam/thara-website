@@ -13,7 +13,7 @@ Filters use the URL so they survive navigation. A guest can generate or copy a d
 - Confirm the current name, capacity, facilities and image assignment for each villa. Some existing images depict the same location across multiple catalog records. The preview features Al Hudoo with its published 7-guest capacity. The previous featured name, Al Atefah, needs an approved catalog assignment before it can point to its own page.
 - Confirm the bookings and owners contact destinations and validate Safari on iPhone, Chrome on Android and WhatsApp/Instagram on a physical device. Review the existing policy copy against actual business procedures before changing it.
 - Run `npm ci`, `npm run build`, `npm run check` and `npm test`. Review the home, catalog, one villa and owner-services page on the candidate branch. After release verify the public domain, redirects, metadata, share links, sitemap and indexing in the site's Search Console account.
-- The page dispatches `thara:engagement` for catalog and WhatsApp clicks. It carries the action and an optional public villa slug. Connect an approved measurement provider if those events need collection. An actual inquiry or booking is counted from the team's operating records.
+- The site dispatches `thara:engagement` for catalog entries, villa links, new guest drafts and WhatsApp links. It carries the action and an optional public villa slug. An actual inquiry or booking is counted from the team's operating records.
 - Roll back by reverting the redesign merge in Git and verifying the restored Pages deployment. Keep the booking pilot in its separate project until its first villa and hosted accounts are approved.
 
 ## Homepage 2027
@@ -21,6 +21,8 @@ Filters use the URL so they survive navigation. A guest can generate or copy a d
 The homepage and catalog share `public-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow. The [catalog review notes](docs/catalog-2027-review.md) cover the second batch and filter behavior. See [the villa details review notes](docs/villa-details-2027-review.md) for the gallery, inquiry panel and detail photo workflow. The [inquiry review notes](docs/inquiry-2027-review.md) cover draft validation, WhatsApp, and the proposed operator workflow. The [support pages review notes](docs/support-pages-2027-review.md) cover the owner form, FAQ, policies and error page.
 
 See [the mobile and accessibility review notes](docs/accessibility-2027-review.md) for motion settings, keyboard flows, browser checks and device verification.
+
+See [the performance and search review notes](docs/performance-seo-2027-review.md) for the initial-load measurements, share images and indexing checks.
 
 ## Previous homepage design V3
 

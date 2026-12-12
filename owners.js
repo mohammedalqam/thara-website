@@ -5,7 +5,8 @@
   const previewTitle = preview.querySelector("[data-owner-preview-title]");
   const messageField = preview.querySelector("[data-owner-message]");
   const copyStatus = preview.querySelector("[data-owner-copy-status]");
-  const destinations = [...preview.querySelectorAll("[data-owner-number]")];
+  const channels = preview.querySelector("[data-owner-channels]");
+  const destinations = [...channels.querySelector("template").content.children];
   let draft;
 
   form.hidden = false;
@@ -20,7 +21,10 @@
     preview.hidden = true;
     messageField.value = "";
     copyStatus.textContent = "";
-    for (const link of destinations) link.removeAttribute("href");
+    for (const link of destinations) {
+      link.removeAttribute("href");
+      link.remove();
+    }
   });
 
   form.addEventListener("submit", event => {
@@ -57,8 +61,9 @@ ${value("details", "لا توجد تفاصيل إضافية")}`;
     for (const link of destinations) {
       link.href = "https://wa.me/" + link.dataset.ownerNumber + "?text=" + encodeURIComponent(draft.message);
     }
+    channels.append(...destinations);
     preview.hidden = false;
-    previewTitle.scrollIntoView({ behavior: tharaReducedMotion() ? "auto" : "smooth", block: "nearest" });
+    previewTitle.scrollIntoView({ behavior: window.tharaReducedMotion() ? "auto" : "smooth", block: "nearest" });
     previewTitle.focus({ preventScroll: true });
   });
 

@@ -51,7 +51,7 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
     };
     w.ResizeObserver = class { observe() {} disconnect() {} };
   }
-  const scripts = file === 'contact.html' ? ['script.js', 'public-site.js', 'owners.js', 'support.js'] : ['script.js', 'premium.js', 'public-site.js', 'inquiry.js'];
+  const scripts = [...d.querySelectorAll('script[src]')].map(script => script.getAttribute('src'));
   for (const script of scripts) w.eval(readFileSync(new URL(script, root), 'utf8'));
   return {
     w, d, media, frames, intersections, scrolls, opened,
@@ -102,7 +102,7 @@ test('home inquiry validates, previews three encoded contact choices and invalid
   assert.equal(p.scrolls.at(-1).options.behavior, 'smooth');
   assert.equal(p.opened.length, 0);
   p.input('homeInquiryNotes', 'طلب معدل'); assert.equal(contacts.hidden, true);
-  assert.equal(contacts.querySelector('a').hasAttribute('href'), false);
+  assert.equal(contacts.querySelector('a'), null);
 });
 
 test('missing intersection/resize APIs do not disable the home form or hide content', t => {
@@ -149,19 +149,19 @@ test('mobile navigation closes with Escape, outside clicks and desktop resize', 
 
 test('the WhatsApp team picker dismisses and preserves the correct person/message', t => {
   const p = page(t), picker = p.d.querySelector('.whatsapp-picker');
-  picker.querySelector('button').click();
-  assert.ok(picker.classList.contains('active'));
+  picker.querySelector('summary').click();
+  assert.equal(picker.open, true);
   p.key('Escape');
-  assert.ok(!picker.classList.contains('active'));
-  picker.querySelector('button').click();
+  assert.equal(picker.open, false);
+  picker.querySelector('summary').click();
   p.d.querySelector('main').click();
-  assert.ok(!picker.classList.contains('active'));
-  for (const link of p.d.querySelectorAll('.whatsapp-link')) {
-    link.click();
-    const [href, target, features] = p.opened.at(-1), url = new URL(href);
-    assert.equal(url.pathname, `/${link.dataset.whatsappNumber}`);
-    assert.equal(url.searchParams.get('text'), link.dataset.message);
-    assert.equal(target, '_blank'); assert.ok(features.split(',').includes('noopener'));
+  assert.equal(picker.open, false);
+  for (const [index, link] of [...p.d.querySelectorAll('.whatsapp-link')].entries()) {
+    const url = new URL(link.href);
+    assert.equal(url.pathname, `/${teamNumbers[index]}`);
+    assert.ok(url.searchParams.get('text').includes(link.querySelector('strong').textContent));
+    assert.equal(link.target, '_blank');
+    assert.equal(link.rel, 'noopener noreferrer');
   }
 });
 
@@ -203,7 +203,7 @@ for (const reduced of [false, true]) {
     const draft = contacts.querySelector('textarea');
     assert.equal(draft.value, new URL(contacts.querySelector('a').href).searchParams.get('text'));
     p.input('ownersDetails', 'معلومات أحدث'); assert.equal(contacts.hidden, true);
-    assert.equal(contacts.querySelector('a').hasAttribute('href'), false);
+    assert.equal(contacts.querySelector('a'), null);
   });
 }
 

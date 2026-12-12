@@ -6,8 +6,8 @@ import { contacts, featuredVilla, villas } from "../src/public-villas.js";
 const site = "https://thararealestates.com";
 const root = new URL("../", import.meta.url);
 const asset = "assets/";
-const primaryPhoto = "IMG_4601.webp";
 const homeMedia = JSON.parse(await readFile(new URL("src/home-media.json", root), "utf8"));
+const defaultShare = { image: "share-2027/thara.jpg", alt: homeMedia.heroAlt };
 const ar = new Intl.NumberFormat("ar-PS-u-nu-arab");
 const navigation = [
   { key: "home", path: "", label: "الرئيسية" },
@@ -24,8 +24,8 @@ function escape(value) {
 
 const detailsPath = villa => "villas/" + villa.slug + "/";
 const whatsapp = (number, message) => "https://wa.me/" + number + "?text=" + encodeURIComponent(message);
-const homepage = level => level ? "../../index.html" : "index.html";
-const prefixFor = level => level ? "../../" : "";
+const prefixFor = level => level === 2 ? "../../" : level === 1 ? "/" : "";
+const homepage = level => prefixFor(level) || "./";
 
 function header(active, level, inquiryHref = `${homepage(level)}#homeInquiry`) {
   const prefix = prefixFor(level);
@@ -68,16 +68,17 @@ function footer(level) {
         <a href="${prefix}privacy.html">الخصوصية</a>
       </div>
       <div class="footer-column"><h2>تواصل معنا</h2>
-        <a href="https://wa.me/${contacts.bookings.number}" rel="noopener noreferrer">فريق الحجوزات على واتساب</a>
+        <a href="https://wa.me/${contacts.bookings.number}" data-track="whatsapp_open" rel="noopener noreferrer">فريق الحجوزات على واتساب</a>
         <a href="${contacts.instagram}" rel="noopener noreferrer">إنستغرام</a>
       </div>
     </div>
   </footer>`;
 }
 
-function head({ title, description, path, photo = primaryPhoto, index = true }) {
+function head({ title, description, path, share = defaultShare, index = true }) {
   const page = site + "/" + path;
-  return `<meta name="theme-color" content="#f3efe6" />
+  const image = site + "/assets/" + share.image;
+  return `<meta name="theme-color" content="#f4efe5" />
   <meta name="description" content="${escape(description)}" />
   ${index ? `<link rel="canonical" href="${page}" />` : '<meta name="robots" content="noindex" />'}
   <meta property="og:locale" content="ar_PS" />
@@ -85,9 +86,23 @@ function head({ title, description, path, photo = primaryPhoto, index = true }) 
   <meta property="og:site_name" content="ثرا" />
   <meta property="og:title" content="${escape(title)}" />
   <meta property="og:description" content="${escape(description)}" />
-  <meta property="og:image" content="${site}/assets/${photo}" />
+  <meta property="og:image" content="${image}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="${escape(share.alt)}" />
   <meta property="og:url" content="${page}" />
   <meta name="twitter:card" content="summary_large_image" />`;
+}
+
+function structuredData(value) {
+  return `<script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org", ...value,
+  }).replaceAll("<", "\\u003c")}</script>`;
+}
+
+function fontPreload(level, name = "noto-naskh-arabic") {
+  return `<link rel="preload" href="${prefixFor(level)}assets/home-2027/${name}.woff2" as="font" type="font/woff2" crossorigin />`;
 }
 
 function photo(image, level = 0, options = {}) {
@@ -106,9 +121,10 @@ function homeHeroMedia() {
   const wideSmall = homePhoto("hero-wide-small");
   const mobile = homePhoto("hero-mobile");
   const mobileSmall = homePhoto("hero-mobile-small");
+  const mobileMedium = homePhoto("hero-mobile-medium");
   return `<figure class="home-hero-figure">
         <picture>
-          <source media="(max-width: 704px)" srcset="${asset + mobileSmall.file} ${mobileSmall.width}w, ${asset + mobile.file} ${mobile.width}w" sizes="calc(100vw - 2.3rem)" width="${mobile.width}" height="${mobile.height}" />
+          <source media="(max-width: 704px)" srcset="${asset + mobileSmall.file} ${mobileSmall.width}w, ${asset + mobileMedium.file} ${mobileMedium.width}w, ${asset + mobile.file} ${mobile.width}w" sizes="(max-width: 360px) calc(100vw - 2rem), calc(100vw - 2.3rem)" width="${mobile.width}" height="${mobile.height}" />
           <img src="${asset + wide.file}" srcset="${asset + wideSmall.file} ${wideSmall.width}w, ${asset + wide.file} ${wide.width}w"
             sizes="(max-width: 1023px) 51vw, (max-width: 1440px) 53vw, 765px"
             alt="${escape(homeMedia.heroAlt)}" width="${wide.width}" height="${wide.height}" fetchpriority="high" />
@@ -117,7 +133,7 @@ function homeHeroMedia() {
 }
 
 function homeExplore() {
-  return `<form class="home-explore home-wrap" action="villas.html" method="get">
+  return `<form class="home-explore home-wrap" action="villas.html" method="get" data-catalog-entry>
       <p class="home-explore-title">اختار فيلا على مقاس جمعتك</p>
       <label for="homeExploreGuests">عدد الضيوف</label>
       <select name="guests" id="homeExploreGuests">
@@ -151,7 +167,7 @@ function villaCard(villa, { eager = false, catalog = false, level = 0 } = {}) {
   </article>`;
 }
 
-function shell({ title, description, path, photo, active, body, inquiryHref, level = 0, index = true }) {
+function shell({ title, description, path, share, schema, active, body, inquiryHref, level = 0, index = true }) {
   const prefix = prefixFor(level);
   const catalogPage = path === "villas.html";
   const detailPage = level === 2;
@@ -163,10 +179,10 @@ function shell({ title, description, path, photo, active, body, inquiryHref, lev
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escape(title)}</title>
-  ${head({ title, description, path, photo, index })}
+  ${head({ title, description, path, share, index })}${schema ? "\n  " + structuredData(schema) : ""}
+  ${fontPreload(level)}
   <link rel="stylesheet" href="${prefix}public-2027.css" />
   <link rel="stylesheet" href="${prefix}${styles}.css" />${detailPage ? '\n  <link rel="stylesheet" href="../../inquiry-2027.css" />' : ""}
-  <script src="${prefix}script.js" defer></script>
   <script src="${prefix}public-site.js" defer></script>${catalogPage ? '\n  <script src="catalog.js" defer></script>' : ""}${detailPage ? '\n  <script src="../../inquiry.js" defer></script>' : ""}
 </head>
 <body class="public-site ${pageClass}">
@@ -298,8 +314,10 @@ function inquiryPreview(id, recipients) {
       </div>
       <p class="inquiry-status" role="status" data-inquiry-copy-status></p>
       <p class="inquiry-note">اختار جهة التواصل وافتح واتساب. الإرسال من عندك.</p>
-      <div class="inquiry-actions">
-        ${recipients.map((contact, index) => `<a class="public-action${index ? " inquiry-outline" : ""}"${index ? "" : " data-inquiry-primary"} data-track="whatsapp_open" data-whatsapp-number="${contact.number}" target="_blank" rel="noopener noreferrer">واتساب مع ${escape(contact.name)} <span aria-hidden="true">↖</span></a>`).join("\n        ")}
+      <div class="inquiry-actions" data-inquiry-channels>
+        <template>
+          ${recipients.map((contact, index) => `<a class="public-action${index ? " inquiry-outline" : ""}"${index ? "" : " data-inquiry-primary"} data-track="whatsapp_open" data-whatsapp-number="${contact.number}" target="_blank" rel="noopener noreferrer">واتساب مع ${escape(contact.name)} <span aria-hidden="true">↖</span></a>`).join("\n          ")}
+        </template>
       </div>
     </section>`;
 }
@@ -347,7 +365,15 @@ function detail(villa) {
 
   return shell({
     title: villa.name + " للإيجار في أريحا | ثرا", description: villa.description, path,
-    photo: villa.photos[0].file, active: "villas", level: 2, inquiryHref: "#inquire",
+    share: { image: "share-2027/" + villa.slug + ".jpg", alt: villa.photos[0].alt },
+    schema: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "كل الفلل", item: site + "/villas.html" },
+        { "@type": "ListItem", position: 2, name: villa.name, item: site + "/" + path },
+      ],
+    },
+    active: "villas", level: 2, inquiryHref: "#inquire",
     body: `<article class="public-wrap public-detail" data-villa-slug="${villa.slug}">
       <nav class="villa-breadcrumb" aria-label="مسار الصفحة">
         <a href="../../villas.html" data-back-to-villas><span aria-hidden="true">→</span> كل الفلل</a>
@@ -440,7 +466,7 @@ function detail(villa) {
 function notFound() {
   return shell({
     title: "الصفحة غير موجودة | ثرا", description: "ارجع إلى الرئيسية أو تصفّح فلل ثرا في أريحا.",
-    path: "404.html", index: false,
+    path: "404.html", index: false, level: 1,
     body: `<section class="support-hero support-not-found">
       <div class="public-wrap support-hero-copy">
         <h1>الصفحة غير موجودة</h1>
@@ -452,7 +478,7 @@ function notFound() {
         </div>
       </div>
     </section>`,
-  }).replace(/(href|src)="(?=[a-z0-9-]+\.(?:html|js|css)\b)/gi, '$1="/');
+  });
 }
 
 function replaceSection(html, regex, replacement, name) {
@@ -465,7 +491,7 @@ async function updateExisting(page) {
   let html = await readFile(path, "utf8");
   html = replaceSection(html, /<header\b[^>]*>[\s\S]*?<\/header>/i, header(page.active, 0, page.active === "owners" ? "#owners-form" : undefined), page.file + " header");
   html = replaceSection(html, /<footer\b[^>]*>[\s\S]*?<\/footer>/i, footer(0), page.file + " footer");
-  const seo = `<!-- public:seo -->\n  ${head(page)}\n  <!-- /public:seo -->`;
+  const seo = `<!-- public:seo -->\n  ${head(page)}${page.schema ? "\n  " + structuredData(page.schema) : ""}\n  ${fontPreload(0, page.font)}\n  <!-- /public:seo -->`;
   if (html.includes("<!-- public:seo -->")) {
     html = replaceSection(html, /<!-- public:seo -->[\s\S]*?<!-- \/public:seo -->/, seo, page.file + " metadata");
   } else {
@@ -524,12 +550,24 @@ async function updateExisting(page) {
 }
 
 const pages = [
-  { file: "index.html", path: "", active: "home", title: "فلل بمسابح خاصة في أريحا | ثرا", description: "تصفّح فلل ثرا في أريحا بمسابح خاصة. قارن بين السعة والمرافق واسأل فريق الحجوزات عن التوفر والسعر." },
+  {
+    file: "index.html", path: "", active: "home",
+    title: "فلل بمسابح خاصة في أريحا | ثرا",
+    description: "تصفّح فلل ثرا في أريحا بمسابح خاصة. قارن بين السعة والمرافق واسأل فريق الحجوزات عن التوفر والسعر.",
+    schema: {
+      "@graph": [
+        { "@type": "Organization", "@id": site + "/#organization", name: "ثرا", alternateName: "THARA Real Estates",
+          url: site + "/", logo: site + "/assets/logo.jpeg", sameAs: [contacts.instagram] },
+        { "@type": "WebSite", "@id": site + "/#website", name: "ثرا", url: site + "/", inLanguage: "ar",
+          publisher: { "@id": site + "/#organization" } },
+      ],
+    },
+  },
   { file: "contact.html", path: "contact.html", active: "owners", title: "خدمات أصحاب الفلل في أريحا | ثرا", description: "التصوير والتسويق وإدارة الاستفسارات والحجوزات لأصحاب الفلل في أريحا. احكيلنا عن فيلتك ونناقش احتياجك." },
   { file: "about.html", path: "about.html", active: "about", title: "من نحن | ثرا لإدارة وتسويق الفلل في أريحا", description: "تعرّف إلى فريق ثرا وطريقة اختيار الفلل والتنسيق بين الضيوف وأصحابها في أريحا." },
-  { file: "faq.html", path: "faq.html", title: "الأسئلة الشائعة عن حجز الفلل | ثرا", description: "أجوبة عن التوفر والأسعار والعربون والإلغاء والوصول والإقامة في فلل ثرا بأريحا." },
-  { file: "privacy.html", path: "privacy.html", title: "سياسة الخصوصية | ثرا", description: "كيف تتعامل ثرا مع معلومات التواصل والاستفسارات والحجوزات." },
-  { file: "terms.html", path: "terms.html", title: "شروط الحجز والإلغاء | ثرا", description: "الشروط والأحكام الخاصة بطلبات حجز الفلل والعربون والإلغاء لدى ثرا." },
+  { file: "faq.html", path: "faq.html", font: "noto-sans-arabic", title: "الأسئلة الشائعة عن حجز الفلل | ثرا", description: "أجوبة عن التوفر والأسعار والعربون والإلغاء والوصول والإقامة في فلل ثرا بأريحا." },
+  { file: "privacy.html", path: "privacy.html", font: "noto-sans-arabic", title: "سياسة الخصوصية | ثرا", description: "كيف تتعامل ثرا مع معلومات التواصل والاستفسارات والحجوزات." },
+  { file: "terms.html", path: "terms.html", font: "noto-sans-arabic", title: "شروط الحجز والإلغاء | ثرا", description: "الشروط والأحكام الخاصة بطلبات حجز الفلل والعربون والإلغاء لدى ثرا." },
 ];
 
 async function write(path, value) {

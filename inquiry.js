@@ -21,7 +21,8 @@
     const preview = region.querySelector("[data-inquiry-result]");
     const previewTitle = preview.querySelector("[data-inquiry-focus]");
     const messageField = preview.querySelector("[data-inquiry-message]");
-    const destinations = [...preview.querySelectorAll("a[data-whatsapp-number]")];
+    const channels = preview.querySelector("[data-inquiry-channels]");
+    const destinations = [...channels.querySelector("template").content.children];
     const copyStatus = preview.querySelector("[data-inquiry-copy-status]");
     let draft;
 
@@ -50,7 +51,10 @@
       delete preview.dataset.villaSlug;
       messageField.value = "";
       copyStatus.textContent = "";
-      for (const link of destinations) link.removeAttribute("href");
+      for (const link of destinations) {
+        link.removeAttribute("href");
+        link.remove();
+      }
     }
 
     function clearError() {
@@ -105,6 +109,7 @@
 
     form.addEventListener("submit", event => {
       event.preventDefault();
+      const previous = draft;
       clearPreview();
       clearError();
       const today = syncDates();
@@ -147,7 +152,12 @@
       for (const link of destinations) {
         link.href = "https://wa.me/" + link.dataset.whatsappNumber + "?text=" + encodeURIComponent(draft.message);
       }
+      channels.append(...destinations);
       preview.hidden = false;
+      if (previous?.message !== message) {
+        const slug = villa?.value || region.closest("[data-villa-slug]")?.dataset.villaSlug;
+        window.tharaEngagement?.("inquiry_draft", slug);
+      }
       previewTitle.scrollIntoView({
         block: "nearest",
         behavior: window.tharaReducedMotion?.() ? "auto" : "smooth",

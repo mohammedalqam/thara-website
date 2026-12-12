@@ -16,12 +16,13 @@ function inquiry(t, path = "index.html", initial = "2026-12-11T21:59:00Z") {
     static now() { return new NativeDate(now).valueOf(); }
   };
   w.HTMLElement.prototype.scrollIntoView = () => {};
-  w.eval(read("inquiry.js"));
   t.after(() => w.close());
 
   const form = w.document.querySelector("[data-guest-inquiry]");
   const preview = w.document.querySelector("[data-inquiry-result]");
-  const links = [...preview.querySelectorAll("a")];
+  const links = [...preview.querySelector("template").content.querySelectorAll("a")];
+  w.eval(read("public-site.js"));
+  w.eval(read("inquiry.js"));
   return {
     w, form, preview, links,
     setTime(value) { now = value; },
@@ -33,6 +34,34 @@ function inquiry(t, path = "index.html", initial = "2026-12-11T21:59:00Z") {
     submit() { form.dispatchEvent(new w.Event("submit", { bubbles: true, cancelable: true })); },
   };
 }
+
+test("public conversion events include only the action and a catalog slug", t => {
+  const p = inquiry(t);
+  const events = [];
+  const doc = p.w.document;
+  doc.addEventListener("thara:engagement", event => events.push(JSON.parse(JSON.stringify(event.detail))));
+  doc.addEventListener("click", event => event.preventDefault());
+  doc.addEventListener("submit", event => event.preventDefault());
+  const action = selector => doc.querySelector(selector).click();
+  action(".main-nav a[href='villas.html']");
+  action(".public-villa-card[data-villa-slug='al-hudoo'] h3 a");
+  p.submit();
+  assert.equal(p.preview.querySelector("a"), null);
+  p.input("arrival", "2026-12-12");
+  p.input("villa", "al-hudoo");
+  p.input("guestName", "اسم وهمي");
+  p.input("notes", "ملاحظة خاصة");
+  p.input("guests", "٣");
+  p.submit();
+  p.submit();
+  action("[data-inquiry-primary]");
+  assert.deepEqual(events, [
+    { action: "catalog_open" },
+    { action: "villa_open", villa: "al-hudoo" },
+    { action: "inquiry_draft", villa: "al-hudoo" },
+    { action: "whatsapp_open", villa: "al-hudoo" },
+  ]);
+});
 
 test("detail inquiry checks Jerusalem midnight and invalidates yesterday's prepared links", t => {
   const p = inquiry(t, "villas/al-hudoo/index.html");
