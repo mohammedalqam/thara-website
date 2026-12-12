@@ -4,7 +4,7 @@ import { mkdtemp, mkdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 import { prepareReviewPreview } from "../scripts/prepare-review-preview.mjs";
 import { villas } from "../src/public-villas.js";
 
@@ -22,6 +22,7 @@ const types = {
   ".jpeg": "image/jpeg", ".png": "image/png",
 };
 const screenshotDir = process.env.THARA_REVIEW_SCREENSHOTS;
+const engine = process.env.THARA_REVIEW_BROWSER === "webkit" ? webkit : chromium;
 let storage, server, site, browser;
 
 before(async () => {
@@ -47,8 +48,8 @@ before(async () => {
   });
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   site = "http://127.0.0.1:" + server.address().port;
-  const executablePath = process.env.THARA_CHROMIUM_PATH;
-  browser = await chromium.launch(executablePath ? { executablePath } : {});
+  const executablePath = engine === chromium ? process.env.THARA_CHROMIUM_PATH : undefined;
+  browser = await engine.launch(executablePath ? { executablePath } : {});
 });
 
 after(async () => {
@@ -59,7 +60,9 @@ after(async () => {
 
 async function newPage(t, width = 390, height = 844, options = {}) {
   const context = await browser.newContext({
-    viewport: { width, height }, isMobile: width < 500, hasTouch: width < 500, ...options,
+    viewport: { width, height }, hasTouch: width < 500 || height < 400,
+    ...(engine === chromium && { isMobile: width < 500 || height < 400 }),
+    ...options,
   });
   const external = [];
   await context.route("**/*", route => {
@@ -182,6 +185,52 @@ test("gallery recovers from a failed full photo and stays usable after a missing
   assert.ok(await page.locator("[data-villa-heading-action]").isVisible());
 });
 
+test("a quick tap closes the gallery immediately after a swipe", { skip: engine !== chromium }, async t => {
+  for (const [width, height] of [[320, 568], [667, 250]]) {
+    const page = await newPage(t, width, height, { reducedMotion: "reduce" });
+    await open(page, villaPath("al-hudoo"));
+    const tile = page.locator("[data-gallery-photo]").first();
+    if (height < 400) await tile.press("Enter");
+    else await tile.tap();
+    const gallery = page.locator("[data-public-gallery]");
+    const close = gallery.locator("[data-gallery-close]");
+    const stage = gallery.locator("[data-gallery-stage]");
+    const caption = gallery.locator("[data-gallery-caption]");
+    await page.waitForFunction(el => el.textContent.includes("١ من"), await caption.elementHandle());
+    if (height < 400) {
+      const header = await close.boundingBox();
+      const frame = await gallery.boundingBox();
+      const next = await gallery.locator("[data-gallery-next]").boundingBox();
+      assert.ok(header.y >= frame.y && header.y + header.height < frame.y + frame.height);
+      assert.ok(next.y + next.height < frame.y + frame.height);
+      await capture(page, "THARA_Handoff_Gallery_Landscape_667.png");
+    }
+    const session = await page.context().newCDPSession(page);
+    const touch = (type, x, y) => session.send("Input.dispatchTouchEvent", {
+      type, touchPoints: type === "touchEnd" ? [] : [{ x, y }],
+    });
+    const photo = await stage.boundingBox();
+    const button = await close.boundingBox();
+    const photoY = photo.y + photo.height / 2;
+    const swipe = async () => {
+      await touch("touchStart", photo.x + photo.width * .78, photoY);
+      for (let i = 1; i <= 5; i++) {
+        await touch("touchMove", photo.x + photo.width * (.78 - i * .1), photoY);
+      }
+      await touch("touchEnd");
+    };
+    await swipe();
+    await page.waitForFunction(el => el.textContent.includes("٢ من"), await caption.elementHandle());
+    if (width === 320) await capture(page, "THARA_Handoff_Gallery_320.png");
+    await swipe();
+    await touch("touchStart", button.x + button.width / 2, button.y + button.height / 2);
+    await touch("touchEnd");
+    await gallery.waitFor({ state: "hidden" });
+    assert.ok(await tile.evaluate(el => el === document.activeElement));
+    await session.detach();
+  }
+});
+
 test("a denied clipboard leaves the guest draft and direct contact usable", async t => {
   const page = await newPage(t, 320, 640);
   await page.addInitScript(() => {
@@ -204,6 +253,34 @@ test("a denied clipboard leaves the guest draft and direct contact usable", asyn
   assert.equal(await message.inputValue(), beforeCopy);
   assert.ok(await page.locator("[data-inquiry-direct]").isVisible());
   assert.match(await page.locator(".villa-inquiry-links a[href^='tel:']").getAttribute("href"), /^tel:\+/);
+});
+
+test("a failed WhatsApp tab leaves the draft and phone action available", async t => {
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    const page = await newPage(t, width, height);
+    await page.context().route("https://wa.me/**", route => route.abort("internetdisconnected"));
+    await open(page, villaPath("al-hudoo"));
+    const form = page.locator("[data-villa-inquiry]");
+    const arrival = form.locator("[name=arrival]");
+    await arrival.fill(await arrival.getAttribute("min"));
+    await form.locator("[type=submit]").click();
+    const field = page.locator("[data-inquiry-message]");
+    const message = await field.inputValue();
+    const actions = page.locator("[data-inquiry-handoff]");
+    const originalPhone = page.locator(".villa-inquiry-links a[href^='tel:']");
+    assert.ok(await actions.isHidden());
+    await page.locator("[data-inquiry-primary]").click();
+    await actions.waitFor();
+    assert.match(await actions.locator("a").getAttribute("href"), /^tel:\+/);
+    assert.ok(await originalPhone.isHidden());
+    assert.equal(await field.inputValue(), message);
+    await actions.scrollIntoViewIfNeeded();
+    await capture(page, `THARA_Handoff_WhatsApp_${width}.png`);
+    await form.locator("[name=guests]").fill("٨");
+    assert.ok(await actions.isHidden());
+    assert.ok(await originalPhone.isVisible());
+    assert.equal(await page.locator("[data-inquiry-channels] a").count(), 0);
+  }
 });
 
 test("owner, reduced-motion and no-script alternatives stay available", async t => {

@@ -24,6 +24,7 @@
     const channels = preview.querySelector("[data-inquiry-channels]");
     const destinations = [...channels.querySelector("template").content.children];
     const copyStatus = preview.querySelector("[data-inquiry-copy-status]");
+    const handoff = preview.querySelector("[data-inquiry-handoff]");
     let draft;
 
     function syncDates() {
@@ -51,6 +52,7 @@
       delete preview.dataset.villaSlug;
       messageField.value = "";
       copyStatus.textContent = "";
+      handoff.hidden = true;
       for (const link of destinations) {
         link.removeAttribute("href");
         link.remove();
@@ -97,6 +99,9 @@
     syncCapacity();
     syncDates();
     addEventListener("pageshow", restoreDateBounds);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) restoreDateBounds();
+    });
     region.addEventListener("focusin", syncDates);
     function updateFields() {
       clearPreview();
@@ -165,7 +170,11 @@
       previewTitle.focus({ preventScroll: true });
     });
 
-    for (const link of destinations) link.addEventListener("click", checkFreshDraft);
+    for (const link of destinations) {
+      link.addEventListener("click", event => {
+        if (checkFreshDraft(event)) handoff.hidden = false;
+      });
+    }
     preview.querySelector("[data-inquiry-edit]").addEventListener("click", () => {
       (villa || arrival).focus();
     });

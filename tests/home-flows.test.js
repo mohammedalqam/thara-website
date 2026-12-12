@@ -76,7 +76,7 @@ function fillHome(p) {
 }
 
 function assertContacts(container, attribute, expectedParts, numbers = teamNumbers) {
-  const links = [...container.querySelectorAll('a')];
+  const links = [...container.querySelectorAll(`a[${attribute}]`)];
   assert.equal(links.length, 3);
   links.forEach((link, index) => {
     const url = new URL(link.href);
@@ -98,11 +98,11 @@ test('home inquiry validates, previews three encoded contact choices and invalid
   assert.equal(contacts.hidden, false);
   assertContacts(contacts, 'data-whatsapp-number', ['أبو يوسف & العائلة', inquiryDate, '8', '4 غرف', 'مُدفأ؟ + موعد الوصول 15:00'], inquiryNumbers);
   assert.equal(p.d.activeElement, contacts.querySelector('[data-inquiry-focus]'));
-  assert.equal(contacts.querySelector('[data-inquiry-message]').value, new URL(contacts.querySelector('a').href).searchParams.get('text'));
+  assert.equal(contacts.querySelector('[data-inquiry-message]').value, new URL(contacts.querySelector('[data-inquiry-primary]').href).searchParams.get('text'));
   assert.equal(p.scrolls.at(-1).options.behavior, 'smooth');
   assert.equal(p.opened.length, 0);
   p.input('homeInquiryNotes', 'طلب معدل'); assert.equal(contacts.hidden, true);
-  assert.equal(contacts.querySelector('a'), null);
+  assert.equal(contacts.querySelector('[data-inquiry-channels] a'), null);
 });
 
 test('missing intersection/resize APIs do not disable the home form or hide content', t => {

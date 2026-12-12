@@ -46,7 +46,7 @@ test("public conversion events include only the action and a catalog slug", t =>
   action(".main-nav a[href='villas.html']");
   action(".public-villa-card[data-villa-slug='al-hudoo'] h3 a");
   p.submit();
-  assert.equal(p.preview.querySelector("a"), null);
+  assert.equal(p.preview.querySelector("[data-inquiry-channels] a"), null);
   p.input("arrival", "2026-12-12");
   p.input("villa", "al-hudoo");
   p.input("guestName", "اسم وهمي");
@@ -95,6 +95,35 @@ test("detail inquiry checks Jerusalem midnight and invalidates yesterday's prepa
   assert.equal(arrival.value, "2026-12-11");
   assert.equal(p.w.document.activeElement, arrival);
   assert.ok(p.links.every(link => !link.hasAttribute("href")));
+});
+
+test("returning from WhatsApp preserves a fresh draft and retires an expired one", t => {
+  const p = inquiry(t, "villas/al-hudoo/index.html");
+  const doc = p.w.document;
+  const handoff = p.preview.querySelector("[data-inquiry-handoff]");
+  doc.addEventListener("click", event => event.preventDefault());
+  Object.defineProperty(doc, "hidden", { configurable: true, value: false });
+  p.input("arrival", "2026-12-11");
+  p.submit();
+  const message = p.preview.querySelector("textarea").value;
+  const link = p.links[0].href;
+  assert.equal(handoff.hidden, true);
+  p.links[0].click();
+  assert.equal(handoff.hidden, false);
+  assert.equal(handoff.querySelector("a").href, "tel:+" + contacts.bookings.number);
+
+  doc.dispatchEvent(new p.w.Event("visibilitychange"));
+  assert.equal(p.preview.querySelector("textarea").value, message);
+  assert.equal(p.links[0].href, link);
+  assert.equal(p.w.localStorage.length, 0);
+  assert.equal(p.w.sessionStorage.length, 0);
+
+  p.setTime("2026-12-11T22:00:00Z");
+  doc.dispatchEvent(new p.w.Event("visibilitychange"));
+  assert.equal(p.preview.hidden, true);
+  assert.equal(handoff.hidden, true);
+  assert.equal(p.form.elements.arrival.getAttribute("aria-invalid"), "true");
+  assert.ok(p.links.every(destination => !destination.hasAttribute("href")));
 });
 
 test("selected villas enforce catalog limits on the homepage and detail forms", t => {

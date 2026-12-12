@@ -319,6 +319,9 @@ function inquiryPreview(id, recipients) {
           ${recipients.map((contact, index) => `<a class="public-action${index ? " inquiry-outline" : ""}"${index ? "" : " data-inquiry-primary"} data-track="whatsapp_open" data-whatsapp-number="${contact.number}" target="_blank" rel="noopener noreferrer">واتساب مع ${escape(contact.name)} <span aria-hidden="true">↖</span></a>`).join("\n          ")}
         </template>
       </div>
+      <div aria-live="polite">
+        <p class="inquiry-note inquiry-handoff" data-inquiry-handoff hidden>إذا واتساب ما فتح، انسخ الرسالة أو <a href="${bookingPhone}">اتصل بفريق ثرا</a>.</p>
+      </div>
     </section>`;
 }
 

@@ -14,6 +14,14 @@
 .inquiry-policy a { color: var(--olive); text-underline-offset: .24em; }
 .inquiry-policy a:focus-visible { outline-offset: 2px; }
 
+.inquiry-handoff {
+  padding: .45rem .65rem;
+  border-inline-start: 2px solid var(--olive);
+  background: var(--stone);
+}
+
+.inquiry-handoff a { color: var(--olive); font-weight: 700; text-underline-offset: .24em; }
+
 .inquiry-preview {
   display: grid;
   gap: .6rem;

@@ -202,6 +202,7 @@
 .villa-status:empty { margin: 0; }
 .villa-inquiry-links { margin-block-start: .55rem; }
 .villa-inquiry-links a { font-size: .84rem; }
+.villa-inquiry:has([data-inquiry-handoff]:not([hidden])) .villa-inquiry-links a[href^="tel:"] { display: none; }
 
 .villa-related {
   padding-block-start: clamp(1.8rem, 4.4vw, 3.75rem);

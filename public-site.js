@@ -150,13 +150,17 @@
     const caption = gallery.querySelector("[data-gallery-caption]");
     const error = gallery.querySelector("[data-gallery-error]");
     const stage = gallery.querySelector("[data-gallery-stage]");
+    const closeButton = gallery.querySelector("[data-gallery-close]");
     const expand = document.querySelector("[data-gallery-open]");
     const fadeDuration = Number.parseFloat(getComputedStyle(gallery).getPropertyValue("--motion-feedback"));
+    const closeTapWindow = 500;
     let index = 0;
     let revision = 0;
     let opener;
     let touch;
     let fade;
+    let lastSwipe = -Infinity;
+    let closeTouch;
 
     async function loadPhoto(src) {
       const pending = new Image();
@@ -224,7 +228,31 @@
     document.addEventListener("thara:motionchange", stopFade);
     document.addEventListener("visibilitychange", stopFade);
     addEventListener("pagehide", stopFade);
-    gallery.querySelector("[data-gallery-close]").addEventListener("click", () => gallery.close());
+    closeButton.addEventListener("click", () => gallery.close());
+    // A rapid tap after a swipe may deliver touch events without a synthesized click.
+    closeButton.addEventListener("touchstart", event => {
+      closeTouch = event.touches.length === 1 && performance.now() - lastSwipe < closeTapWindow
+        ? event.touches[0] : undefined;
+    }, { passive: true });
+    closeButton.addEventListener("touchmove", event => {
+      const finger = event.touches[0];
+      if (closeTouch && (event.touches.length !== 1 ||
+          Math.hypot(finger.clientX - closeTouch.clientX, finger.clientY - closeTouch.clientY) > 12)) {
+        closeTouch = undefined;
+      }
+    }, { passive: true });
+    closeButton.addEventListener("touchcancel", () => { closeTouch = undefined; }, { passive: true });
+    closeButton.addEventListener("touchend", event => {
+      const start = closeTouch;
+      closeTouch = undefined;
+      const finger = event.changedTouches[0];
+      if (!start || performance.now() - lastSwipe >= closeTapWindow ||
+          !event.cancelable || event.touches.length || finger?.identifier !== start.identifier ||
+          Math.hypot(finger.clientX - start.clientX, finger.clientY - start.clientY) > 12 ||
+          !closeButton.contains(document.elementFromPoint(finger.clientX, finger.clientY))) return;
+      event.preventDefault();
+      gallery.close();
+    }, { passive: false });
     gallery.querySelector("[data-gallery-prev]").addEventListener("click", () => showPhoto(index - 1));
     gallery.querySelector("[data-gallery-next]").addEventListener("click", () => showPhoto(index + 1));
     gallery.addEventListener("click", event => {
@@ -245,13 +273,18 @@
       const dx = event.clientX - touch.x;
       const dy = event.clientY - touch.y;
       touch = undefined;
-      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) showPhoto(index + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy)) {
+        lastSwipe = performance.now();
+        showPhoto(index + (dx < 0 ? 1 : -1));
+      }
     });
     stage.addEventListener("pointercancel", () => { touch = undefined; });
     gallery.addEventListener("close", () => {
       revision++;
       stopFade();
       touch = undefined;
+      lastSwipe = -Infinity;
+      closeTouch = undefined;
       image.hidden = true;
       image.removeAttribute("src");
       caption.textContent = "";
