@@ -6,9 +6,9 @@
     "hero-wide-small": { "source": "IMG_4602.webp", "size": [800, 580], "center": [0.5, 0.36] },
     "hero-mobile": { "source": "IMG_4602.webp", "size": [768, 960], "center": [0.5, 0.46] },
     "hero-mobile-small": { "source": "IMG_4602.webp", "size": [384, 480], "center": [0.5, 0.46] },
-    "al-hudoo": { "source": "IMG_4596.webp", "size": [640, 800], "center": [0.5, 0.43] },
-    "al-anaqa": { "source": "IMG_4601.webp", "size": [640, 800], "center": [0.5, 0.5] },
-    "al-reef": { "source": "IMG_4623.webp", "size": [640, 800], "center": [0.5, 0.46] }
+    "al-hudoo": { "source": "IMG_4596.webp", "size": [640, 800], "center": [0.5, 0.43], "alt": "مسبح داخلي تحت سقف زجاجي مقوّس" },
+    "al-anaqa": { "source": "IMG_4601.webp", "size": [640, 800], "center": [0.5, 0.5], "alt": "مسبح داخلي مع جلسات إلى جانبه" },
+    "al-reef": { "source": "IMG_4623.webp", "size": [640, 800], "center": [0.5, 0.46], "alt": "غرفة جلوس تتصل بمساحة الطعام" }
   },
   "gallery": [
     {"file": "IMG_4601.webp", "alt": "مسبح فيلا", "width": 2142, "height": 2856},

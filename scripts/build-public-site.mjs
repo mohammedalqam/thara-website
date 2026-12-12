@@ -97,8 +97,8 @@ function photo(image, level = 0, options = {}) {
 }
 
 const homePhoto = name => {
-  const [width, height] = homeMedia.images[name].size;
-  return { file: `home-2027/${name}.webp`, alt: "", width, height };
+  const { size: [width, height], alt = "" } = homeMedia.images[name];
+  return { file: `home-2027/${name}.webp`, alt, width, height };
 };
 const guestCounts = Array.from({ length: Math.max(...villas.map(villa => villa.capacity)) }, (_, index) => index + 1);
 
@@ -133,41 +133,44 @@ function homeGallery(photos, className) {
   return photos.map(image => `<button class="home-photo-button ${className(image)}gallery-viewer" type="button" data-full="${asset + image.file}" aria-label="كبّر الصورة · ${escape(image.alt)}">${photo(image)}</button>`).join("\n        ");
 }
 
-function villaCard(villa, { eager = false, home = false } = {}) {
-  const feature = home ? villa.features.find(item => ["طاولة بلياردو", "جلسات"].includes(item)) ?? villa.features[0] : villa.features[0];
-  const image = home ? homePhoto(villa.slug) : villa.photos[0];
-  return `<article class="public-villa-card" data-villa-slug="${villa.slug}" data-rooms="${villa.rooms}" data-capacity="${villa.capacity}" data-features="${escape(villa.features.join("|"))}">
-    <a class="public-card-image" href="${detailsPath(villa)}" tabindex="-1" aria-hidden="true" data-track="villa_open">
-      ${photo(image, 0, { emptyAlt: true, eager })}
-    </a>
+function villaCard(villa, { eager = false, catalog = false } = {}) {
+  const feature = villa.features.find(item => ["طاولة بلياردو", "جلسات"].includes(item)) ?? villa.features[0];
+  const kicker = `<p class="public-kicker">${catalog ? "أريحا · " : ""}${escape(feature)}</p>`;
+  const name = `<h3><a href="${detailsPath(villa)}" data-track="villa_open">${escape(villa.name)}</a></h3>`;
+  const image = photo(homePhoto(villa.slug), 0, { emptyAlt: !catalog, eager });
+  const cover = catalog ? `<div class="public-card-image">${image}</div>`
+    : `<a class="public-card-image" href="${detailsPath(villa)}" tabindex="-1" aria-hidden="true" data-track="villa_open">
+      ${image}
+    </a>`;
+  return `<article class="public-villa-card"${catalog ? ` id="villa-${villa.slug}"` : ""} data-villa-slug="${villa.slug}" data-rooms="${villa.rooms}" data-capacity="${villa.capacity}" data-features="${escape(villa.features.join("|"))}">
+    ${cover}
     <div class="public-card-content">
-      <p class="public-kicker">${home ? "" : "أريحا · "}${escape(feature)}</p>
-      <h3><a href="${detailsPath(villa)}" data-track="villa_open">${escape(villa.name)}</a></h3>
-      <p class="public-card-facts">${ar.format(villa.rooms)} غرف نوم <span aria-hidden="true">·</span> حتى ${ar.format(villa.capacity)} ضيوف</p>${home ? "" : `
-      <a class="public-text-link" href="${detailsPath(villa)}" data-track="villa_open" aria-label="تفاصيل ${escape(villa.name)}">تفاصيل الفيلا <span aria-hidden="true">↖</span></a>`}
+      ${(catalog ? [name, kicker] : [kicker, name]).join("\n      ")}
+      <p class="public-card-facts">${ar.format(villa.rooms)} غرف نوم <span aria-hidden="true">·</span> حتى ${ar.format(villa.capacity)} ضيوف</p>
     </div>
   </article>`;
 }
 
 function shell({ title, description, path, photo, active, body, inquiryHref, level = 0, index = true }) {
   const prefix = prefixFor(level);
+  const catalogPage = path === "villas.html";
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />
-  ${mobileNavSetup}
+  <meta charset="utf-8" />${catalogPage ? "" : "\n  " + mobileNavSetup}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escape(title)}</title>
   ${head({ title, description, path, photo, index })}
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  ${catalogPage ? `<link rel="stylesheet" href="public-2027.css" />
+  <link rel="stylesheet" href="catalog-2027.css" />` : `<link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}style.css" />
-  <link rel="stylesheet" href="${prefix}public-site.css" />
+  <link rel="stylesheet" href="${prefix}public-site.css" />`}
   <script src="${prefix}script.js" defer></script>
-  <script src="${prefix}public-site.js" defer></script>
+  <script src="${prefix}public-site.js" defer></script>${catalogPage ? '\n  <script src="catalog.js" defer></script>' : ""}
 </head>
-<body class="public-site public-standalone">
+<body class="public-site ${catalogPage ? "catalog-page" : "public-standalone"}">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
   ${header(active, level, inquiryHref)}
   <main class="public-main" id="mainContent" tabindex="-1">
@@ -181,29 +184,61 @@ function shell({ title, description, path, photo, active, body, inquiryHref, lev
 
 function catalog() {
   const features = ["مواقف سيارات", "منطقة شواء", "طاولة بلياردو"];
-  const options = values => values.map(value => `<option value="${escape(value)}">${escape(value)}</option>`).join("");
+  const options = values => values.map(value => `<option value="${escape(value)}">${typeof value === "number" ? ar.format(value) : escape(value)}</option>`).join("");
   return shell({
     title: "فلل للإيجار في أريحا بمسابح خاصة | ثرا", path: "villas.html", active: "villas",
     description: "قارن بين فلل الأناقة والهدوء والريف في أريحا حسب عدد الضيوف والغرف والمرافق. استفسر من ثرا عن سعر تاريخك.",
-    body: `<section class="public-band">
+    inquiryHref: "#catalogHelp",
+    body: `<section class="catalog-intro" aria-labelledby="catalogHeading">
       <div class="public-wrap">
-        <h1>اختر فيلتك في أريحا</h1>
-        <p>قارن بين الفلل حسب السعة والغرف والمرافق، واسأل فريق ثرا عن سعر تاريخك.</p>
+        <h1 id="catalogHeading">فلل في أريحا</h1>
+        <p>قارن الفلل حسب عدد الضيوف وغرف النوم والمرافق.</p>
       </div>
     </section>
-    <section class="public-wrap public-catalog" aria-labelledby="catalogTitle">
+    <section class="public-wrap catalog-results" aria-labelledby="catalogTitle">
       <h2 class="public-sr" id="catalogTitle">قائمة الفلل</h2>
-      <form class="public-filters" data-villa-filters>
-        <label>عدد الضيوف<select name="guests"><option value="">الكل</option>${options(guestCounts)}</select></label>
-        <label>غرف النوم<select name="rooms"><option value="">الكل</option>${options([...new Set(villas.map(v => v.rooms))].sort((a,b) => a-b))}</select></label>
-        <label>المرافق<select name="feature"><option value="">الكل</option>${options(features)}</select></label>
-        <button class="public-btn public-btn-outline" type="reset">مسح الفلاتر</button>
-      </form>
-      <p class="public-result-count" data-villa-count role="status">عدد الفلل المعروضة ${ar.format(villas.length)}</p>
-      <div class="public-card-grid">${villas.map((villa, index) => villaCard(villa, { eager: index === 0 })).join("\n")}</div>
-      <div class="public-empty" data-villa-empty hidden>
-        <p>ما لقينا فيلا تطابق الاختيارات.</p><button type="button" data-villa-clear class="public-btn public-btn-outline">اعرض كل الفلل</button>
+      <div class="catalog-filter-tools" data-catalog-tools hidden>
+        <div data-catalog-inline>
+          <form class="catalog-filters" data-villa-filters action="villas.html" method="get" aria-label="فلترة الفلل">
+            <label>عدد الضيوف<select name="guests"><option value="">أي عدد</option>${options(guestCounts)}</select></label>
+            <label>غرف النوم<select name="rooms"><option value="">أي عدد</option>${options([...new Set(villas.map(v => v.rooms))].sort((a,b) => a-b))}</select></label>
+            <label>المرافق<select name="feature"><option value="">كل المرافق</option>${options(features)}</select></label>
+            <div class="catalog-filter-actions">
+              <button class="public-action catalog-outline" type="reset">مسح الفلاتر</button>
+              <button class="public-action catalog-apply" type="submit">اعرض النتائج</button>
+            </div>
+          </form>
+        </div>
       </div>
+      <div class="catalog-result-bar">
+        <p data-villa-count role="status" aria-atomic="true" tabindex="-1">عدد الفلل المعروضة ${ar.format(villas.length)}</p>
+        <button class="public-action catalog-outline" type="button" data-catalog-open aria-haspopup="dialog" aria-controls="catalogDialog" hidden>الفلاتر <span data-catalog-active-count hidden></span></button>
+      </div>
+      <div class="catalog-active" data-catalog-active role="group" aria-label="الفلاتر المطبقة" hidden></div>
+      ${homeMedia.preview ? '<p class="catalog-media-note">الصور تجريبية للمعاينة</p>' : ""}
+      <div class="public-card-grid">${villas.map((villa, index) => villaCard(villa, { eager: index === 0, catalog: true })).join("\n")}</div>
+      <div class="catalog-empty" data-villa-empty hidden>
+        <h3>ما لقينا فيلا بتطابق اختياراتك</h3>
+        <p>جرّب توسيع البحث حتى تشوف خيارات أكثر.</p>
+        <div class="catalog-empty-actions">
+          <button type="button" data-catalog-relax class="public-action" hidden></button>
+          <button type="button" data-villa-clear class="public-action catalog-outline">مسح كل الفلاتر</button>
+        </div>
+      </div>
+      <dialog class="catalog-dialog" id="catalogDialog" aria-labelledby="catalogDialogTitle">
+        <div class="catalog-dialog-heading">
+          <h2 id="catalogDialogTitle">فلترة الفلل</h2>
+          <button type="button" class="public-action catalog-outline" data-catalog-close aria-label="إغلاق الفلاتر">إغلاق</button>
+        </div>
+        <div data-catalog-dialog-form></div>
+      </dialog>
+    </section>
+    <section class="catalog-help public-wrap" id="catalogHelp" aria-labelledby="catalogHelpTitle">
+      <div>
+        <h2 id="catalogHelpTitle">بدك مساعدة تختار؟</h2>
+        <p>احكيلنا عن موعدك وعدد الضيوف، وفريق ثرا بيساعدك تستفسر عن التوفر والسعر.</p>
+      </div>
+      <a class="public-action" href="${whatsapp(contacts.bookings.number, "مرحبًا ثرا، بدي مساعدة باختيار فيلا في أريحا.")}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">استفسر على واتساب <span aria-hidden="true">↖</span></a>
     </section>`,
   });
 }
@@ -322,7 +357,7 @@ async function updateExisting(page) {
           <div><h2 id="homeVillas">فلل مختارة في أريحا</h2><p>قارن السعة والغرف قبل ما تختار.</p></div>
           <a class="home-link" href="villas.html">عرض كل الفلل <span aria-hidden="true">←</span></a>
         </div>
-        <div class="public-card-grid">${villas.map(villa => villaCard(villa, { home: true })).join("\n")}</div>
+        <div class="public-card-grid">${villas.map(villa => villaCard(villa)).join("\n")}</div>
       </section>
       <!-- /public:home-villas -->`;
     html = replaceSection(html, /<!-- public:home-villas -->[\s\S]*?<!-- \/public:home-villas -->/, cards, "home catalog");

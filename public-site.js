@@ -3,74 +3,21 @@
   const number = new Intl.NumberFormat("ar-PS-u-nu-arab");
   const today = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jerusalem" }).format(new Date());
   const whatsapp = (phone, message) => "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
-  const filterKey = "thara-catalog-filters";
-
-  function rememberFilters(query) {
-    try { sessionStorage.setItem(filterKey, query); } catch { /* Navigation continues without storage. */ }
-  }
-
-  const filters = document.querySelector("[data-villa-filters]");
-  if (filters) {
-    const cards = [...document.querySelectorAll(".public-villa-card[data-villa-slug]")];
-    const fields = [...filters.querySelectorAll("select")];
-    const count = document.querySelector("[data-villa-count]");
-    const empty = document.querySelector("[data-villa-empty]");
-
-    function renderCatalog() {
-      const selected = new FormData(filters);
-      const show = card => Number(card.dataset.capacity) >= Number(selected.get("guests")) &&
-        (!selected.get("rooms") || card.dataset.rooms === selected.get("rooms")) &&
-        (!selected.get("feature") || card.dataset.features.split("|").includes(selected.get("feature")));
-      let visible = 0;
-      for (const card of cards) {
-        card.hidden = !show(card);
-        if (!card.hidden) visible++;
-      }
-      count.textContent = "عدد الفلل المعروضة " + number.format(visible);
-      empty.hidden = visible !== 0;
-    }
-
-    function restoreCatalog() {
-      const query = new URLSearchParams(location.search);
-      for (const field of fields) {
-        const value = query.get(field.name);
-        field.value = [...field.options].some(option => option.value === value) ? value : "";
-      }
-      rememberFilters(location.search);
-      renderCatalog();
-    }
-
-    function saveCatalog() {
-      const url = new URL(location.href);
-      for (const field of fields) {
-        if (field.value) url.searchParams.set(field.name, field.value);
-        else url.searchParams.delete(field.name);
-      }
-      history.replaceState(null, "", url);
-      rememberFilters(url.search);
-      renderCatalog();
-    }
-
-    restoreCatalog();
-    filters.addEventListener("change", saveCatalog);
-    filters.addEventListener("reset", () => queueMicrotask(saveCatalog));
-    empty.querySelector("[data-villa-clear]").addEventListener("click", () => filters.reset());
-    addEventListener("pageshow", restoreCatalog);
-  }
-
   const back = document.querySelector("[data-back-to-villas]");
-  if (back) {
-    try {
-      if (new URL(document.referrer).pathname.endsWith("/villas.html") &&
-          new URL(document.referrer).origin === location.origin) {
-        const query = new URLSearchParams(sessionStorage.getItem(filterKey) || "");
-        const href = new URL(back.href);
-        for (const field of ["guests", "rooms", "feature"]) {
-          if (query.has(field)) href.searchParams.set(field, query.get(field));
-        }
-        back.href = href.href;
+  if (back && document.referrer) {
+    const source = new URL(document.referrer);
+    const href = new URL(back.href);
+    if (source.origin === location.origin && source.pathname === href.pathname) {
+      for (const field of ["guests", "rooms", "feature"]) {
+        if (source.searchParams.has(field)) href.searchParams.set(field, source.searchParams.get(field));
       }
-    } catch { /* Leave the catalog link usable with no referrer or storage. */ }
+      try {
+        const previous = JSON.parse(sessionStorage.getItem("thara-catalog-return"));
+        const villa = document.querySelector(".public-detail").dataset.villaSlug;
+        if (previous?.source === source.href && previous.villa === villa) href.hash = "villa-" + villa;
+      } catch { /* The filtered catalog link is usable without storage. */ }
+      back.href = href.href;
+    }
   }
 
   const form = document.querySelector("[data-villa-inquiry]");
