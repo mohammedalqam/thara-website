@@ -2,7 +2,6 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
-  <script>document.documentElement.classList.add("public-js")</script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>فلل للإيجار في أريحا بمسابح خاصة | ثرا</title>
   <meta name="theme-color" content="#f3efe6" />
@@ -16,15 +15,13 @@
   <meta property="og:image" content="https://thararealestates.com/assets/IMG_4601.webp" />
   <meta property="og:url" content="https://thararealestates.com/villas.html" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="public-site.css" />
+  <link rel="stylesheet" href="public-2027.css" />
+  <link rel="stylesheet" href="catalog-2027.css" />
   <script src="script.js" defer></script>
   <script src="public-site.js" defer></script>
+  <script src="catalog.js" defer></script>
 </head>
-<body class="public-site public-standalone">
+<body class="public-site catalog-page">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
   <header class="site-header public-header" id="siteHeader">
     <a href="index.html" class="brand public-wordmark">
@@ -39,60 +36,82 @@
       <a href="contact.html">خدمات الملاك</a>
       <a href="about.html">من نحن</a>
     </nav>
-    <a class="public-header-contact" href="index.html#homeInquiry">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
+    <a class="public-header-contact" href="#catalogHelp">استفسر عن التوفر <span aria-hidden="true">↖</span></a>
   </header>
   <main class="public-main" id="mainContent" tabindex="-1">
-    <section class="public-band">
+    <section class="catalog-intro" aria-labelledby="catalogHeading">
       <div class="public-wrap">
-        <h1>اختر فيلتك في أريحا</h1>
-        <p>قارن بين الفلل حسب السعة والغرف والمرافق، واسأل فريق ثرا عن سعر تاريخك.</p>
+        <h1 id="catalogHeading">فلل في أريحا</h1>
+        <p>قارن الفلل حسب عدد الضيوف وغرف النوم والمرافق.</p>
       </div>
     </section>
-    <section class="public-wrap public-catalog" aria-labelledby="catalogTitle">
+    <section class="public-wrap catalog-results" aria-labelledby="catalogTitle">
       <h2 class="public-sr" id="catalogTitle">قائمة الفلل</h2>
-      <form class="public-filters" data-villa-filters>
-        <label>عدد الضيوف<select name="guests"><option value="">الكل</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select></label>
-        <label>غرف النوم<select name="rooms"><option value="">الكل</option><option value="3">3</option><option value="4">4</option></select></label>
-        <label>المرافق<select name="feature"><option value="">الكل</option><option value="مواقف سيارات">مواقف سيارات</option><option value="منطقة شواء">منطقة شواء</option><option value="طاولة بلياردو">طاولة بلياردو</option></select></label>
-        <button class="public-btn public-btn-outline" type="reset">مسح الفلاتر</button>
-      </form>
-      <p class="public-result-count" data-villa-count role="status">عدد الفلل المعروضة ٣</p>
-      <div class="public-card-grid"><article class="public-villa-card" data-villa-slug="al-hudoo" data-rooms="3" data-capacity="7" data-features="مسبح خاص|جلسات خارجية|منطقة شواء|مطبخ|مواقف سيارات">
-    <a class="public-card-image" href="villas/al-hudoo/" tabindex="-1" aria-hidden="true" data-track="villa_open">
-      <img src="assets/IMG_4596.webp" alt="" width="1428" height="1904" fetchpriority="high" />
-    </a>
+      <div class="catalog-filter-tools" data-catalog-tools hidden>
+        <div data-catalog-inline>
+          <form class="catalog-filters" data-villa-filters action="villas.html" method="get" aria-label="فلترة الفلل">
+            <label>عدد الضيوف<select name="guests"><option value="">أي عدد</option><option value="1">١</option><option value="2">٢</option><option value="3">٣</option><option value="4">٤</option><option value="5">٥</option><option value="6">٦</option><option value="7">٧</option><option value="8">٨</option><option value="9">٩</option><option value="10">١٠</option></select></label>
+            <label>غرف النوم<select name="rooms"><option value="">أي عدد</option><option value="3">٣</option><option value="4">٤</option></select></label>
+            <label>المرافق<select name="feature"><option value="">كل المرافق</option><option value="مواقف سيارات">مواقف سيارات</option><option value="منطقة شواء">منطقة شواء</option><option value="طاولة بلياردو">طاولة بلياردو</option></select></label>
+            <div class="catalog-filter-actions">
+              <button class="public-action catalog-outline" type="reset">مسح الفلاتر</button>
+              <button class="public-action catalog-apply" type="submit">اعرض النتائج</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <div class="catalog-result-bar">
+        <p data-villa-count role="status" aria-atomic="true" tabindex="-1">عدد الفلل المعروضة ٣</p>
+        <button class="public-action catalog-outline" type="button" data-catalog-open aria-haspopup="dialog" aria-controls="catalogDialog" hidden>الفلاتر <span data-catalog-active-count hidden></span></button>
+      </div>
+      <div class="catalog-active" data-catalog-active role="group" aria-label="الفلاتر المطبقة" hidden></div>
+      <p class="catalog-media-note">الصور تجريبية للمعاينة</p>
+      <div class="public-card-grid"><article class="public-villa-card" id="villa-al-hudoo" data-villa-slug="al-hudoo" data-rooms="3" data-capacity="7" data-features="مسبح خاص|جلسات خارجية|منطقة شواء|مطبخ|مواقف سيارات">
+    <div class="public-card-image"><img src="assets/home-2027/al-hudoo.webp" alt="مسبح داخلي تحت سقف زجاجي مقوّس" width="640" height="800" fetchpriority="high" /></div>
     <div class="public-card-content">
-      <p class="public-kicker">أريحا · مسبح خاص</p>
       <h3><a href="villas/al-hudoo/" data-track="villa_open">فيلا الهدوء</a></h3>
+      <p class="public-kicker">أريحا · مسبح خاص</p>
       <p class="public-card-facts">٣ غرف نوم <span aria-hidden="true">·</span> حتى ٧ ضيوف</p>
-      <a class="public-text-link" href="villas/al-hudoo/" data-track="villa_open" aria-label="تفاصيل فيلا الهدوء">تفاصيل الفيلا <span aria-hidden="true">↖</span></a>
     </div>
   </article>
-<article class="public-villa-card" data-villa-slug="al-anaqa" data-rooms="4" data-capacity="10" data-features="مسبح خاص|جلسات خارجية|منطقة شواء|مطبخ مجهز|مواقف سيارات|طاولة بلياردو">
-    <a class="public-card-image" href="villas/al-anaqa/" tabindex="-1" aria-hidden="true" data-track="villa_open">
-      <img src="assets/IMG_4601.webp" alt="" width="2142" height="2856" loading="lazy" decoding="async" />
-    </a>
+<article class="public-villa-card" id="villa-al-anaqa" data-villa-slug="al-anaqa" data-rooms="4" data-capacity="10" data-features="مسبح خاص|جلسات خارجية|منطقة شواء|مطبخ مجهز|مواقف سيارات|طاولة بلياردو">
+    <div class="public-card-image"><img src="assets/home-2027/al-anaqa.webp" alt="مسبح داخلي مع جلسات إلى جانبه" width="640" height="800" loading="lazy" decoding="async" /></div>
     <div class="public-card-content">
-      <p class="public-kicker">أريحا · مسبح خاص</p>
       <h3><a href="villas/al-anaqa/" data-track="villa_open">فيلا الأناقة</a></h3>
+      <p class="public-kicker">أريحا · طاولة بلياردو</p>
       <p class="public-card-facts">٤ غرف نوم <span aria-hidden="true">·</span> حتى ١٠ ضيوف</p>
-      <a class="public-text-link" href="villas/al-anaqa/" data-track="villa_open" aria-label="تفاصيل فيلا الأناقة">تفاصيل الفيلا <span aria-hidden="true">↖</span></a>
     </div>
   </article>
-<article class="public-villa-card" data-villa-slug="al-reef" data-rooms="4" data-capacity="4" data-features="مسبح خاص|جلسات|مطبخ">
-    <a class="public-card-image" href="villas/al-reef/" tabindex="-1" aria-hidden="true" data-track="villa_open">
-      <img src="assets/IMG_4623.webp" alt="" width="2142" height="2856" loading="lazy" decoding="async" />
-    </a>
+<article class="public-villa-card" id="villa-al-reef" data-villa-slug="al-reef" data-rooms="4" data-capacity="4" data-features="مسبح خاص|جلسات|مطبخ">
+    <div class="public-card-image"><img src="assets/home-2027/al-reef.webp" alt="غرفة جلوس تتصل بمساحة الطعام" width="640" height="800" loading="lazy" decoding="async" /></div>
     <div class="public-card-content">
-      <p class="public-kicker">أريحا · مسبح خاص</p>
       <h3><a href="villas/al-reef/" data-track="villa_open">فيلا الريف</a></h3>
+      <p class="public-kicker">أريحا · جلسات</p>
       <p class="public-card-facts">٤ غرف نوم <span aria-hidden="true">·</span> حتى ٤ ضيوف</p>
-      <a class="public-text-link" href="villas/al-reef/" data-track="villa_open" aria-label="تفاصيل فيلا الريف">تفاصيل الفيلا <span aria-hidden="true">↖</span></a>
     </div>
   </article></div>
-      <div class="public-empty" data-villa-empty hidden>
-        <p>ما لقينا فيلا تطابق الاختيارات.</p><button type="button" data-villa-clear class="public-btn public-btn-outline">اعرض كل الفلل</button>
+      <div class="catalog-empty" data-villa-empty hidden>
+        <h3>ما لقينا فيلا بتطابق اختياراتك</h3>
+        <p>جرّب توسيع البحث حتى تشوف خيارات أكثر.</p>
+        <div class="catalog-empty-actions">
+          <button type="button" data-catalog-relax class="public-action" hidden></button>
+          <button type="button" data-villa-clear class="public-action catalog-outline">مسح كل الفلاتر</button>
+        </div>
       </div>
+      <dialog class="catalog-dialog" id="catalogDialog" aria-labelledby="catalogDialogTitle">
+        <div class="catalog-dialog-heading">
+          <h2 id="catalogDialogTitle">فلترة الفلل</h2>
+          <button type="button" class="public-action catalog-outline" data-catalog-close aria-label="إغلاق الفلاتر">إغلاق</button>
+        </div>
+        <div data-catalog-dialog-form></div>
+      </dialog>
+    </section>
+    <section class="catalog-help public-wrap" id="catalogHelp" aria-labelledby="catalogHelpTitle">
+      <div>
+        <h2 id="catalogHelpTitle">بدك مساعدة تختار؟</h2>
+        <p>احكيلنا عن موعدك وعدد الضيوف، وفريق ثرا بيساعدك تستفسر عن التوفر والسعر.</p>
+      </div>
+      <a class="public-action" href="https://wa.me/972584429998?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20%D8%AB%D8%B1%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D8%A8%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20%D9%81%D9%8A%D9%84%D8%A7%20%D9%81%D9%8A%20%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7." target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">استفسر على واتساب <span aria-hidden="true">↖</span></a>
     </section>
   </main>
   <footer class="site-footer public-footer">

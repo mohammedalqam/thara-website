@@ -50,6 +50,42 @@ test("homepage sends the catalog's guest filter and exposes a static inquiry pat
   assert.ok(whatsapp.searchParams.get("text"));
 });
 
+test("catalog normalizes shared filters and offers a useful single-filter removal", t => {
+  const dom = new JSDOM(read("villas.html"), {
+    url: site + "/villas.html?guests=۱۰&rooms=٣&feature=invalid&utm_source=review",
+    runScripts: "outside-only",
+  });
+  t.after(() => dom.window.close());
+  const w = dom.window;
+  const d = w.document;
+  w.matchMedia = () => ({ matches: false });
+  w.eval(read("catalog.js"));
+  assert.equal(w.location.search, "?guests=10&rooms=3&utm_source=review");
+  assert.equal(d.querySelector("[data-villa-count]").textContent, "صفر نتائج");
+  assert.equal(d.querySelector("[data-villa-empty]").hidden, false);
+  const relax = d.querySelector("[data-catalog-relax]");
+  assert.equal(relax.dataset.catalogRemove, "rooms");
+  relax.click();
+  assert.equal(w.location.search, "?guests=10&utm_source=review");
+  assert.equal(d.querySelector("[data-villa-count]").textContent, "فيلا واحدة");
+  assert.deepEqual([...d.querySelectorAll(".public-villa-card:not([hidden])")].map(card => card.dataset.villaSlug), ["al-anaqa"]);
+  assert.equal(d.querySelector('link[rel="canonical"]').href, site + "/villas.html");
+});
+
+test("villa backlink uses its actual catalog referrer and ignores older selections", t => {
+  const referrer = site + "/villas.html?guests=7";
+  const dom = new JSDOM(read("villas/al-anaqa/index.html"), {
+    url: site + "/villas/al-anaqa/",
+    referrer,
+    runScripts: "outside-only",
+  });
+  t.after(() => dom.window.close());
+  const w = dom.window;
+  w.sessionStorage.setItem("thara-catalog-return", JSON.stringify({ source: site + "/villas.html?guests=10", villa: "al-anaqa" }));
+  w.eval(read("public-site.js"));
+  assert.equal(w.document.querySelector("[data-back-to-villas]").href, referrer);
+});
+
 test("public pages have a single main heading and valid static links and assets", () => {
   const cache = new Map(documents.map(path => [path, render(path)]));
   for (const [path, doc] of cache) {
