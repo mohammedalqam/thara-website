@@ -43,6 +43,9 @@ if (menuButton && mainNav) {
   mainNav.addEventListener("click", event => {
     if (event.target.closest("a")) setMenu(false);
   });
+  header?.addEventListener("focusout", event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget) && isOpen()) setMenu(false);
+  });
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && isOpen()) setMenu(false, true);
   });
@@ -347,7 +350,7 @@ if (
 
 
   const counterObserver =
-    "IntersectionObserver" in window && !tharaReducedMotion()
+    counters.length && "IntersectionObserver" in window && !tharaReducedMotion()
       ? new IntersectionObserver(
       (entries) => {
 
@@ -533,35 +536,16 @@ if (
 
 
 
-  window.addEventListener(
-    "scroll",
-    () => {
-
-      if (
-        parallaxTicking
-      ) {
-        return;
-      }
-
-
+  if (parallaxImages.length) {
+    window.addEventListener("scroll", () => {
+      if (parallaxTicking || document.hidden || tharaReducedMotion()) return;
       parallaxTicking = true;
-
-
-      requestAnimationFrame(
-        updateParallax
-      );
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  updateParallax();
-
-  document.addEventListener("thara:motionchange", updateParallax);
-  tharaSystemMotion?.addEventListener("change", updateParallax);
+      requestAnimationFrame(updateParallax);
+    }, { passive: true });
+    updateParallax();
+    document.addEventListener("thara:motionchange", updateParallax);
+    tharaSystemMotion?.addEventListener("change", updateParallax);
+  }
 
 
 
@@ -732,355 +716,6 @@ if (
 
       if (event.key === "Escape") {
         closeWhatsappPickers();
-      }
-
-    }
-  );
-
-
-
-  /* =======================================================
-     ADVANCED GALLERY LIGHTBOX
-  ======================================================= */
-
-  const galleryItems =
-    Array.from(
-      document.querySelectorAll(
-        ".gallery-viewer"
-      )
-    );
-
-
-  const lightbox =
-    document.getElementById(
-      "homeLightbox"
-    );
-
-  const lightboxImage =
-    document.getElementById(
-      "homeLightboxImage"
-    );
-
-  const lightboxClose =
-    document.getElementById(
-      "homeLightboxClose"
-    );
-
-  const lightboxOverlay =
-    document.getElementById(
-      "homeLightboxOverlay"
-    );
-
-  const lightboxPrev =
-    document.getElementById(
-      "lightboxPrev"
-    );
-
-  const lightboxNext =
-    document.getElementById(
-      "lightboxNext"
-    );
-
-  const lightboxCurrent =
-    document.getElementById(
-      "lightboxCurrent"
-    );
-
-  const lightboxTotal =
-    document.getElementById(
-      "lightboxTotal"
-    );
-
-
-  const galleryImages =
-    galleryItems.map(
-      (item) => item.dataset.full
-    );
-
-
-  let lightboxIndex = 0;
-
-  let lightboxTouchStart = 0;
-
-
-
-  function updateLightboxImage() {
-
-    if (!lightboxImage) {
-      return;
-    }
-
-
-    lightboxImage.classList.add(
-      "changing"
-    );
-
-
-    setTimeout(
-      () => {
-
-        lightboxImage.src =
-          galleryImages[
-            lightboxIndex
-          ];
-
-        lightboxImage.alt = galleryItems[lightboxIndex].querySelector("img")?.alt || "صورة من فلل ثرى";
-
-
-        lightboxCurrent.textContent =
-          lightboxIndex + 1;
-
-
-        lightboxTotal.textContent =
-          galleryImages.length;
-
-
-        lightboxImage.classList.remove(
-          "changing"
-        );
-
-      },
-      150
-    );
-
-  }
-
-
-
-  function openLightbox(index) {
-
-    if (!lightbox) {
-      return;
-    }
-
-
-    lightboxIndex = index;
-
-
-    lightboxImage.src =
-      galleryImages[index];
-
-    lightboxImage.alt = galleryItems[index].querySelector("img")?.alt || "صورة من فلل ثرى";
-
-
-    lightboxCurrent.textContent =
-      index + 1;
-
-
-    lightboxTotal.textContent =
-      galleryImages.length;
-
-
-    lightbox.classList.add(
-      "active"
-    );
-
-
-    lightbox.setAttribute(
-      "aria-hidden",
-      "false"
-    );
-
-
-    document.body.classList.add(
-      "lightbox-open"
-    );
-
-  }
-
-
-
-  function closeLightbox() {
-
-    lightbox?.classList.remove(
-      "active"
-    );
-
-
-    lightbox?.setAttribute(
-      "aria-hidden",
-      "true"
-    );
-
-
-    document.body.classList.remove(
-      "lightbox-open"
-    );
-
-  }
-
-
-
-  function nextLightboxImage() {
-
-    lightboxIndex =
-      (
-        lightboxIndex + 1
-      ) % galleryImages.length;
-
-
-    updateLightboxImage();
-
-  }
-
-
-
-  function previousLightboxImage() {
-
-    lightboxIndex =
-      (
-        lightboxIndex -
-        1 +
-        galleryImages.length
-      ) % galleryImages.length;
-
-
-    updateLightboxImage();
-
-  }
-
-
-
-  galleryItems.forEach(
-    (item, index) => {
-
-      item.addEventListener(
-        "click",
-        () => {
-
-          openLightbox(
-            index
-          );
-
-        }
-      );
-
-    }
-  );
-
-
-  lightboxClose?.addEventListener(
-    "click",
-    closeLightbox
-  );
-
-
-  lightboxOverlay?.addEventListener(
-    "click",
-    closeLightbox
-  );
-
-
-  lightboxNext?.addEventListener(
-    "click",
-    nextLightboxImage
-  );
-
-
-  lightboxPrev?.addEventListener(
-    "click",
-    previousLightboxImage
-  );
-
-
-
-  /* SWIPE */
-
-  lightboxImage?.addEventListener(
-    "touchstart",
-    (event) => {
-
-      lightboxTouchStart =
-        event.changedTouches[0]
-          .screenX;
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-  lightboxImage?.addEventListener(
-    "touchend",
-    (event) => {
-
-      const end =
-        event.changedTouches[0]
-          .screenX;
-
-
-      const difference =
-        lightboxTouchStart -
-        end;
-
-
-      if (
-        Math.abs(
-          difference
-        ) < 45
-      ) {
-        return;
-      }
-
-
-      if (difference > 0) {
-
-        nextLightboxImage();
-
-      } else {
-
-        previousLightboxImage();
-
-      }
-
-    },
-    {
-      passive: true
-    }
-  );
-
-
-
-  /* KEYBOARD */
-
-  document.addEventListener(
-    "keydown",
-    (event) => {
-
-      if (
-        !lightbox?.classList.contains(
-          "active"
-        )
-      ) {
-        return;
-      }
-
-
-      if (
-        event.key === "Escape"
-      ) {
-
-        closeLightbox();
-
-      }
-
-
-      if (
-        event.key === "ArrowLeft"
-      ) {
-
-        nextLightboxImage();
-
-      }
-
-
-      if (
-        event.key === "ArrowRight"
-      ) {
-
-        previousLightboxImage();
-
       }
 
     }

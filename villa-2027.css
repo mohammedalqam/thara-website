@@ -196,7 +196,6 @@
   font-weight: 400;
 }
 
-.villa-inquiry input { direction: ltr; text-align: right; }
 .villa-inquiry textarea { resize: vertical; }
 .villa-field-hint { color: var(--muted); font-weight: 400; }
 .villa-status { color: var(--muted); font-size: .85rem; }
@@ -222,60 +221,11 @@
 .villa-related .public-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-inline-size: 58rem; }
 .villa-related .public-card-image { aspect-ratio: 5 / 3; }
 
-.public-lightbox {
-  position: fixed;
-  inset: 0;
-  margin: auto;
-  max-inline-size: min(100% - 1.5rem, 60rem);
-  inline-size: 100%;
-  max-block-size: calc(100dvh - 1rem);
-  overflow: auto;
-  padding: clamp(.6rem, 2vw, 1.25rem);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.public-lightbox::backdrop { background: rgb(16 29 23 / .84); }
-body:has(.public-lightbox[open]) { overflow: hidden; }
-
-.villa-lightbox-heading, .villa-lightbox-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .35rem .65rem;
-}
-
-.villa-lightbox-heading { margin-block-end: .55rem; }
-.villa-lightbox-heading h2 { font-size: clamp(1.45rem, 4vw, 2.25rem); }
-.villa-lightbox-heading button, .villa-lightbox-controls button { min-block-size: 2.75rem; }
-
-.villa-lightbox-stage {
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  place-items: center;
-  block-size: clamp(9rem, 58dvh, 34rem);
-  background: #263930;
-  color: var(--paper);
-  touch-action: pan-y pinch-zoom;
-}
-
-.villa-lightbox-stage img {
-  grid-area: 1 / 1;
-  inline-size: 100%;
-  block-size: 100%;
-  min-block-size: 0;
-  object-fit: contain;
-}
-
-.villa-lightbox-stage p { max-inline-size: 24rem; text-align: center; padding: .75rem; }
-.public-lightbox figcaption { margin-block: .4rem .6rem; min-block-size: 2.75rem; font-size: .85rem; }
-.villa-lightbox-controls { justify-content: center; flex-wrap: wrap; }
 .villa-mobile-action { display: none; }
 
 @media (min-width: 1024px) and (min-height: 780px) {
-  .villa-inquiry {
+  .villa-inquiry:not(:has([data-inquiry-result]:not([hidden]))) {
+    scroll-padding-block: .85rem;
     position: sticky;
     inset-block-start: 5.55rem;
     max-block-size: calc(100dvh - 6.5rem);
@@ -311,6 +261,7 @@ body:has(.public-lightbox[open]) { overflow: hidden; }
 }
 
 @media (max-width: 704px) and (min-height: 400px) {
+  html:has(.villa-mobile-action:not([hidden])) { scroll-padding-block-end: 6.05rem; }
   .villa-dock-ready .public-footer { padding-block-end: calc(6.05rem + env(safe-area-inset-bottom)); }
   .villa-mobile-action {
     position: fixed;

@@ -107,10 +107,10 @@
           <p>حدّد موعد الزيارة وعدد الضيوف، وجهّز رسالة لفريق ثرا.</p>
           <form data-guest-inquiry data-villa-inquiry data-villa-name="فيلا الهدوء" data-capacity="7" hidden>
             <div class="villa-form-dates">
-              <label>تاريخ الزيارة<input type="date" name="arrival" required /></label>
-              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" /></label>
+              <label>تاريخ الزيارة<input type="date" name="arrival" dir="ltr" required /></label>
+              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" dir="ltr" /></label>
             </div>
-            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ٧</span></span><input type="text" name="guests" inputmode="numeric" required value="2" /></label>
+            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ٧</span></span><input type="text" name="guests" dir="ltr" inputmode="numeric" required value="2" /></label>
             <p class="inquiry-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
             <p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="../../terms.html#booking">شروط الحجز والإلغاء</a> · <a href="../../privacy.html#whatsapp">خصوصية الاستفسار</a></p>
             <button class="public-action" type="submit">جهّز رسالة واتساب</button>
@@ -169,21 +169,21 @@
         <a href="#inquire" class="public-action" data-villa-jump>استفسر عن التوفر <span aria-hidden="true">↙</span></a>
       </aside>
 
-      <dialog class="public-lightbox" aria-label="معرض صور فيلا الهدوء" data-public-gallery>
-        <div class="villa-lightbox-heading">
-          <h2>فيلا الهدوء</h2>
-          <button class="public-action villa-outline" type="button" data-gallery-close autofocus>إغلاق <span aria-hidden="true">×</span></button>
+      <dialog class="public-lightbox" aria-labelledby="galleryTitle" data-public-gallery>
+        <div class="public-lightbox-heading">
+          <h2 id="galleryTitle">صور فيلا الهدوء</h2>
+          <button class="public-action public-lightbox-button" type="button" data-gallery-close autofocus>إغلاق <span aria-hidden="true">×</span></button>
         </div>
         <figure>
-          <div class="villa-lightbox-stage" data-gallery-stage>
+          <div class="public-lightbox-stage" data-gallery-stage>
             <img data-gallery-image alt="" hidden />
             <p data-gallery-error hidden>الصورة مش متوفرة حاليًا. بتقدر تشوف الصور الثانية.</p>
           </div>
-          <figcaption data-gallery-caption aria-live="polite"></figcaption>
+          <figcaption data-gallery-caption aria-live="polite" aria-atomic="true"></figcaption>
         </figure>
-        <div class="villa-lightbox-controls">
-          <button type="button" data-gallery-prev class="public-action villa-outline"><span aria-hidden="true">→</span> السابقة</button>
-          <button type="button" data-gallery-next class="public-action villa-outline">التالية <span aria-hidden="true">←</span></button>
+        <div class="public-lightbox-controls">
+          <button type="button" data-gallery-prev class="public-action public-lightbox-button"><span aria-hidden="true">→</span> السابقة</button>
+          <button type="button" data-gallery-next class="public-action public-lightbox-button">التالية <span aria-hidden="true">←</span></button>
         </div>
       </dialog>
     </article>

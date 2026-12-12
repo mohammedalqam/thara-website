@@ -11,8 +11,8 @@ const inquiryNumbers = [teamNumbers[2], teamNumbers[0], teamNumbers[1]];
 // Execute the actual page scripts in an offline DOM. This does not test CSS layout
 // or replace the browser checks required before publishing. No resources are loaded
 // and window.open is intercepted: these checks never contact the THARA team.
-function page(t, { file = 'index.html', observers = true, systemReduced = false, savedReduced = false } = {}) {
-  const errors = [], frames = new Map(), timers = new Map(), intersections = [], scrolls = [], opened = [];
+function page(t, { file = 'index.html', observers = true, systemReduced = false, savedReduced = false, nativeGallery = false } = {}) {
+  const errors = [], frames = new Map(), intersections = [], scrolls = [], opened = [];
   let sequence = 0;
   const console = new VirtualConsole();
   console.on('jsdomError', error => errors.push(error));
@@ -27,9 +27,18 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
   if (savedReduced) w.localStorage.setItem('thara-motion', 'reduced');
   w.requestAnimationFrame = callback => { frames.set(++sequence, callback); return sequence; };
   w.cancelAnimationFrame = id => frames.delete(id);
-  w.setTimeout = callback => { timers.set(++sequence, callback); return sequence; };
-  w.clearTimeout = id => timers.delete(id);
   w.Element.prototype.scrollIntoView = function (options) { scrolls.push({ element: this, options }); };
+  if (nativeGallery) {
+    w.HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+      this.querySelector('[autofocus]').focus();
+    };
+    w.HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+      this.dispatchEvent(new w.Event('close'));
+    };
+    w.Image.prototype.decode = () => Promise.resolve();
+  }
   w.open = (...args) => { opened.push(args); return null; };
   w.addEventListener('error', event => errors.push(event.error));
   if (observers) {
@@ -45,14 +54,13 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
   const scripts = file === 'contact.html' ? ['script.js', 'public-site.js', 'owners.js', 'support.js'] : ['script.js', 'premium.js', 'public-site.js', 'inquiry.js'];
   for (const script of scripts) w.eval(readFileSync(new URL(script, root), 'utf8'));
   return {
-    w, d, media, frames, timers, intersections, scrolls, opened,
+    w, d, media, frames, intersections, scrolls, opened,
     input(id, value) {
       const input = d.getElementById(id); input.value = value;
       input.dispatchEvent(new w.Event('input', { bubbles: true }));
     },
     submit(id) { d.getElementById(id).dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); },
     key(key) { d.dispatchEvent(new w.KeyboardEvent('keydown', { key, bubbles: true })); },
-    flushTimers() { const pending = [...timers.values()]; timers.clear(); pending.forEach(callback => callback()); },
     flushFrames() { const pending = [...frames.values()]; frames.clear(); pending.forEach(callback => callback(w.performance.now() + 16)); }
   };
 }
@@ -157,21 +165,26 @@ test('the WhatsApp team picker dismisses and preserves the correct person/messag
   }
 });
 
-test('real gallery opens, advances, wraps backwards and returns focus after Escape', async t => {
-  const p = page(t), triggers = [...p.d.querySelectorAll('.gallery-viewer')];
-  const box = p.d.getElementById('homeLightbox'), image = p.d.getElementById('homeLightboxImage');
-  triggers[0].click(); await Promise.resolve();
-  assert.equal(box.getAttribute('aria-hidden'), 'false');
-  assert.ok(p.d.body.classList.contains('lightbox-open'));
-  assert.equal(p.d.activeElement.id, 'homeLightboxClose');
-  assert.equal(image.getAttribute('src'), triggers[0].dataset.full);
-  p.d.getElementById('lightboxNext').click(); p.flushTimers();
-  assert.equal(image.getAttribute('src'), triggers[1].dataset.full);
-  p.key('ArrowRight'); p.flushTimers(); p.key('ArrowRight'); p.flushTimers();
-  assert.equal(image.getAttribute('src'), triggers.at(-1).dataset.full);
-  p.key('Escape'); await Promise.resolve();
-  assert.equal(box.getAttribute('aria-hidden'), 'true');
-  assert.ok(!p.d.body.classList.contains('lightbox-open'));
+test('shared gallery advances, wraps and restores the opening thumbnail', async t => {
+  const p = page(t, { nativeGallery: true });
+  const triggers = [...p.d.querySelectorAll('[data-gallery-photo]')];
+  const box = p.d.querySelector('[data-public-gallery]');
+  const image = box.querySelector('[data-gallery-image]');
+  const shown = () => new Promise(resolve => setImmediate(resolve));
+  triggers[0].click(); await shown();
+  assert.equal(box.open, true);
+  assert.equal(p.d.activeElement, box.querySelector('[data-gallery-close]'));
+  assert.equal(image.src, triggers[0].href);
+  box.querySelector('[data-gallery-next]').click(); await shown();
+  assert.equal(image.src, triggers[1].href);
+  for (let index = 0; index < 2; index++) {
+    box.dispatchEvent(new p.w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    await shown();
+  }
+  assert.equal(image.src, triggers.at(-1).href);
+  assert.match(box.querySelector('[data-gallery-caption]').textContent, new RegExp(image.alt));
+  box.querySelector('[data-gallery-close]').click();
+  assert.equal(box.open, false);
   assert.equal(p.d.activeElement, triggers[0]);
 });
 

@@ -130,9 +130,9 @@
           <!-- public:featured-actions --><div class="featured-actions" data-villa-slug="al-hudoo"><a href="villas/al-hudoo/" class="home-button" data-track="villa_open">استكشف الفيلا <span aria-hidden="true">↖</span></a><a href="villas/al-hudoo/#inquire" class="home-link">استفسر عن توفرها</a></div><!-- /public:featured-actions -->
         </div>
         <!-- public:featured-gallery --><div class="featured-gallery">
-        <button class="home-photo-button featured-gallery-main gallery-viewer" type="button" data-full="assets/IMG_4596.webp" aria-label="كبّر الصورة · مسبح داخلي تحت سقف زجاجي مقوّس"><img src="assets/IMG_4596.webp" alt="مسبح داخلي تحت سقف زجاجي مقوّس" width="1428" height="1904" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_4622.webp" aria-label="كبّر الصورة · جلسة معيشة بجانب المطبخ"><img src="assets/IMG_4622.webp" alt="جلسة معيشة بجانب المطبخ" width="2142" height="2856" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_4614.webp" aria-label="كبّر الصورة · غرفة نوم"><img src="assets/IMG_4614.webp" alt="غرفة نوم" width="2142" height="2856" loading="lazy" decoding="async" /></button>
+        <a class="home-photo-button featured-gallery-main " href="assets/IMG_4596.webp" data-gallery-photo aria-label="كبّر الصورة · مسبح داخلي تحت سقف زجاجي مقوّس"><img src="assets/IMG_4596.webp" alt="مسبح داخلي تحت سقف زجاجي مقوّس" width="1428" height="1904" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_4622.webp" data-gallery-photo aria-label="كبّر الصورة · جلسة معيشة بجانب المطبخ"><img src="assets/IMG_4622.webp" alt="جلسة معيشة بجانب المطبخ" width="2142" height="2856" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_4614.webp" data-gallery-photo aria-label="كبّر الصورة · غرفة نوم"><img src="assets/IMG_4614.webp" alt="غرفة نوم" width="2142" height="2856" loading="lazy" decoding="async" /></a>
       </div><!-- /public:featured-gallery -->
       </div>
     </section>
@@ -185,12 +185,12 @@
             </select>
           </label>
           <div class="home-inquiry-row">
-            <label>تاريخ الزيارة<input id="homeInquiryDate" name="arrival" type="date" required /></label>
-            <label>تاريخ المغادرة (اختياري)<input id="homeInquiryDeparture" name="departure" type="date" /></label>
+            <label>تاريخ الزيارة<input id="homeInquiryDate" name="arrival" dir="ltr" type="date" required /></label>
+            <label>تاريخ المغادرة (اختياري)<input id="homeInquiryDeparture" name="departure" dir="ltr" type="date" /></label>
           </div>
           <div class="home-inquiry-row">
             <label><span>عدد الضيوف <span class="inquiry-note" data-inquiry-capacity-label hidden></span></span>
-              <input id="homeInquiryGuests" name="guests" type="text" inputmode="numeric" required placeholder="مثلاً ٨" />
+              <input id="homeInquiryGuests" name="guests" dir="ltr" type="text" inputmode="numeric" required placeholder="٨" />
             </label>
             <label>غرف النوم المفضلة (اختياري)
               <select id="homeInquiryRooms" name="rooms">
@@ -200,8 +200,8 @@
               </select>
             </label>
           </div>
-          <label>الاسم (اختياري)<input id="homeInquiryName" name="guestName" type="text" autocomplete="name" maxlength="100" /></label>
-          <label>ملاحظات (اختياري)<textarea id="homeInquiryNotes" name="notes" maxlength="500" placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"></textarea></label>
+          <label>الاسم (اختياري)<input id="homeInquiryName" name="guestName" dir="auto" type="text" autocomplete="name" maxlength="100" /></label>
+          <label>ملاحظات (اختياري)<textarea id="homeInquiryNotes" name="notes" dir="auto" maxlength="500" placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"></textarea></label>
           <p class="inquiry-error" id="homeInquiryError" data-inquiry-error role="alert" hidden></p>
           <p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="terms.html#booking">شروط الحجز والإلغاء</a> · <a href="privacy.html#whatsapp">خصوصية الاستفسار</a></p>
           <button class="home-inquiry-submit" type="submit">جهّز رسالة واتساب</button>
@@ -230,12 +230,12 @@
         <a class="home-link" href="villas.html">شوف كل الفلل <span aria-hidden="true">←</span></a>
       </div>
       <!-- public:home-gallery --><div class="home-gallery-grid">
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_4601.webp" aria-label="كبّر الصورة · مسبح فيلا"><img src="assets/IMG_4601.webp" alt="مسبح فيلا" width="2142" height="2856" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_6875.webp" aria-label="كبّر الصورة · غرفة نوم مطلة على المسبح"><img src="assets/IMG_6875.webp" alt="غرفة نوم مطلة على المسبح" width="1512" height="2016" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_6859.webp" aria-label="كبّر الصورة · مستلزمات الضيافة والعناية"><img src="assets/IMG_6859.webp" alt="مستلزمات الضيافة والعناية" width="1512" height="2016" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_6862.webp" aria-label="كبّر الصورة · مناشف ثرى وتفاصيل غرفة النوم"><img src="assets/IMG_6862.webp" alt="مناشف ثرى وتفاصيل غرفة النوم" width="1512" height="2016" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_6879.webp" aria-label="كبّر الصورة · غرفة نوم مع حمام داخلي"><img src="assets/IMG_6879.webp" alt="غرفة نوم مع حمام داخلي" width="1512" height="2016" loading="lazy" decoding="async" /></button>
-        <button class="home-photo-button gallery-viewer" type="button" data-full="assets/IMG_4621.webp" aria-label="كبّر الصورة · درج داخلي بإضاءة دافئة"><img src="assets/IMG_4621.webp" alt="درج داخلي بإضاءة دافئة" width="2142" height="2856" loading="lazy" decoding="async" /></button>
+        <a class="home-photo-button " href="assets/IMG_4601.webp" data-gallery-photo aria-label="كبّر الصورة · مسبح فيلا"><img src="assets/IMG_4601.webp" alt="مسبح فيلا" width="2142" height="2856" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_6875.webp" data-gallery-photo aria-label="كبّر الصورة · غرفة نوم مطلة على المسبح"><img src="assets/IMG_6875.webp" alt="غرفة نوم مطلة على المسبح" width="1512" height="2016" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_6859.webp" data-gallery-photo aria-label="كبّر الصورة · مستلزمات الضيافة والعناية"><img src="assets/IMG_6859.webp" alt="مستلزمات الضيافة والعناية" width="1512" height="2016" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_6862.webp" data-gallery-photo aria-label="كبّر الصورة · مناشف ثرى وتفاصيل غرفة النوم"><img src="assets/IMG_6862.webp" alt="مناشف ثرى وتفاصيل غرفة النوم" width="1512" height="2016" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_6879.webp" data-gallery-photo aria-label="كبّر الصورة · غرفة نوم مع حمام داخلي"><img src="assets/IMG_6879.webp" alt="غرفة نوم مع حمام داخلي" width="1512" height="2016" loading="lazy" decoding="async" /></a>
+        <a class="home-photo-button " href="assets/IMG_4621.webp" data-gallery-photo aria-label="كبّر الصورة · درج داخلي بإضاءة دافئة"><img src="assets/IMG_4621.webp" alt="درج داخلي بإضاءة دافئة" width="2142" height="2856" loading="lazy" decoding="async" /></a>
       </div><!-- /public:home-gallery -->
     </section>
 
@@ -271,42 +271,22 @@
     </div>
   </footer>
   <div class="home-settings"><div class="home-wrap"><button type="button" class="home-link" data-motion-toggle aria-pressed="false">تقليل الحركة</button></div></div>
-  <div class="home-lightbox" id="homeLightbox" role="dialog" aria-modal="true" aria-label="معرض صور الفلل" aria-hidden="true">
-      <div class="home-lightbox-overlay" id="homeLightboxOverlay"></div>
-
-      <button class="home-lightbox-close" id="homeLightboxClose" type="button" aria-label="إغلاق معرض الصور">
-        ×
-      </button>
-
-      <button
-        class="lightbox-arrow lightbox-prev"
-        id="lightboxPrev"
-        type="button"
-        aria-label="الصورة السابقة"
-      >
-        ›
-      </button>
-
-      <div class="lightbox-image-wrap">
-        <img alt="" id="homeLightboxImage" />
-
-        <div class="lightbox-counter" dir="ltr">
-          <span id="lightboxCurrent"> 1 </span>
-
-          <span> / </span>
-
-          <span id="lightboxTotal"> 1 </span>
+  <!-- public:home-dialog --><dialog class="public-lightbox" aria-labelledby="galleryTitle" data-public-gallery>
+        <div class="public-lightbox-heading">
+          <h2 id="galleryTitle">معرض صور ثرا</h2>
+          <button class="public-action public-lightbox-button" type="button" data-gallery-close autofocus>إغلاق <span aria-hidden="true">×</span></button>
         </div>
-      </div>
-
-      <button
-        class="lightbox-arrow lightbox-next"
-        id="lightboxNext"
-        type="button"
-        aria-label="الصورة التالية"
-      >
-        ‹
-      </button>
-    </div>
+        <figure>
+          <div class="public-lightbox-stage" data-gallery-stage>
+            <img data-gallery-image alt="" hidden />
+            <p data-gallery-error hidden>الصورة مش متوفرة حاليًا. بتقدر تشوف الصور الثانية.</p>
+          </div>
+          <figcaption data-gallery-caption aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+        <div class="public-lightbox-controls">
+          <button type="button" data-gallery-prev class="public-action public-lightbox-button"><span aria-hidden="true">→</span> السابقة</button>
+          <button type="button" data-gallery-next class="public-action public-lightbox-button">التالية <span aria-hidden="true">←</span></button>
+        </div>
+      </dialog><!-- /public:home-dialog -->
 </body>
 </html>

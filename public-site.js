@@ -71,6 +71,8 @@
     const error = gallery.querySelector("[data-gallery-error]");
     const stage = gallery.querySelector("[data-gallery-stage]");
     const expand = document.querySelector("[data-gallery-open]");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    const fadeDuration = Number.parseFloat(getComputedStyle(gallery).getPropertyValue("--motion-feedback"));
     let index = 0;
     let revision = 0;
     let opener;
@@ -85,6 +87,7 @@
     }
 
     async function showPhoto(position) {
+      fade?.cancel();
       index = (position + photos.length) % photos.length;
       const request = ++revision;
       const tile = photos[index];
@@ -105,11 +108,12 @@
       image.hidden = !source;
       caption.textContent = label + (source ? " · " + preview.alt : " · الصورة غير متوفرة");
       if (!source) return;
-      fade?.cancel();
       image.src = source;
       image.alt = preview.alt;
-      const reduced = window.tharaReducedMotion?.() || matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (wasShowing && !reduced) fade = image.animate?.([{ opacity: .7 }, { opacity: 1 }], { duration: 160 });
+      const reduced = window.tharaReducedMotion?.() || motion.matches;
+      if (wasShowing && !reduced && !document.hidden && fadeDuration > 0) {
+        fade = image.animate?.([{ opacity: .7 }, { opacity: 1 }], { duration: fadeDuration });
+      }
     }
 
     function openGallery(trigger, position) {
@@ -124,13 +128,24 @@
       showPhoto(position);
     }
 
-    expand.hidden = false;
-    expand.addEventListener("click", () => openGallery(expand, 0));
-    photos.forEach((link, position) => link.addEventListener("click", event => {
-      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-      event.preventDefault();
-      openGallery(link, position);
-    }));
+    if (expand) {
+      expand.hidden = false;
+      expand.setAttribute("aria-haspopup", "dialog");
+      expand.addEventListener("click", () => openGallery(expand, 0));
+    }
+    photos.forEach((link, position) => {
+      link.setAttribute("aria-haspopup", "dialog");
+      link.addEventListener("click", event => {
+        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        openGallery(link, position);
+      });
+    });
+    function stopFade() { fade?.cancel(); }
+    motion.addEventListener("change", stopFade);
+    document.addEventListener("thara:motionchange", stopFade);
+    document.addEventListener("visibilitychange", stopFade);
+    addEventListener("pagehide", stopFade);
     gallery.querySelector("[data-gallery-close]").addEventListener("click", () => gallery.close());
     gallery.querySelector("[data-gallery-prev]").addEventListener("click", () => showPhoto(index - 1));
     gallery.querySelector("[data-gallery-next]").addEventListener("click", () => showPhoto(index + 1));
@@ -157,7 +172,7 @@
     stage.addEventListener("pointercancel", () => { touch = undefined; });
     gallery.addEventListener("close", () => {
       revision++;
-      fade?.cancel();
+      stopFade();
       touch = undefined;
       image.hidden = true;
       image.removeAttribute("src");

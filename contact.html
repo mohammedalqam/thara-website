@@ -101,8 +101,8 @@
 
         <form class="support-owner-form" id="ownersForm" hidden>
           <div class="support-form-grid">
-            <label>الاسم الكامل <input id="ownersName" name="name" type="text" autocomplete="name" maxlength="100" required /></label>
-            <label>منطقة الفيلا <input id="ownersLocation" name="location" type="text" maxlength="120" required /></label>
+            <label>الاسم الكامل <input id="ownersName" name="name" dir="auto" type="text" autocomplete="name" maxlength="100" required /></label>
+            <label>منطقة الفيلا <input id="ownersLocation" name="location" dir="auto" type="text" maxlength="120" required /></label>
           </div>
           <fieldset class="support-services">
             <legend>الخدمات اللي بتهمّك</legend>
@@ -118,13 +118,13 @@
               <label><input type="checkbox" name="ownersService" value="غير ذلك" /> غير ذلك</label>
             </div>
           </fieldset>
-          <label>ملاحظات عن الفيلا (اختياري) <textarea id="ownersDetails" name="details" rows="3" maxlength="700"></textarea></label>
+          <label>ملاحظات عن الفيلا (اختياري) <textarea id="ownersDetails" name="details" dir="auto" rows="3" maxlength="700"></textarea></label>
           <details class="support-details support-owner-extra">
             <summary>تفاصيل إضافية (اختياري)</summary>
             <div class="support-form-grid">
               <label>رقم هاتفك <input id="ownersPhone" name="phone" dir="ltr" type="tel" autocomplete="tel" maxlength="32" /></label>
-              <label>اسم الفيلا <input id="ownersVillaName" name="villaName" type="text" maxlength="100" /></label>
-              <label>عدد الغرف <input id="ownersRooms" name="rooms" type="number" min="1" inputmode="numeric" /></label>
+              <label>اسم الفيلا <input id="ownersVillaName" name="villaName" dir="auto" type="text" maxlength="100" /></label>
+              <label>عدد الغرف <input id="ownersRooms" name="rooms" dir="ltr" type="number" min="1" inputmode="numeric" /></label>
               <label>حالة تشغيل الفيلا <select id="ownersStatus" name="status"><option value="">اختر الحالة</option><option value="نعم">تعمل حاليًا</option><option value="لا">متوقفة</option><option value="قيد التجهيز">قيد التجهيز</option></select></label>
               <label class="support-form-wide">رابط صفحة الفيلا <input id="ownersSocial" name="social" dir="ltr" type="url" inputmode="url" placeholder="https://" /></label>
             </div>

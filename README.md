@@ -20,6 +20,8 @@ Filters use the URL so they survive navigation. A guest can generate or copy a d
 
 The homepage and catalog share `public-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow. The [catalog review notes](docs/catalog-2027-review.md) cover the second batch and filter behavior. See [the villa details review notes](docs/villa-details-2027-review.md) for the gallery, inquiry panel and detail photo workflow. The [inquiry review notes](docs/inquiry-2027-review.md) cover draft validation, WhatsApp, and the proposed operator workflow. The [support pages review notes](docs/support-pages-2027-review.md) cover the owner form, FAQ, policies and error page.
 
+See [the mobile and accessibility review notes](docs/accessibility-2027-review.md) for motion settings, keyboard flows, browser checks and device verification.
+
 ## Previous homepage design V3
 
 `home-design.css` scopes the stone, deep green and bronze composition to the homepage. It restyles every existing section while preserving property information, forms, contact choices and real photographs. The full section map, material direction, motion rules and staged acceptance criteria are in `docs/homepage-design-plan-v3.md`.

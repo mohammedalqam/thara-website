@@ -135,6 +135,7 @@
 .featured-gallery-main { grid-row: span 2; }
 .home-photo-button {
   position: relative;
+  display: block;
   min-inline-size: 0;
   min-block-size: 2.75rem;
   padding: 0;
@@ -199,7 +200,6 @@
 }
 .home-inquiry-form label { display: grid; min-inline-size: 0; gap: .28rem; font-size: .9rem; font-weight: 700; }
 .home-inquiry-form :is(input, select, textarea) { font-weight: 400; font-size: 1rem; }
-.home-inquiry-form :is(input[type="date"], input[inputmode="numeric"]) { direction: ltr; text-align: right; }
 .home-inquiry-form textarea { min-block-size: 5.1rem; resize: vertical; }
 .home-inquiry-form input::placeholder, .home-inquiry-form textarea::placeholder { color: var(--muted); opacity: 1; }
 .home-inquiry-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; }
@@ -253,47 +253,19 @@
 .home-settings [data-motion-toggle] { font-size: .8rem; font-weight: 400; }
 .home-settings [data-motion-toggle]:disabled { cursor: default; }
 
-body.lightbox-open { overflow: hidden; }
-.home-lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  align-items: center;
-  justify-content: center;
-  color: var(--paper);
+/* Keep the photography and labels static when motion is reduced. */
+.home-page :is(.home-button, .public-header-contact, .home-inquiry-submit, .public-card-image img, .home-photo-button img) {
+  transition-duration: var(--motion-none);
 }
-.home-lightbox.active { display: flex; }
-.home-lightbox-overlay { position: absolute; inset: 0; background: #13211bf5; }
-.lightbox-image-wrap { position: relative; padding-inline: 3.25rem; text-align: center; }
-.lightbox-image-wrap img { max-block-size: 77vh; max-block-size: 77dvh; margin: auto; object-fit: contain; }
-.lightbox-counter { margin-block-start: .4rem; font-family: system-ui, sans-serif; font-size: .85rem; }
-.home-lightbox button {
-  position: absolute;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  min-inline-size: 2.75rem;
-  min-block-size: 2.75rem;
-  border: 1px solid #d8ccba;
-  border-radius: 2px;
-  color: var(--paper);
-  background: var(--ink);
-  font: 400 1.55rem/1 Arial, sans-serif;
-}
-.home-lightbox button:focus-visible { outline-color: #e8cbab; }
-.home-lightbox-close { inset: .9rem .9rem auto auto; }
-.lightbox-next { inset-inline-end: .5rem; }
-.lightbox-prev { inset-inline-start: .5rem; }
 
 @media (prefers-reduced-motion: no-preference) {
   .motion-ready .home-page :is(.home-button, .public-header-contact, .home-inquiry-submit) {
-    transition: background-color 160ms ease-out, color 160ms ease-out;
+    transition: background-color var(--motion-feedback) ease-out, color var(--motion-feedback) ease-out;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
-  .motion-ready .home-page :is(.public-card-image img, .home-photo-button img) { transition: transform 220ms ease-out; }
+  .motion-ready .home-page :is(.public-card-image img, .home-photo-button img) { transition: transform var(--motion-transition) ease-out; }
   .motion-ready .home-page :is(.public-card-image:hover img, .home-photo-button:hover img) { transform: scale(1.025); }
 }
 

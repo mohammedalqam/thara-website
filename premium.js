@@ -9,7 +9,6 @@
   const motionToggle = document.querySelector('[data-motion-toggle]');
   const progress = document.querySelector('.reading-progress');
   const deck = document.querySelector('.discovery-deck');
-  const header = document.getElementById('siteHeader') || document.querySelector('.site-header');
   let frame = 0;
 
   if (!reduced.matches) document.documentElement.classList.add('motion-ready');
@@ -24,12 +23,21 @@
       const shift = Math.max(0, Math.min(28, (rect.top / innerHeight) * 28));
       deck.style.setProperty('--deck-shift', shift.toFixed(2));
     }
-    header?.classList.toggle('scrolled', scrollY > 25);
   }
-  function scheduleScroll() { if (!frame) frame = requestAnimationFrame(updateScroll); }
-  addEventListener('scroll', scheduleScroll, { passive: true });
-  addEventListener('resize', scheduleScroll, { passive: true });
-  updateScroll();
+  function scheduleScroll() {
+    if ((progress || deck) && !frame && !document.hidden) frame = requestAnimationFrame(updateScroll);
+  }
+  if (progress || deck) {
+    addEventListener('scroll', scheduleScroll, { passive: true });
+    addEventListener('resize', scheduleScroll, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else scheduleScroll();
+    });
+    updateScroll();
+  }
   function updateMotion() {
     document.documentElement.classList.toggle('motion-ready', !reduced.matches);
     if (reduced.matches) deck?.style.removeProperty('--deck-shift');
@@ -50,27 +58,6 @@
   systemMotion.addEventListener('change', updateMotion);
   document.addEventListener('thara:motionchange', updateMotion);
   updateMotion();
-
-  // Add focus management while keeping the existing viewer's open/close handlers.
-  const lightbox = document.getElementById('homeLightbox');
-  let galleryTrigger;
-  if (lightbox) {
-    document.addEventListener('click', event => {
-      const trigger = event.target.closest('.gallery-viewer');
-      if (trigger) galleryTrigger = trigger;
-    }, true);
-    new MutationObserver(() => {
-      if (lightbox.classList.contains('active')) document.getElementById('homeLightboxClose')?.focus();
-      else galleryTrigger?.focus({ preventScroll: true });
-    }).observe(lightbox, { attributes: true, attributeFilter: ['class'] });
-    lightbox.addEventListener('keydown', event => {
-      if (event.key !== 'Tab') return;
-      const buttons = [...lightbox.querySelectorAll('button')].filter(button => button.getClientRects().length);
-      const first = buttons[0], last = buttons[buttons.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    });
-  }
 
   // The existing inquiry form keeps its original handlers.
   document.querySelectorAll('.faq-question').forEach((button, index) => {

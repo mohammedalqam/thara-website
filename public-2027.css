@@ -19,11 +19,17 @@
   --muted: #506056;
   --olive: #344d40;
   --olive-hover: #263c31;
-  --clay: #8d5a3d;
+  --clay: #825037;
   --line: #d8ccba;
   --control: #776b5b;
   --gutter: clamp(1rem, 4.17vw, 4rem);
   --content: 82.5rem;
+  --header-clearance: 5.7rem;
+  --touch-target: 44px;
+  --motion-none: 0ms;
+  --motion-feedback: 120ms;
+  --motion-transition: 220ms;
+  --motion-scene: 360ms;
   --display: "Noto Naskh Arabic", "Segoe UI", Tahoma, serif;
   --body: "Noto Sans Arabic", Tahoma, Arial, sans-serif;
   color-scheme: light;
@@ -45,8 +51,9 @@ a { color: inherit; }
 button, select, input, textarea { color: inherit; font: inherit; }
 button, select { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
-[id] { scroll-margin-block-start: 6rem; }
-:target { scroll-margin-block-start: 6rem; }
+html { scroll-padding-block-start: var(--header-clearance); }
+input[dir="ltr"]:is([type="date"], [inputmode="numeric"]) { text-align: end; }
+button, summary, .main-nav a, .footer-column a { min-inline-size: var(--touch-target); }
 
 .home-wrap, .public-wrap {
   inline-size: min(var(--content), 100% - 2 * var(--gutter));
@@ -226,13 +233,69 @@ h2 { font-size: clamp(2.2rem, 4.1vw, 3.55rem); line-height: 1.2; text-wrap: bala
 }
 .public-footer :focus-visible { outline-color: #e8cbab; }
 
+.public-lightbox {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: 100%;
+  max-inline-size: min(100% - 1.5rem, 60rem);
+  max-block-size: calc(100dvh - 1rem);
+  overflow: auto;
+  padding: clamp(.75rem, 2vw, 1.25rem);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.public-lightbox:not([open]) { display: none; }
+.public-lightbox::backdrop { background: rgb(16 29 23 / .84); }
+body:has(.public-lightbox[open]) { overflow: hidden; }
+
+.public-lightbox-heading, .public-lightbox-controls {
+  display: flex;
+  align-items: center;
+  gap: .4rem .65rem;
+}
+
+.public-lightbox-heading { justify-content: space-between; margin-block-end: .55rem; }
+.public-lightbox-heading h2 { font-size: clamp(1.45rem, 4vw, 2.25rem); }
+.public-lightbox-controls { justify-content: center; flex-wrap: wrap; }
+.public-action.public-lightbox-button {
+  border-color: var(--control);
+  background: var(--paper);
+  color: var(--olive);
+  touch-action: manipulation;
+}
+.public-action.public-lightbox-button:hover { background: var(--stone); }
+
+.public-lightbox-stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  block-size: clamp(7rem, 53dvh, 34rem);
+  background: var(--ink);
+  color: var(--paper);
+  touch-action: pan-y pinch-zoom;
+}
+
+.public-lightbox-stage img {
+  grid-area: 1 / 1;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  object-fit: contain;
+}
+
+.public-lightbox-stage p { max-inline-size: 24rem; text-align: center; padding: .75rem; }
+.public-lightbox figcaption { margin-block: .4rem .6rem; min-block-size: 2.75rem; font-size: .9rem; }
+
 @media (max-width: 64rem) {
   .main-nav { gap: .75rem; }
 }
 
 @media (max-width: 704px) {
-  :root { --gutter: 1.15rem; }
-  [id], :target { scroll-margin-block-start: 4.8rem; }
+  :root { --gutter: 1.15rem; --header-clearance: 4.8rem; }
   .public-header { grid-template-columns: 1fr auto auto; gap: 0 .5rem; min-block-size: 4rem; padding-block: .45rem; }
   .brand-title { font-size: 1.55rem; }
   .public-wordmark-caption { font-size: .43rem; }
@@ -269,4 +332,9 @@ h2 { font-size: clamp(2.2rem, 4.1vw, 3.55rem); line-height: 1.2; text-wrap: bala
 @media (max-width: 360px) {
   :root { --gutter: 1rem; }
   .public-header-contact > span { display: none; }
+}
+
+@media (max-height: 399px) {
+  :root { --header-clearance: .75rem; }
+  .public-header { position: relative; }
 }

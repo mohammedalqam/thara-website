@@ -31,18 +31,22 @@
     if (!form.reportValidity()) return;
 
     const value = (name, fallback = "غير محدد") => form.elements[name].value.trim() || fallback;
+    const ltr = name => {
+      const text = value(name, "");
+      return text ? "\u2066" + text + "\u2069" : "غير محدد";
+    };
     const services = new FormData(form).getAll("ownersService").join("، ");
     const message = `مرحباً THARA،
 بدي أستفسر عن التعاون بخصوص فيلا.
 
 الاسم: ${value("name")}
-رقم الهاتف: ${value("phone")}
+رقم الهاتف: ${ltr("phone")}
 اسم الفيلا: ${value("villaName")}
 الموقع: ${value("location")}
-عدد الغرف: ${value("rooms")}
+عدد الغرف: ${ltr("rooms")}
 حالة الفيلا: ${value("status")}
 الخدمات المطلوبة: ${services || "غير محدد"}
-رابط الفيلا: ${value("social")}
+رابط الفيلا: ${ltr("social")}
 
 التفاصيل:
 ${value("details", "لا توجد تفاصيل إضافية")}`;

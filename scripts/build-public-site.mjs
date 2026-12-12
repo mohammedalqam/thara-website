@@ -129,7 +129,7 @@ function homeExplore() {
 }
 
 function homeGallery(photos, className) {
-  return photos.map(image => `<button class="home-photo-button ${className(image)}gallery-viewer" type="button" data-full="${asset + image.file}" aria-label="كبّر الصورة · ${escape(image.alt)}">${photo(image)}</button>`).join("\n        ");
+  return photos.map(image => `<a class="home-photo-button ${className(image)}" href="${asset + image.file}" data-gallery-photo aria-label="كبّر الصورة · ${escape(image.alt)}">${photo(image)}</a>`).join("\n        ");
 }
 
 function villaCard(villa, { eager = false, catalog = false, level = 0 } = {}) {
@@ -268,6 +268,26 @@ function villaGallery(villa) {
 const bookingPhone = "tel:+" + contacts.bookings.number;
 const inquiryPolicy = prefix => `<p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="${prefix}terms.html#booking">شروط الحجز والإلغاء</a> · <a href="${prefix}privacy.html#whatsapp">خصوصية الاستفسار</a></p>`;
 
+function galleryDialog(title) {
+  return `<dialog class="public-lightbox" aria-labelledby="galleryTitle" data-public-gallery>
+        <div class="public-lightbox-heading">
+          <h2 id="galleryTitle">${escape(title)}</h2>
+          <button class="public-action public-lightbox-button" type="button" data-gallery-close autofocus>إغلاق <span aria-hidden="true">×</span></button>
+        </div>
+        <figure>
+          <div class="public-lightbox-stage" data-gallery-stage>
+            <img data-gallery-image alt="" hidden />
+            <p data-gallery-error hidden>الصورة مش متوفرة حاليًا. بتقدر تشوف الصور الثانية.</p>
+          </div>
+          <figcaption data-gallery-caption aria-live="polite" aria-atomic="true"></figcaption>
+        </figure>
+        <div class="public-lightbox-controls">
+          <button type="button" data-gallery-prev class="public-action public-lightbox-button"><span aria-hidden="true">→</span> السابقة</button>
+          <button type="button" data-gallery-next class="public-action public-lightbox-button">التالية <span aria-hidden="true">←</span></button>
+        </div>
+      </dialog>`;
+}
+
 function inquiryPreview(id, recipients) {
   return `<section class="inquiry-preview" id="${id}" data-inquiry-result aria-labelledby="${id}Title" hidden>
       <h3 id="${id}Title" tabindex="-1" data-inquiry-focus>معاينة رسالة الاستفسار</h3>
@@ -293,12 +313,12 @@ function homeInquiry() {
             </select>
           </label>
           <div class="home-inquiry-row">
-            <label>تاريخ الزيارة<input id="homeInquiryDate" name="arrival" type="date" required /></label>
-            <label>تاريخ المغادرة (اختياري)<input id="homeInquiryDeparture" name="departure" type="date" /></label>
+            <label>تاريخ الزيارة<input id="homeInquiryDate" name="arrival" dir="ltr" type="date" required /></label>
+            <label>تاريخ المغادرة (اختياري)<input id="homeInquiryDeparture" name="departure" dir="ltr" type="date" /></label>
           </div>
           <div class="home-inquiry-row">
             <label><span>عدد الضيوف <span class="inquiry-note" data-inquiry-capacity-label hidden></span></span>
-              <input id="homeInquiryGuests" name="guests" type="text" inputmode="numeric" required placeholder="مثلاً ٨" />
+              <input id="homeInquiryGuests" name="guests" dir="ltr" type="text" inputmode="numeric" required placeholder="٨" />
             </label>
             <label>غرف النوم المفضلة (اختياري)
               <select id="homeInquiryRooms" name="rooms">
@@ -307,8 +327,8 @@ function homeInquiry() {
               </select>
             </label>
           </div>
-          <label>الاسم (اختياري)<input id="homeInquiryName" name="guestName" type="text" autocomplete="name" maxlength="100" /></label>
-          <label>ملاحظات (اختياري)<textarea id="homeInquiryNotes" name="notes" maxlength="500" placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"></textarea></label>
+          <label>الاسم (اختياري)<input id="homeInquiryName" name="guestName" dir="auto" type="text" autocomplete="name" maxlength="100" /></label>
+          <label>ملاحظات (اختياري)<textarea id="homeInquiryNotes" name="notes" dir="auto" maxlength="500" placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"></textarea></label>
           <p class="inquiry-error" id="homeInquiryError" data-inquiry-error role="alert" hidden></p>
           ${inquiryPolicy("")}
           <button class="home-inquiry-submit" type="submit">جهّز رسالة واتساب</button>
@@ -382,10 +402,10 @@ function detail(villa) {
           <p>حدّد موعد الزيارة وعدد الضيوف، وجهّز رسالة لفريق ثرا.</p>
           <form data-guest-inquiry data-villa-inquiry data-villa-name="${name}" data-capacity="${villa.capacity}" hidden>
             <div class="villa-form-dates">
-              <label>تاريخ الزيارة<input type="date" name="arrival" required /></label>
-              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" /></label>
+              <label>تاريخ الزيارة<input type="date" name="arrival" dir="ltr" required /></label>
+              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" dir="ltr" /></label>
             </div>
-            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ${ar.format(villa.capacity)}</span></span><input type="text" name="guests" inputmode="numeric" required value="2" /></label>
+            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ${ar.format(villa.capacity)}</span></span><input type="text" name="guests" dir="ltr" inputmode="numeric" required value="2" /></label>
             <p class="inquiry-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
             ${inquiryPolicy("../../")}
             <button class="public-action" type="submit">جهّز رسالة واتساب</button>
@@ -412,23 +432,7 @@ function detail(villa) {
         <a href="#inquire" class="public-action" data-villa-jump>استفسر عن التوفر <span aria-hidden="true">↙</span></a>
       </aside>
 
-      <dialog class="public-lightbox" aria-label="معرض صور ${name}" data-public-gallery>
-        <div class="villa-lightbox-heading">
-          <h2>${name}</h2>
-          <button class="public-action villa-outline" type="button" data-gallery-close autofocus>إغلاق <span aria-hidden="true">×</span></button>
-        </div>
-        <figure>
-          <div class="villa-lightbox-stage" data-gallery-stage>
-            <img data-gallery-image alt="" hidden />
-            <p data-gallery-error hidden>الصورة مش متوفرة حاليًا. بتقدر تشوف الصور الثانية.</p>
-          </div>
-          <figcaption data-gallery-caption aria-live="polite"></figcaption>
-        </figure>
-        <div class="villa-lightbox-controls">
-          <button type="button" data-gallery-prev class="public-action villa-outline"><span aria-hidden="true">→</span> السابقة</button>
-          <button type="button" data-gallery-next class="public-action villa-outline">التالية <span aria-hidden="true">←</span></button>
-        </div>
-      </dialog>
+      ${galleryDialog("صور " + villa.name)}
     </article>`,
   });
 }
@@ -493,6 +497,8 @@ async function updateExisting(page) {
       `<!-- public:home-gallery --><div class="home-gallery-grid">
         ${homeGallery(homeMedia.gallery, () => "")}
       </div><!-- /public:home-gallery -->`, "home gallery");
+    html = replaceSection(html, /<!-- public:home-dialog -->[\s\S]*?<!-- \/public:home-dialog -->/,
+      `<!-- public:home-dialog -->${galleryDialog("معرض صور ثرا")}<!-- /public:home-dialog -->`, "home gallery dialog");
     const cards = `<!-- public:home-villas -->
       <section class="home-wrap public-home-villas" aria-labelledby="homeVillas">
         <div class="public-section-title">
