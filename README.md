@@ -24,6 +24,8 @@ See [the mobile and accessibility review notes](docs/accessibility-2027-review.m
 
 See [the performance and search review notes](docs/performance-seo-2027-review.md) for the initial-load measurements, share images and indexing checks.
 
+Use `npm run review:public` after installing Playwright Chromium to run the release checks. See [the release review notes](docs/public-release-2027-review.md) for the tested journeys, preview and operator acceptance.
+
 ## Previous homepage design V3
 
 `home-design.css` scopes the stone, deep green and bronze composition to the homepage. It restyles every existing section while preserving property information, forms, contact choices and real photographs. The full section map, material direction, motion rules and staged acceptance criteria are in `docs/homepage-design-plan-v3.md`.
