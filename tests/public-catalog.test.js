@@ -29,7 +29,7 @@ test("public cards, feature and detail pages share the same villa records and ca
     assert.equal(detail.querySelector("h1").textContent, villa.name);
     assert.equal(detail.querySelector(".public-header-contact").getAttribute("href"), "#inquire");
     assert.ok(detail.getElementById("inquire")?.querySelector("[data-villa-inquiry]"));
-    assert.equal(detail.querySelector('input[name="guests"]').max, String(villa.capacity));
+    assert.equal(detail.querySelector('[data-villa-inquiry]').dataset.capacity, String(villa.capacity));
     assert.equal(detail.querySelector("link[rel=canonical]").href, site + "/villas/" + villa.slug + "/");
   }
   assert.equal(home.querySelector(".featured-info h3").textContent, featuredVilla.name);

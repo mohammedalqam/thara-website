@@ -165,13 +165,13 @@ function shell({ title, description, path, photo, active, body, inquiryHref, lev
   <title>${escape(title)}</title>
   ${head({ title, description, path, photo, index })}
   ${style2027 ? `<link rel="stylesheet" href="${prefix}public-2027.css" />
-  <link rel="stylesheet" href="${prefix}${detailPage ? "villa-2027.css" : "catalog-2027.css"}" />` : `<link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="${prefix}${detailPage ? "villa-2027.css" : "catalog-2027.css"}" />${detailPage ? '\n  <link rel="stylesheet" href="../../inquiry-2027.css" />' : ""}` : `<link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}style.css" />
   <link rel="stylesheet" href="${prefix}public-site.css" />`}
   <script src="${prefix}script.js" defer></script>
-  <script src="${prefix}public-site.js" defer></script>${catalogPage ? '\n  <script src="catalog.js" defer></script>' : ""}
+  <script src="${prefix}public-site.js" defer></script>${catalogPage ? '\n  <script src="catalog.js" defer></script>' : ""}${detailPage ? '\n  <script src="../../inquiry.js" defer></script>' : ""}
 </head>
 <body class="public-site ${detailPage ? "villa-page" : catalogPage ? "catalog-page" : "public-standalone"}">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
@@ -269,6 +269,57 @@ function villaGallery(villa) {
     </figure>`;
 }
 
+const bookingPhone = "tel:+" + contacts.bookings.number;
+const inquiryPolicy = prefix => `<p class="inquiry-policy">فريق ثرا بيراجع التوفر وبيحدّد السعر الإجمالي حسب التواريخ. <a href="${prefix}terms.html">شروط الحجز والإلغاء</a></p>`;
+
+function inquiryPreview(id, recipients) {
+  return `<section class="inquiry-preview" id="${id}" data-inquiry-result aria-labelledby="${id}Title" hidden>
+      <h3 id="${id}Title" tabindex="-1" data-inquiry-focus>معاينة رسالة الاستفسار</h3>
+      <label>نص الرسالة<textarea dir="rtl" rows="6" data-inquiry-message readonly></textarea></label>
+      <div class="inquiry-actions">
+        <button type="button" class="public-action inquiry-outline" data-inquiry-copy>انسخ الرسالة</button>
+        <button type="button" class="public-action inquiry-outline" data-inquiry-edit>عدّل التفاصيل</button>
+      </div>
+      <p class="inquiry-status" role="status" data-inquiry-copy-status></p>
+      <p class="inquiry-note">اختار جهة التواصل وافتح واتساب. الإرسال من عندك.</p>
+      <div class="inquiry-actions">
+        ${recipients.map((contact, index) => `<a class="public-action${index ? " inquiry-outline" : ""}"${index ? "" : " data-inquiry-primary"} data-track="whatsapp_open" data-whatsapp-number="${contact.number}" target="_blank" rel="noopener noreferrer">واتساب مع ${escape(contact.name)} <span aria-hidden="true">↖</span></a>`).join("\n        ")}
+      </div>
+    </section>`;
+}
+
+function homeInquiry() {
+  return `<form class="home-inquiry-form" id="homeInquiryForm" data-guest-inquiry hidden>
+          <label>الفيلا (اختياري)
+            <select name="villa" id="homeInquiryVilla">
+              <option value="">أي فيلا تناسبني</option>
+              ${villas.map(villa => `<option value="${villa.slug}" data-capacity="${villa.capacity}">${escape(villa.name)}</option>`).join("\n              ")}
+            </select>
+          </label>
+          <div class="home-inquiry-row">
+            <label>تاريخ الزيارة<input id="homeInquiryDate" name="arrival" type="date" required /></label>
+            <label>تاريخ المغادرة (اختياري)<input id="homeInquiryDeparture" name="departure" type="date" /></label>
+          </div>
+          <div class="home-inquiry-row">
+            <label><span>عدد الضيوف <span class="inquiry-note" data-inquiry-capacity-label hidden></span></span>
+              <input id="homeInquiryGuests" name="guests" type="text" inputmode="numeric" required placeholder="مثلاً ٨" />
+            </label>
+            <label>غرف النوم المفضلة (اختياري)
+              <select id="homeInquiryRooms" name="rooms">
+                <option value="">مش محدد</option>
+                ${[...new Set(villas.map(villa => villa.rooms))].sort((a, b) => a - b).map(rooms => `<option value="${rooms} غرف">${ar.format(rooms)} غرف</option>`).join("\n                ")}
+              </select>
+            </label>
+          </div>
+          <label>الاسم (اختياري)<input id="homeInquiryName" name="guestName" type="text" autocomplete="name" maxlength="100" /></label>
+          <label>ملاحظات (اختياري)<textarea id="homeInquiryNotes" name="notes" maxlength="500" placeholder="أي تفاصيل تساعدنا نقترح عليك فيلا مناسبة"></textarea></label>
+          <p class="inquiry-error" id="homeInquiryError" data-inquiry-error role="alert" hidden></p>
+          ${inquiryPolicy("")}
+          <button class="home-inquiry-submit" type="submit">جهّز رسالة واتساب</button>
+          ${inquiryPreview("homeInquiryContacts", [contacts.bookings, contacts.alternate, contacts.support])}
+        </form>`;
+}
+
 function detail(villa) {
   const path = detailsPath(villa);
   const name = escape(villa.name);
@@ -330,28 +381,24 @@ function detail(villa) {
           </details>
         </div>
 
-        <section class="villa-inquiry" id="inquire" aria-labelledby="villaInquiryTitle">
+        <section class="villa-inquiry" id="inquire" data-inquiry-region aria-labelledby="villaInquiryTitle">
           <h2 id="villaInquiryTitle">استفسر عن التوفر والسعر</h2>
           <p>حدّد موعد الزيارة وعدد الضيوف، وجهّز رسالة لفريق ثرا.</p>
-          <form data-villa-inquiry data-villa-name="${name}" data-primary-number="${contacts.bookings.number}" data-alt-number="${contacts.alternate.number}" hidden>
+          <form data-guest-inquiry data-villa-inquiry data-villa-name="${name}" data-capacity="${villa.capacity}" hidden>
             <div class="villa-form-dates">
-              <label>تاريخ الزيارة<input type="date" name="arrival" required aria-describedby="inquiryError" /></label>
-              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" aria-describedby="inquiryError" /></label>
+              <label>تاريخ الزيارة<input type="date" name="arrival" required /></label>
+              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" /></label>
             </div>
-            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ${ar.format(villa.capacity)}</span></span><input type="number" name="guests" min="1" max="${villa.capacity}" inputmode="numeric" required value="2" aria-describedby="inquiryError" /></label>
-            <p class="villa-form-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
+            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ${ar.format(villa.capacity)}</span></span><input type="text" name="guests" inputmode="numeric" required value="2" /></label>
+            <p class="inquiry-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
+            ${inquiryPolicy("../../")}
             <button class="public-action" type="submit">جهّز رسالة واتساب</button>
           </form>
-          <div class="villa-inquiry-result" data-inquiry-result hidden>
-            <a class="public-action" data-inquiry-primary data-track="whatsapp_open" href="${primaryLink}" target="_blank" rel="noopener noreferrer">افتح واتساب للاستفسار <span aria-hidden="true">↖</span></a>
-            <button type="button" class="public-action villa-outline" data-inquiry-copy>انسخ الرسالة</button>
-            <label data-inquiry-copy-fallback hidden>نص الرسالة<textarea rows="5" readonly></textarea></label>
-            <p class="villa-status" data-inquiry-copy-status role="status"></p>
-          </div>
+          ${inquiryPreview("villaInquiryPreview", [contacts.bookings, contacts.alternate])}
           <div class="villa-inquiry-links">
             <a class="public-link" data-inquiry-direct data-track="whatsapp_open" href="${primaryLink}" target="_blank" rel="noopener noreferrer">تواصل مباشرة مع الحجوزات</a>
             <a class="public-link" data-inquiry-alternate data-track="whatsapp_open" href="${alternateLink}" target="_blank" rel="noopener noreferrer">جهة تواصل بديلة</a>
-            <a class="public-link" href="../../terms.html">راجع الشروط</a>
+            <a class="public-link" href="${bookingPhone}">اتصل بفريق ثرا</a>
           </div>
         </section>
       </div>
@@ -431,7 +478,10 @@ async function updateExisting(page) {
       `<!-- public:home-explore -->${homeExplore()}<!-- /public:home-explore -->`, "home catalog entry");
     const inquiryLink = whatsapp(contacts.bookings.number, "مرحبًا ثرا، بدي أستفسر عن فلل أريحا.");
     html = replaceSection(html, /<!-- public:home-whatsapp -->[\s\S]*?<!-- \/public:home-whatsapp -->/,
-      `<!-- public:home-whatsapp --><a class="home-button home-button-light" href="${inquiryLink}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">تواصل مباشرة على واتساب <span aria-hidden="true">↖</span></a><!-- /public:home-whatsapp -->`, "home direct inquiry");
+      `<!-- public:home-whatsapp --><a class="home-button home-button-light" href="${inquiryLink}" target="_blank" rel="noopener noreferrer" data-track="whatsapp_open">تواصل مباشرة على واتساب <span aria-hidden="true">↖</span></a>
+            <a class="home-link" href="${bookingPhone}">اتصل بفريق ثرا</a><!-- /public:home-whatsapp -->`, "home direct inquiry");
+    html = replaceSection(html, /<!-- public:home-inquiry -->[\s\S]*?<!-- \/public:home-inquiry -->/,
+      `<!-- public:home-inquiry -->${homeInquiry()}<!-- /public:home-inquiry -->`, "home inquiry");
     html = replaceSection(html, /<!-- public:home-gallery -->[\s\S]*?<!-- \/public:home-gallery -->/,
       `<!-- public:home-gallery --><div class="home-gallery-grid">
         ${homeGallery(homeMedia.gallery, () => "")}

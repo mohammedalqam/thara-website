@@ -6,6 +6,7 @@ import { mountPortalScene, mountScrollSculpture } from '../src/home-scenes.js';
 
 const root = new URL('../', import.meta.url);
 const teamNumbers = ['972532121036', '972584003302', '972584429998'];
+const inquiryNumbers = [teamNumbers[2], teamNumbers[0], teamNumbers[1]];
 
 // Execute the actual page scripts in an offline DOM. This does not test CSS layout
 // or replace the browser checks required before publishing. No resources are loaded
@@ -41,7 +42,7 @@ function page(t, { file = 'index.html', observers = true, systemReduced = false,
     };
     w.ResizeObserver = class { observe() {} disconnect() {} };
   }
-  const scripts = file === 'contact.html' ? ['script.js', 'pages.js', 'owners.js', 'premium.js'] : ['script.js', 'premium.js'];
+  const scripts = file === 'contact.html' ? ['script.js', 'pages.js', 'owners.js', 'premium.js'] : ['script.js', 'premium.js', 'public-site.js', 'inquiry.js'];
   for (const script of scripts) w.eval(readFileSync(new URL(script, root), 'utf8'));
   return {
     w, d, media, frames, timers, intersections, scrolls, opened,
@@ -66,32 +67,34 @@ function fillHome(p) {
   p.input('homeInquiryNotes', 'هل المسبح مُدفأ؟ + موعد الوصول 15:00');
 }
 
-function assertContacts(container, attribute, expectedParts) {
+function assertContacts(container, attribute, expectedParts, numbers = teamNumbers) {
   const links = [...container.querySelectorAll('a')];
   assert.equal(links.length, 3);
   links.forEach((link, index) => {
     const url = new URL(link.href);
     assert.equal(url.origin, 'https://wa.me');
-    assert.equal(url.pathname, `/${teamNumbers[index]}`);
-    assert.equal(link.getAttribute(attribute), teamNumbers[index]);
+    assert.equal(url.pathname, `/${numbers[index]}`);
+    assert.equal(link.getAttribute(attribute), numbers[index]);
     const message = url.searchParams.get('text');
     for (const part of expectedParts) assert.ok(message.includes(part), `message must preserve ${part}`);
     assert.equal(link.rel, 'noopener noreferrer');
   });
 }
 
-test('home inquiry validates, builds three encoded contact choices, focuses them and invalidates edited requests', t => {
+test('home inquiry validates, previews three encoded contact choices and invalidates edited requests', t => {
   const p = page(t), contacts = p.d.getElementById('homeInquiryContacts');
   p.submit('homeInquiryForm'); assert.equal(contacts.hidden, true);
   fillHome(p); p.input('homeInquiryGuests', '0');
   p.submit('homeInquiryForm'); assert.equal(contacts.hidden, true);
   p.input('homeInquiryGuests', '8'); p.submit('homeInquiryForm');
   assert.equal(contacts.hidden, false);
-  assertContacts(contacts, 'data-whatsapp-number', ['أبو يوسف & العائلة', inquiryDate, '8', '4 غرف', 'مُدفأ؟ + موعد الوصول 15:00']);
-  assert.equal(p.d.activeElement, contacts.querySelector('a'));
+  assertContacts(contacts, 'data-whatsapp-number', ['أبو يوسف & العائلة', inquiryDate, '8', '4 غرف', 'مُدفأ؟ + موعد الوصول 15:00'], inquiryNumbers);
+  assert.equal(p.d.activeElement, contacts.querySelector('[data-inquiry-focus]'));
+  assert.equal(contacts.querySelector('[data-inquiry-message]').value, new URL(contacts.querySelector('a').href).searchParams.get('text'));
   assert.equal(p.scrolls.at(-1).options.behavior, 'smooth');
   assert.equal(p.opened.length, 0);
   p.input('homeInquiryNotes', 'طلب معدل'); assert.equal(contacts.hidden, true);
+  assert.equal(contacts.querySelector('a').hasAttribute('href'), false);
 });
 
 test('missing intersection/resize APIs do not disable the home form or hide content', t => {

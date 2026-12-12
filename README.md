@@ -18,7 +18,7 @@ Filters use the URL so they survive navigation. A guest can generate or copy a d
 
 ## Homepage 2027
 
-The homepage and catalog share `public-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow. The [catalog review notes](docs/catalog-2027-review.md) cover the second batch and filter behavior. See [the villa details review notes](docs/villa-details-2027-review.md) for the gallery, inquiry panel and detail photo workflow.
+The homepage and catalog share `public-2027.css` and the sample media manifest in `src/home-media.json`. See [the homepage review notes](docs/homepage-2027-review.md) for the starting commit, browser results and photo replacement workflow. The [catalog review notes](docs/catalog-2027-review.md) cover the second batch and filter behavior. See [the villa details review notes](docs/villa-details-2027-review.md) for the gallery, inquiry panel and detail photo workflow. The [inquiry review notes](docs/inquiry-2027-review.md) cover draft validation, WhatsApp, and the proposed operator workflow.
 
 ## Previous homepage design V3
 

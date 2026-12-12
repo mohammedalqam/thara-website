@@ -1,0 +1,64 @@
+.inquiry-error {
+  color: #8c321b;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+[data-guest-inquiry] [aria-invalid="true"] { border-color: #8c321b; }
+
+.inquiry-policy, .inquiry-note, .inquiry-status {
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.inquiry-policy a { color: var(--olive); text-underline-offset: .24em; }
+.inquiry-policy a:focus-visible { outline-offset: 2px; }
+
+.inquiry-preview {
+  display: grid;
+  gap: .6rem;
+  min-inline-size: 0;
+  margin-block-start: .8rem;
+  padding-block-start: .9rem;
+  border-block-start: 1px solid var(--line);
+}
+
+.inquiry-preview h3 {
+  font-size: clamp(1.7rem, 3.6vw, 2.3rem);
+  line-height: 1.2;
+}
+
+.inquiry-preview textarea {
+  inline-size: 100%;
+  min-block-size: 8.5rem;
+  unicode-bidi: plaintext;
+  white-space: pre-wrap;
+  resize: vertical;
+}
+
+.inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+}
+
+.inquiry-actions .public-action {
+  max-inline-size: 100%;
+  min-block-size: 2.8rem;
+  padding-inline: .8rem;
+  overflow-wrap: anywhere;
+}
+
+.public-action.inquiry-outline {
+  border-color: var(--control);
+  background: var(--paper);
+  color: var(--olive);
+}
+
+.public-action.inquiry-outline:hover { background: #e9e1d3; }
+
+@media (max-width: 360px) {
+  .inquiry-actions { align-items: stretch; }
+  .inquiry-actions .public-action { flex: 1 1 auto; }
+}
