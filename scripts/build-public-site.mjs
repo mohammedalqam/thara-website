@@ -133,13 +133,14 @@ function homeGallery(photos, className) {
   return photos.map(image => `<button class="home-photo-button ${className(image)}gallery-viewer" type="button" data-full="${asset + image.file}" aria-label="كبّر الصورة · ${escape(image.alt)}">${photo(image)}</button>`).join("\n        ");
 }
 
-function villaCard(villa, { eager = false, catalog = false } = {}) {
+function villaCard(villa, { eager = false, catalog = false, level = 0 } = {}) {
   const feature = villa.features.find(item => ["طاولة بلياردو", "جلسات"].includes(item)) ?? villa.features[0];
   const kicker = `<p class="public-kicker">${catalog ? "أريحا · " : ""}${escape(feature)}</p>`;
-  const name = `<h3><a href="${detailsPath(villa)}" data-track="villa_open">${escape(villa.name)}</a></h3>`;
-  const image = photo(homePhoto(villa.slug), 0, { emptyAlt: !catalog, eager });
+  const href = prefixFor(level) + detailsPath(villa);
+  const name = `<h3><a href="${href}" data-track="villa_open">${escape(villa.name)}</a></h3>`;
+  const image = photo(homePhoto(villa.slug), level, { emptyAlt: !catalog, eager });
   const cover = catalog ? `<div class="public-card-image">${image}</div>`
-    : `<a class="public-card-image" href="${detailsPath(villa)}" tabindex="-1" aria-hidden="true" data-track="villa_open">
+    : `<a class="public-card-image" href="${href}" tabindex="-1" aria-hidden="true" data-track="villa_open">
       ${image}
     </a>`;
   return `<article class="public-villa-card"${catalog ? ` id="villa-${villa.slug}"` : ""} data-villa-slug="${villa.slug}" data-rooms="${villa.rooms}" data-capacity="${villa.capacity}" data-features="${escape(villa.features.join("|"))}">
@@ -154,15 +155,17 @@ function villaCard(villa, { eager = false, catalog = false } = {}) {
 function shell({ title, description, path, photo, active, body, inquiryHref, level = 0, index = true }) {
   const prefix = prefixFor(level);
   const catalogPage = path === "villas.html";
+  const detailPage = level === 2;
+  const style2027 = catalogPage || detailPage;
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8" />${catalogPage ? "" : "\n  " + mobileNavSetup}
+  <meta charset="utf-8" />${style2027 ? "" : "\n  " + mobileNavSetup}
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escape(title)}</title>
   ${head({ title, description, path, photo, index })}
-  ${catalogPage ? `<link rel="stylesheet" href="public-2027.css" />
-  <link rel="stylesheet" href="catalog-2027.css" />` : `<link rel="preconnect" href="https://fonts.googleapis.com" />
+  ${style2027 ? `<link rel="stylesheet" href="${prefix}public-2027.css" />
+  <link rel="stylesheet" href="${prefix}${detailPage ? "villa-2027.css" : "catalog-2027.css"}" />` : `<link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="${prefix}style.css" />
@@ -170,7 +173,7 @@ function shell({ title, description, path, photo, active, body, inquiryHref, lev
   <script src="${prefix}script.js" defer></script>
   <script src="${prefix}public-site.js" defer></script>${catalogPage ? '\n  <script src="catalog.js" defer></script>' : ""}
 </head>
-<body class="public-site ${catalogPage ? "catalog-page" : "public-standalone"}">
+<body class="public-site ${detailPage ? "villa-page" : catalogPage ? "catalog-page" : "public-standalone"}">
   <a class="skip-link public-skip" href="#mainContent">انتقل إلى المحتوى</a>
   ${header(active, level, inquiryHref)}
   <main class="public-main" id="mainContent" tabindex="-1">
@@ -243,63 +246,145 @@ function catalog() {
   });
 }
 
+function villaGallery(villa) {
+  const prefix = "../../assets/";
+  const tiles = villa.photos.map((image, index) => {
+    const stem = image.file.replace(/\.[^.]+$/, "");
+    const preview = "villas-2027/" + stem + "-preview.webp";
+    const imageMarkup = photo({ ...image, file: preview, width: 640, height: 480 }, 2, { eager: index === 0 });
+    const media = index === 0 ? `<picture>
+          <source media="(min-width: 705px)" srcset="${prefix}villas-2027/${stem}-wide.webp" width="1120" height="700" />
+          ${imageMarkup}
+        </picture>` : imageMarkup;
+    return `<a href="${prefix + image.file}" data-gallery-photo class="villa-gallery-tile" aria-label="كبّر الصورة · ${escape(image.alt)}">${media}</a>`;
+  });
+  return `<figure class="villa-gallery" aria-label="صور ${escape(villa.name)}">
+      <div class="villa-gallery-grid">
+        ${tiles.join("\n        ")}
+      </div>
+      <figcaption class="villa-gallery-info">
+        ${homeMedia.preview ? '<span>الصور تجريبية للمعاينة</span>' : ""}
+        <button type="button" class="public-action villa-outline" data-gallery-open hidden>عرض الصور (${ar.format(tiles.length)})</button>
+      </figcaption>
+    </figure>`;
+}
+
 function detail(villa) {
   const path = detailsPath(villa);
+  const name = escape(villa.name);
   const generalMessage = "مرحبًا ثرا، بدي أستفسر عن توفر " + villa.name + " في أريحا.";
   const primaryLink = whatsapp(contacts.bookings.number, generalMessage);
   const alternateLink = whatsapp(contacts.alternate.number, generalMessage);
-  const rules = `<ul class="public-inline-notes">
-    <li>السعة حتى ${ar.format(villa.capacity)} ضيوف.</li>
-    <li>الفريق يؤكد السعر والتوفر وأوقات الدخول والخروج قبل دفع العربون.</li>
-    <li><a href="../../terms.html">راجع شروط الحجز والإلغاء</a></li>
-  </ul>`;
+  const related = villa.features.includes("مسبح خاص") ?
+    villas.filter(other => other.slug !== villa.slug && other.features.includes("مسبح خاص")) : [];
+
   return shell({
     title: villa.name + " للإيجار في أريحا | ثرا", description: villa.description, path,
     photo: villa.photos[0].file, active: "villas", level: 2, inquiryHref: "#inquire",
     body: `<article class="public-wrap public-detail" data-villa-slug="${villa.slug}">
-      <nav class="public-breadcrumb" aria-label="مسار الصفحة"><a href="../../villas.html" data-back-to-villas>كل الفلل</a><span aria-hidden="true">/</span><span aria-current="page">${escape(villa.name)}</span></nav>
-      <div class="public-detail-title">
-        <div><p class="public-kicker">أريحا · ${escape(villa.features[0])}</p><h1>${escape(villa.name)}</h1><p>${ar.format(villa.rooms)} غرف نوم · حتى ${ar.format(villa.capacity)} ضيوف</p></div>
-        <a href="#inquire" class="public-btn">استفسر عن التوفر <span aria-hidden="true">↙</span></a>
-      </div>
-      <div class="public-gallery" aria-label="صور من كتالوج ثرا">
-        ${villa.photos.map((image,index) => `<a href="../../assets/${image.file}" data-gallery-photo class="public-gallery-tile" aria-label="افتح الصورة ${ar.format(index + 1)} · ${escape(image.alt)}">${photo(image,2,{ eager: index === 0 })}</a>`).join("\n        ")}
-      </div>
-      <p class="public-photo-note">صور من كتالوج ثرا. اطلب من الفريق تأكيد صور الفيلا ومواصفاتها عند الاستفسار.</p>
-      <div class="public-detail-columns">
+      <nav class="villa-breadcrumb" aria-label="مسار الصفحة">
+        <a href="../../villas.html" data-back-to-villas><span aria-hidden="true">→</span> كل الفلل</a>
+        <span aria-hidden="true">/</span><span aria-current="page">${name}</span>
+      </nav>
+      <header class="villa-heading">
         <div>
-          <section class="public-detail-section" aria-labelledby="villaOverview"><h2 id="villaOverview">عن الفيلا</h2><p>${escape(villa.description)}</p></section>
-          <section class="public-detail-section" aria-labelledby="villaFeatures"><h2 id="villaFeatures">المرافق</h2><ul class="public-amenities">${villa.features.map(value => `<li>${escape(value)}</li>`).join("")}</ul></section>
-          <section class="public-detail-section" aria-labelledby="villaRules"><h2 id="villaRules">قبل الحجز</h2>${rules}</section>
+          <p class="public-kicker">أريحا، فلسطين</p>
+          <h1>${name}</h1>
+          <ul class="villa-facts" aria-label="السعة والغرف والمرافق">
+            <li>حتى ${ar.format(villa.capacity)} ضيوف</li>
+            <li>${ar.format(villa.rooms)} غرف نوم</li>
+            <li>${escape(villa.features[0])}</li>
+          </ul>
         </div>
-        <section class="public-inquiry" id="inquire" aria-labelledby="villaInquiryTitle">
-          <h2 id="villaInquiryTitle">اسأل عن سعر تاريخك</h2>
-          <p>حدّد التاريخ وعدد الضيوف وجهّز رسالة للفريق.</p>
-          <form data-villa-inquiry data-villa-name="${escape(villa.name)}" data-primary-number="${contacts.bookings.number}" data-alt-number="${contacts.alternate.number}" hidden>
-            <div class="public-form-dates">
-              <label>تاريخ الزيارة<input type="date" name="arrival" required aria-describedby="inquiryError" /></label>
-              <label>تاريخ المغادرة <span>اختياري</span><input type="date" name="departure" aria-describedby="inquiryError" /></label>
+        <a href="#inquire" class="public-action" data-villa-heading-action>استفسر عن التوفر <span aria-hidden="true">↙</span></a>
+      </header>
+
+      ${villaGallery(villa)}
+
+      <div class="villa-layout">
+        <div>
+          <section class="villa-section" aria-labelledby="villaOverview">
+            <h2 id="villaOverview">عن الفيلا</h2>
+            <p>${escape(villa.description)}</p>
+          </section>
+          <section class="villa-section" aria-labelledby="villaFeatures">
+            <h2 id="villaFeatures">المرافق</h2>
+            <ul class="villa-amenities">${villa.features.map(value => `<li>${escape(value)}</li>`).join("")}</ul>
+          </section>
+          <section class="villa-section" aria-labelledby="villaRules">
+            <h2 id="villaRules">قبل الحجز</h2>
+            <p>اسأل فريق ثرا عن قواعد الفيلا وأوقات الدخول والخروج وشروط استخدام المسبح. الفريق بيوضّح السعر والتوفر قبل دفع العربون.</p>
+            <div class="villa-links"><a class="public-link" href="../../terms.html">شروط الحجز والإلغاء</a><a class="public-link" href="../../faq.html">الأسئلة الشائعة</a></div>
+          </section>
+          <section class="villa-section" aria-labelledby="villaLocation">
+            <h2 id="villaLocation">الموقع والوصول</h2>
+            <p>الفيلا في أريحا. اطلب تفاصيل الطريق ونقطة الوصول من الفريق عند الاستفسار.</p>
+          </section>
+          <details class="villa-share" data-villa-share>
+            <summary>مشاركة رابط الفيلا</summary>
+            <div class="villa-share-controls">
+              <label>رابط الفيلا <input dir="ltr" type="url" value="${site}/${path}" readonly /></label>
+              <button class="public-action villa-outline" type="button" data-villa-copy-link hidden>انسخ الرابط</button>
             </div>
-            <label>عدد الضيوف<input type="number" name="guests" min="1" max="${villa.capacity}" inputmode="numeric" required value="2" aria-describedby="inquiryError" /></label>
-            <p class="public-form-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
-            <button class="public-btn" type="submit">جهّز رسالة واتساب</button>
+            <p class="villa-status" role="status" data-villa-share-status></p>
+          </details>
+        </div>
+
+        <section class="villa-inquiry" id="inquire" aria-labelledby="villaInquiryTitle">
+          <h2 id="villaInquiryTitle">استفسر عن التوفر والسعر</h2>
+          <p>حدّد موعد الزيارة وعدد الضيوف، وجهّز رسالة لفريق ثرا.</p>
+          <form data-villa-inquiry data-villa-name="${name}" data-primary-number="${contacts.bookings.number}" data-alt-number="${contacts.alternate.number}" hidden>
+            <div class="villa-form-dates">
+              <label>تاريخ الزيارة<input type="date" name="arrival" required aria-describedby="inquiryError" /></label>
+              <label>تاريخ المغادرة (اختياري)<input type="date" name="departure" aria-describedby="inquiryError" /></label>
+            </div>
+            <label><span>عدد الضيوف · <span class="villa-field-hint">حتى ${ar.format(villa.capacity)}</span></span><input type="number" name="guests" min="1" max="${villa.capacity}" inputmode="numeric" required value="2" aria-describedby="inquiryError" /></label>
+            <p class="villa-form-error" id="inquiryError" data-inquiry-error role="alert" hidden></p>
+            <button class="public-action" type="submit">جهّز رسالة واتساب</button>
           </form>
-          <div class="public-inquiry-result" data-inquiry-result hidden>
-            <a class="public-btn" data-inquiry-primary data-track="whatsapp_open" href="${primaryLink}" target="_blank" rel="noopener noreferrer">افتح واتساب للاستفسار <span aria-hidden="true">↖</span></a>
-            <button type="button" class="public-btn public-btn-outline" data-inquiry-copy>انسخ الرسالة</button>
+          <div class="villa-inquiry-result" data-inquiry-result hidden>
+            <a class="public-action" data-inquiry-primary data-track="whatsapp_open" href="${primaryLink}" target="_blank" rel="noopener noreferrer">افتح واتساب للاستفسار <span aria-hidden="true">↖</span></a>
+            <button type="button" class="public-action villa-outline" data-inquiry-copy>انسخ الرسالة</button>
             <label data-inquiry-copy-fallback hidden>نص الرسالة<textarea rows="5" readonly></textarea></label>
-            <p data-inquiry-copy-status role="status"></p>
+            <p class="villa-status" data-inquiry-copy-status role="status"></p>
           </div>
-          <div class="public-inquiry-options">
-            <a data-inquiry-direct data-track="whatsapp_open" href="${primaryLink}" target="_blank" rel="noopener noreferrer">تواصل مباشرة مع الحجوزات</a>
-            <a data-inquiry-alternate data-track="whatsapp_open" href="${alternateLink}" target="_blank" rel="noopener noreferrer">جهة تواصل بديلة</a>
+          <div class="villa-inquiry-links">
+            <a class="public-link" data-inquiry-direct data-track="whatsapp_open" href="${primaryLink}" target="_blank" rel="noopener noreferrer">تواصل مباشرة مع الحجوزات</a>
+            <a class="public-link" data-inquiry-alternate data-track="whatsapp_open" href="${alternateLink}" target="_blank" rel="noopener noreferrer">جهة تواصل بديلة</a>
+            <a class="public-link" href="../../terms.html">راجع الشروط</a>
           </div>
         </section>
       </div>
-      <dialog class="public-lightbox" aria-label="معرض صور الكتالوج" data-public-gallery>
-        <button class="public-btn public-btn-outline" type="button" data-gallery-close autofocus>إغلاق</button>
-        <figure><img data-gallery-image alt="" /><figcaption data-gallery-caption></figcaption></figure>
-        <div class="public-gallery-controls"><button type="button" data-gallery-prev class="public-btn public-btn-outline">السابق</button><button type="button" data-gallery-next class="public-btn public-btn-outline">التالي</button></div>
+
+      ${related.length ? `<section class="villa-related" aria-labelledby="villaRelated">
+        <div class="villa-related-heading">
+          <h2 id="villaRelated">فلل أخرى بمسبح خاص</h2>
+          <a class="public-link" href="../../villas.html">كل فلل أريحا <span aria-hidden="true">←</span></a>
+        </div>
+        <div class="public-card-grid">${related.map(other => villaCard(other, { level: 2 })).join("\n")}</div>
+      </section>` : ""}
+
+      <aside class="villa-mobile-action" aria-label="استفسار عن ${name}" data-villa-mobile-action hidden>
+        <span>${name}</span>
+        <a href="#inquire" class="public-action" data-villa-jump>استفسر عن التوفر <span aria-hidden="true">↙</span></a>
+      </aside>
+
+      <dialog class="public-lightbox" aria-label="معرض صور ${name}" data-public-gallery>
+        <div class="villa-lightbox-heading">
+          <h2>${name}</h2>
+          <button class="public-action villa-outline" type="button" data-gallery-close autofocus>إغلاق <span aria-hidden="true">×</span></button>
+        </div>
+        <figure>
+          <div class="villa-lightbox-stage" data-gallery-stage>
+            <img data-gallery-image alt="" hidden />
+            <p data-gallery-error hidden>الصورة مش متوفرة حاليًا. بتقدر تشوف الصور الثانية.</p>
+          </div>
+          <figcaption data-gallery-caption aria-live="polite"></figcaption>
+        </figure>
+        <div class="villa-lightbox-controls">
+          <button type="button" data-gallery-prev class="public-action villa-outline"><span aria-hidden="true">→</span> السابقة</button>
+          <button type="button" data-gallery-next class="public-action villa-outline">التالية <span aria-hidden="true">←</span></button>
+        </div>
       </dialog>
     </article>`,
   });

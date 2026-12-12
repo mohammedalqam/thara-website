@@ -86,6 +86,36 @@ test("villa backlink uses its actual catalog referrer and ignores older selectio
   assert.equal(w.document.querySelector("[data-back-to-villas]").href, referrer);
 });
 
+test("villa detail previews match their records and share the canonical URL", async t => {
+  for (const villa of villas) {
+    const path = "villas/" + villa.slug + "/";
+    const dom = new JSDOM(read(path + "index.html"), {
+      url: site + "/" + path + "?from=review#inquire",
+      runScripts: "outside-only",
+    });
+    t.after(() => dom.window.close());
+    const w = dom.window;
+    const d = w.document;
+    const gallery = [...d.querySelectorAll("[data-gallery-photo]")];
+    const canonical = d.querySelector('link[rel="canonical"]').href;
+    assert.equal(d.querySelector('meta[property="og:url"]').content, canonical);
+    assert.deepEqual(gallery.map(link => new URL(link.href).pathname), villa.photos.map(image => "/assets/" + image.file));
+    assert.deepEqual(gallery.map(link => link.querySelector("img").alt), villa.photos.map(image => image.alt));
+    assert.ok([...d.querySelectorAll(".villa-related [data-villa-slug]")].every(card => card.dataset.villaSlug !== villa.slug));
+    const share = d.querySelector("[data-villa-share]");
+    const input = share.querySelector("input");
+    assert.equal(input.value, canonical);
+    assert.ok(input.readOnly);
+    assert.equal(share.querySelector("button").hidden, true);
+    w.eval(read("public-site.js"));
+    share.open = true;
+    share.querySelector("button").click();
+    await Promise.resolve();
+    assert.equal(d.activeElement, input);
+    assert.equal(input.selectionEnd, canonical.length);
+  }
+});
+
 test("public pages have a single main heading and valid static links and assets", () => {
   const cache = new Map(documents.map(path => [path, render(path)]));
   for (const [path, doc] of cache) {
