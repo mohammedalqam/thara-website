@@ -49,3 +49,5 @@ Compared with base 71bd311df23d16697c8484a016ab71ef4c3f57f3. A=new, M=modified. 
 | A | `docs/thara/evidence/r04/opening-lifecycle.json` |
 | A | `docs/thara/evidence/r04/resource-budgets.json` |
 | A | `docs/thara/evidence/r04/verification-summary.json` |
+
+| A | `docs/thara/evidence/r04/recording-durations.json` |

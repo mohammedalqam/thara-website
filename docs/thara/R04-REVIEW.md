@@ -71,3 +71,5 @@ seen وuserPaused محفوظان في sessionStorage لهذا التبويب ف�
 اللقطات الأربع PNG بدقة 2x فعلية: 2880×1800 و1536×2048 و780×1688 و640×1400؛ تم فتحها وفحصها بصرياً. توجد تسعة تسجيلات لأول ثلاث ثوانٍ: ثلاثة مقاسات × normal/reduced/autoplay-failure، إضافة إلى demo كامل للكمبيوتر والهاتف. الملفات المصورة خاصة؛ لا تُدفع إلى Git العام. إيصال التسليم وPR يحملان SHA الفعلي والـdiff وحزمة السجلات.
 
 مراجع المصدر المباشرة: `Documents/04_THARA_Homepage_Master_Blueprint_AR.md`، قسم H01؛ `Documents/06_THARA_Motion_Design_Bible_AR.md`، S01 وميزانيات الأداء؛ `Documents/07_THARA_Mobile_Experience_Blueprint_AR.md`، H01 وميزانية الجزء الأول؛ `Documents/08_THARA_Arabic_Content_Copywriting_AR.md`، H01؛ `Documents/09_THARA_Creative_Asset_Production_Brief_AR.md`، H01 وShot List. بقية المرجعيات الحاكمة مذكورة أعلاه، وبصماتها محفوظة في SOURCE_REGISTER.
+
+تدقيق تصدير الأدلة: بعض المحاولات الأولى أقصر قليلاً من3s بسبب بدء مسجل المتصفح. صُحح الهامش وأضيف تحقق ffprobe، وأعيدت التسجيلات التسعة؛ مددها الفعلية في recording-durations.json. التسجيل آلي بمحاكاة متصفح، وليس تصوير جهاز فعلي.

@@ -1,0 +1,38 @@
+[
+  {
+    "file": "R04-1440-first3-autoplay-failure.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-1440-first3-normal.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-1440-first3-reduced.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-320-first3-autoplay-failure.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-320-first3-normal.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-320-first3-reduced.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-390-first3-autoplay-failure.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-390-first3-normal.mp4",
+    "duration": 3.32
+  },
+  {
+    "file": "R04-390-first3-reduced.mp4",
+    "duration": 3.32
+  }
+]

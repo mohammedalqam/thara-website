@@ -77,7 +77,7 @@ for (const [width, height] of [
         };
       });
     await p.goto("http://127.0.0.1:3000/opening", { waitUntil: "commit" });
-    await p.waitForTimeout(3200);
+    await p.waitForTimeout(4500);
     const recording = p.video();
     await c.close();
     const target = `${out}/R04-${width}-first3-${state}.webm`;
@@ -103,6 +103,27 @@ for (const [width, height] of [
       "-an",
       target.replace(".webm", ".mp4"),
     ]);
+    const duration = Number(
+      JSON.parse(
+        execFileSync(
+          "ffprobe",
+          [
+            "-v",
+            "error",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "json",
+            target.replace(".webm", ".mp4"),
+          ],
+          { encoding: "utf8" },
+        ),
+      ).format.duration,
+    );
+    if (duration < 3)
+      throw new Error(
+        `Capture shorter than three seconds: ${width}/${state}/${duration}`,
+      );
     console.log("first3", width, state);
   }
 for (const [width, height] of [
