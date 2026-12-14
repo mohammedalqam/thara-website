@@ -1,0 +1,33 @@
+{
+  "method": "Verified local production service and owner-only Cloud portal unauthenticated rejection for HTML, photo, MP4 and font. Portal discovery from environment_status. This is not a logged-in end-user device test.",
+  "requests": [
+    {
+      "path": "/opening?review=r05-refinement",
+      "localStatus": 200,
+      "contentType": "text/html; charset=utf-8",
+      "robotsHeader": "noindex, nofollow, noarchive",
+      "cloudUnauthenticatedStatus": 403
+    },
+    {
+      "path": "/preview-media/place-rf-wide-1440.webp",
+      "localStatus": 200,
+      "contentType": "image/webp",
+      "robotsHeader": "noindex, nofollow, noarchive",
+      "cloudUnauthenticatedStatus": 401
+    },
+    {
+      "path": "/preview-media/opening-mobile.mp4",
+      "localStatus": 206,
+      "contentType": "video/mp4",
+      "robotsHeader": "noindex, nofollow, noarchive",
+      "cloudUnauthenticatedStatus": 401
+    },
+    {
+      "path": "/fonts/amiri-regular.woff2",
+      "localStatus": 200,
+      "contentType": "font/woff2",
+      "robotsHeader": "noindex, nofollow, noarchive",
+      "cloudUnauthenticatedStatus": 401
+    }
+  ]
+}

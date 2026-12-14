@@ -1,0 +1,130 @@
+{
+  "phase": "R05-REFINEMENT",
+  "status": "temporary-preview",
+  "location": "Jericho, owner-confirmed in current R05 reply",
+  "permission": "Owner explicitly confirmed permitted use of IMG_6884.webp and IMG_6885.webp",
+  "villaIdentity": "unassigned; no attribution to A/B/C/D",
+  "edits": "original pixel crop and resize only; no replacement, retouch, filters or generated property details",
+  "variants": [
+    {
+      "slot": "H03-place-wide",
+      "source": "assets/IMG_6885.webp",
+      "sourceSha256": "b953790833183310565af87c449c57bb2a5d6882763dafad3b0fc01e16ac2717",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        415,
+        1512,
+        1360
+      ],
+      "file": "place-rf-wide-1440.webp",
+      "width": 1440,
+      "height": 900,
+      "bytes": 71376,
+      "sha256": "1f86027069c25c2e84e78a0c9dbf26cd6c2185158c544169ca436efb943942c3"
+    },
+    {
+      "slot": "H03-place-wide",
+      "source": "assets/IMG_6885.webp",
+      "sourceSha256": "b953790833183310565af87c449c57bb2a5d6882763dafad3b0fc01e16ac2717",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        415,
+        1512,
+        1360
+      ],
+      "file": "place-rf-wide-960.webp",
+      "width": 960,
+      "height": 600,
+      "bytes": 43638,
+      "sha256": "2fcbe0a596bd9ed61348cb4f227092c4729daa63d6096befcde2e84d6bdadbfd"
+    },
+    {
+      "slot": "H03-place-wide",
+      "source": "assets/IMG_6885.webp",
+      "sourceSha256": "b953790833183310565af87c449c57bb2a5d6882763dafad3b0fc01e16ac2717",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        0,
+        1512,
+        1890
+      ],
+      "file": "place-rf-mobile-780.webp",
+      "width": 780,
+      "height": 975,
+      "bytes": 47324,
+      "sha256": "204a9d9b8838e0bd1f68a079f1f2471a84820517fb03c50ffdb4dd39fbc0ab71"
+    },
+    {
+      "slot": "H03-place-wide",
+      "source": "assets/IMG_6885.webp",
+      "sourceSha256": "b953790833183310565af87c449c57bb2a5d6882763dafad3b0fc01e16ac2717",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        0,
+        1512,
+        1890
+      ],
+      "file": "place-rf-mobile-576.webp",
+      "width": 576,
+      "height": 720,
+      "bytes": 31750,
+      "sha256": "2c68bd8579faa4237c5cf2bf2cc6228ccec2e0b6e1fb6d505d1511ef94e1efd1"
+    },
+    {
+      "slot": "H03-place-detail",
+      "source": "assets/IMG_6884.webp",
+      "sourceSha256": "33136a1e10d8f29d55ded8364736c7a1b213658cbcf22dc729995630dcead71c",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        202,
+        847,
+        1331
+      ],
+      "file": "place-detail-480.webp",
+      "width": 480,
+      "height": 640,
+      "bytes": 33322,
+      "sha256": "f86177e64a551ecc72493d2e0a32ad630acf65c15651bba89a70225693a4f371"
+    },
+    {
+      "slot": "H03-place-detail",
+      "source": "assets/IMG_6884.webp",
+      "sourceSha256": "33136a1e10d8f29d55ded8364736c7a1b213658cbcf22dc729995630dcead71c",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        201,
+        847,
+        1331
+      ],
+      "file": "place-detail-320.webp",
+      "width": 320,
+      "height": 427,
+      "bytes": 18688,
+      "sha256": "fffe52435380ca6df6f2e6bde0f79086c9322c8829b2bc20c505dd59efe647ea"
+    }
+  ]
+}

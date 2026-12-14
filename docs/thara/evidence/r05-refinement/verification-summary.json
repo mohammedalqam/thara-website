@@ -1,0 +1,64 @@
+{
+  "phase": "R05-REFINEMENT",
+  "baseSha": "dae362bd141927cef1803c247756824980956cdb",
+  "runtimeSha": "883b20ee1e726664b3621a23a77b3969a2f38467",
+  "branch": "codex/r05-refinement",
+  "authorization": "Owner accepted prior R05 technical results, rejected H02/H03 visual design and authorized refinement only. Preserve H01; no R06.",
+  "functionalTests": {
+    "uniqueE2ECases": 58,
+    "fullSuitePass": true,
+    "finalR05Rechecks": 14,
+    "finalR05Pass": true,
+    "unit": 4,
+    "build": "Pass",
+    "typecheck": "Pass",
+    "lint": "Pass",
+    "format": "Pass",
+    "appAuditVulnerabilities": 0
+  },
+  "browsers": {
+    "engines": [
+      "Chromium156",
+      "Firefox162",
+      "WebKit27.2 Linux"
+    ],
+    "profiles": 12,
+    "noJSProfiles": 3,
+    "axeProfiles": "Chromium four widths in e2e; matrix1440/390 per engine",
+    "physicalDeviceOrScreenReaderTesting": "Not run"
+  },
+  "performance": {
+    "resourceBudget": "Pass",
+    "initialShellBytes": 291844,
+    "jsBytes": 145890,
+    "criticalFontBytes": 130456,
+    "initialShellDelta": 720,
+    "jsDelta": 97,
+    "coldWarmPairsPerVersion": 3,
+    "cpu": 4,
+    "downloadMbps": 1.6,
+    "uploadKbps": 750,
+    "latencyMs": 150,
+    "lighthouseRunsRetained": 17,
+    "startupConsistency": "P1 open; not final acceptance",
+    "fieldCWV": "Blocked/insufficient data; not measured"
+  },
+  "visualAcceptance": "Await owner review",
+  "H01": "Unchanged source and exact PNG match4viewports restingpose",
+  "H03": "Owner-confirmed Jericho originals, crop/resize only, no villa identity attributed",
+  "newDependencies": false,
+  "newHostingOrCost": false,
+  "bookingOrDatabaseTouched": false,
+  "mainMerged": false,
+  "R06Started": false,
+  "preview": "https://a5137b7df3ac81919e17680eda5afeff--3000--preview.chatgpt.site/opening?review=r05-refinement",
+  "privateVisuals": "https://chatgpt.com/space/page_7fb07d80407c81919a78af1af747bbd1",
+  "finalRealFilm": "Not received",
+  "notes": [
+    "Full58-case suite preceded final caption balancing; all14 R05 cases were rerun on final883b20e.",
+    "First recorder attempt lacked FFmpeg cache location; existing cached FFmpeg selected, no install.",
+    "First isolated baseline trace used a new-only DOM attribute; probe corrected to common asset slot; application unchanged.",
+    "First motion traces overlapped CLI verification; keep those plus isolated phone baseline/new controls.",
+    "No numerical award/art score or owner acceptance inferred."
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "mode": "phone-baseline-isolated",
+    "width": 390,
+    "height": 844,
+    "start": 3476,
+    "tasks": [],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "paintEvents": 5,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  },
+  {
+    "mode": "phone-refined-isolated",
+    "width": 390,
+    "height": 844,
+    "start": 2018.6999999955297,
+    "tasks": [
+      {
+        "t": 2456.7000000029802,
+        "d": 55
+      },
+      {
+        "t": 3728.2000000029802,
+        "d": 131
+      }
+    ],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "off",
+    "p95FrameMs": 16.800000000000182,
+    "maxFrameMs": 133.30000000000018,
+    "paintEvents": 5,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  }
+]

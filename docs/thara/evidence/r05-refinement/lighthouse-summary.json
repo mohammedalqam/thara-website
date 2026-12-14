@@ -1,0 +1,192 @@
+{
+  "status": "P1 open: startup variance. All17 runs retained, including poor samples and baseline controls. Final snapshot is one mobile94/desktop100 sample, not a stable result or field CWV. No causal improvement claimed from typography changes.",
+  "runs": [
+    {
+      "file": "lighthouse-affinity-baseline-desktop-1.json",
+      "source": "dae362bd141927cef1803c247756824980956cdb",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 257.8397,
+      "tbtMs": 28,
+      "cls": 0.03126036938944655,
+      "benchmarkIndex": 1312.5
+    },
+    {
+      "file": "lighthouse-affinity-baseline-mobile-1.json",
+      "source": "dae362bd141927cef1803c247756824980956cdb",
+      "performance": 85,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 929.6409000000001,
+      "tbtMs": 582.5000000000002,
+      "cls": 0,
+      "benchmarkIndex": 1179.5
+    },
+    {
+      "file": "lighthouse-affinity-baseline-mobile-2.json",
+      "source": "dae362bd141927cef1803c247756824980956cdb",
+      "performance": 78,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 981.182,
+      "tbtMs": 1048.4999999999998,
+      "cls": 0.006097879328675577,
+      "benchmarkIndex": 1488.5
+    },
+    {
+      "file": "lighthouse-affinity-refined-desktop-1.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 384.0565,
+      "tbtMs": 21.000000000000057,
+      "cls": 0.03126036938944655,
+      "benchmarkIndex": 632
+    },
+    {
+      "file": "lighthouse-affinity-refined-mobile-1.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 68,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1642.2494000000002,
+      "tbtMs": 3530.0000000000005,
+      "cls": 0,
+      "benchmarkIndex": 821.5
+    },
+    {
+      "file": "lighthouse-affinity-refined-mobile-2.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 83,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 922.5133000000001,
+      "tbtMs": 672.74335,
+      "cls": 0.003645905023067284,
+      "benchmarkIndex": 998
+    },
+    {
+      "file": "lighthouse-baseline-mobile-1.json",
+      "source": "dae362bd141927cef1803c247756824980956cdb",
+      "performance": 83,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 940.5054,
+      "tbtMs": 693.2473,
+      "cls": 0,
+      "benchmarkIndex": 1202.5
+    },
+    {
+      "file": "lighthouse-baseline-mobile-2.json",
+      "source": "dae362bd141927cef1803c247756824980956cdb",
+      "performance": 71,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1021.0748000000001,
+      "tbtMs": 3305.4626,
+      "cls": 0,
+      "benchmarkIndex": 1208.5
+    },
+    {
+      "file": "lighthouse-baseline-mobile-3.json",
+      "source": "dae362bd141927cef1803c247756824980956cdb",
+      "performance": 88,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 934.4155000000001,
+      "tbtMs": 489.5000000000002,
+      "cls": 0.0001246799303208217,
+      "benchmarkIndex": 1238
+    },
+    {
+      "file": "lighthouse-final-refined-desktop.json",
+      "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 260.1752,
+      "tbtMs": 1,
+      "cls": 0.03126036938944655,
+      "benchmarkIndex": 1899.5
+    },
+    {
+      "file": "lighthouse-final-refined-mobile.json",
+      "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 912.3304,
+      "tbtMs": 278.4999999999999,
+      "cls": 0.0001246799303208217,
+      "benchmarkIndex": 1666.5
+    },
+    {
+      "file": "lighthouse-refined-desktop-1.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 33,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 3119.7410999999997,
+      "tbtMs": 16620.5,
+      "cls": 0.03126036938944655,
+      "benchmarkIndex": 1426
+    },
+    {
+      "file": "lighthouse-refined-desktop-2.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 328.55150000000003,
+      "tbtMs": 44.5,
+      "cls": 0.03126036938944655,
+      "benchmarkIndex": 862.5
+    },
+    {
+      "file": "lighthouse-refined-desktop-3.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 70,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 285.438,
+      "tbtMs": 1527.5000000000002,
+      "cls": 0.03126036938944655,
+      "benchmarkIndex": 1163.5
+    },
+    {
+      "file": "lighthouse-refined-mobile-1.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 79,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1140.0306500000002,
+      "tbtMs": 948.5,
+      "cls": 0,
+      "benchmarkIndex": 1156.5
+    },
+    {
+      "file": "lighthouse-refined-mobile-2.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 77,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1217.0641500000002,
+      "tbtMs": 1117.4999999999998,
+      "cls": 0,
+      "benchmarkIndex": 1012.5
+    },
+    {
+      "file": "lighthouse-refined-mobile-3.json",
+      "source": "ff8ce099474872f19551e480b91d6a525f35abea",
+      "performance": 64,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 1459.9969,
+      "tbtMs": 6005.999999999999,
+      "cls": 0.003655508975356926,
+      "benchmarkIndex": 1152
+    }
+  ]
+}

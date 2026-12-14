@@ -1,0 +1,41 @@
+{
+  "method": "Same Linux Chromium, viewport, loaded local fonts, owner-approved poster, reduced-motion resting pose; exact PNG bytes compared from baseline port3001 and refined port3000. Source diff also checked.",
+  "rows": [
+    {
+      "width": 1440,
+      "height": 900,
+      "exactPngMatch": true,
+      "sha256": [
+        "20297f7e4deac304ad97eee4664c9a65b73c703fedd97fafe6668ff23e8a4465",
+        "20297f7e4deac304ad97eee4664c9a65b73c703fedd97fafe6668ff23e8a4465"
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "exactPngMatch": true,
+      "sha256": [
+        "074b6c8e5b66781d3713ae9042e3237bc44b69790e7a8c94b313f54b06310d52",
+        "074b6c8e5b66781d3713ae9042e3237bc44b69790e7a8c94b313f54b06310d52"
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "exactPngMatch": true,
+      "sha256": [
+        "e66ae5c9dfb7d7ec1485a6a4698fda5554626b19cd1dd045978b63fe74c23136",
+        "e66ae5c9dfb7d7ec1485a6a4698fda5554626b19cd1dd045978b63fe74c23136"
+      ]
+    },
+    {
+      "width": 320,
+      "height": 700,
+      "exactPngMatch": true,
+      "sha256": [
+        "43c51ed33803dc30335175c53f8ce4483402869ffb290ca8f4947185ec0ca322",
+        "43c51ed33803dc30335175c53f8ce4483402869ffb290ca8f4947185ec0ca322"
+      ]
+    }
+  ]
+}
