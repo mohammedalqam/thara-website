@@ -1,0 +1,562 @@
+{
+  "phase": "R05",
+  "date": "2026-12-14",
+  "scope": "H02/H03 integrated after accepted H01; no H04 or R06",
+  "baseSha": "e694318561f054cf8f47efd36935ec287503a4c1",
+  "runtimeSha": "848914ebbba03c24e63d9869ed35582efc863e70",
+  "branch": "codex/r05-place",
+  "deliverySha": "Exact documentation checkpoint in private receipt and draft PR; no self-hash",
+  "ownerAcceptance": "R03/R04 updated accepted for preview with final film/performance/devices open. R05 awaits owner review.",
+  "checks": {
+    "build": "Pass",
+    "typecheck": "Pass",
+    "eslint": "Pass, no warnings",
+    "prettier": "Pass",
+    "unit": 4,
+    "e2e": {
+      "passed": 53,
+      "failed": 0,
+      "designSystem": 23,
+      "motion": 10,
+      "opening": 11,
+      "R05": 9
+    },
+    "npmAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "fullE2EResult": "test-results/results.json exported privately; initial failed runs retained and explained as superseded by final fixes",
+  "browserEngines": {
+    "chromium": "156.0.8078.79",
+    "firefox": "162.0",
+    "webkit": "27.2"
+  },
+  "browserProfiles": 12,
+  "noJSProfiles": 3,
+  "axeScope": "Linux Playwright engines. All12 profiles exercise original photos/fonts, RTL, overflow,200% text, anchors and history. Axe actually runs at1440/390 for each engine; Chromium e2e separately runs all4 sizes. Additional no-JS at390 in each engine follows natural image reading order. Not physical devices or manual AT.",
+  "contrast": {
+    "regions": 44,
+    "minimum": 5.714078645097736,
+    "threshold": 4.5,
+    "allPass": true,
+    "method": "Computed foreground and actual opaque ancestor background; all H02/H03 text outside images on flat stone, no scrim or opacity. All text tested against4.5 even large headings."
+  },
+  "lighthouseAllRuns": [
+    {
+      "report": "lighthouse-baseline-mobile-1.json",
+      "profile": "mobile",
+      "source": "accepted-R04-e694318",
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 936.7819,
+      "tbtMs": 167.60905000000002,
+      "cls": 0.0037698804163475525,
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    {
+      "report": "lighthouse-baseline-mobile-2.json",
+      "profile": "mobile",
+      "source": "accepted-R04-e694318",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 930.3167000000001,
+      "tbtMs": 288.8416500000001,
+      "cls": 0.0001246799303208217,
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    {
+      "report": "lighthouse-baseline-mobile-3.json",
+      "profile": "mobile",
+      "source": "accepted-R04-e694318",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 923.5302999999999,
+      "tbtMs": 82,
+      "cls": 0.0001246799303208217,
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    {
+      "report": "lighthouse-r05-desktop-1.json",
+      "profile": "desktop",
+      "source": "R05-848914e",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 255.27049999999997,
+      "tbtMs": 0,
+      "cls": 0.03575475141191846,
+      "screen": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      }
+    },
+    {
+      "report": "lighthouse-r05-desktop-2.json",
+      "profile": "desktop",
+      "source": "R05-848914e",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 255.0641,
+      "tbtMs": 0,
+      "cls": 0.03126036938944655,
+      "screen": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      }
+    },
+    {
+      "report": "lighthouse-r05-desktop-3.json",
+      "profile": "desktop",
+      "source": "R05-848914e",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 258.1711,
+      "tbtMs": 0,
+      "cls": 0.038751006093566395,
+      "screen": {
+        "mobile": false,
+        "width": 1350,
+        "height": 940,
+        "deviceScaleFactor": 1,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 40,
+        "throughputKbps": 10240,
+        "requestLatencyMs": 0,
+        "downloadThroughputKbps": 0,
+        "uploadThroughputKbps": 0,
+        "cpuSlowdownMultiplier": 1
+      }
+    },
+    {
+      "report": "lighthouse-r05-mobile-1.json",
+      "profile": "mobile",
+      "source": "R05-848914e",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 918.3272999999999,
+      "tbtMs": 99,
+      "cls": 0.0037698804163475525,
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    {
+      "report": "lighthouse-r05-mobile-2.json",
+      "profile": "mobile",
+      "source": "R05-848914e",
+      "performance": 92,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 915.0159000000001,
+      "tbtMs": 350.5,
+      "cls": 0.0001246799303208217,
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    },
+    {
+      "report": "lighthouse-r05-mobile-3.json",
+      "profile": "mobile",
+      "source": "R05-848914e",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 909.9447,
+      "tbtMs": 51,
+      "cls": 0.0037698804163475525,
+      "screen": {
+        "mobile": true,
+        "width": 412,
+        "height": 823,
+        "deviceScaleFactor": 1.75,
+        "disabled": false
+      },
+      "throttling": {
+        "rttMs": 150,
+        "throughputKbps": 1638.4,
+        "requestLatencyMs": 562.5,
+        "downloadThroughputKbps": 1474.5600000000002,
+        "uploadThroughputKbps": 675,
+        "cpuSlowdownMultiplier": 4
+      }
+    }
+  ],
+  "controlledColdWarm": {
+    "environment": "Chromium on Linux; localhost production build; CDP network/CPU simulation, not field data",
+    "profiles": {
+      "mobile": {
+        "viewport": "390x844",
+        "latency": 150,
+        "downloadMbps": 1.6,
+        "cpuSlowdown": 4
+      },
+      "desktop": {
+        "viewport": "1440x900",
+        "latency": 40,
+        "downloadMbps": 10,
+        "cpuSlowdown": 1
+      }
+    },
+    "aggregates": [
+      {
+        "profile": "mobile",
+        "cache": "cold",
+        "samples": 3,
+        "lcpMedianMs": 692,
+        "lcpRangeMs": [
+          652,
+          1024
+        ],
+        "clsWorst": 0.005731344602746888
+      },
+      {
+        "profile": "mobile",
+        "cache": "warm",
+        "samples": 3,
+        "lcpMedianMs": 512,
+        "lcpRangeMs": [
+          468,
+          596
+        ],
+        "clsWorst": 0.004864576746122113
+      },
+      {
+        "profile": "desktop",
+        "cache": "cold",
+        "samples": 3,
+        "lcpMedianMs": 328,
+        "lcpRangeMs": [
+          312,
+          412
+        ],
+        "clsWorst": 0.034168988187813464
+      },
+      {
+        "profile": "desktop",
+        "cache": "warm",
+        "samples": 3,
+        "lcpMedianMs": 240,
+        "lcpRangeMs": [
+          228,
+          244
+        ],
+        "clsWorst": 0.041149313768928435
+      }
+    ]
+  },
+  "encodedInitialBudgets": [
+    {
+      "profile": "mobile",
+      "html": 5875,
+      "js": 145793,
+      "css": 9000,
+      "font": 130456,
+      "shellWithoutImagesOrVideo": 291124,
+      "initialImages": [
+        {
+          "file": "opening-mobile.webp",
+          "bytes": 108382
+        },
+        {
+          "file": "place-mobile-576.webp",
+          "bytes": 31408
+        }
+      ],
+      "initialTotalExcludingVideo": 430914,
+      "method": "Controlled cold navigation, no screenshots or resizing, natural native lazy/low priority image prefetch retained."
+    },
+    {
+      "profile": "desktop",
+      "html": 5875,
+      "js": 145793,
+      "css": 9000,
+      "font": 130456,
+      "shellWithoutImagesOrVideo": 291124,
+      "initialImages": [
+        {
+          "file": "opening-desktop.webp",
+          "bytes": 237676
+        },
+        {
+          "file": "place-wide-1440.webp",
+          "bytes": 62934
+        }
+      ],
+      "initialTotalExcludingVideo": 591734,
+      "method": "Controlled cold navigation, no screenshots or resizing, natural native lazy/low priority image prefetch retained."
+    }
+  ],
+  "comparisonToAcceptedR04": {
+    "shellBefore": 288237,
+    "shellR05": 291124,
+    "jsBefore": 145025,
+    "jsR05": 145793,
+    "fontsBeforeAndAfter": 130456,
+    "caution": "3 paired Lighthouse mobile runs interleaved and sequential. Variation remains; no causal or field improvement claim."
+  },
+  "coldWarmQualification": "Initial exploratory batch preserved; its first sample overlapped tooling. Controlled12 navigations repeated after all tests/capture/tools stopped. No initial run deleted. Capture resource log includes later resizing/screenshot activity and is not an initial-budget measurement.",
+  "media": {
+    "permission": "Owner explicitly confirmed IMG_6884/IMG_6885 from Jericho and allowed use",
+    "status": "temporary art/crop pending owner review",
+    "noVillaAttribution": true,
+    "maximumBytes": {
+      "wide": 62934,
+      "mobile": 47286,
+      "detail": 33322
+    },
+    "heroUnchanged": {
+      "desktopVideoBytes": 1868037,
+      "mobileVideoBytes": 978428,
+      "desktopPosterBytes": 237676,
+      "mobilePosterBytes": 108382
+    }
+  },
+  "motion": {
+    "start": 1917.800000000745,
+    "tasks": [
+      {
+        "t": 1460.8999999985099,
+        "d": 52
+      },
+      {
+        "t": 5567.10000000149,
+        "d": 94
+      }
+    ],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "detail": {
+      "state": "static",
+      "runs": "1"
+    },
+    "p95FrameMs": 16.799999999999955,
+    "environment": "Linux Chromium390x844 touch emulation, CPU4, native wheel scroll, intrusive CDP trace plus temporary RAF probe; not device or field INP"
+  },
+  "lifecycle": {
+    "actualBFCachePersisted": true,
+    "cycles": 20,
+    "lastCycle": {
+      "cycle": 20,
+      "documents": 3,
+      "nodes": 1735,
+      "jsEventListeners": 718,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    }
+  },
+  "visualEvidence": {
+    "artboardsCSS": [
+      [
+        1440,
+        900
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        320,
+        700
+      ]
+    ],
+    "captureDPR": 2,
+    "imageFiles": 32,
+    "recordings": [
+      {
+        "file": "R05-1440-normal.mp4",
+        "duration": 13.44,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "bytes": 2685348,
+        "sha256": "33a02f4e733b4950ba8b278933cac4e39110caa4938a1cf4971f7e88f577a6ad"
+      },
+      {
+        "file": "R05-1440-reduced.mp4",
+        "duration": 13.6,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 1440,
+            "height": 900
+          }
+        ],
+        "bytes": 1854292,
+        "sha256": "9a1264dcf920f2247c1ad953f1a7e4762b325d306ddf66445e0fd21c506e6ff7"
+      },
+      {
+        "file": "R05-390-normal.mp4",
+        "duration": 13.36,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "bytes": 996982,
+        "sha256": "891fe7361ef7ebf98faeae6f85d7885625a23ff701c19cf61015ddd2a0c0fc20"
+      },
+      {
+        "file": "R05-390-reduced.mp4",
+        "duration": 14.16,
+        "streams": [
+          {
+            "codec_name": "h264",
+            "codec_type": "video",
+            "width": 390,
+            "height": 844
+          }
+        ],
+        "bytes": 656174,
+        "sha256": "d46a41ba1f4eb3612dc641ac164092be14fa325cf1c09ffc1f10afd13410ee45"
+      }
+    ],
+    "noJSFontFailureForcedColorsAnd200": "Actual captures retained privately"
+  },
+  "status": {
+    "functionalAndRegression": "Pass-preview",
+    "responsiveArabicAndContrast": "Pass-preview",
+    "artAndCrop": "Await owner review",
+    "performanceResourceBudgets": "Pass",
+    "mobileStartupStability": "P1 Open",
+    "finalHeroFilmRights": "Pending owner material",
+    "physicalDevicesAndManualAT": "Not run",
+    "bookingBackendTests": "Not applicable to R05; no engine/database/API changes",
+    "R06": "Not authorized"
+  },
+  "rollback": "Stop R05 preview and run preserved e694318 R04 worktree, or remove only StoryMotion with SSR content unchanged. No main reset/merge, production or data rollback.",
+  "preservation": "Root legacy production files,main,CNAME,DNS,hosting,booking engine/database and all source property pixels untouched."
+}

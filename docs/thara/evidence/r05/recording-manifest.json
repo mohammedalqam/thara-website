@@ -1,0 +1,58 @@
+[
+  {
+    "file": "R05-1440-normal.mp4",
+    "duration": 13.44,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "bytes": 2685348,
+    "sha256": "33a02f4e733b4950ba8b278933cac4e39110caa4938a1cf4971f7e88f577a6ad"
+  },
+  {
+    "file": "R05-1440-reduced.mp4",
+    "duration": 13.6,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ],
+    "bytes": 1854292,
+    "sha256": "9a1264dcf920f2247c1ad953f1a7e4762b325d306ddf66445e0fd21c506e6ff7"
+  },
+  {
+    "file": "R05-390-normal.mp4",
+    "duration": 13.36,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "bytes": 996982,
+    "sha256": "891fe7361ef7ebf98faeae6f85d7885625a23ff701c19cf61015ddd2a0c0fc20"
+  },
+  {
+    "file": "R05-390-reduced.mp4",
+    "duration": 14.16,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "bytes": 656174,
+    "sha256": "d46a41ba1f4eb3612dc641ac164092be14fa325cf1c09ffc1f10afd13410ee45"
+  }
+]
