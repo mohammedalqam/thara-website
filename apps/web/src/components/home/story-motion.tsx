@@ -12,7 +12,13 @@ export function StoryMotion() {
     const visual = detail?.querySelector<HTMLElement>(
       "[data-story-detail-visual]",
     );
-    if (!host || !rule || !detail || !visual) return;
+    const place = document.querySelector<HTMLElement>(
+      '[data-home-story="H03"]',
+    );
+    const depthFrame = place?.querySelector<HTMLElement>(
+      "[data-story-depth-frame]",
+    );
+    if (!host || !rule || !detail || !visual || !place || !depthFrame) return;
     const scope = new MotionScope("H02-H03");
     type Actor = {
       host: HTMLElement;
@@ -96,6 +102,15 @@ export function StoryMotion() {
     };
     const update = () => {
       if (!policy) return;
+      const depth =
+        allowed() &&
+        entries.get(depthFrame)?.isIntersecting &&
+        policy.fine &&
+        innerWidth >= 1100 &&
+        (window.visualViewport?.scale ?? 1) <= 1.01 &&
+        parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20 &&
+        CSS.supports("animation-timeline: view()");
+      place.dataset.storyDepth = depth ? "on" : "off";
       if (!allowed()) {
         scope.settle();
         for (const a of actors) {
@@ -133,12 +148,14 @@ export function StoryMotion() {
       observer.observe(a.target);
     }
     scope.observe(observer);
+    observer.observe(depthFrame);
     watchPolicy(scope, (state) => {
       policy = state;
       update();
     });
     scope.cleanups.push(() => {
       for (const a of actors) a.target.style.removeProperty("will-change");
+      delete place.dataset.storyDepth;
     });
     return () => scope.dispose();
   }, []);

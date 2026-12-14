@@ -8,14 +8,14 @@ from PIL import Image, ImageOps
 if os.environ.get('THARA_PREVIEW_ONLY') != '1':
     raise SystemExit('Private preview opt-in required')
 root = Path(__file__).resolve().parents[3]
-output = Path(os.environ.get('THARA_MEDIA_OUT', '/workspace/work/r05/materials'))
+output = Path(os.environ.get('THARA_MEDIA_OUT', root / 'apps/web/public/preview-media'))
 output.mkdir(parents=True, exist_ok=True)
 variants = [
     # slot, source, filename, output size, crop center (normalized)
-    ('H03-place-wide', 'IMG_6885.webp', 'place-wide-1440.webp', (1440, 900), (.50, .65)),
-    ('H03-place-wide', 'IMG_6885.webp', 'place-wide-960.webp', (960, 600), (.50, .65)),
-    ('H03-place-wide', 'IMG_6885.webp', 'place-mobile-780.webp', (780, 975), (.50, .56)),
-    ('H03-place-wide', 'IMG_6885.webp', 'place-mobile-576.webp', (576, 720), (.50, .56)),
+    ('H03-place-wide', 'IMG_6885.webp', 'place-rf-wide-1440.webp', (1440, 900), (.50, .44)),
+    ('H03-place-wide', 'IMG_6885.webp', 'place-rf-wide-960.webp', (960, 600), (.50, .44)),
+    ('H03-place-wide', 'IMG_6885.webp', 'place-rf-mobile-780.webp', (780, 975), (.50, .45)),
+    ('H03-place-wide', 'IMG_6885.webp', 'place-rf-mobile-576.webp', (576, 720), (.50, .45)),
     ('H03-place-detail', 'IMG_6884.webp', 'place-detail-480.webp', (480, 640), (.28, .38)),
     ('H03-place-detail', 'IMG_6884.webp', 'place-detail-320.webp', (320, 427), (.28, .38)),
 ]
@@ -42,7 +42,7 @@ for slot, source_name, name, size, center in variants:
         'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
     })
 manifest = {
-    'phase': 'R05', 'status': 'temporary-preview',
+    'phase': 'R05-REFINEMENT', 'status': 'temporary-preview',
     'location': 'Jericho, owner-confirmed in current R05 reply',
     'permission': 'Owner explicitly confirmed permitted use of IMG_6884.webp and IMG_6885.webp',
     'villaIdentity': 'unassigned; no attribution to A/B/C/D',
