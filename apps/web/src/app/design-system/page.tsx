@@ -1,4 +1,6 @@
 import { PreviewHeader } from "@/components/navigation/preview-header";
+import { Suspense } from "react";
+import Link from "next/link";
 import {
   ActionSpecimens,
   FormSpecimens,
@@ -39,7 +41,9 @@ const palette = [
 export default function DesignSystem() {
   return (
     <>
-      <PreviewHeader />
+      <Suspense>
+        <PreviewHeader />
+      </Suspense>
       <main id="main" tabIndex={-1}>
         <section
           className="specimen-cover container"
@@ -199,7 +203,9 @@ export default function DesignSystem() {
             title="الفعل، بلا التباس."
             note="52px للفعل الرئيسي، و44px هدف لمس أدنى. لا حركة تُبعد الزر عن اليد، ولا اعتماد على المرور بالمؤشر."
           />
-          <ActionSpecimens />
+          <Suspense>
+            <ActionSpecimens />
+          </Suspense>
         </section>
         <section id="forms" className="section forms-section">
           <div className="container">
@@ -208,7 +214,9 @@ export default function DesignSystem() {
               title="وضوحٌ يحترم الزائر."
               note="تسمية دائمة، ورسالة بجوار سببها. الحقول تعيد التدفق على الهاتف، وتُبقي الكتابة عند الخطأ."
             />
-            <FormSpecimens />
+            <Suspense>
+              <FormSpecimens />
+            </Suspense>
           </div>
         </section>
         <section id="layers" className="section container">
@@ -217,7 +225,9 @@ export default function DesignSystem() {
             title="سطحٌ يفتح. وتركيزٌ يعود."
             note="حوارات في الطبقة العليا الأصلية، وقائمة هاتف مستقلة. كل حالة لها معنى مكتوب، لا لون وحده."
           />
-          <LayerSpecimens />
+          <Suspense>
+            <LayerSpecimens />
+          </Suspense>
         </section>
         <section
           id="catalog"
@@ -293,6 +303,9 @@ export default function DesignSystem() {
         </section>
       </main>
       <footer className="specimen-footer container">
+        <Link className="text-link" href="/motion-lab" prefetch={false}>
+          مختبر الحركة ←
+        </Link>
         <a href="#main" className="wordmark">
           ثرا
         </a>

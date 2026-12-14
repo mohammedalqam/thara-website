@@ -11,3 +11,5 @@
 | TECH-SEC-02 | noindex/robots + Cloud auth، CSP محلي ومنع form-action/خدمات خارجية | R02 | noindex ليس حماية؛ CSP inline للـ Next preview فقط ويعاد تدقيق الإنتاج R23 |
 
 Node24.22.3/npm11.19.1، Next16.5.1/React19.3.1/TS5.9.3 مثبتة. قاعدة البيانات والاستضافة النهائية وإعدادات main لم تتغير. لم تُعتمد فرضية Vercel أو غيابه عالمياً من البحث المحدود.
+
+2026-12-14 / ADR-MOTION-03: جرب ScrollTrigger ثم استبعده بعد نموالمستمعات وحلقةRAF؛ GSAPCore مؤجل وCSSsticky طبيعي، بلا قراءاتlayout كلإطار. لاكتابةحجز أوتعديلTECHالاستضافة؛ الاختيار ضمنشرط التوافق والأداء في06. الدليلR03-REVIEW.

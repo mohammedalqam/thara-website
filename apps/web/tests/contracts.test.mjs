@@ -92,10 +92,7 @@ test("presentation shares a single token source and has no legacy 3D imports or 
     const text = await readFile(source, "utf8");
     imports += (text.match(/import ["']@\/styles\/tokens.css["']/g) || [])
       .length;
-    assert.ok(
-      !/from ["'](?:three|@react-three|gsap)/.test(text),
-      source.pathname,
-    );
+    assert.ok(!/from ["'](?:three|@react-three)/.test(text), source.pathname);
     if (!source.pathname.endsWith("tokens.css"))
       assert.ok(
         !/#[\da-fA-F]{6}\b/.test(text) ||

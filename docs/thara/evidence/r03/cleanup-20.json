@@ -1,0 +1,542 @@
+[
+  {
+    "cycle": 1,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1141
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 4964832
+      }
+    ]
+  },
+  {
+    "cycle": 2,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 5438284
+      }
+    ]
+  },
+  {
+    "cycle": 3,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 5737444
+      }
+    ]
+  },
+  {
+    "cycle": 4,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 5911872
+      }
+    ]
+  },
+  {
+    "cycle": 5,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6091288
+      }
+    ]
+  },
+  {
+    "cycle": 6,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6108496
+      }
+    ]
+  },
+  {
+    "cycle": 7,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6125436
+      }
+    ]
+  },
+  {
+    "cycle": 8,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6171652
+      }
+    ]
+  },
+  {
+    "cycle": 9,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6242356
+      }
+    ]
+  },
+  {
+    "cycle": 10,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6252472
+      }
+    ]
+  },
+  {
+    "cycle": 11,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6282220
+      }
+    ]
+  },
+  {
+    "cycle": 12,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6289880
+      }
+    ]
+  },
+  {
+    "cycle": 13,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6300116
+      }
+    ]
+  },
+  {
+    "cycle": 14,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6308280
+      }
+    ]
+  },
+  {
+    "cycle": 15,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6321776
+      }
+    ]
+  },
+  {
+    "cycle": 16,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6328604
+      }
+    ]
+  },
+  {
+    "cycle": 17,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6374616
+      }
+    ]
+  },
+  {
+    "cycle": 18,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6370196
+      }
+    ]
+  },
+  {
+    "cycle": 19,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6380468
+      }
+    ]
+  },
+  {
+    "cycle": 20,
+    "state": {
+      "scopes": 0,
+      "listeners": 0,
+      "observers": 0,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": []
+    },
+    "metrics": [
+      {
+        "name": "JSEventListeners",
+        "value": 357
+      },
+      {
+        "name": "Nodes",
+        "value": 1266
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 6389836
+      }
+    ]
+  }
+]

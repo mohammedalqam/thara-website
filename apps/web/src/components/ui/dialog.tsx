@@ -33,13 +33,18 @@ export function Dialog({
     const scrollStyle = document.body.style.overflow;
     dialog.showModal();
     document.body.style.overflow = "hidden";
+    document.dispatchEvent(new Event("thara:overlaychange"));
     return () => {
       dialog.close();
       document.body.style.overflow = scrollStyle;
+      document.dispatchEvent(new Event("thara:overlaychange"));
       if (previous instanceof HTMLElement && previous.isConnected)
         previous.focus({ preventScroll: true });
     };
   }, [open, returnFocusRef]);
+  // Closed modals have no layout/hydration work. Their contents mount on demand;
+  // the server-rendered page, labels and actions remain available immediately.
+  if (!open) return null;
   return (
     <dialog
       ref={ref}
