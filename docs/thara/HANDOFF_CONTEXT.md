@@ -5,7 +5,7 @@
 - main / Pages:7b690b8e7577d980b74d9dd6e1636449949f81b7 محفوظان.
 - آخر SHA مقبول من المالك:R02=380d35a24a6b96decad8501b40cb65127a903f14.
 - نقطة R03 التقنية:71bd311df23d16697c8484a016ab71ef4c3f57f3؛ فرعcodex/r03-motion، PR19، لا merge.
-- فرع R04:codex/r04-cinematic من71bd311...؛ runtime/checkpoint النهائي في PR وإيصال التسليم خارج المستودع لتجنب self-hash.
+- فرع R04:codex/r04-cinematic من71bd311...؛ runtime المختبر e425a6635f8c0430288a6c28bf8c07a41ba7bb6a؛ checkpoint السجلات في PR وإيصال التسليم خارج المستودع لتجنب self-hash.
 - /opening H01 فقط؛ /design-system و/motion-lab للتدقيق؛ ملاحظات #booking/#preview-collection/#preview-owners ليست مشاهد إضافية أو خدمات حية.
 - Amiri وIBM محليان وتراخيصهما في FONTS.md؛ لا GSAP على مسار H01. S03 في المختبر طبقتان وlatest intent، لا مؤشر أسماء مختزل.
 - أصول H01 المشتقة ignored/private وليست في Git؛ إعادة إنتاجها من الصور الأصلية تحتاج flag المعاينة وخطوات README. لا AI أو تغيير عمارة. الفيلم الحقيقي وحقوقه لم يصلا؛ المالك سيرسله.
