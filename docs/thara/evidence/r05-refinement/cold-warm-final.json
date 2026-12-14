@@ -1,0 +1,487 @@
+{
+  "method": "Fresh contexts for paired iterations, cold then warm reload. Final runtime883b20e; Linux Chromium touch390x844; applied CDP CPU4, download1.6Mbps/upload750kbps/latency150ms, affinity2CPUs. Three cold/warm pairs per version. No traces, screenshot capture or application modifications. Poster mode uses native reduced-motion preference, not the default experience.",
+  "results": [
+    {
+      "label": "baseline",
+      "mode": "film",
+      "cache": "cold",
+      "lcp": 1280,
+      "cls": 0.0021594862644767465,
+      "tasks": [
+        {
+          "start": 831.7000000029802,
+          "duration": 273
+        },
+        {
+          "start": 2715.3000000044703,
+          "duration": 402
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 9,
+        "RecalcStyleCount": 17,
+        "LayoutDuration": 0.255108,
+        "RecalcStyleDuration": 0.076069,
+        "ScriptDuration": 0.248636,
+        "TaskDuration": 2.120989,
+        "JSHeapUsedSize": 3935084
+      }
+    },
+    {
+      "label": "baseline",
+      "mode": "film",
+      "cache": "warm",
+      "lcp": 552,
+      "cls": 0,
+      "tasks": [],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 8,
+        "RecalcStyleCount": 16,
+        "LayoutDuration": 0.051081,
+        "RecalcStyleDuration": 0.031208,
+        "ScriptDuration": 0.07814,
+        "TaskDuration": 0.669615,
+        "JSHeapUsedSize": 5569876
+      }
+    },
+    {
+      "label": "refined",
+      "mode": "film",
+      "cache": "cold",
+      "lcp": 856,
+      "cls": 0.0021594862644767465,
+      "tasks": [
+        {
+          "start": 643.6000000014901,
+          "duration": 128
+        },
+        {
+          "start": 2596.2999999970198,
+          "duration": 262
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "depth": "off",
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 9,
+        "RecalcStyleCount": 20,
+        "LayoutDuration": 0.147965,
+        "RecalcStyleDuration": 0.057812,
+        "ScriptDuration": 0.241582,
+        "TaskDuration": 1.571949,
+        "JSHeapUsedSize": 3951176
+      }
+    },
+    {
+      "label": "refined",
+      "mode": "film",
+      "cache": "warm",
+      "lcp": 492,
+      "cls": 0.00476247778436019,
+      "tasks": [],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "depth": "off",
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 8,
+        "RecalcStyleCount": 20,
+        "LayoutDuration": 0.035039,
+        "RecalcStyleDuration": 0.032666,
+        "ScriptDuration": 0.076123,
+        "TaskDuration": 0.606691,
+        "JSHeapUsedSize": 5584008
+      }
+    },
+    {
+      "label": "refined",
+      "mode": "film",
+      "cache": "cold",
+      "lcp": 776,
+      "cls": 0.0021594862644767465,
+      "tasks": [
+        {
+          "start": 603.9000000059605,
+          "duration": 121
+        },
+        {
+          "start": 2530,
+          "duration": 360
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "depth": "off",
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 9,
+        "RecalcStyleCount": 20,
+        "LayoutDuration": 0.11081,
+        "RecalcStyleDuration": 0.05856,
+        "ScriptDuration": 0.407394,
+        "TaskDuration": 1.942246,
+        "JSHeapUsedSize": 3977980
+      }
+    },
+    {
+      "label": "refined",
+      "mode": "film",
+      "cache": "warm",
+      "lcp": 496,
+      "cls": 0.00476247778436019,
+      "tasks": [],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "depth": "off",
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 8,
+        "RecalcStyleCount": 18,
+        "LayoutDuration": 0.039444,
+        "RecalcStyleDuration": 0.02804,
+        "ScriptDuration": 0.08092,
+        "TaskDuration": 0.598203,
+        "JSHeapUsedSize": 5582368
+      }
+    },
+    {
+      "label": "baseline",
+      "mode": "film",
+      "cache": "cold",
+      "lcp": 848,
+      "cls": 0.0021594862644767465,
+      "tasks": [
+        {
+          "start": 605.3999999985099,
+          "duration": 162
+        },
+        {
+          "start": 2538.1999999955297,
+          "duration": 269
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 9,
+        "RecalcStyleCount": 19,
+        "LayoutDuration": 0.151578,
+        "RecalcStyleDuration": 0.068223,
+        "ScriptDuration": 0.228962,
+        "TaskDuration": 1.748905,
+        "JSHeapUsedSize": 3947272
+      }
+    },
+    {
+      "label": "baseline",
+      "mode": "film",
+      "cache": "warm",
+      "lcp": 512,
+      "cls": 0,
+      "tasks": [
+        {
+          "start": 781.6000000014901,
+          "duration": 74
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 8,
+        "RecalcStyleCount": 18,
+        "LayoutDuration": 0.032856,
+        "RecalcStyleDuration": 0.038842,
+        "ScriptDuration": 0.089759,
+        "TaskDuration": 0.717455,
+        "JSHeapUsedSize": 5572776
+      }
+    },
+    {
+      "label": "baseline",
+      "mode": "film",
+      "cache": "cold",
+      "lcp": 908,
+      "cls": 0.0021594862644767465,
+      "tasks": [
+        {
+          "start": 670.5,
+          "duration": 150
+        },
+        {
+          "start": 2610.7999999970198,
+          "duration": 289
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 9,
+        "RecalcStyleCount": 17,
+        "LayoutDuration": 0.151396,
+        "RecalcStyleDuration": 0.058987,
+        "ScriptDuration": 0.250298,
+        "TaskDuration": 1.664315,
+        "JSHeapUsedSize": 3950288
+      }
+    },
+    {
+      "label": "baseline",
+      "mode": "film",
+      "cache": "warm",
+      "lcp": 476,
+      "cls": 0,
+      "tasks": [],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 7,
+        "RecalcStyleCount": 16,
+        "LayoutDuration": 0.038553,
+        "RecalcStyleDuration": 0.027734,
+        "ScriptDuration": 0.060485,
+        "TaskDuration": 0.614756,
+        "JSHeapUsedSize": 5575812
+      }
+    },
+    {
+      "label": "refined",
+      "mode": "film",
+      "cache": "cold",
+      "lcp": 876,
+      "cls": 0.006898858915635663,
+      "tasks": [
+        {
+          "start": 658.0999999940395,
+          "duration": 138
+        },
+        {
+          "start": 2568.5,
+          "duration": 289
+        },
+        {
+          "start": 5204,
+          "duration": 60
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "depth": "off",
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 9,
+        "RecalcStyleCount": 18,
+        "LayoutDuration": 0.139905,
+        "RecalcStyleDuration": 0.050258,
+        "ScriptDuration": 0.325862,
+        "TaskDuration": 1.824453,
+        "JSHeapUsedSize": 3961416
+      }
+    },
+    {
+      "label": "refined",
+      "mode": "film",
+      "cache": "warm",
+      "lcp": 548,
+      "cls": 0.004756909411100414,
+      "tasks": [
+        {
+          "start": 415.3999999985099,
+          "duration": 91
+        }
+      ],
+      "video": {
+        "paused": false,
+        "ready": 4
+      },
+      "depth": "off",
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "metrics": {
+        "LayoutCount": 8,
+        "RecalcStyleCount": 18,
+        "LayoutDuration": 0.041292,
+        "RecalcStyleDuration": 0.028399,
+        "ScriptDuration": 0.053175,
+        "TaskDuration": 0.708038,
+        "JSHeapUsedSize": 5589088
+      }
+    }
+  ]
+}

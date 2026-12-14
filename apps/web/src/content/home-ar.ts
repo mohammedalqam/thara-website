@@ -21,18 +21,19 @@ export const placeMedia = {
   status: "temporary-preview",
   locationConfirmed: true,
   wide: {
-    src: "/preview-media/place-wide-1440.webp",
+    src: "/preview-media/place-rf-wide-1440.webp",
     srcSet:
-      "/preview-media/place-wide-960.webp 960w, /preview-media/place-wide-1440.webp 1440w",
+      "/preview-media/place-rf-wide-960.webp 960w, /preview-media/place-rf-wide-1440.webp 1440w",
     sizes: "(min-width: 900px) 70vw, 100vw",
     width: 1440,
     height: 900,
-    alt: "خطوط ضوء فوق ماء المسبح وحافته، ومقعدان أبيضان في مقدمة الصورة، في أريحا.",
+    alt: "حافة فاتحة تقطع انعكاس الضوء على ماء مسبح، وفي المقدمة جزء من مقعد أبيض، في أريحا.",
   },
   mobile: {
-    src: "/preview-media/place-mobile-780.webp",
+    src: "/preview-media/place-rf-mobile-780.webp",
     srcSet:
-      "/preview-media/place-mobile-576.webp 576w, /preview-media/place-mobile-780.webp 780w",
+      "/preview-media/place-rf-mobile-576.webp 576w, /preview-media/place-rf-mobile-780.webp 780w",
+    sizes: "(min-width: 390px) calc(100vw - 40px), calc(100vw - 32px)",
     width: 780,
     height: 975,
   },

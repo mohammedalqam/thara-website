@@ -1,0 +1,41 @@
+{
+  "guardRefusedWithoutOptIn": true,
+  "variants": [
+    {
+      "file": "place-rf-wide-1440.webp",
+      "dimensionsPass": true,
+      "sha256Pass": true,
+      "exifAbsent": true
+    },
+    {
+      "file": "place-rf-wide-960.webp",
+      "dimensionsPass": true,
+      "sha256Pass": true,
+      "exifAbsent": true
+    },
+    {
+      "file": "place-rf-mobile-780.webp",
+      "dimensionsPass": true,
+      "sha256Pass": true,
+      "exifAbsent": true
+    },
+    {
+      "file": "place-rf-mobile-576.webp",
+      "dimensionsPass": true,
+      "sha256Pass": true,
+      "exifAbsent": true
+    },
+    {
+      "file": "place-detail-480.webp",
+      "dimensionsPass": true,
+      "sha256Pass": true,
+      "exifAbsent": true
+    },
+    {
+      "file": "place-detail-320.webp",
+      "dimensionsPass": true,
+      "sha256Pass": true,
+      "exifAbsent": true
+    }
+  ]
+}

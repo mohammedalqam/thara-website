@@ -1,7 +1,7 @@
 {
   "package": "THARA_2027_DEVELOPER_HANDOFF_FINAL.zip",
   "packageSha256": "df3784e1826e56d5c8a9f916f1fa731e5848fa3f5567e8b8ed2a34d925005d7f",
-  "authority": "Owner R02 message + DEC-ART-01/TECH acceptance override historical candidate fonts. Source package is unchanged.",
+  "authority": "Original v1.0 package unchanged. Latest owner R05 refinement request governs local visual changes; accepted DEC-ART-01 Amiri/IBM and TECH remain. Prior R05 technical accepted, visual refinement pending.",
   "sources": [
     {
       "path": "PROJECT-CONSTITUTION.md",
@@ -58,6 +58,26 @@
     {
       "path": "Documents/14_THARA_Quality_Assurance_Award_Readiness_AR.md",
       "sha256": "d56168120608b8e0c2c92f3c372c4b091d56d35fb8dfcaa469b85701f1345b17"
+    },
+    {
+      "path": "Execution_Prompts/R05.md",
+      "sha256": "a399e02754c4826562c0255f7ae3a21cf973f8e68c47cb669d25266e37e8c370"
+    },
+    {
+      "path": "Documents/09_THARA_Creative_Asset_Production_Brief_AR.md",
+      "sha256": "71fd6f009f34804edc5a385827b8d32b13de157e0749c4413f40aa019c94853c"
+    },
+    {
+      "path": "Documents/04_THARA_Homepage_Master_Blueprint_AR.md",
+      "sha256": "a2cf3197c362f60678f8bd7fa2f2155e62fe673e21f5f17365213b249331b7b9"
+    },
+    {
+      "path": "Documents/01_THARA_Global_Design_Research_Report_AR.md",
+      "sha256": "b4033c6b8c5e59606e3a9c40775efac9185706894b7ad8a67727702c214730f1"
+    },
+    {
+      "path": "Documents/08_THARA_Arabic_Content_Copywriting_AR.md",
+      "sha256": "6f8eca8aaf3e5878c900bfe0bae05b860042ea23bafd366cba2871cab1edd3b9"
     }
   ]
 }

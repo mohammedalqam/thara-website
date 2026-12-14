@@ -1,0 +1,82 @@
+[
+  {
+    "file": "R05-1440-journey.png",
+    "width": 2880,
+    "height": 4958,
+    "scale": 2,
+    "bytes": 6222743,
+    "sha256": "01fad833ec00bd2b8cdb318af1a3620787e1b0e7f2364f34af88e8770fc121d5",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-768-journey.png",
+    "width": 1536,
+    "height": 5384,
+    "scale": 2,
+    "bytes": 3971934,
+    "sha256": "cbf94a9f1c36889adcab940331fc57f87858f232fe3d5cdd0ad8512975052a8f",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-390-journey.png",
+    "width": 780,
+    "height": 4945,
+    "scale": 2,
+    "bytes": 1954251,
+    "sha256": "5f54537dc040c00a5f5bd85c39975ea2ee7a5b352b90c9f5b26353aebedd03b5",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-320-journey.png",
+    "width": 640,
+    "height": 4310,
+    "scale": 2,
+    "bytes": 1393236,
+    "sha256": "4be5d795b88d776d3880590f5a60f9ca68271f17f0642b11655ba22872129cb9",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-1440-H02.png",
+    "width": 2880,
+    "height": 1155,
+    "scale": 2,
+    "bytes": 102805,
+    "sha256": "2df3a50900b42f9d9342249f23aa7879f4db04aa09d1a2eb526c39ee6d36f708",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-1440-H03.png",
+    "width": 2880,
+    "height": 2001,
+    "scale": 2,
+    "bytes": 1894770,
+    "sha256": "6d0f93e3a56af843d424e7243b145d0e60e8d8aad39ed1df2e2970eb8a229190",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-390-H02.png",
+    "width": 780,
+    "height": 1004,
+    "scale": 2,
+    "bytes": 51733,
+    "sha256": "8f6a49e9298a25ce9656407b0ddf33f7a408fab8ee2a7e7264206687c0e4b4e6",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  },
+  {
+    "file": "R05-390-H03.png",
+    "width": 780,
+    "height": 2250,
+    "scale": 2,
+    "bytes": 764243,
+    "sha256": "e3f1848809ee581ed3b5f9b77296919d9059ce006374629b1f949e4424af327f",
+    "source": "883b20ee1e726664b3621a23a77b3969a2f38467",
+    "temporaryAssets": true
+  }
+]

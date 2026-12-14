@@ -15,7 +15,8 @@ export function Manifesto() {
       <p className={styles.definition}>{copy.definition}</p>
       <div className={styles.manifestoGrid}>
         <h2 id="manifesto-title" className={styles.manifestoTitle}>
-          <span>{copy.title[0]}</span> <span>{copy.title[1]}</span>
+          <span>{copy.title[0]}</span>{" "}
+          <span className={styles.manifestoSecond}>{copy.title[1]}</span>
         </h2>
         <div className={styles.manifestoCopy}>
           <p>{copy.body}</p>

@@ -1,0 +1,42 @@
+[
+  {
+    "path": "apps/web/src/app/opening/page.tsx",
+    "sameAsBaseline": true,
+    "sha256": "8221b82ad5e5e78f82554346aa9277d8b61e7f2406b31920a6c628fe6b42c73b"
+  },
+  {
+    "path": "apps/web/src/app/opening/opening.css",
+    "sameAsBaseline": true,
+    "sha256": "60409cdfa35e80e1130b0336cda9647b683b3011fde81cf64898a42b2b671c0e"
+  },
+  {
+    "path": "apps/web/src/components/home/hero-video.tsx",
+    "sameAsBaseline": true,
+    "sha256": "9e6fce54285fbbc12cec8e2df989aa22e78437c81ec8029c13f1a6c6bbf0442c"
+  },
+  {
+    "path": "apps/web/src/components/home/opening-header.tsx",
+    "sameAsBaseline": true,
+    "sha256": "bb52ee46f0fbadcb7eb14e794d72c190a2887609b435c2acaacf7b75fc998c83"
+  },
+  {
+    "path": "apps/web/src/content/hero-media.ts",
+    "sameAsBaseline": true,
+    "sha256": "836641f7511a5b90726fa4a8352b0e0b756f9508706af9683a5242e7b1615e75"
+  },
+  {
+    "path": "apps/web/src/styles/tokens.css",
+    "sameAsBaseline": true,
+    "sha256": "bbd93af93923221a4694774e082512fafa9444e342a691a0bb387699bf69f1a5"
+  },
+  {
+    "path": "apps/web/package.json",
+    "sameAsBaseline": true,
+    "sha256": "cf8a1630f2c9ba5b5957791ac713d62d4fe5a7a5b3e44204f8e99d5f634042f3"
+  },
+  {
+    "path": "apps/web/package-lock.json",
+    "sameAsBaseline": true,
+    "sha256": "8ecd77658fa957184636d62e3bb46f3b05f6156bbd17dee98eefae9dbcde36be"
+  }
+]

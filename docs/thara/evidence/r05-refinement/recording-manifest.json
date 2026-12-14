@@ -1,0 +1,42 @@
+[
+  {
+    "file": "R05-1440-normal.mp4",
+    "bytes": 2659431,
+    "sha256": "1c39f6c9d5b92caca05ccd56b5c84977076ae16c025eeec163eb67beac1e75c3",
+    "width": 1440,
+    "height": 900,
+    "duration": 13.16,
+    "codec": "h264",
+    "audio": false
+  },
+  {
+    "file": "R05-1440-reduced.mp4",
+    "bytes": 1853103,
+    "sha256": "603a9cef83d2bb803e3471911a21d1841da7ff49b03a67f6f5073342860d5380",
+    "width": 1440,
+    "height": 900,
+    "duration": 12.72,
+    "codec": "h264",
+    "audio": false
+  },
+  {
+    "file": "R05-390-normal.mp4",
+    "bytes": 993147,
+    "sha256": "0404caec5a72aa5080ec757f73c0478ca10f83edc80b6dffeeeb5178a8d57f92",
+    "width": 390,
+    "height": 844,
+    "duration": 13.2,
+    "codec": "h264",
+    "audio": false
+  },
+  {
+    "file": "R05-390-reduced.mp4",
+    "bytes": 604343,
+    "sha256": "746593f0a4ca6dbf2f7b1d7bf39f705dbad860e46e6e106876ceb9325bdc0555",
+    "width": 390,
+    "height": 844,
+    "duration": 13.52,
+    "codec": "h264",
+    "audio": false
+  }
+]

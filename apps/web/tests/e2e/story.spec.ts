@@ -95,7 +95,9 @@ test("R05: mobile reading order and 4:5 crop; tablet/desktop 16:10 and an indepe
     });
     expect(g.detailRatio).toBeCloseTo(0.75, 2);
     expect(g.ratio).toBeCloseTo(width < 600 ? 0.8 : 1.6, 2);
-    expect(g.selected).toMatch(width < 600 ? /place-mobile/ : /place-wide/);
+    expect(g.selected).toMatch(
+      width < 600 ? /place-rf-mobile/ : /place-rf-wide/,
+    );
     if (width < 600) {
       expect(g.loc).toBeLessThan(g.image);
       expect(g.image).toBeLessThan(g.copy);

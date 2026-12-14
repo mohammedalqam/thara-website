@@ -1,0 +1,45 @@
+# R05-REFINEMENT — فهرس الملفات
+
+مقارنة مع dae362bd141927cef1803c247756824980956cdb؛runtime 883b20ee1e726664b3621a23a77b3969a2f38467. لا أصول الصور/MP4 أوtracesخام فيGit. التطبيق8ملفات فقط،والباقي سجلات وأدلة غيرسرية. ملفاتH01/deps/tokens والدستور والحزمة الأصلية دونتعديل.
+
+- `apps/web/scripts/prepare-place-media.py`
+- `apps/web/src/components/home/home-story.module.css`
+- `apps/web/src/components/home/manifesto.tsx`
+- `apps/web/src/components/home/place.tsx`
+- `apps/web/src/components/home/story-motion.tsx`
+- `apps/web/src/content/home-ar.ts`
+- `apps/web/tests/e2e/story-refinement.spec.ts`
+- `apps/web/tests/e2e/story.spec.ts`
+- `docs/thara/ASSET_TRACKER.md`
+- `docs/thara/BUG_TRACKER.md`
+- `docs/thara/CHANGELOG.md`
+- `docs/thara/DESIGN_DECISIONS.md`
+- `docs/thara/HANDOFF_CONTEXT.md`
+- `docs/thara/IMPLEMENTATION_TRACKER.md`
+- `docs/thara/MOTION_REGISTRY.md`
+- `docs/thara/NEXT_ACTION.md`
+- `docs/thara/PRIVATE_VISUALS.md`
+- `docs/thara/PROJECT_STATE.json`
+- `docs/thara/PROJECT_STATUS.md`
+- `docs/thara/R05-REFINEMENT-FILES.md`
+- `docs/thara/R05-REFINEMENT-PHOTO-BRIEF.md`
+- `docs/thara/R05-REFINEMENT-REVIEW.md`
+- `docs/thara/SOURCE_REGISTER.json`
+- `docs/thara/TECHNICAL_DECISIONS.md`
+- `docs/thara/evidence/r05-refinement/cold-warm-final.json`
+- `docs/thara/evidence/r05-refinement/depth-browser-check.json`
+- `docs/thara/evidence/r05-refinement/geometry-final.json`
+- `docs/thara/evidence/r05-refinement/h01-preservation.json`
+- `docs/thara/evidence/r05-refinement/lighthouse-summary.json`
+- `docs/thara/evidence/r05-refinement/media-validation.json`
+- `docs/thara/evidence/r05-refinement/motion-isolated-phone.json`
+- `docs/thara/evidence/r05-refinement/motion-summary.json`
+- `docs/thara/evidence/r05-refinement/place-media-manifest.json`
+- `docs/thara/evidence/r05-refinement/preview-protection.json`
+- `docs/thara/evidence/r05-refinement/recording-manifest.json`
+- `docs/thara/evidence/r05-refinement/resource-budgets.json`
+- `docs/thara/evidence/r05-refinement/source-preservation.json`
+- `docs/thara/evidence/r05-refinement/story-browser-matrix.json`
+- `docs/thara/evidence/r05-refinement/story-contrast.json`
+- `docs/thara/evidence/r05-refinement/verification-summary.json`
+- `docs/thara/evidence/r05-refinement/visual-manifest.json`

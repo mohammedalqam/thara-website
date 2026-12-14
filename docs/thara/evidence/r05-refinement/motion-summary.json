@@ -1,0 +1,106 @@
+[
+  {
+    "mode": "desktop-depth",
+    "width": 1440,
+    "height": 900,
+    "start": 2934.89999999851,
+    "tasks": [],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "on",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "paintEvents": 0,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  },
+  {
+    "mode": "desktop-static-control",
+    "width": 1440,
+    "height": 900,
+    "start": 2498,
+    "tasks": [
+      {
+        "t": 1180.3000000044703,
+        "d": 57
+      }
+    ],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "on",
+    "p95FrameMs": 16.800000000000182,
+    "maxFrameMs": 66.59999999999991,
+    "paintEvents": 2,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  },
+  {
+    "mode": "phone-static",
+    "width": 390,
+    "height": 844,
+    "start": 3227.9000000059605,
+    "tasks": [
+      {
+        "t": 1421.5999999940395,
+        "d": 89
+      },
+      {
+        "t": 4161.19999999553,
+        "d": 84
+      },
+      {
+        "t": 4340.5,
+        "d": 56
+      },
+      {
+        "t": 4447.19999999553,
+        "d": 54
+      },
+      {
+        "t": 4747.5,
+        "d": 74
+      }
+    ],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "off",
+    "p95FrameMs": 33.40000000000009,
+    "maxFrameMs": 83.40000000000055,
+    "paintEvents": 5,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  }
+]

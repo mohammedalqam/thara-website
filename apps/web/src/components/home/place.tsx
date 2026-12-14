@@ -13,7 +13,7 @@ export function Place() {
     >
       <p className={styles.placeLocation}>{copy.location}</p>
       <figure className={styles.placeMain} data-asset-slot="H03-place-wide">
-        <div className={styles.placeWideFrame}>
+        <div className={styles.placeWideFrame} data-story-depth-frame>
           <picture>
             <source
               media="(min-width: 600px)"
@@ -25,7 +25,7 @@ export function Place() {
             <img
               src={placeMedia.mobile.src}
               srcSet={placeMedia.mobile.srcSet}
-              sizes="calc(100vw - 2.5rem)"
+              sizes={placeMedia.mobile.sizes}
               width={placeMedia.mobile.width}
               height={placeMedia.mobile.height}
               alt={placeMedia.wide.alt}
@@ -37,12 +37,13 @@ export function Place() {
         </div>
         <figcaption className={styles.placeCaption}>
           <span>{copy.caption}</span>
-          <span className={styles.previewNote}>{copy.previewNote}</span>
         </figcaption>
       </figure>
       <div className={styles.placeCopy}>
-        <h2 id="place-title">{copy.title}</h2>
-        <p>{copy.body}</p>
+        <h2 id="place-title" className={styles.placeTitle}>
+          {copy.title}
+        </h2>
+        <p className={styles.placeBody}>{copy.body}</p>
       </div>
       <figure
         className={styles.placeDetail}
@@ -64,6 +65,7 @@ export function Place() {
         </div>
         <figcaption>{copy.detailCaption}</figcaption>
       </figure>
+      <p className={styles.previewNote}>{copy.previewNote}</p>
     </section>
   );
 }
