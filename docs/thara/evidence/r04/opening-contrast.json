@@ -1,0 +1,446 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "results": [
+      {
+        "selector": ".opening-copy h1",
+        "text": "هنا،",
+        "rect": {
+          "x": 1246.125,
+          "y": 346.84375,
+          "w": 113.875,
+          "h": 155
+        },
+        "minimumWhiteSourceContrast": 10.472326401778318
+      },
+      {
+        "selector": ".opening-copy h1",
+        "text": "يتّسع الوقت.",
+        "rect": {
+          "x": 995.40625,
+          "y": 454.828125,
+          "w": 364.59375,
+          "h": 155
+        },
+        "minimumWhiteSourceContrast": 10.229962001452911
+      },
+      {
+        "selector": ".opening-kicker",
+        "text": "ثرا · إقامات خاصة",
+        "rect": {
+          "x": 1267.5625,
+          "y": 322.96875,
+          "w": 92.4375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.493194067086948
+      },
+      {
+        "selector": ".opening-intro",
+        "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+        "rect": {
+          "x": 1042.6875,
+          "y": 617.8125,
+          "w": 317.3125,
+          "h": 36
+        },
+        "minimumWhiteSourceContrast": 10.275423239554637
+      },
+      {
+        "selector": ".opening-actions .text-link",
+        "text": "اكتشف الفلل ",
+        "rect": {
+          "x": 1049.1875,
+          "y": 704.5,
+          "w": 78.8125,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 10.281682115321251
+      },
+      {
+        "selector": ".opening-edition",
+        "text": "أريحا، فلسطين",
+        "rect": {
+          "x": 1265.65625,
+          "y": 113,
+          "w": 77.34375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.491337595493086
+      },
+      {
+        "selector": ".opening-edition",
+        "text": "بين الضوء والظل",
+        "rect": {
+          "x": 1113.46875,
+          "y": 113,
+          "w": 87.1875,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.34369549463064
+      }
+    ],
+    "solidControlsMinimum": 10.661830637575568,
+    "method": "Conservative glyph-range bounding rectangles; maximum white source at every pixel, sRGB alpha composite. Finite bounds apply to all 360 encoded frames, including unavailable/future frames only when same layout/crops/overlay retained."
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "results": [
+      {
+        "selector": ".opening-copy h1",
+        "text": "هنا،",
+        "rect": {
+          "x": 663.53125,
+          "y": 524.203125,
+          "w": 72.46875,
+          "h": 99
+        },
+        "minimumWhiteSourceContrast": 7.127536127291134
+      },
+      {
+        "selector": ".opening-copy h1",
+        "text": "يتّسع الوقت.",
+        "rect": {
+          "x": 503.984375,
+          "y": 596.203125,
+          "w": 232.015625,
+          "h": 99
+        },
+        "minimumWhiteSourceContrast": 10.197066909052973
+      },
+      {
+        "selector": ".opening-kicker",
+        "text": "ثرا · إقامات خاصة",
+        "rect": {
+          "x": 643.5625,
+          "y": 490.5,
+          "w": 92.4375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 4.807407382856313
+      },
+      {
+        "selector": ".opening-intro",
+        "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+        "rect": {
+          "x": 524.453125,
+          "y": 712.203125,
+          "w": 211.546875,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 10.789143614438878
+      },
+      {
+        "selector": ".opening-actions .text-link",
+        "text": "اكتشف الفلل ",
+        "rect": {
+          "x": 425.1875,
+          "y": 777,
+          "w": 78.8125,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 11.126875992364655
+      }
+    ],
+    "solidControlsMinimum": 10.661830637575568,
+    "method": "Conservative glyph-range bounding rectangles; maximum white source at every pixel, sRGB alpha composite. Finite bounds apply to all 360 encoded frames, including unavailable/future frames only when same layout/crops/overlay retained."
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "results": [
+      {
+        "selector": ".opening-copy h1",
+        "text": "هنا،",
+        "rect": {
+          "x": 315.640625,
+          "y": 386.546875,
+          "w": 54.359375,
+          "h": 74
+        },
+        "minimumWhiteSourceContrast": 10.27771462600437
+      },
+      {
+        "selector": ".opening-copy h1",
+        "text": "يتّسع الوقت.",
+        "rect": {
+          "x": 195.984375,
+          "y": 442.53125,
+          "w": 174.015625,
+          "h": 74
+        },
+        "minimumWhiteSourceContrast": 10.533868895965309
+      },
+      {
+        "selector": ".opening-kicker",
+        "text": "ثرا · إقامات خاصة",
+        "rect": {
+          "x": 275.171875,
+          "y": 345.796875,
+          "w": 85.828125,
+          "h": 19
+        },
+        "minimumWhiteSourceContrast": 13.17062905494972
+      },
+      {
+        "selector": ".opening-intro",
+        "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+        "rect": {
+          "x": 158.453125,
+          "y": 537.515625,
+          "w": 211.546875,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 10.975768700001733
+      },
+      {
+        "selector": ".opening-actions .text-link",
+        "text": "اكتشف الفلل ",
+        "rect": {
+          "x": 291.1875,
+          "y": 658.3125,
+          "w": 78.8125,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 11.548369476821966
+      }
+    ],
+    "solidControlsMinimum": 10.661830637575568,
+    "method": "Conservative glyph-range bounding rectangles; maximum white source at every pixel, sRGB alpha composite. Finite bounds apply to all 360 encoded frames, including unavailable/future frames only when same layout/crops/overlay retained."
+  },
+  {
+    "width": 320,
+    "height": 700,
+    "results": [
+      {
+        "selector": ".opening-copy h1",
+        "text": "هنا،",
+        "rect": {
+          "x": 260,
+          "y": 264.546875,
+          "w": 44,
+          "h": 60
+        },
+        "minimumWhiteSourceContrast": 9.700320267492733
+      },
+      {
+        "selector": ".opening-copy h1",
+        "text": "يتّسع الوقت.",
+        "rect": {
+          "x": 163.125,
+          "y": 310.53125,
+          "w": 140.875,
+          "h": 60
+        },
+        "minimumWhiteSourceContrast": 10.222656749072092
+      },
+      {
+        "selector": ".opening-kicker",
+        "text": "ثرا · إقامات خاصة",
+        "rect": {
+          "x": 209.171875,
+          "y": 221.796875,
+          "w": 85.828125,
+          "h": 19
+        },
+        "minimumWhiteSourceContrast": 12.231062471945943
+      },
+      {
+        "selector": ".opening-intro",
+        "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+        "rect": {
+          "x": 92.453125,
+          "y": 393.515625,
+          "w": 211.546875,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 10.681482206120661
+      },
+      {
+        "selector": ".opening-actions .text-link",
+        "text": "اكتشف الفلل ",
+        "rect": {
+          "x": 225.1875,
+          "y": 514.3125,
+          "w": 78.8125,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 11.366250119650342
+      }
+    ],
+    "solidControlsMinimum": 10.661830637575568,
+    "method": "Conservative glyph-range bounding rectangles; maximum white source at every pixel, sRGB alpha composite. Finite bounds apply to all 360 encoded frames, including unavailable/future frames only when same layout/crops/overlay retained."
+  },
+  {
+    "width": 900,
+    "height": 900,
+    "results": [
+      {
+        "selector": ".opening-copy h1",
+        "text": "هنا،",
+        "rect": {
+          "x": 779.53125,
+          "y": 433.40625,
+          "w": 72.46875,
+          "h": 99
+        },
+        "minimumWhiteSourceContrast": 10.473420949124664
+      },
+      {
+        "selector": ".opening-copy h1",
+        "text": "يتّسع الوقت.",
+        "rect": {
+          "x": 619.984375,
+          "y": 505.40625,
+          "w": 232.015625,
+          "h": 99
+        },
+        "minimumWhiteSourceContrast": 10.22666737987831
+      },
+      {
+        "selector": ".opening-kicker",
+        "text": "ثرا · إقامات خاصة",
+        "rect": {
+          "x": 759.5625,
+          "y": 399.703125,
+          "w": 92.4375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.442359613762992
+      },
+      {
+        "selector": ".opening-intro",
+        "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+        "rect": {
+          "x": 561.125,
+          "y": 622.40625,
+          "w": 290.875,
+          "h": 33
+        },
+        "minimumWhiteSourceContrast": 10.136486185322257
+      },
+      {
+        "selector": ".opening-actions .text-link",
+        "text": "اكتشف الفلل ",
+        "rect": {
+          "x": 541.1875,
+          "y": 705,
+          "w": 78.8125,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 10.106047087168445
+      },
+      {
+        "selector": ".opening-edition",
+        "text": "أريحا، فلسطين",
+        "rect": {
+          "x": 757.65625,
+          "y": 105,
+          "w": 77.34375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.439397038866476
+      },
+      {
+        "selector": ".opening-edition",
+        "text": "بين الضوء والظل",
+        "rect": {
+          "x": 605.46875,
+          "y": 105,
+          "w": 87.1875,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.204383479449074
+      }
+    ],
+    "solidControlsMinimum": 10.661830637575568,
+    "method": "Conservative glyph-range bounding rectangles; maximum white source at every pixel, sRGB alpha composite. Finite bounds apply to all 360 encoded frames, including unavailable/future frames only when same layout/crops/overlay retained."
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "results": [
+      {
+        "selector": ".opening-copy h1",
+        "text": "هنا،",
+        "rect": {
+          "x": 882.828125,
+          "y": 262.4375,
+          "w": 93.171875,
+          "h": 127
+        },
+        "minimumWhiteSourceContrast": 10.467804914555327
+      },
+      {
+        "selector": ".opening-copy h1",
+        "text": "يتّسع الوقت.",
+        "rect": {
+          "x": 677.703125,
+          "y": 350.421875,
+          "w": 298.296875,
+          "h": 127
+        },
+        "minimumWhiteSourceContrast": 10.189307103194537
+      },
+      {
+        "selector": ".opening-kicker",
+        "text": "ثرا · إقامات خاصة",
+        "rect": {
+          "x": 883.5625,
+          "y": 234.5625,
+          "w": 92.4375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.468809441146876
+      },
+      {
+        "selector": ".opening-intro",
+        "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+        "rect": {
+          "x": 685.125,
+          "y": 489.40625,
+          "w": 290.875,
+          "h": 33
+        },
+        "minimumWhiteSourceContrast": 10.199308975829387
+      },
+      {
+        "selector": ".opening-actions .text-link",
+        "text": "اكتشف الفلل ",
+        "rect": {
+          "x": 665.1875,
+          "y": 572.5,
+          "w": 78.8125,
+          "h": 24
+        },
+        "minimumWhiteSourceContrast": 10.172453923126488
+      },
+      {
+        "selector": ".opening-edition",
+        "text": "أريحا، فلسطين",
+        "rect": {
+          "x": 881.65625,
+          "y": 105,
+          "w": 77.34375,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.466202053183416
+      },
+      {
+        "selector": ".opening-edition",
+        "text": "بين الضوء والظل",
+        "rect": {
+          "x": 729.46875,
+          "y": 105,
+          "w": 87.1875,
+          "h": 21
+        },
+        "minimumWhiteSourceContrast": 10.259187268127041
+      }
+    ],
+    "solidControlsMinimum": 10.661830637575568,
+    "method": "Conservative glyph-range bounding rectangles; maximum white source at every pixel, sRGB alpha composite. Finite bounds apply to all 360 encoded frames, including unavailable/future frames only when same layout/crops/overlay retained."
+  }
+]

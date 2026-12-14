@@ -1,0 +1,20 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 720,
+            "height": 1280,
+            "r_frame_rate": "24/1",
+            "nb_frames": "360"
+        }
+    ],
+    "format": {
+        "duration": "15.000000",
+        "size": "969719"
+    }
+}

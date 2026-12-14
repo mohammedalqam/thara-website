@@ -1,0 +1,215 @@
+{
+  "environment": "Linux Chromium localhost production build; lab only, not field/device INP",
+  "e2e": {
+    "passed": 39,
+    "failed": 0,
+    "unit": 4
+  },
+  "build": true,
+  "lint": true,
+  "typecheck": true,
+  "lighthouse": {
+    "initial-mobile": [
+      {
+        "report": "lighthouse-mobile-1.json",
+        "performance": 89.0,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 925.9724000000001,
+        "tbt": 431.51379999999995,
+        "cls": 0.0004354280103327624
+      },
+      {
+        "report": "lighthouse-mobile-2.json",
+        "performance": 99.0,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 914.6892,
+        "tbt": 123,
+        "cls": 0.0006405589596597497
+      },
+      {
+        "report": "lighthouse-mobile-3.json",
+        "performance": 99.0,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 916.8978,
+        "tbt": 107,
+        "cls": 0.0006405589596597497
+      }
+    ],
+    "initial-desktop": [
+      {
+        "report": "lighthouse-desktop-1.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 251.10989999999998,
+        "tbt": 20,
+        "cls": 0.00037665363945617824
+      },
+      {
+        "report": "lighthouse-desktop-2.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 253.0129,
+        "tbt": 8,
+        "cls": 0.00037665363945617824
+      },
+      {
+        "report": "lighthouse-desktop-3.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 255.4588,
+        "tbt": 43,
+        "cls": 0.00037665363945617824
+      }
+    ],
+    "diagnostic-mobile": [
+      {
+        "report": "lighthouse-mobile-4.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 920.9847,
+        "tbt": 82.5,
+        "cls": 0.0006405589596597497
+      },
+      {
+        "report": "lighthouse-mobile-5.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 917.6376,
+        "tbt": 52.5,
+        "cls": 0.0006405589596597497
+      },
+      {
+        "report": "lighthouse-mobile-6.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 918.4857,
+        "tbt": 79.5,
+        "cls": 0.0006405589596597497
+      }
+    ],
+    "final-mobile": [
+      {
+        "report": "lighthouse-final-mobile-1.json",
+        "performance": 99.0,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 917.8027,
+        "tbt": 104.09865000000013,
+        "cls": 0.0006405589596597497
+      },
+      {
+        "report": "lighthouse-final-mobile-2.json",
+        "performance": 100,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 913.8055999999999,
+        "tbt": 65,
+        "cls": 0.0006405589596597497
+      },
+      {
+        "report": "lighthouse-final-mobile-3.json",
+        "performance": 99.0,
+        "accessibility": 100,
+        "bestPractices": 100,
+        "lcp": 927.9422999999999,
+        "tbt": 93.99999999999989,
+        "cls": 0.0006405589596597497
+      }
+    ]
+  },
+  "instrumentedFrameSummary": {
+    "samples": 877,
+    "p95": 16.799999999999272,
+    "p99": 50,
+    "max": 150.0999999999999,
+    "over50ms": 5
+  },
+  "instrumentedLongTasks": [
+    {
+      "t": 2411.699999999255,
+      "d": 156
+    },
+    {
+      "t": 4567.599999997765,
+      "d": 51
+    },
+    {
+      "t": 4643.5,
+      "d": 103
+    },
+    {
+      "t": 6787,
+      "d": 70
+    },
+    {
+      "t": 8848.099999997765,
+      "d": 60
+    },
+    {
+      "t": 13031.300000000745,
+      "d": 99
+    },
+    {
+      "t": 15132.39999999851,
+      "d": 71
+    }
+  ],
+  "costComparison": {
+    "environment": "390x844 touch, Linux Chromium, CPU4; no continuous RAF probe or CDP tracing; compare native longtask observer after readiness, 15.2s each",
+    "result": [
+      {
+        "mode": "film",
+        "duration": 15210.599999997765,
+        "tasks": [],
+        "scope": {
+          "scopes": 1,
+          "listeners": 15,
+          "observers": 1,
+          "timers": 0,
+          "frames": 0,
+          "animations": 0,
+          "triggers": 0,
+          "ids": [
+            "H01-S01"
+          ]
+        },
+        "ready": 4,
+        "paused": false
+      },
+      {
+        "mode": "poster",
+        "duration": 15210.400000002235,
+        "tasks": [],
+        "scope": {
+          "scopes": 1,
+          "listeners": 15,
+          "observers": 1,
+          "timers": 0,
+          "frames": 0,
+          "animations": 0,
+          "triggers": 0,
+          "ids": [
+            "H01-S01"
+          ]
+        },
+        "ready": 0,
+        "paused": true
+      }
+    ]
+  },
+  "notes": [
+    "Keep initial432ms TBT outlier. Final mobile sample after preference persistence: 3 fresh LH runs, no concurrent builds/tests. Do not infer persistence patch caused TBT improvement.",
+    "Diagnostic runs4-6 overlap lint/typecheck around runs5-6; diagnostic only, not acceptance sample.",
+    "Instrumented trace continuous RAF+CDP adds work; record its long tasks, compare minimal native observer film/poster rather than attributing all to film.",
+    "No score proves actual-device p75 or final film quality. SEO66 intentional noindex/robots preview."
+  ]
+}

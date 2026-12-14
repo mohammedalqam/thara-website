@@ -19,3 +19,7 @@
 ## تحديث R03 — 2026-12-14
 
 R03: نُفّذ مختبر S01/S04 بقص8% و850/420/0، وS02 بCore timeline موقوفة وCSSsticky طبيعي وقص58/28/0، وS03 بطبقتين وpending/committed و20اختياراً مع صفوف هاتف. كل المورد محلي داخل MotionScope، والسياسة تتعامل مع reduced/paused/hidden/modal/BFCache. لا تنفيذ لمشاهد H04/H08/H14 النهائية.
+
+## H01 / R04 — 2026-12-14
+
+S01 صار موصولاً بفيديو H01 وحده: أول إطار صالح، inset(0 0 0 8%)→0،850ms≥900/420ms<900/0reduced؛ النص والأزرار ثابتة. لا إعادة كشف بعد مغادرة المشهد/رفض autoplay/عودة. auto عند≥50%، pause<25% أو hidden/modal/pagehide/manual؛ SaveData/2G/reduced: poster، play صريح اختياري. لا GSAP في هذا المسار ولا RAF دائم؛ التنظيف يشمل media source وvideo-frame callback وidle وscope. S02/S03/S04 تبقى مختبرات R03، وليست مشاهد نهائية. الدليل R04-REVIEW واختبارات opening.spec.ts والأدلة العددية/private recordings.

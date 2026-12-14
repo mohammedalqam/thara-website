@@ -1,0 +1,43 @@
+{
+  "environment": "390x844 touch, Linux Chromium, CPU4; no continuous RAF probe or CDP tracing; compare native longtask observer after readiness, 15.2s each",
+  "result": [
+    {
+      "mode": "film",
+      "duration": 15210.599999997765,
+      "tasks": [],
+      "scope": {
+        "scopes": 1,
+        "listeners": 15,
+        "observers": 1,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01"
+        ]
+      },
+      "ready": 4,
+      "paused": false
+    },
+    {
+      "mode": "poster",
+      "duration": 15210.400000002235,
+      "tasks": [],
+      "scope": {
+        "scopes": 1,
+        "listeners": 15,
+        "observers": 1,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01"
+        ]
+      },
+      "ready": 0,
+      "paused": true
+    }
+  ]
+}

@@ -303,6 +303,9 @@ export default function DesignSystem() {
         </section>
       </main>
       <footer className="specimen-footer container">
+        <Link className="text-link" href="/opening" prefetch={false}>
+          الافتتاحية السينمائية ←
+        </Link>
         <Link className="text-link" href="/motion-lab" prefetch={false}>
           مختبر الحركة ←
         </Link>

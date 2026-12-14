@@ -1,8 +1,15 @@
 import type { NextConfig } from "next";
 
+if (process.env.THARA_PREVIEW_ONLY !== "1") {
+  throw new Error(
+    "This unreleased application requires THARA_PREVIEW_ONLY=1. No public deployment is authorized.",
+  );
+}
+
 const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
+  allowedDevOrigins: ["127.0.0.1"],
   turbopack: { root: process.cwd() },
   outputFileTracingRoot: process.cwd(),
   // This application is an authenticated Cloud preview, never the Pages build.
@@ -20,8 +27,7 @@ const config: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+            value: `default-src 'self'; script-src 'self' 'unsafe-inline' ${process.env.NODE_ENV === "development" ? "'unsafe-eval'" : ""}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' ${process.env.NODE_ENV === "development" ? "ws:" : ""}; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'`,
           },
         ],
       },

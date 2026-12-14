@@ -7,3 +7,6 @@ playwright-report/
 *.tsbuildinfo
 .env*
 !.env.example
+
+# Derived temporary photo fixtures: private Cloud only, never public Git.
+public/preview-media/
