@@ -7,10 +7,22 @@ type BaseVilla = {
   readonly engineId: null;
   readonly approvedSlug: null;
 };
-export type FeaturedVilla = BaseVilla & { readonly key: "featured"; readonly intent: "booking" };
-export type InquiryVilla = BaseVilla & { readonly key: "reef" | "anaqa" | "hudoo"; readonly intent: "inquiry" };
+export type FeaturedVilla = BaseVilla & {
+  readonly key: "featured";
+  readonly intent: "booking";
+};
+export type InquiryVilla = BaseVilla & {
+  readonly key: "reef" | "anaqa" | "hudoo";
+  readonly intent: "inquiry";
+};
 export type Villa = FeaturedVilla | InquiryVilla;
-const pending = { facts: null, media: [], publication: "preview-only", engineId: null, approvedSlug: null } as const;
+const pending = {
+  facts: null,
+  media: [],
+  publication: "preview-only",
+  engineId: null,
+  approvedSlug: null,
+} as const;
 export const villas = [
   { ...pending, key: "featured", name: "الفيلا المميزة", intent: "booking" },
   { ...pending, key: "reef", name: "فيلا الريف", intent: "inquiry" },

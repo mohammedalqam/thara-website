@@ -1,26 +1,86 @@
 "use client";
-import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type ReactNode,
+  type RefObject,
+} from "react";
 import { Icon } from "./icon";
 
-type Props = { open: boolean; onClose: () => void; title: string; children: ReactNode; variant?: "dialog" | "menu"; returnFocusRef?: RefObject<HTMLElement | null> };
-export function Dialog({ open, onClose, title, children, variant = "dialog", returnFocusRef }: Props) {
-  const ref = useRef<HTMLDialogElement>(null); const titleId = useId();
+type Props = {
+  open: boolean;
+  onClose: () => void;
+  title: string;
+  children: ReactNode;
+  variant?: "dialog" | "menu";
+  returnFocusRef?: RefObject<HTMLElement | null>;
+};
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  variant = "dialog",
+  returnFocusRef,
+}: Props) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
   useEffect(() => {
     const dialog = ref.current;
     if (!open || !dialog) return;
     const previous = returnFocusRef?.current ?? document.activeElement;
     const scrollStyle = document.body.style.overflow;
-    dialog.showModal(); document.body.style.overflow = "hidden";
-    return () => { dialog.close(); document.body.style.overflow = scrollStyle; if (previous instanceof HTMLElement && previous.isConnected) previous.focus({ preventScroll: true }); };
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog.close();
+      document.body.style.overflow = scrollStyle;
+      if (previous instanceof HTMLElement && previous.isConnected)
+        previous.focus({ preventScroll: true });
+    };
   }, [open, returnFocusRef]);
-  return <dialog ref={ref} className={`dialog ${variant === "menu" ? "dialog--menu" : ""}`} data-theme={variant === "menu" ? "dark" : undefined} aria-labelledby={titleId} onCancel={(event) => { event.preventDefault(); onClose(); }} onKeyDown={(event) => {
-    if (event.key !== "Tab") return;
-    const controls = [...event.currentTarget.querySelectorAll<HTMLElement>('a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]')].filter(el => el.getClientRects().length > 0);
-    const first = controls[0], last = controls.at(-1);
-    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-  }}>
-    <div className="dialog-heading"><h2 id={titleId}>{title}</h2><button type="button" className="icon-button" onClick={onClose} aria-label={variant === "menu" ? "إغلاق القائمة" : "إغلاق الحوار"} autoFocus><Icon name="close" /></button></div>
-    {children}
-  </dialog>;
+  return (
+    <dialog
+      ref={ref}
+      className={`dialog ${variant === "menu" ? "dialog--menu" : ""}`}
+      data-theme={variant === "menu" ? "dark" : undefined}
+      aria-labelledby={titleId}
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key !== "Tab") return;
+        const controls = [
+          ...event.currentTarget.querySelectorAll<HTMLElement>(
+            'a[href], button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex="0"]',
+          ),
+        ].filter((el) => el.getClientRects().length > 0);
+        const first = controls[0],
+          last = controls.at(-1);
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last?.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first?.focus();
+        }
+      }}
+    >
+      <div className="dialog-heading">
+        <h2 id={titleId}>{title}</h2>
+        <button
+          type="button"
+          className="icon-button"
+          onClick={onClose}
+          aria-label={variant === "menu" ? "إغلاق القائمة" : "إغلاق الحوار"}
+          autoFocus
+        >
+          <Icon name="close" />
+        </button>
+      </div>
+      {children}
+    </dialog>
+  );
 }

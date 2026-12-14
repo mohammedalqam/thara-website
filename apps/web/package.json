@@ -9,7 +9,9 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/contracts.test.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "format:check": "prettier --check src tests *.ts *.mjs",
+    "format": "prettier --write src tests *.ts *.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -26,6 +28,7 @@
     "@types/react-dom": "19.2.3",
     "eslint": "10.17.0",
     "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.10.3",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0"
   },

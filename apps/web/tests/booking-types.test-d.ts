@@ -5,4 +5,5 @@ declare const inquiry: InquiryVilla;
 const allowed: FutureBookingPort["villa"] = featured;
 // @ts-expect-error An inquiry villa must never enter the booking port.
 const forbidden: FutureBookingPort["villa"] = inquiry;
-void allowed; void forbidden;
+void allowed;
+void forbidden;
