@@ -16,3 +16,11 @@ Commit the generated HTML with its source. Check the page at 320, 390 and 1440 p
 The previous interface is recorded at commit `bbf093d29f4a804d2c4550dc42aef628515ee69b`. Its page-specific integration tests were replaced by development-page tests; the retained scene modules still have their unit tests. Previous assets and modules are not loaded by the development page.
 
 The replacement website will use this repository and domain. Replace this temporary builder and its route tests when the new site is ready. Keep the `CNAME` file. Build and review the new site on a separate branch while `main` continues to show the development page.
+
+## THARA 2027 — isolated R02 review
+
+The new Next.js/TypeScript design foundation lives in [`apps/web`](apps/web/README.md).
+It has a separate dependency lock and authenticated Cloud preview. The root build,
+GitHub Pages maintenance page, CNAME and current published routes remain unchanged.
+This branch does not authorize merge, production deployment or booking integration.
+Phase records and evidence are under [`docs/thara`](docs/thara/PROJECT_STATUS.md).

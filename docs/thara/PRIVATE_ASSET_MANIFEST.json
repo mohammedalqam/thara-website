@@ -1,0 +1,51 @@
+{
+  "privatePage": "https://chatgpt.com/space/page_fce555d676a8819195566f41db20e452",
+  "private": true,
+  "files": [
+    {
+      "file": "R02-1440-2x-full.png",
+      "bytes": 1599023,
+      "sha256": "2a7519ae2cac2750e5f91cd3bfd4a8ce768af8a8b0dfba88746fd17781019e30"
+    },
+    {
+      "file": "R02-768-2x-full.png",
+      "bytes": 1328777,
+      "sha256": "a76f21a42cd94d192a5a441065473a1ff43b36677f455b74dd4eeefd3ffd328b"
+    },
+    {
+      "file": "R02-390-2x-full.png",
+      "bytes": 1170529,
+      "sha256": "ba36ed4b72e3569de144b5ce7b4781afd383e515db7ecbebbfaeaa432bc5536c"
+    },
+    {
+      "file": "R02-320-2x-full.png",
+      "bytes": 1128051,
+      "sha256": "97d8c079b6e388ac9f7a54230fdf650ef389d21a502e0053f87afa28f3db9d37"
+    },
+    {
+      "file": "R02-1440-motion.mp4",
+      "bytes": 426988,
+      "sha256": "6864890ba99db6fcc9e146f1ffaa5f58d39edc160edf6183229eee44141c5cbb"
+    },
+    {
+      "file": "R02-390-motion.mp4",
+      "bytes": 233060,
+      "sha256": "bc9a2b00f4328f55ed3ca25709da8b0f9a444c3c9c2c3e62b9853dd1e90b4096"
+    },
+    {
+      "file": "R02-390-reduced.mp4",
+      "bytes": 174518,
+      "sha256": "1c041a31f69a59f16384edb4cc69d2bb95423f389c5a0ae6967eb89155803887"
+    },
+    {
+      "file": "R02-VISUAL-01.zip",
+      "bytes": 7999418,
+      "sha256": "3bcd6babef1351e3f6c006564f20a983f8f7a1116703a16bd9791321e6288c06"
+    },
+    {
+      "file": "R02-VISUAL-02.zip",
+      "bytes": 7617421,
+      "sha256": "b09f49da89f3b7d4d9907d92407dab02848c4f300c560154179c3bdece34f4d7"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "width": 320,
+    "state": "page",
+    "violations": []
+  },
+  {
+    "width": 320,
+    "state": "menu",
+    "violations": []
+  },
+  {
+    "width": 320,
+    "state": "dialog",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "state": "page",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "state": "menu",
+    "violations": []
+  },
+  {
+    "width": 390,
+    "state": "dialog",
+    "violations": []
+  },
+  {
+    "width": 768,
+    "state": "page",
+    "violations": []
+  },
+  {
+    "width": 768,
+    "state": "menu",
+    "violations": []
+  },
+  {
+    "width": 768,
+    "state": "dialog",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "state": "page",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "state": "menu",
+    "violations": []
+  },
+  {
+    "width": 1440,
+    "state": "dialog",
+    "violations": []
+  }
+]

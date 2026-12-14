@@ -1,0 +1,18 @@
+{
+  "phase": "R02",
+  "message": "M03",
+  "status": "ready-for-preview-review",
+  "ownerAcceptance": null,
+  "nextPhase": "R03",
+  "nextMessage": "M04",
+  "nextPhaseAuthorized": false,
+  "baseSha": "7b690b8e7577d980b74d9dd6e1636449949f81b7",
+  "runtimeSha": "cc9fef9c48203ddaa594300be24653cf33a99b80",
+  "deliveryHead": "resolve HEAD in review branch; exact SHA in PR and delivery receipt",
+  "branch": "codex/r02-design-system",
+  "preview": "https://a5137b7df3ac81919e17680eda5afeff--3000--preview.chatgpt.site/design-system",
+  "privateVisuals": "https://chatgpt.com/space/page_fce555d676a8819195566f41db20e452",
+  "productionAuthorized": false,
+  "bookingConnected": false,
+  "databaseChanged": false
+}

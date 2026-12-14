@@ -1,0 +1,12 @@
+{
+  "base": "7b690b8e7577d980b74d9dd6e1636449949f81b7",
+  "trackedBaseFiles": 87,
+  "unchangedFiles": 85,
+  "allowedModifiedExistingFiles": [
+    "README.md",
+    "package-lock.json"
+  ],
+  "unexpected": [],
+  "CNAME": "thararealestates.com",
+  "currentSourceSha": "cc9fef9c48203ddaa594300be24653cf33a99b80"
+}

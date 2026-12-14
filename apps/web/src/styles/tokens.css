@@ -1,0 +1,230 @@
+/* THARA / Document 03 v1.0 + DEC-ART-01. The only source of design values. */
+:root {
+  --color-stone: #f1e9d9;
+  --color-paper: #fcf9f2;
+  --color-olive: #26372e;
+  --color-shadow: #1d211d;
+  --color-sand: #d1c1a7;
+  --color-clay: #a65037;
+  --color-clay-deep: #91432d;
+  --color-muted: #545b50;
+  --color-dark-muted: #c9c2b3;
+  --color-border: #82796b;
+  --color-rule: var(--color-sand);
+  --color-success: #2b6548;
+  --color-error: #9b352c;
+  --color-warning: #80501c;
+  --color-info: #315970;
+  --color-action-hover: #374d3d;
+  --color-range: #e2d5bc;
+  --color-disabled-bg: #ded8cd;
+  --color-disabled-text: #5d574e;
+  --background: var(--color-stone);
+  --surface: var(--color-paper);
+  --text: var(--color-shadow);
+  --muted: var(--color-muted);
+  --action: var(--color-olive);
+  --on-action: var(--color-stone);
+  --focus: var(--color-olive);
+  --rule: var(--color-rule);
+  --font-display: "Amiri", "Times New Roman", serif;
+  /* IBM Plex Sans Arabic outlines; OFL reserved-name compliant web subset. */
+  --font-ui: "THARA UI Preview", Arial, sans-serif;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+  --space-36: 9rem;
+  --space-48: 12rem;
+  --radius-editorial: 0;
+  --radius-control: 2px;
+  --radius-dialog: 4px;
+  --line-hair: 1px;
+  --line-control: 1px;
+  --line-focus: 2px;
+  --focus-offset: 3px;
+  --control-height: 3.25rem;
+  --target-min: 2.75rem;
+  --accordion-height: 3.5rem;
+  --dialog-width: 35rem;
+  --overlay-alpha: 65%;
+  --layer-background: 0;
+  --layer-media: 10;
+  --layer-copy: 20;
+  --layer-sticky: 40;
+  --layer-header: 50;
+  --layer-mobile-action: 60;
+  --layer-menu: 80;
+  --layer-toast: 90;
+  /* Modal dialogs use the native top layer, never a larger numeric z-index. */
+  --motion-instant: 0ms;
+  --motion-press: 100ms;
+  --motion-micro: 180ms;
+  --motion-panel: 240ms;
+  --motion-reveal: 420ms;
+  --motion-signature: 850ms;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-state: cubic-bezier(0.2, 0, 0, 1);
+  --arrow-shift: -3px;
+  --press-shift: 1px;
+  --page-margin: 1rem;
+  --grid-columns: 4;
+  --grid-gap: 0.75rem;
+  --container-max: 100rem;
+  --header-height: 4rem;
+  --section-quiet: 3rem;
+  --section-major: 4.5rem;
+  --type-display: 2.25rem;
+  --leading-display: 1.333334;
+  --type-h1: 2.125rem;
+  --leading-h1: 1.352942;
+  --type-h2: 1.875rem;
+  --leading-h2: 1.4;
+  --type-h3: 1.5rem;
+  --leading-h3: 1.5;
+  --type-lead: 1.125rem;
+  --leading-lead: 1.777778;
+  --type-body: 1rem;
+  --leading-body: 1.75;
+  --type-ui: 1rem;
+  --leading-ui: 1.5;
+  --type-caption: 0.8125rem;
+  --leading-caption: 1.692308;
+  --type-metric: 1.75rem;
+  --leading-metric: 1.285715;
+}
+[data-theme="dark"] {
+  --background: var(--color-shadow);
+  --surface: var(--color-olive);
+  --text: var(--color-stone);
+  --muted: var(--color-dark-muted);
+  --action: var(--color-stone);
+  --on-action: var(--color-olive);
+  --focus: var(--color-stone);
+  --rule: var(--color-border);
+}
+@media (min-width: 390px) {
+  :root {
+    --page-margin: 1.25rem;
+    --type-display: 3rem;
+    --leading-display: 1.291667;
+    --type-h1: 2.625rem;
+    --leading-h1: 1.333334;
+    --type-h2: 2.125rem;
+    --leading-h2: 1.352942;
+    --type-h3: 1.625rem;
+    --leading-h3: 1.461539;
+    --type-lead: 1.25rem;
+    --leading-lead: 1.7;
+    --type-metric: 2rem;
+    --leading-metric: 1.25;
+  }
+}
+@media (min-width: 600px) {
+  :root {
+    --page-margin: 2rem;
+    --grid-columns: 8;
+    --grid-gap: 1rem;
+    --section-quiet: 4rem;
+    --section-major: 6rem;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --type-display: 4rem;
+    --leading-display: 1.25;
+    --type-h1: 3.5rem;
+    --leading-h1: 1.285715;
+    --type-h2: 3rem;
+    --leading-h2: 1.333334;
+    --type-h3: 1.875rem;
+    --leading-h3: 1.466667;
+    --type-lead: 1.375rem;
+    --leading-lead: 1.636364;
+    --type-body: 1.0625rem;
+    --leading-body: 1.764706;
+    --type-caption: 0.875rem;
+    --leading-caption: 1.571429;
+    --type-metric: 2.25rem;
+    --leading-metric: 1.222223;
+  }
+}
+@media (min-width: 900px) {
+  :root {
+    --grid-columns: 12;
+    --grid-gap: 1.25rem;
+    --page-margin: 3rem;
+    --header-height: 4.5rem;
+    --section-quiet: 6rem;
+    --section-major: 9rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --type-display: 5.5rem;
+    --leading-display: 1.181819;
+    --type-h1: 4.5rem;
+    --leading-h1: 1.222223;
+    --type-h2: 3.5rem;
+    --leading-h2: 1.285715;
+    --type-h3: 2.125rem;
+    --leading-h3: 1.411765;
+    --type-lead: 1.375rem;
+    --leading-lead: 1.727273;
+    --type-body: 1.125rem;
+    --leading-body: 1.777778;
+    --type-metric: 2.5rem;
+    --leading-metric: 1.2;
+  }
+}
+@media (min-width: 1200px) {
+  :root {
+    --page-margin: 5rem;
+    --grid-gap: 1.5rem;
+    --header-height: 5rem;
+  }
+}
+@media (min-width: 1440px) {
+  :root {
+    --type-display: 7rem;
+    --leading-display: 1.142858;
+    --type-h1: 5.5rem;
+    --leading-h1: 1.227273;
+    --type-h2: 4rem;
+    --leading-h2: 1.25;
+    --type-h3: 2.25rem;
+    --leading-h3: 1.388889;
+    --type-lead: 1.5rem;
+    --leading-lead: 1.666667;
+    --type-metric: 3rem;
+    --leading-metric: 1.166667;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --page-margin: 10rem;
+    --grid-gap: 2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-press: 0ms;
+    --motion-micro: 0ms;
+    --motion-panel: 0ms;
+    --motion-reveal: 0ms;
+    --motion-signature: 0ms;
+    --arrow-shift: 0px;
+    --press-shift: 0px;
+  }
+}
