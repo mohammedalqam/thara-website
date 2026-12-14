@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
@@ -32,9 +33,9 @@ export function OpeningHeader() {
   }, []);
   return (
     <>
-      <a className="skip-link" href="#opening-title">
+      <Link className="skip-link" href="#opening-title" prefetch={false}>
         تجاوز إلى المحتوى
-      </a>
+      </Link>
       <header
         ref={header}
         className="opening-header"
@@ -42,21 +43,30 @@ export function OpeningHeader() {
         data-theme={stone ? undefined : "dark"}
       >
         <div className="container opening-header-inner">
-          <a
+          <Link
             className="opening-wordmark"
             href="#opening"
+            prefetch={false}
             aria-label="ثرا THARA، البداية"
           >
             ثرا<span lang="en">THARA</span>
-          </a>
+          </Link>
           <nav className="opening-nav" aria-label="القائمة الرئيسية">
-            <a href="#preview-collection">مجموعة الفلل</a>
-            <a href="#preview-owners">خدمات الملاك</a>
+            <Link href="#preview-collection" prefetch={false}>
+              مجموعة الفلل
+            </Link>
+            <Link href="#preview-owners" prefetch={false}>
+              خدمات الملاك
+            </Link>
           </nav>
           <div className="opening-header-actions">
-            <a className="opening-booking-link" href="#booking">
+            <Link
+              className="opening-booking-link"
+              href="#booking"
+              prefetch={false}
+            >
               تحقّق من التوفّر <Icon name="arrow" />
-            </a>
+            </Link>
             <button
               ref={trigger}
               className="opening-menu-trigger"
@@ -72,7 +82,7 @@ export function OpeningHeader() {
         </div>
       </header>
       <noscript>
-        <style>{`.opening-menu-trigger{display:none}`}</style>
+        <style>{`.opening-menu-trigger{display:none}.opening-header{position:absolute}`}</style>
         <nav
           className="opening-fallback-nav"
           aria-label="روابط ثرا دون JavaScript"
@@ -99,11 +109,16 @@ export function OpeningHeader() {
                 ["#preview-owners", "خدمات الملاك"],
                 ["#booking", "تحقّق من التوفّر"],
               ].map(([href, label], i) => (
-                <a href={href} key={href} onClick={() => setOpen(false)}>
+                <Link
+                  href={href}
+                  key={href}
+                  prefetch={false}
+                  onClick={() => setOpen(false)}
+                >
                   <span>{label}</span>
                   <bdi aria-hidden="true">0{i + 1}</bdi>
                   <Icon name="arrow" />
-                </a>
+                </Link>
               ))}
             </nav>
             <p className="opening-menu-place">

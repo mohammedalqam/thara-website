@@ -298,9 +298,16 @@ test("opening: looping advances without interaction and the only media affordanc
   await page.goto("/opening");
   await expect(film(page)).toHaveAttribute("data-ready", "true");
   await film(page).evaluate(
-    (v: HTMLVideoElement) => (v.currentTime = v.duration - 0.15),
+    (v: HTMLVideoElement) =>
+      new Promise<void>((resolve) => {
+        v.addEventListener("seeked", () => resolve(), { once: true });
+        v.currentTime = v.duration - 0.15;
+      }),
   );
-  await page.waitForTimeout(600);
+  // Seeking and decoding are asynchronous; prove the native wrap, not a 600ms assumption.
+  await expect
+    .poll(() => film(page).evaluate((v: HTMLVideoElement) => v.currentTime))
+    .toBeLessThan(2);
   const video = await film(page).evaluate((v: HTMLVideoElement) => ({
     time: v.currentTime,
     paused: v.paused,
