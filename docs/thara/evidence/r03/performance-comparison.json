@@ -1,0 +1,43 @@
+{
+  "profiles": "Lighthouse mobile default; Chromium/Linux, 3 cold runs each; no field data",
+  "results": {
+    "baseline": {
+      "scores": [
+        95.0,
+        96.0,
+        99.0
+      ],
+      "TBT": [
+        269.3425500000001,
+        232.9999999999999,
+        127
+      ],
+      "medianTBT": 232.9999999999999,
+      "worstTBT": 269.3425500000001,
+      "medianLCP": 793.3149000000001
+    },
+    "optimized": {
+      "scores": [
+        98.0,
+        99.0,
+        99.0
+      ],
+      "TBT": [
+        156,
+        119,
+        144.81500000000005
+      ],
+      "medianTBT": 144.81500000000005,
+      "worstTBT": 156,
+      "medianLCP": 821.3827
+    }
+  },
+  "deferredEngineChunks": [
+    {
+      "file": "1bkayqb6ty8bt.js",
+      "raw": 70998,
+      "gzip": 27379
+    }
+  ],
+  "decision": "ScrollTrigger tested and rejected; retained GSAP Core with native sticky and cached geometry. No per-frame layout reads."
+}
