@@ -1,36 +1,25 @@
 import { MotionScope } from "./scope";
 import { watchPolicy, type MotionPolicy } from "./policy";
-// ScrollTrigger was exercised, then rejected: its permanent repaint RAF and
-// repeated orientation listeners conflict with the lifecycle budget. Native
-// sticky + a paused GSAP Core timeline gives the same verified 42/72/100 path.
-let sdk: Promise<typeof import("gsap")> | undefined;
+/** Native sticky + a paused WAAPI timeline. No SDK, ticker, global pin or scroll replacement. */
 export function mountPin(host: HTMLElement) {
   const scope = new MotionScope("S02");
-  const frame = host.querySelector<HTMLElement>("[data-pin-frame]")!;
   const media = host.querySelector<HTMLElement>("[data-pin-media]")!;
-  let policy: MotionPolicy;
-  let near = false;
-  let initialized = false;
-  let pending = false;
-  let epoch = 0;
-  let release: (() => void) | undefined;
-  let setProgress: ((p: number) => void) | undefined;
-  let queued = false;
-  let start = 0;
-  let range = 1;
+  let policy: MotionPolicy,
+    near = false,
+    initialized = false,
+    timeline: Animation | undefined,
+    queued = false,
+    start = 0,
+    range = 1;
   function offset() {
+    const root = getComputedStyle(document.documentElement);
     return (
-      parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue(
-          "--header-height",
-        ),
-      ) *
-        parseFloat(getComputedStyle(document.documentElement).fontSize) +
+      parseFloat(root.getPropertyValue("--header-height")) *
+        parseFloat(root.fontSize) +
       16
     );
   }
   function measure() {
-    if (scope.disposed) return;
     start =
       host.getBoundingClientRect().top +
       scrollY +
@@ -43,7 +32,7 @@ export function mountPin(host: HTMLElement) {
   function draw() {
     queued = false;
     if (
-      !setProgress ||
+      !timeline ||
       !policy.pin ||
       !policy.visible ||
       policy.suspended ||
@@ -51,96 +40,72 @@ export function mountPin(host: HTMLElement) {
     )
       return;
     const progress = Math.min(1, Math.max(0, (scrollY - start) / range));
-    setProgress(progress);
+    timeline.currentTime = progress * 1000;
     host.dataset.progress = progress.toFixed(3);
   }
   function request() {
-    if (scope.disposed || queued || !setProgress) return;
+    if (scope.disposed || queued || !timeline) return;
     queued = true;
     scope.frame(draw);
   }
   function clear() {
-    epoch++;
-    release?.();
-    release = undefined;
-    setProgress = undefined;
-    queued = false;
     scope.settle();
+    timeline = undefined;
+    queued = false;
     media.style.clipPath = "inset(0)";
     media.style.transform = "none";
     media.style.removeProperty("will-change");
     host.dataset.pin = "static";
   }
-  async function update() {
+  function update() {
     if (!policy) return;
+    // Pausing an overlay must not collapse the reserved scroll geometry.
     const reserve =
-      policy.pin &&
+      policy.pinLayout &&
       (initialized || host.getBoundingClientRect().top >= offset());
     host.dataset.pinEligible = String(reserve);
     measure();
-    if (!reserve || !policy.visible || policy.suspended || !near) {
+    if (
+      !reserve ||
+      !policy.pin ||
+      !policy.visible ||
+      policy.suspended ||
+      !near
+    ) {
       clear();
       return;
     }
-    if (release) {
-      request();
-      return;
-    }
-    if (pending) return;
-    pending = true;
-    const intent = ++epoch;
-    try {
-      const { gsap } = await (sdk ??= import("gsap"));
-      pending = false;
-      if (window.__THARA_MOTION__) window.__THARA_MOTION__.engineLoaded = true;
-      if (
-        scope.disposed ||
-        intent !== epoch ||
-        !policy.pin ||
-        !policy.visible ||
-        policy.suspended ||
-        !near
-      )
-        return;
-      gsap.config({ autoSleep: 5 });
+    if (!timeline) {
       media.style.willChange = "transform, clip-path";
-      const context = gsap.context(() => {
-        const timeline = gsap.timeline({ paused: true });
-        timeline
-          .fromTo(
-            media,
-            { clipPath: "inset(0% 0% 0% 58%)", scale: 1.06, force3D: false },
-            {
-              clipPath: "inset(0% 0% 0% 28%)",
-              scale: 1.035,
-              duration: 0.45,
-              ease: "none",
-            },
-          )
-          .to(media, {
-            clipPath: "inset(0% 0% 0% 0%)",
-            scale: 1,
-            duration: 0.55,
-            ease: "none",
-          });
-        setProgress = (p) => {
-          timeline.progress(p);
-        };
-      }, host);
+      timeline = media.animate(
+        [
+          {
+            offset: 0,
+            clipPath: "inset(0% 0% 0% 58%)",
+            transform: "scale(1.06)",
+          },
+          {
+            offset: 0.45,
+            clipPath: "inset(0% 0% 0% 28%)",
+            transform: "scale(1.035)",
+          },
+          { offset: 1, clipPath: "inset(0% 0% 0% 0%)", transform: "scale(1)" },
+        ],
+        { duration: 1000, fill: "both", easing: "linear" },
+      );
+      timeline.pause();
+      scope.animations.add(timeline);
+      const own = timeline;
+      own.oncancel = () => scope.animations.delete(own);
       initialized = true;
       host.dataset.pin = "active";
-      release = () => context.revert();
-      draw();
-    } catch {
-      pending = false;
-      clear();
-      host.dataset.pin = "fallback";
     }
+    draw();
   }
   const io = new IntersectionObserver(
-    (entries) => {
-      near = entries[0]?.isIntersecting ?? false;
-      void update();
+    ([entry]) => {
+      near = entry?.isIntersecting ?? false;
+      update();
     },
     { rootMargin: "200px 0px" },
   );
@@ -155,11 +120,8 @@ export function mountPin(host: HTMLElement) {
   scope.listen(window, "scroll", request, { passive: true });
   watchPolicy(scope, (p) => {
     policy = p;
-    void update();
+    update();
   });
   scope.cleanups.push(clear);
-  scope.cleanups.push(() => {
-    frame.style.removeProperty("position");
-  });
   return () => scope.dispose();
 }

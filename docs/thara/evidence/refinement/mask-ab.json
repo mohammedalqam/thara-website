@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "mask",
+    "start": 2727.5,
+    "tasks": []
+  },
+  {
+    "mode": "background",
+    "start": 2193.5,
+    "tasks": []
+  },
+  {
+    "mode": "mask",
+    "start": 2340.39999999851,
+    "tasks": []
+  },
+  {
+    "mode": "background",
+    "start": 2120,
+    "tasks": []
+  }
+]

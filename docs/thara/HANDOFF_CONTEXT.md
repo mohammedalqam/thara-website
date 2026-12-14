@@ -1,15 +1,15 @@
 # HANDOFF_CONTEXT.md | THARA
 
-2026-12-14 — snapshot R04 review. المرجع الحزمة v1.0 وبصمات SOURCE_REGISTER.json، ثم قرارات المالك الأحدث DEC-ART-01 وTECH وR02 المقبولة وتفويضR03→R04. لا تعتمد عناوين PDF/HTML التخطيطية أو Noto السابق أو الحافة الدائمة8% على حساب هذه القرارات.
+2026-12-14 — snapshot استكمال R03/R04. اقرأ الحزمة v1.0 وبصمات SOURCE_REGISTER.json وقرارات المالك الأحدث. رفض المالك النسخة السابقة؛ هذه الجولة استكمال لها ولا تفويضR05. آخر قبول تأسيسي R02=`380d35a24a6b96decad8501b40cb65127a903f14`.
 
-- main / Pages:7b690b8e7577d980b74d9dd6e1636449949f81b7 محفوظان.
-- آخر SHA مقبول من المالك:R02=380d35a24a6b96decad8501b40cb65127a903f14.
-- نقطة R03 التقنية:71bd311df23d16697c8484a016ab71ef4c3f57f3؛ فرعcodex/r03-motion، PR19، لا merge.
-- فرع R04:codex/r04-cinematic من71bd311...؛ runtime المختبر e425a6635f8c0430288a6c28bf8c07a41ba7bb6a؛ checkpoint التسليم وأداة الأدلة في PR وإيصال التسليم خارج المستودع لتجنب self-hash.
-- /opening H01 فقط؛ /design-system و/motion-lab للتدقيق؛ ملاحظات #booking/#preview-collection/#preview-owners ليست مشاهد إضافية أو خدمات حية.
-- Amiri وIBM محليان وتراخيصهما في FONTS.md؛ لا GSAP على مسار H01. S03 في المختبر طبقتان وlatest intent، لا مؤشر أسماء مختزل.
-- أصول H01 المشتقة ignored/private وليست في Git؛ إعادة إنتاجها من الصور الأصلية تحتاج flag المعاينة وخطوات README. لا AI أو تغيير عمارة. الفيلم الحقيقي وحقوقه لم يصلا؛ المالك سيرسله.
-- محركvilla-booking-platform وقاعدته محفوظان بلا تعديل/قراءات تشغيلية جديدة. لا adapter أو أسعار/سياسة أو إشعارات. A فقط booking مستقبلاً، الثلاث الأخرى inquiry.
-- دليل R03/R04 واختبارات ومقاسات/حركة في التقارير وevidence؛ الصور/MP4/full traces في المعرض الخاص، لا public.
+- main/Pages=`7b690b8e7577d980b74d9dd6e1636449949f81b7` محفوظان. لا DNS أو نشر عام أو DB.
+- الفرع `codex/r04-cinematic`، PR20 مسودة؛ أساس فرق الصقل `6f472477c5e2c4664dc4c5f8580b0ab218d03c82` checkpoint غير معتمد. SHA runtime والتسليم النهائي في إيصال المعرض وPR لتجنب self-hash.
+- `/opening` H01 فقط؛ `/design-system` و`/motion-lab` للتدقيق الخاص. الملاحظات أسفل H01 ليست مشاهد خدمات أو حجز فعلية.
+- Amiri وIBM محليان؛ الافتتاحية تحمل ملفي خط. حُذفت GSAP تماماً من app والـlock. S02 native paused WAAPI + sticky؛ هندستها لا تنهار عند pause. S03 يحضّر Image.decode ويلغي المتجاوز ويحافظ على الصورة السابقة ولا يتحرك خارج المشهد. الأربع مع أصول أصلية مؤقتة في المختبر؛ ليست قبولاً لمشاهد لاحقة.
+- H01 autoplay/muted/loop بعد الموارد الحرجة، pause28px بصري/44 لمس. ذاكرة نية داخل المستند/زيارة SPA فقط؛ reload جديد يبدأ تلقائياً. reduced/SaveData/2g/failure poster مع فعل يدوي متاح. لا local/sessionStorage تتحكم بالتشغيل. النص وروابط الحجز ظاهرة من SSR ولا تنتظر الحركة.
+- الأصول المشتقة ignored/private، تُعاد بسكربت prepare-preview-media وخطوات README. لا AI أو تعديل عمارة؛ مونتاج15s لا تصوير أصلي. `src/content/hero-media.ts` نقطة استبدال الفيلم/القص/alt. المالك سيرسل الفيلم الأصلي؛ لم يستلم أو يعتمد حقه/هويةA.
+- 44 e2e+4 unit وbuild/lint/type/format/audit0. Chromium/Firefox/WebKit المحلي فُحصت. WebKit يعمل عبر sysroot خاص خارجGit، لا تثبيت نظام. تبقى الأجهزة وقارئات الشاشة والأداء الميداني Not run، وتذبذب بدء الهاتف P1 مفتوحاً. جميع التشغيلات والأبطأ في الدليل الحالي.
+- محرك villa-booking-platform وقاعدته دون تعديل أو طلبات تشغيلية. A فقط للحجز مستقبلاً، B/C/D للاستفسار. قراراتBK ومخاطرR00 عند بواباتها، لا تُغلق باختبار واجهة.
+- الدليل الحاكم الحالي `R03-R04-REFINEMENT-REVIEW.md` وevidence/refinement. الصور وMP4 وfull traces في المعرض الخاص فقط؛ التقارير القديمة محفوظة تاريخياً.
 
-الحالة: تسليم للمراجعة لا قبول فني أو إطلاق. لا تفويضR05. الأداء الميداني والأجهزة وWebKit/AT والفيلم النهائي وقضاياR00 قبلR08 تظل مسجلة. rollback: poster أو تشغيل worktreeR03/R02؛ لا مساس main/DB. تحديث سجلات المتابعة لا ينشئ تفويضاً جديداً.
+توقف للمراجعة الفنية. التراجع إلى poster أو إيقاف سيرفر المعاينة وتشغيل worktree checkpoint6f أو R02؛ لا reset أو force-push أو عكس بيانات. تحديث السجلات لا يمنح تفويضاً جديداً. PROJECT_CONSTITUTION.md غير متأثر بهذه الجولة ولا عُدل.

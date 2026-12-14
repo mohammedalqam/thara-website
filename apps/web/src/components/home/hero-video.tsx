@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { MotionScope, duration, easing } from "@/components/motion/scope";
+import type { HeroMedia } from "@/content/hero-media";
 import { readPolicy, watchPolicy } from "@/components/motion/policy";
 
 type Network = {
@@ -9,32 +10,18 @@ type Network = {
   addEventListener?: EventTarget["addEventListener"];
   removeEventListener?: EventTarget["removeEventListener"];
 };
-type HeroSession = { seen: boolean; userPaused: boolean };
-const memorySession: HeroSession = { seen: false, userPaused: false };
-function readSession(): HeroSession {
-  try {
-    return {
-      seen: sessionStorage.getItem("thara:h01:seen") === "true",
-      userPaused: sessionStorage.getItem("thara:h01:userPaused") === "true",
-    };
-  } catch {
-    return { ...memorySession };
-  }
+// Per-document preferences: a new visit autoplays; scroll, modal, SPA return and BFCache respect pause.
+const visit = { seen: false, userPaused: false };
+function remember(key: "seen" | "userPaused", value: boolean) {
+  visit[key] = value;
 }
-function remember(key: keyof HeroSession, value: boolean) {
-  memorySession[key] = value;
-  try {
-    sessionStorage.setItem(`thara:h01:${key}`, String(value));
-  } catch {
-    /* Functional preferences still work in memory when storage is unavailable. */
-  }
-}
-export function HeroVideo() {
+export function HeroVideo({ media }: { media: HeroMedia }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const toggleRef = useRef<() => void>(() => {});
   const [playing, setPlaying] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+
   useEffect(() => {
     const video = videoRef.current,
       hero = document.getElementById("opening");
@@ -43,7 +30,7 @@ export function HeroVideo() {
     ) as HTMLImageElement | null;
     if (!video || !hero || !poster) return;
     const scope = new MotionScope("H01-S01");
-    const session = readSession();
+    const session = visit;
     let policy = readPolicy(),
       ratio = 0,
       inView = false,
@@ -65,6 +52,7 @@ export function HeroVideo() {
     const settle = () => {
       for (const animation of [...scope.animations]) animation.cancel();
       video.style.clipPath = "inset(0 0 0 0%)";
+      video.style.transform = "none";
     };
     const choose = () =>
       matchMedia("(min-width: 900px)").matches ? "desktop" : "mobile";
@@ -85,7 +73,7 @@ export function HeroVideo() {
       !failedSource &&
       (manualPlay || (!policy.reduced && !economical()));
     const reconcile = () => {
-      const selected = `/preview-media/opening-${choose()}.mp4`;
+      const selected = media[choose()].video;
       if (source && source !== selected) {
         stop();
         video.removeAttribute("src");
@@ -114,8 +102,9 @@ export function HeroVideo() {
             return;
           }
           wantsPlay = false;
-          setFailed(false);
+
           setPlaying(true);
+          setFailed(false);
         })
         .catch(() => {
           if (scope.disposed || intent !== epoch) return;
@@ -148,7 +137,10 @@ export function HeroVideo() {
       const ms = duration(innerWidth >= 900 ? "signature" : "reveal");
       scope.animate(
         video,
-        [{ clipPath: "inset(0 0 0 8%)" }, { clipPath: "inset(0 0 0 0%)" }],
+        [
+          { clipPath: "inset(0 0 0 8%)", transform: "scale(1.025)" },
+          { clipPath: "inset(0 0 0 0%)", transform: "scale(1)" },
+        ],
         { duration: ms, easing: easing() },
         settle,
       );
@@ -171,9 +163,13 @@ export function HeroVideo() {
     scope.listen(video, "pause", () => setPlaying(false));
     scope.listen(video, "error", () => {
       failedSource = true;
+      source = "";
       stop();
-      setReady(false);
+      video.removeAttribute("src");
+      video.load();
       setFailed(true);
+      setReady(false);
+
       hero.dataset.video = "failed";
     });
     scope.listen(poster, "error", () => {
@@ -236,7 +232,7 @@ export function HeroVideo() {
         remember("userPaused", false);
         manualPlay = true;
         failedSource = false;
-        setFailed(false);
+
         reconcile();
       }
     };
@@ -250,7 +246,7 @@ export function HeroVideo() {
       video.load();
     });
     return () => scope.dispose();
-  }, []);
+  }, [media]);
   return (
     <>
       <video
@@ -259,18 +255,22 @@ export function HeroVideo() {
         muted
         playsInline
         loop
+        autoPlay
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
         data-ready={ready}
       />
       <div className="opening-playback" data-theme="dark">
+        <span role="status" className="opening-sr-only">
+          {failed ? "تعذر تشغيل الفيديو؛ الصورة الثابتة متاحة." : ""}
+        </span>
         <button
           type="button"
           className="opening-play-button"
           onClick={() => toggleRef.current()}
           aria-label={playing ? "إيقاف الفيديو" : "تشغيل الفيديو"}
-          aria-pressed={playing}
+          aria-describedby="opening-media-note"
         >
           <svg
             width="20"
@@ -287,11 +287,10 @@ export function HeroVideo() {
               <path d="m6 3 10 7-10 7Z" />
             )}
           </svg>
-          <span>{playing ? "إيقاف الفيديو" : "تشغيل الفيديو"}</span>
+          <span className="opening-sr-only">
+            {playing ? "إيقاف الفيديو" : "تشغيل الفيديو"}
+          </span>
         </button>
-        <span className="opening-film-note">
-          {failed ? "الصورة الثابتة متاحة" : "مونتاج صور مؤقت"}
-        </span>
       </div>
     </>
   );

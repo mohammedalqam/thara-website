@@ -1,0 +1,67 @@
+{
+  "before": {
+    "scopes": 4,
+    "listeners": 50,
+    "observers": 5,
+    "timers": 0,
+    "frames": 0,
+    "animations": 2,
+    "triggers": 0,
+    "ids": [
+      "S01",
+      "S04",
+      "S03",
+      "S02"
+    ]
+  },
+  "bfcache": {
+    "persisted": true,
+    "scope": {
+      "scopes": 4,
+      "listeners": 50,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 1,
+      "triggers": 0,
+      "ids": [
+        "S01",
+        "S04",
+        "S03",
+        "S02"
+      ]
+    },
+    "navigation": "navigate"
+  },
+  "positions": [
+    {
+      "clip": "inset(0% 0% 0% 57.9969%)",
+      "transform": "matrix(1.06, 0, 0, 1.06, 0, 0)",
+      "progress": "0.000"
+    },
+    {
+      "clip": "inset(0% 0% 0% 27.9788%)",
+      "transform": "matrix(1.03497, 0, 0, 1.03497, 0, 0)",
+      "progress": "0.450"
+    },
+    {
+      "clip": "inset(0%)",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "progress": "1.000"
+    }
+  ],
+  "cpuSlowdown": 4,
+  "traceSeconds": 5.828199999999255,
+  "frameP95Ms": 16.800000000000182,
+  "longTasks": [
+    {
+      "start": 2935.699999999255,
+      "duration": 108
+    },
+    {
+      "start": 7186.5,
+      "duration": 53
+    }
+  ],
+  "note": "Linux Chromium simulation. Frame probe exists only during the measured trace, not in application runtime."
+}

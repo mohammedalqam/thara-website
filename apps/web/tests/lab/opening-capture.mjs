@@ -17,11 +17,15 @@ for (const [width, height] of [
   const c = await b.newContext({
     viewport: { width, height },
     deviceScaleFactor: 2,
-    reducedMotion: "reduce",
+    reducedMotion: "no-preference",
   });
   const p = await c.newPage();
   await p.goto("http://127.0.0.1:3000/opening");
   await p.evaluate(() => document.fonts.ready);
+  await p.waitForFunction(
+    () => document.querySelector("video")?.readyState >= 2,
+  );
+  await p.waitForTimeout(1000);
   await p.screenshot({ path: `${out}/R04-${width}.png` });
   resourceBudgets.push(
     await p.evaluate(() => ({

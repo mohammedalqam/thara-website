@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
+import { heroMedia } from "@/content/hero-media";
 import { OpeningHeader } from "@/components/home/opening-header";
 import { HeroVideo } from "@/components/home/hero-video";
 import { Icon } from "@/components/ui/icon";
@@ -21,61 +22,59 @@ export default function OpeningPreview() {
           className="opening"
           data-theme="dark"
           aria-labelledby="opening-title"
+          style={
+            {
+              "--focal-x": heroMedia.desktop.focalX,
+              "--focal-y": heroMedia.desktop.focalY,
+              "--mobile-focal-x": heroMedia.mobile.focalX,
+              "--mobile-focal-y": heroMedia.mobile.focalY,
+            } as CSSProperties
+          }
         >
           <div className="opening-media">
             {/* Original-photo derivatives live only in ignored private preview storage. */}
             <picture>
               <source
                 media="(min-width: 900px)"
-                srcSet="/preview-media/opening-desktop.webp"
-                width="1920"
-                height="1080"
+                srcSet={heroMedia.desktop.poster}
+                width={heroMedia.desktop.width}
+                height={heroMedia.desktop.height}
               />
               <img
                 id="opening-poster"
                 className="opening-poster"
-                src="/preview-media/opening-mobile.webp"
-                width="720"
-                height="1280"
+                src={heroMedia.mobile.poster}
+                width={heroMedia.mobile.width}
+                height={heroMedia.mobile.height}
                 fetchPriority="high"
                 loading="eager"
-                alt="صورة مؤقتة من الأصول الأصلية: مسبح وسقف معماري، دون اعتماد هوية الفيلا."
+                alt={heroMedia.posterAlt}
               />
             </picture>
             <Suspense>
-              <HeroVideo />
+              <HeroVideo media={heroMedia} />
             </Suspense>
           </div>
           <div className="opening-shade" aria-hidden="true" />
           <div className="container opening-composition">
-            <div className="opening-edition" aria-hidden="true">
-              <span>أريحا، فلسطين</span>
-              <span>بين الضوء والظل</span>
-            </div>
             <div className="opening-copy">
-              <p className="opening-kicker">ثرا · إقامات خاصة</p>
               <h1 id="opening-title" tabIndex={-1}>
-                هنا،
-                <br />
-                يتّسع الوقت.
+                <span className="opening-here">هنا،</span>{" "}
+                <span className="opening-time">يتّسع الوقت.</span>
               </h1>
-              <p className="opening-intro">فلل خاصة في أريحا، من مجموعة ثرا.</p>
-              <div className="opening-actions">
-                <a className="button" href="#booking">
-                  تحقّق من التوفّر <Icon name="arrow" />
-                </a>
-                <a className="text-link" href="#preview-collection">
-                  اكتشف الفلل <Icon name="arrow" />
-                </a>
+              <div className="opening-copy-foot">
+                <p className="opening-intro">
+                  فلل خاصة في أريحا، من مجموعة ثرا.
+                </p>
+                <div className="opening-actions">
+                  <a className="button" href="#booking">
+                    تحقّق من التوفّر <Icon name="arrow" />
+                  </a>
+                  <a className="text-link" href="#preview-collection">
+                    اكتشف الفلل <Icon name="arrow" />
+                  </a>
+                </div>
               </div>
-            </div>
-            <div className="opening-bottom">
-              <span>مواد مؤقتة · معاينة خاصة</span>
-              <a href="#preview-scope" aria-label="إلى معلومات المعاينة">
-                <span>للحظةٍ أبطأ</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <bdi aria-hidden="true">01 / THARA 2027</bdi>
             </div>
           </div>
           <noscript>
@@ -92,10 +91,10 @@ export default function OpeningPreview() {
             <bdi>R04 / H01</bdi> · حدود المعاينة
           </p>
           <h2>العتبة الأولى فقط.</h2>
-          <p>
-            هذه معاينة الافتتاحية. المونتاج التجريبي حركة ثنائية الأبعاد لصور
-            أصلية، وليس الفيلم الأصلي. هوية العقار وحقوق النشر النهائية بانتظار
-            الاعتماد.
+          <p id="opening-media-note">
+            مواد مؤقتة للمعاينة الخاصة. هذه معاينة الافتتاحية. المونتاج التجريبي
+            حركة ثنائية الأبعاد لصور أصلية، وليس الفيلم الأصلي. هوية العقار
+            وحقوق النشر النهائية بانتظار الاعتماد.
           </p>
           <div className="opening-scope-grid">
             <div id="booking">

@@ -1,0 +1,72 @@
+[
+  {
+    "file": "R04-1440.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 4236437,
+    "sha256": "faebe8ae3b4fbe582c209ff3680298b9bab1d21a4fa2899e16e823698585c806"
+  },
+  {
+    "file": "R04-768.png",
+    "width": 1536,
+    "height": 2048,
+    "bytes": 2511414,
+    "sha256": "033e323f4d164de57e2072b4cb2a5b409f57b375d8b8b38a9ec67d2888708068"
+  },
+  {
+    "file": "R04-390.png",
+    "width": 780,
+    "height": 1688,
+    "bytes": 1124195,
+    "sha256": "a235922320d5af47027702a033ce3826a789d1777eb7b4a0c5edf98b5e36ca66"
+  },
+  {
+    "file": "R04-320.png",
+    "width": 640,
+    "height": 1400,
+    "bytes": 796606,
+    "sha256": "0547dcba20d3a3263cb4320657a9a300058ef6a0f226c7324a5aa8ec2785a936"
+  },
+  {
+    "file": "chromium-menu-1440.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 1493181,
+    "sha256": "c430e89b03f85cf05a48a1ca7f00038e264e87fff75417ac93969c368ac12da2"
+  },
+  {
+    "file": "chromium-menu-390.png",
+    "width": 780,
+    "height": 1688,
+    "bytes": 57094,
+    "sha256": "e1addc9842d93851d157c311f080cd26928e52e91392b28b866439c64de464cf"
+  },
+  {
+    "file": "webkit-1440.png",
+    "width": 2880,
+    "height": 1800,
+    "bytes": 4157668,
+    "sha256": "2698b9ed9449415a2530f81b7c6177109e1e3ebdc3559befdf478abb7ba13ced"
+  },
+  {
+    "file": "webkit-390.png",
+    "width": 780,
+    "height": 1688,
+    "bytes": 1154014,
+    "sha256": "75b4fccda60dbf12cbc0fcc52597b6b32b1c94639034b9986223abb9ccd5ddbe"
+  },
+  {
+    "file": "R03-1440.png",
+    "width": 1440,
+    "height": 4093,
+    "bytes": 1653024,
+    "sha256": "7efedb1b0cf8399d82513eef634a27d1253379b2790dbe572eb81728a46bb2f4"
+  },
+  {
+    "file": "R03-390.png",
+    "width": 390,
+    "height": 4400,
+    "bytes": 827356,
+    "sha256": "50670a29918ca4bcf2a42935b362950f0e89c9a2d6c7e17538a3a047fa1724b2"
+  }
+]

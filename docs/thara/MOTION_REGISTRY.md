@@ -23,3 +23,7 @@ R03: نُفّذ مختبر S01/S04 بقص8% و850/420/0، وS02 بCore timeline 
 ## H01 / R04 — 2026-12-14
 
 S01 صار موصولاً بفيديو H01 وحده: أول إطار صالح، inset(0 0 0 8%)→0،850ms≥900/420ms<900/0reduced؛ النص والأزرار ثابتة. لا إعادة كشف بعد مغادرة المشهد/رفض autoplay/عودة. auto عند≥50%، pause<25% أو hidden/modal/pagehide/manual؛ SaveData/2G/reduced: poster، play صريح اختياري. لا GSAP في هذا المسار ولا RAF دائم؛ التنظيف يشمل media source وvideo-frame callback وidle وscope. S02/S03/S04 تبقى مختبرات R03، وليست مشاهد نهائية. الدليل R04-REVIEW واختبارات opening.spec.ts والأدلة العددية/private recordings.
+
+## نسخة الصقل R03/R04 — 2026-12-14
+
+S01: الفيديو فقط8%→0 وscale1.025→1،850/420/0؛ النص والفعل فوريان. S02: native WAAPI paused timeline وCSS sticky،58/28/0 مع scale1.06/1.035/1،دون GSAP؛ حجز الهندسة لا ينهار عند pause. S03: صورتان وتحضير decode/AbortSignal/latest intent/commit/release،420ms،وصفوف مستقلة للهاتف؛ لا مؤشر أسماء بديل. S04: حافة سفلية8% عند25% رؤية،850/420/0. كل المكونات تحترم reduced/hidden/modal/persisted lifecycle، وتُنظف عند التنقل. صور المختبر مؤقتة وغير منسوبة، وليست مشاهد رئيسية منفذة. القبول الفني للمراجع، والدليل في تقرير الصقل والأدلة الخاصة.

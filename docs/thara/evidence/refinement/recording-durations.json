@@ -1,0 +1,170 @@
+[
+  {
+    "file": "R03-refined-signatures.mp4",
+    "bytes": 800600,
+    "sha256": "38a5a8ae95b891e8002c34814e81850f3b185dd835667fb3a5f161d3bfb64da1",
+    "duration": 12.0,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "R04-1440-demo.mp4",
+    "bytes": 6166085,
+    "sha256": "05afd4d249fe353b13e3015f8794f2d357ad430f7e8c7d62762f7b3c8597721c",
+    "duration": 19.24,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "R04-1440-first3-autoplay-failure.mp4",
+    "bytes": 383497,
+    "sha256": "df493607fb51f4e4497295955a9f2c57c7b11f89c3cfa96d782264c4601ecaa2",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "R04-1440-first3-normal.mp4",
+    "bytes": 1317908,
+    "sha256": "9229737a5302855092230470c32c02325848065eb9a2686b41a8fdd7966da875",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "R04-1440-first3-reduced.mp4",
+    "bytes": 354305,
+    "sha256": "0a7fc1667abf0503d1bba8ced572b551b8c7336c742e3818de72707545373397",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1440,
+        "height": 900
+      }
+    ]
+  },
+  {
+    "file": "R04-320-first3-autoplay-failure.mp4",
+    "bytes": 70031,
+    "sha256": "2108a42157ae166e754139b2d710feab21fcfa9fab8888029e128c1f0d79fc86",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 320,
+        "height": 700
+      }
+    ]
+  },
+  {
+    "file": "R04-320-first3-normal.mp4",
+    "bytes": 314552,
+    "sha256": "e9296b7f88307b98ceef77bb78dcddeff9fc7ac231d5e6691c3282c4e8a7fd33",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 320,
+        "height": 700
+      }
+    ]
+  },
+  {
+    "file": "R04-320-first3-reduced.mp4",
+    "bytes": 70104,
+    "sha256": "9745b5a97555fad96e1d92f66b3508543f50c81c74af470baa208b17f87bb86e",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 320,
+        "height": 700
+      }
+    ]
+  },
+  {
+    "file": "R04-390-demo.mp4",
+    "bytes": 2153472,
+    "sha256": "93cd8a6193b1c917a2103c7d941c9486417a6131f24ecfcbe109fed1730f4af6",
+    "duration": 19.56,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  {
+    "file": "R04-390-first3-autoplay-failure.mp4",
+    "bytes": 119799,
+    "sha256": "536fcf782bd36664385da6d6c177d2af7acc47efbdf0c77d1ee1ec5ef69934e9",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  {
+    "file": "R04-390-first3-normal.mp4",
+    "bytes": 432472,
+    "sha256": "0b8e4b6e83f925c3d34394a6642309d1c61222429a3b74257a282a1e1064abc5",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  },
+  {
+    "file": "R04-390-first3-reduced.mp4",
+    "bytes": 121001,
+    "sha256": "aece5c48b00a0f1ff9a45921777fe7572339fe052a2b05346897b089337af078",
+    "duration": 3.32,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 390,
+        "height": 844
+      }
+    ]
+  }
+]

@@ -22,7 +22,7 @@ await page.waitForFunction(
 );
 const before = await page.evaluate(() => window.__THARA_MOTION__.snapshot());
 await page.goto("http://127.0.0.1:3000/design-system");
-await page.goBack();
+await page.goBack({ waitUntil: "commit" });
 await page.waitForFunction(
   () => window.__THARA_MOTION__?.snapshot().scopes === 4,
 );

@@ -22,7 +22,7 @@ test("opening: four compositions, native RTL fonts, first-screen actions, no hor
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
-    expect(await page.locator("h1").textContent()).toBe("هنا،يتّسع الوقت.");
+    expect(await page.locator("h1").textContent()).toBe("هنا، يتّسع الوقت.");
     expect(
       await page
         .locator("h1")
@@ -88,6 +88,9 @@ test("opening: autoplay refusal retains poster and accepts explicit play with no
   page,
 }) => {
   await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () =>
+      document.querySelectorAll("video").forEach((v) => (v.autoplay = false)),
+    );
     const play = HTMLMediaElement.prototype.play;
     let first = true;
     HTMLMediaElement.prototype.play = function () {
@@ -101,7 +104,7 @@ test("opening: autoplay refusal retains poster and accepts explicit play with no
     };
   });
   await page.goto("/opening");
-  await expect(page.getByText("الصورة الثابتة متاحة")).toBeVisible();
+  await expect(page.getByRole("status")).toContainText("الصورة الثابتة متاحة");
   await expect(page.locator("#opening-poster")).toBeVisible();
   await page
     .getByRole("button", { name: "تشغيل الفيديو", exact: true })
@@ -178,7 +181,7 @@ test("opening: poster/video failure, font failure and 200% text do not remove co
     );
     await p.goto("/opening");
     if (mode === "video") {
-      await expect(p.getByText("الصورة الثابتة متاحة")).toBeVisible();
+      await expect(p.getByRole("status")).toContainText("الصورة الثابتة متاحة");
     } else {
       await expect(p.locator("#opening")).toHaveAttribute(
         "data-poster",
@@ -255,7 +258,7 @@ test("opening: coarse touch phone/tablet control playback, navigation and native
     await context.close();
   }
 });
-test("opening: manual pause and one-time reveal survive client route return and reload", async ({
+test("opening: visits autoplay; manual pause survives SPA return and BFCache, reload starts a fresh visit", async ({
   page,
 }) => {
   await page.goto("/opening");
@@ -270,13 +273,76 @@ test("opening: manual pause and one-time reveal survive client route return and 
   await page.waitForTimeout(350);
   await expect(film(page)).toHaveJSProperty("paused", true);
   await page.reload();
-  await page.waitForTimeout(350);
-  await expect(film(page)).toHaveJSProperty("paused", true);
-  await page
-    .getByRole("button", { name: "تشغيل الفيديو", exact: true })
-    .click();
+  await expect(film(page)).toHaveJSProperty("paused", false);
   await expect(film(page)).toHaveAttribute("data-ready", "true");
+  expect(await film(page).getAttribute("controls")).toBeNull();
+  expect(await film(page).getAttribute("loop")).not.toBeNull();
+  expect(await film(page).getAttribute("autoplay")).not.toBeNull();
+  expect(await film(page).evaluate((v: HTMLVideoElement) => v.muted)).toBe(
+    true,
+  );
   expect(
-    await page.locator("#opening").getAttribute("data-reveal-duration"),
-  ).toBeNull();
+    await page.locator(".opening-bottom,.opening-film-note,progress").count(),
+  ).toBe(0);
+  const button = page.locator(".opening-play-button");
+  const rect = await button.boundingBox();
+  expect(rect!.width).toBe(44);
+  expect(rect!.height).toBe(44);
+  expect(
+    await button.locator("span").evaluate((e) => getComputedStyle(e).clipPath),
+  ).toBe("inset(50%)");
+});
+test("opening: looping advances without interaction and the only media affordance remains a small accessible pause", async ({
+  page,
+}) => {
+  await page.goto("/opening");
+  await expect(film(page)).toHaveAttribute("data-ready", "true");
+  await film(page).evaluate(
+    (v: HTMLVideoElement) => (v.currentTime = v.duration - 0.15),
+  );
+  await page.waitForTimeout(600);
+  const video = await film(page).evaluate((v: HTMLVideoElement) => ({
+    time: v.currentTime,
+    paused: v.paused,
+    muted: v.muted,
+    controls: v.controls,
+  }));
+  expect(video.time).toBeLessThan(2);
+  expect(video.paused).toBe(false);
+  expect(video.muted).toBe(true);
+  expect(video.controls).toBe(false);
+  await expect(
+    page.getByRole("button", { name: "إيقاف الفيديو", exact: true }),
+  ).toBeVisible();
+  expect(
+    await page
+      .locator(
+        ".opening-playback input,.opening-playback progress,[role=slider]",
+      )
+      .count(),
+  ).toBe(0); // no DOM progress/timeline control
+});
+test("opening: intermediate breakpoints and 200% text reflow without losing booking or introducing horizontal scroll", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 360, 390, 430, 600, 768, 900, 1024, 1200, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/opening");
+    await page.evaluate(
+      () => (document.documentElement.style.fontSize = "200%"),
+    );
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+      `200% at ${width}`,
+    ).toBeLessThanOrEqual(width);
+    await expect(
+      page.locator('.opening-actions a[href="#booking"]'),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "فتح قائمة ثرا" }).click();
+    await page.keyboard.press("Escape");
+    await expect(
+      page.getByRole("button", { name: "فتح قائمة ثرا" }),
+    ).toBeFocused();
+  }
 });

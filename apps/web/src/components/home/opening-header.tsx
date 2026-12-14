@@ -2,30 +2,33 @@
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
-import Link from "next/link";
+import { heroMedia } from "@/content/hero-media";
 export function OpeningHeader() {
-  const [open, setOpen] = useState(false);
-  const [stone, setStone] = useState(false);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false),
+    [stone, setStone] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null),
+    header = useRef<HTMLElement>(null);
   useEffect(() => {
-    const end = document.getElementById("opening-end");
-    if (!end) return;
-    const observer = new IntersectionObserver(
-      () => {
-        setStone(
-          end.getBoundingClientRect().top <=
-            parseFloat(
-              getComputedStyle(document.documentElement).getPropertyValue(
-                "--header-height",
-              ),
-            ) *
-              parseFloat(getComputedStyle(document.documentElement).fontSize),
-        );
-      },
-      { rootMargin: "-80px 0px 0px 0px", threshold: [0, 1] },
-    );
-    observer.observe(end);
-    return () => observer.disconnect();
+    const end = document.getElementById("opening-end"),
+      h = header.current;
+    if (!end || !h) return;
+    let observer: IntersectionObserver;
+    const setup = () => {
+      observer?.disconnect();
+      const px = h.getBoundingClientRect().height;
+      observer = new IntersectionObserver(
+        () => setStone(end.getBoundingClientRect().top <= px),
+        { rootMargin: `-${px}px 0px 0px 0px`, threshold: [0, 1] },
+      );
+      observer.observe(end);
+    };
+    setup();
+    const resize = new ResizeObserver(setup);
+    resize.observe(h);
+    return () => {
+      observer.disconnect();
+      resize.disconnect();
+    };
   }, []);
   return (
     <>
@@ -33,6 +36,7 @@ export function OpeningHeader() {
         تجاوز إلى المحتوى
       </a>
       <header
+        ref={header}
         className="opening-header"
         data-stone={stone}
         data-theme={stone ? undefined : "dark"}
@@ -46,8 +50,8 @@ export function OpeningHeader() {
             ثرا<span lang="en">THARA</span>
           </a>
           <nav className="opening-nav" aria-label="القائمة الرئيسية">
-            <a href="#preview-collection">الفلل</a>
-            <a href="#preview-owners">للملاك</a>
+            <a href="#preview-collection">مجموعة الفلل</a>
+            <a href="#preview-owners">خدمات الملاك</a>
           </nav>
           <div className="opening-header-actions">
             <a className="opening-booking-link" href="#booking">
@@ -55,19 +59,20 @@ export function OpeningHeader() {
             </a>
             <button
               ref={trigger}
-              className="icon-button"
+              className="opening-menu-trigger"
               onClick={() => setOpen(true)}
               aria-label="فتح قائمة ثرا"
               aria-haspopup="dialog"
               aria-expanded={open}
             >
-              <Icon name="menu" />
+              <span aria-hidden="true" />
+              <span aria-hidden="true" />
             </button>
           </div>
         </div>
       </header>
       <noscript>
-        <style>{`.opening-header .icon-button{display:none}`}</style>
+        <style>{`.opening-menu-trigger{display:none}`}</style>
         <nav
           className="opening-fallback-nav"
           aria-label="روابط ثرا دون JavaScript"
@@ -80,35 +85,42 @@ export function OpeningHeader() {
       <Dialog
         open={open}
         onClose={() => setOpen(false)}
-        title="أهلاً بك في ثرا"
-        variant="menu"
+        title="ثرا"
+        variant="opening-menu"
         returnFocusRef={trigger}
       >
-        <nav className="menu-links" aria-label="قائمة ثرا">
-          {[
-            ["#opening", "البداية"],
-            ["#preview-collection", "الفلل"],
-            ["#booking", "تحقّق من التوفّر"],
-            ["#preview-owners", "خدمات الملاك"],
-          ].map(([href, label], i) => (
-            <a href={href} key={href} onClick={() => setOpen(false)}>
-              <bdi className="menu-number">0{i + 1}</bdi>
-              <span>{label}</span>
-              <Icon name="arrow" />
-            </a>
-          ))}
-        </nav>
-        <p className="caption">
-          معاينة الافتتاحية فقط. الحجز والخدمات تُبنى في مراحل لاحقة.
-        </p>
-        <Link
-          href="/design-system"
-          prefetch={false}
-          className="text-link"
-          onClick={() => setOpen(false)}
-        >
-          نظام التصميم <Icon name="arrow" />
-        </Link>
+        <div className="opening-menu-layout">
+          <div className="opening-menu-copy">
+            <p className="eyebrow">إقامات خاصة في أريحا</p>
+            <nav className="opening-menu-links" aria-label="قائمة ثرا">
+              {[
+                ["#opening", "البداية"],
+                ["#preview-collection", "مجموعة الفلل"],
+                ["#preview-owners", "خدمات الملاك"],
+                ["#booking", "تحقّق من التوفّر"],
+              ].map(([href, label], i) => (
+                <a href={href} key={href} onClick={() => setOpen(false)}>
+                  <span>{label}</span>
+                  <bdi aria-hidden="true">0{i + 1}</bdi>
+                  <Icon name="arrow" />
+                </a>
+              ))}
+            </nav>
+            <p className="opening-menu-place">
+              أريحا، فلسطين <span lang="en">THARA · 2027</span>
+            </p>
+          </div>
+          <div className="opening-menu-image" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element -- pre-optimized private poster, only mounted when menu opens */}
+            <img
+              src={heroMedia.mobile.poster}
+              alt=""
+              width={720}
+              height={1280}
+            />
+            <span>بين الضوء والظل</span>
+          </div>
+        </div>
       </Dialog>
     </>
   );

@@ -141,3 +141,16 @@ html[data-motion="paused"] .lab-pin {
     top: calc(var(--header-height) + 16px);
   }
 }
+.lab-photo::before {
+  display: none;
+}
+.lab-photo img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.lab-photo span {
+  position: relative;
+}

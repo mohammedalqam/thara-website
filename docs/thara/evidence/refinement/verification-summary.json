@@ -1,0 +1,244 @@
+{
+  "date": "2026-12-14",
+  "scope": "Owner-directed R03/R04 refinement only; preceding delivery rejected, no R05. Production build on Linux Cloud; not field INP or physical device certification.",
+  "branch": "codex/r04-cinematic",
+  "diffBaseSha": "6f472477c5e2c4664dc4c5f8580b0ab218d03c82",
+  "lastOwnerAcceptedSha": "380d35a24a6b96decad8501b40cb65127a903f14",
+  "mainPreservedSha": "7b690b8e7577d980b74d9dd6e1636449949f81b7",
+  "runtimeCheckpoint": "Exact immutable tested source SHA in delivery receipt and draft PR20; no self-hash",
+  "checks": {
+    "build": "Pass",
+    "eslint": "Pass, 0 warnings",
+    "typecheck": "Pass",
+    "prettier": "Pass",
+    "unit": {
+      "passed": 4
+    },
+    "playwright": {
+      "passed": 44,
+      "failed": 0,
+      "designSystem": 23,
+      "motion": 10,
+      "opening": 11
+    },
+    "npmAudit": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "browserMatrix": {
+    "profiles": 12,
+    "engines": {
+      "chromium": "156.0.8078.79",
+      "firefox": "162.0",
+      "webkit": "27.2"
+    },
+    "opening": "autoplay muted loop, actual fonts/RTL, no overflow, 44px target, modal/focus/Escape, pause BFCache, 200% text and booking anchor",
+    "motion": "native S02 at 3 poses and real decoded S03 photo in each engine",
+    "caveat": "Linux WebKit27.2 is not physical iOS Safari"
+  },
+  "contrast": {
+    "method": "Browser-rendered worst-white underlay, exact magenta glyph masks at CSS1x; WCAG nominal foreground vs background under actual ink, >10% coverage. Large>=24px threshold3, small4.5. All frames bounded by white; no sampled property frames needed.",
+    "regions": 40,
+    "allPassed": true,
+    "largeMinimum": 3.6497126295071234,
+    "smallMinimum": 5.358921705116612,
+    "caveat": "Only declared current viewport/glyph regions; retest new copy/type/layout. White underlay bounds all film luminance for these positions."
+  },
+  "lighthouseAllCurrentRuns": [
+    {
+      "report": "lighthouse-desktop-1.json",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 255.26,
+      "tbtMs": 0,
+      "cls": 0.003
+    },
+    {
+      "report": "lighthouse-desktop-2.json",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 260.22,
+      "tbtMs": 3,
+      "cls": 0.04999
+    },
+    {
+      "report": "lighthouse-desktop-3.json",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 268.9,
+      "tbtMs": 12,
+      "cls": 0.03126
+    },
+    {
+      "report": "lighthouse-mobile-1.json",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 926.43,
+      "tbtMs": 203.28,
+      "cls": 0.00012
+    },
+    {
+      "report": "lighthouse-mobile-2.json",
+      "performance": 94,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 919.28,
+      "tbtMs": 298.36,
+      "cls": 0.00377
+    },
+    {
+      "report": "lighthouse-mobile-3.json",
+      "performance": 97,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 945.35,
+      "tbtMs": 181.33,
+      "cls": 0.00377
+    },
+    {
+      "report": "lighthouse-recheck-mobile-1.json",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 911.07,
+      "tbtMs": 110,
+      "cls": 0.00012
+    },
+    {
+      "report": "lighthouse-recheck-mobile-2.json",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 911.0,
+      "tbtMs": 73.5,
+      "cls": 0.00377
+    },
+    {
+      "report": "lighthouse-recheck-mobile-3.json",
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "lcpMs": 919.56,
+      "tbtMs": 94.5,
+      "cls": 0.00377
+    }
+  ],
+  "coldWarm": {
+    "method": "Chromium on Linux; localhost production build; CDP network/CPU simulation, not field data",
+    "profiles": {
+      "mobile": {
+        "viewport": "390x844",
+        "latency": 150,
+        "downloadMbps": 1.6,
+        "cpuSlowdown": 4
+      },
+      "desktop": {
+        "viewport": "1440x900",
+        "latency": 40,
+        "downloadMbps": 10,
+        "cpuSlowdown": 1
+      }
+    },
+    "runs": [
+      {
+        "profile": "mobile",
+        "cache": "cold",
+        "lcpMedianMs": 696,
+        "lcpWorstMs": 820,
+        "clsWorst": 0.006898858915635663
+      },
+      {
+        "profile": "mobile",
+        "cache": "warm",
+        "lcpMedianMs": 468,
+        "lcpWorstMs": 500,
+        "clsWorst": 0.004864576746122113
+      },
+      {
+        "profile": "desktop",
+        "cache": "cold",
+        "lcpMedianMs": 316,
+        "lcpWorstMs": 432,
+        "clsWorst": 0.03416873387466242
+      },
+      {
+        "profile": "desktop",
+        "cache": "warm",
+        "lcpMedianMs": 204,
+        "lcpWorstMs": 208,
+        "clsWorst": 0.04114753357687114
+      }
+    ]
+  },
+  "encodedBytes": [
+    {
+      "width": 1440,
+      "html": 4555,
+      "js": 145025,
+      "css": 8201,
+      "font": 130456,
+      "poster": 237676,
+      "shellWithoutPosterOrVideo": 288237
+    },
+    {
+      "width": 768,
+      "html": 4555,
+      "js": 145025,
+      "css": 8201,
+      "font": 130456,
+      "poster": 108382,
+      "shellWithoutPosterOrVideo": 288237
+    },
+    {
+      "width": 390,
+      "html": 4555,
+      "js": 145025,
+      "css": 8201,
+      "font": 130456,
+      "poster": 108382,
+      "shellWithoutPosterOrVideo": 288237
+    },
+    {
+      "width": 320,
+      "html": 4555,
+      "js": 145025,
+      "css": 8201,
+      "font": 130456,
+      "poster": 108382,
+      "shellWithoutPosterOrVideo": 288237
+    }
+  ],
+  "performanceStatus": "P1 Open startup stability: initial mobile97/94/97 and repeat99/100/99 retained, no causal fix inferred from rerun. No field/device claim.",
+  "cpu4VideoObservation": {
+    "initial": "5 long tasks during 15.2s film versus0 poster, retained in opening-cost-comparison.json",
+    "maskAB": "4 sequential matched follow-ups, two current mask and two prototype backgrounds, zero post-readiness tasks in all4. Hypothesis not established; prototype not adopted. Startup excluded from this A/B.",
+    "motionInstrumented": "motion-audit.json p95RAF16.8ms, tasks108/53ms with trace; a paused native timeline is not a permanent application ticker."
+  },
+  "lifecycle": "20 SPA returns, actual Chromium BFCache persisted true, scene resource counts0 outside scene; framework/native counts retained raw, not equated to total browser zero.",
+  "media": "15s24fps silent H264, original-pixel still montage for testing, not original property footage; 1920x1080 desktop and720x1280 mobile. Actual film/rights pending. Lab images unassigned.",
+  "notRun": [
+    "Physical iOS/Android",
+    "VoiceOver/TalkBack manual sessions",
+    "Field Core Web Vitals/INP",
+    "Operational booking/concurrency/security tests (out of scope; engine untouched)"
+  ],
+  "statuses": {
+    "functionalRTLAndBrowser": "Pass-preview",
+    "contrastRegions": "Pass",
+    "visualApproval": "Await owner",
+    "mobileStartupStability": "P1 Open / Partial",
+    "originalFilmRightsIdentity": "Blocked-final",
+    "physicalDevicesAndManualAT": "Not run",
+    "R05": "Not authorized"
+  },
+  "rollback": "Pause to poster, or stop isolated server and run preserved checkpoint6f/R02 worktree. No shared reset, main merge, production or data rollback."
+}

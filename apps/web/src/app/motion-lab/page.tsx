@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element -- pre-optimized private test photos, sized and lazy, with no optimizer service */
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { LabControls } from "@/components/motion/lab-controls";
@@ -7,7 +8,7 @@ export default function MotionLab() {
   return (
     <main id="motion-lab" className="container motion-lab">
       <p className="eyebrow">
-        معاينة خاصة · R03 · تجارب هندسية وليست مشاهد الموقع
+        معاينة خاصة · R03 · تجارب حركة بصور مؤقتة، وليست مشاهد الموقع
       </p>
       <h1>
         أربع لحظات.
@@ -32,8 +33,15 @@ export default function MotionLab() {
             انتقل مباشرة إلى الفعل ←
           </a>
         </div>
-        <div className="lab-surface" data-reveal-media>
-          <span>عينة هندسية، لا صورة عقار</span>
+        <div className="lab-surface lab-photo" data-reveal-media>
+          <img
+            src="/preview-media/opening-desktop.webp"
+            alt=""
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+          <span>صورة أصلية مؤقتة لاختبار الحركة</span>
         </div>
       </section>
       <section data-motion-pin className="lab-section lab-pin">
@@ -48,8 +56,18 @@ export default function MotionLab() {
               يعرض السطح كاملاً.
             </p>
           </div>
-          <div className="lab-surface lab-surface--pin" data-pin-media>
-            <span>تكوين هندسي ثابت</span>
+          <div
+            className="lab-surface lab-photo lab-surface--pin"
+            data-pin-media
+          >
+            <img
+              src="/preview-media/opening-desktop.webp"
+              alt=""
+              width="1920"
+              height="1080"
+              loading="lazy"
+            />
+            <span>فتح الصورة عبر ثلاثة مواضع</span>
           </div>
         </div>
       </section>
@@ -81,23 +99,38 @@ export default function MotionLab() {
             ))}
           </div>
           <p data-index-status role="status" className="caption">
-            ظهرت العينة الأولى. لا بيانات عقار حقيقية.
+            ظهرت العينة الأولى. صور مؤقتة دون إسناد عقار معتمد.
           </p>
         </div>
         <div className="lab-index-desktop">
           <div className="lab-index-stage">
             <div
-              className="lab-surface lab-index-previous"
+              className="lab-surface lab-photo lab-index-previous"
               data-index-previous
               data-committed="1"
               aria-hidden="true"
-            />
+            >
+              <img
+                src="/preview-media/lab-index-1.webp"
+                alt=""
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
+            </div>
             <div
-              className="lab-surface"
+              className="lab-surface lab-photo"
               data-index-panel
               data-committed="1"
               aria-hidden="true"
             >
+              <img
+                src="/preview-media/lab-index-1.webp"
+                alt=""
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
               <span data-panel-label>الدراسة الأولى</span>
             </div>
           </div>
@@ -106,10 +139,17 @@ export default function MotionLab() {
         <div className="lab-index-mobile">
           {["الأولى", "الثانية", "الثالثة"].map((name, i) => (
             <article key={name}>
-              <div className="lab-surface" data-committed={i + 1}>
+              <div className="lab-surface lab-photo" data-committed={i + 1}>
+                <img
+                  src={`/preview-media/lab-index-${i + 1}.webp`}
+                  alt=""
+                  width="1280"
+                  height="800"
+                  loading="lazy"
+                />
                 <span>الدراسة {name}</span>
               </div>
-              <h3>دراسة هندسية {name}</h3>
+              <h3>دراسة بصرية {name}</h3>
               <a href="#lab-action" className="text-link">
                 انتقل إلى الاستفسار التجريبي ←
               </a>
@@ -125,8 +165,18 @@ export default function MotionLab() {
           <h2>آخر الضوء</h2>
           <p>حافة سفلية مرة واحدة. الروابط جاهزة قبل الكشف وبعده.</p>
         </div>
-        <div className="lab-surface lab-surface--last" data-reveal-media>
-          <span>عينة ختامية هندسية</span>
+        <div
+          className="lab-surface lab-photo lab-surface--last"
+          data-reveal-media
+        >
+          <img
+            src="/preview-media/opening-desktop.webp"
+            alt=""
+            width="1920"
+            height="1080"
+            loading="lazy"
+          />
+          <span>عينة ختامية بصور مؤقتة</span>
         </div>
       </section>
       <section id="lab-action" className="lab-action" tabIndex={-1}>

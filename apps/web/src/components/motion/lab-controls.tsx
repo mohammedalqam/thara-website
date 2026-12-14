@@ -17,7 +17,56 @@ export function LabControls() {
       ...root.querySelectorAll<HTMLElement>("[data-reveal]"),
     ].map((el) => mountReveal(el, el.dataset.reveal as "S01" | "S04"));
     cleanups.push(
-      mountIndex(root.querySelector("[data-motion-index]")!),
+      mountIndex(
+        root.querySelector("[data-motion-index]")!,
+        async (key, signal) => {
+          const host = root.querySelector<HTMLElement>("[data-motion-index]")!;
+          await new Promise<void>((resolve, reject) => {
+            const timer = setTimeout(
+              () => {
+                signal.removeEventListener("abort", abort);
+                if (host.dataset.readinessError === key)
+                  reject(new Error("fixture readiness failure"));
+                else resolve();
+              },
+              Number(host.dataset.readinessDelay ?? 0),
+            );
+            const abort = () => {
+              clearTimeout(timer);
+              reject(new DOMException("Cancelled preview", "AbortError"));
+            };
+            signal.addEventListener("abort", abort, { once: true });
+          });
+          const image = new Image();
+          image.src = `/preview-media/lab-index-${key}.webp`;
+          const cancelImage = () => {
+            image.src = "";
+          };
+          signal.addEventListener("abort", cancelImage, { once: true });
+          try {
+            await image.decode();
+          } finally {
+            signal.removeEventListener("abort", cancelImage);
+          }
+          if (signal.aborted)
+            throw new DOMException("Cancelled preview", "AbortError");
+          return {
+            release: () => {
+              image.src = "";
+            },
+            commit: () => {
+              const incoming = host.querySelector<HTMLImageElement>(
+                  "[data-index-panel] img",
+                )!,
+                previous = host.querySelector<HTMLImageElement>(
+                  "[data-index-previous] img",
+                )!;
+              previous.src = incoming.currentSrc || incoming.src;
+              incoming.src = image.src;
+            },
+          };
+        },
+      ),
       mountPin(root.querySelector("[data-motion-pin]")!),
     );
     return () => {

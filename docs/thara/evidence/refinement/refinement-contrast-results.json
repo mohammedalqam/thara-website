@@ -1,0 +1,365 @@
+{
+  "method": "Browser-rendered worst-white underlay, exact magenta glyph masks at CSS1x; WCAG nominal foreground vs background under actual ink, >10% coverage. Large>=24px threshold3, small4.5. All frames bounded by white; no sampled property frames needed.",
+  "results": [
+    {
+      "width": 1440,
+      "selector": ".opening-copy h1",
+      "text": "هنا،",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.197298761342746,
+      "inkPixels": 1605,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-copy h1",
+      "text": "يتّسع الوقت.",
+      "minimumRequired": 3,
+      "measuredMinimum": 3.6497126295071234,
+      "inkPixels": 5423,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-intro",
+      "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.788924889491407,
+      "inkPixels": 936,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-actions .text-link",
+      "text": "اكتشف الفلل ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.788924889491407,
+      "inkPixels": 310,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-actions .button",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 10.428129418854931,
+      "inkPixels": 385,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-nav a",
+      "text": "مجموعة الفلل",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 335,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-nav a",
+      "text": "خدمات الملاك",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.997394171438688,
+      "inkPixels": 298,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "selector": ".opening-booking-link",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 382,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "selector": ".opening-copy h1",
+      "text": "هنا،",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.041340357203564,
+      "inkPixels": 779,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "selector": ".opening-copy h1",
+      "text": "يتّسع الوقت.",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.2773910086491815,
+      "inkPixels": 2349,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "selector": ".opening-intro",
+      "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.6123661321288525,
+      "inkPixels": 936,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "selector": ".opening-actions .text-link",
+      "text": "اكتشف الفلل ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.879547446696926,
+      "inkPixels": 314,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "selector": ".opening-actions .button",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 10.428129418854931,
+      "inkPixels": 384,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "selector": ".opening-booking-link",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 383,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "selector": ".opening-copy h1",
+      "text": "هنا،",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.041340357203564,
+      "inkPixels": 468,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "selector": ".opening-copy h1",
+      "text": "يتّسع الوقت.",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.1186226592828055,
+      "inkPixels": 1391,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "selector": ".opening-intro",
+      "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.526387235461821,
+      "inkPixels": 934,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "selector": ".opening-actions .text-link",
+      "text": "اكتشف الفلل ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.788924889491407,
+      "inkPixels": 314,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "selector": ".opening-actions .button",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 10.428129418854931,
+      "inkPixels": 384,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "selector": ".opening-copy h1",
+      "text": "هنا،",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.041340357203564,
+      "inkPixels": 321,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "selector": ".opening-copy h1",
+      "text": "يتّسع الوقت.",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.041340357203564,
+      "inkPixels": 968,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "selector": ".opening-intro",
+      "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.358921705116612,
+      "inkPixels": 934,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "selector": ".opening-actions .text-link",
+      "text": "اكتشف الفلل ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.724225655730484,
+      "inkPixels": 314,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "selector": ".opening-actions .button",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 10.428129418854931,
+      "inkPixels": 384,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-copy h1",
+      "text": "هنا،",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.358921705116612,
+      "inkPixels": 692,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-copy h1",
+      "text": "يتّسع الوقت.",
+      "minimumRequired": 3,
+      "measuredMinimum": 4.8176328620822355,
+      "inkPixels": 2344,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-intro",
+      "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.788924889491407,
+      "inkPixels": 936,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-actions .text-link",
+      "text": "اكتشف الفلل ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.788924889491407,
+      "inkPixels": 310,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-actions .button",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 10.428129418854931,
+      "inkPixels": 385,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-nav a",
+      "text": "مجموعة الفلل",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 335,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-nav a",
+      "text": "خدمات الملاك",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 6.065583062986802,
+      "inkPixels": 298,
+      "pass": true
+    },
+    {
+      "width": 900,
+      "selector": ".opening-booking-link",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 383,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-copy h1",
+      "text": "هنا،",
+      "minimumRequired": 3,
+      "measuredMinimum": 5.1186226592828055,
+      "inkPixels": 1107,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-copy h1",
+      "text": "يتّسع الوقت.",
+      "minimumRequired": 3,
+      "measuredMinimum": 3.8481530014743104,
+      "inkPixels": 3728,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-intro",
+      "text": "فلل خاصة في أريحا، من مجموعة ثرا.",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.699871517072446,
+      "inkPixels": 936,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-actions .text-link",
+      "text": "اكتشف الفلل ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.699871517072446,
+      "inkPixels": 310,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-actions .button",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 10.428129418854931,
+      "inkPixels": 385,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-nav a",
+      "text": "مجموعة الفلل",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 335,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-nav a",
+      "text": "خدمات الملاك",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 6.065583062986802,
+      "inkPixels": 298,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "selector": ".opening-booking-link",
+      "text": "تحقّق من التوفّر ",
+      "minimumRequired": 4.5,
+      "measuredMinimum": 5.9717600293370285,
+      "inkPixels": 383,
+      "pass": true
+    }
+  ]
+}

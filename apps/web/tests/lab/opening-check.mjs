@@ -30,12 +30,11 @@ for (const [width, height] of [
       rects: Object.fromEntries(
         [
           ".opening",
-          ".opening-kicker",
+
           ".opening-copy h1",
           ".opening-intro",
           ".opening-actions",
           ".opening-playback",
-          ".opening-bottom",
         ].map((s) => {
           const r = document.querySelector(s).getBoundingClientRect();
           return [s, { x: r.x, y: r.y, width: r.width, height: r.height }];
