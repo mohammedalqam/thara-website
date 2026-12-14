@@ -1,0 +1,89 @@
+{
+  "version": "162.0",
+  "states": [
+    {
+      "width": 1440,
+      "overflow": false,
+      "canH264": "probably",
+      "ready": 4,
+      "paused": false,
+      "error": null,
+      "scope": {
+        "scopes": 1,
+        "listeners": 15,
+        "observers": 1,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01"
+        ]
+      },
+      "restoredFocus": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "canH264": "probably",
+      "ready": 4,
+      "paused": false,
+      "error": null,
+      "scope": {
+        "scopes": 1,
+        "listeners": 15,
+        "observers": 1,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01"
+        ]
+      },
+      "restoredFocus": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "canH264": "probably",
+      "ready": 4,
+      "paused": false,
+      "error": null,
+      "scope": {
+        "scopes": 1,
+        "listeners": 15,
+        "observers": 1,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01"
+        ]
+      },
+      "restoredFocus": true
+    },
+    {
+      "width": 320,
+      "overflow": false,
+      "canH264": "probably",
+      "ready": 4,
+      "paused": false,
+      "error": null,
+      "scope": {
+        "scopes": 1,
+        "listeners": 15,
+        "observers": 1,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01"
+        ]
+      },
+      "restoredFocus": true
+    }
+  ]
+}

@@ -13,7 +13,7 @@ type Props = {
   onClose: () => void;
   title: string;
   children: ReactNode;
-  variant?: "dialog" | "menu";
+  variant?: "dialog" | "menu" | "opening-menu";
   returnFocusRef?: RefObject<HTMLElement | null>;
 };
 export function Dialog({
@@ -48,7 +48,7 @@ export function Dialog({
   return (
     <dialog
       ref={ref}
-      className={`dialog ${variant === "menu" ? "dialog--menu" : ""}`}
+      className={`dialog ${variant === "opening-menu" ? "dialog--opening" : variant === "menu" ? "dialog--menu" : ""}`}
       data-theme={variant === "menu" ? "dark" : undefined}
       aria-labelledby={titleId}
       onCancel={(event) => {
@@ -79,7 +79,7 @@ export function Dialog({
           type="button"
           className="icon-button"
           onClick={onClose}
-          aria-label={variant === "menu" ? "إغلاق القائمة" : "إغلاق الحوار"}
+          aria-label={variant !== "dialog" ? "إغلاق القائمة" : "إغلاق الحوار"}
           autoFocus
         >
           <Icon name="close" />

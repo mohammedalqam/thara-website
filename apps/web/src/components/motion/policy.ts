@@ -6,6 +6,7 @@ export type MotionPolicy = {
   suspended: boolean;
   fine: boolean;
   pin: boolean;
+  pinLayout: boolean;
 };
 export function readPolicy(): MotionPolicy {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13,20 +14,21 @@ export function readPolicy(): MotionPolicy {
     document.documentElement.dataset.motion === "paused" ||
     !!document.querySelector("dialog[open]");
   const fine = matchMedia("(pointer: fine)").matches;
+  const pinLayout =
+    !reduced &&
+    fine &&
+    innerWidth >= 1200 &&
+    innerHeight >= 700 &&
+    (window.visualViewport?.scale ?? 1) <= 1.01 &&
+    parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20;
   return {
     reduced,
     paused,
     visible: !document.hidden,
     suspended: false,
     fine,
-    pin:
-      !reduced &&
-      !paused &&
-      fine &&
-      innerWidth >= 1200 &&
-      innerHeight >= 700 &&
-      (window.visualViewport?.scale ?? 1) <= 1.01 &&
-      parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20,
+    pinLayout,
+    pin: pinLayout && !paused,
   };
 }
 export function watchPolicy(

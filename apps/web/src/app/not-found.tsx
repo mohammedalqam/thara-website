@@ -6,7 +6,7 @@ export default function NotFound() {
         <bdi>404 / R02</bdi>
       </p>
       <h1>هذه الصفحة لم تُبنَ بعد.</h1>
-      <p>المتاح الآن هو معاينة نظام التصميم فقط.</p>
+      <p>المتاح الآن هو الافتتاحية ونظام التصميم ومختبر الحركة.</p>
       <Link className="text-link" href="/design-system">
         العودة إلى المعاينة <span aria-hidden="true">←</span>
       </Link>

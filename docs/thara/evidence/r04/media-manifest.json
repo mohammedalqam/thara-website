@@ -1,0 +1,245 @@
+{
+  "temporary": true,
+  "kind": "2D editorial test loop from original stills; not original filmed footage",
+  "finalRights": "pending owner confirmation",
+  "fps": 24,
+  "duration": 15,
+  "variants": {
+    "desktop": {
+      "width": 1920,
+      "height": 1080,
+      "videoBytes": 1766786,
+      "posterBytes": 199680,
+      "shots": [
+        {
+          "shot": 1,
+          "start": 0,
+          "end": 3,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            0,
+            597,
+            2142,
+            1801
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 2,
+          "start": 3,
+          "end": 5.5,
+          "source": "assets/IMG_4602.webp",
+          "sha256": "d0db3d5a5fdc9aa4d382e78a6a741f4fe8c8b3e80fc6462f0dd8a9afe903f297",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            0,
+            140,
+            2142,
+            1344
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 3,
+          "start": 5.5,
+          "end": 8.0,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            771,
+            1670,
+            2142,
+            2441
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 4,
+          "start": 8.0,
+          "end": 10.5,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            0,
+            854,
+            2142,
+            2058
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 5,
+          "start": 10.5,
+          "end": 13.0,
+          "source": "assets/IMG_4602.webp",
+          "sha256": "d0db3d5a5fdc9aa4d382e78a6a741f4fe8c8b3e80fc6462f0dd8a9afe903f297",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            0,
+            1099,
+            1370,
+            1870
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 6,
+          "start": 13.0,
+          "end": 15.0,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            0,
+            597,
+            2142,
+            1801
+          ],
+          "motion": "3% planar translation only"
+        }
+      ],
+      "videoSha256": "b4f118ba566001c2ddf504515ac0679357198b8e81d71521a791e525fe8cca9c",
+      "posterSha256": "06c669694e91600a127ddf8a84c3b99baaadce21d184a759eb2b6dd03b7c2da6"
+    },
+    "mobile": {
+      "width": 720,
+      "height": 1280,
+      "videoBytes": 969719,
+      "posterBytes": 102260,
+      "shots": [
+        {
+          "shot": 1,
+          "start": 0,
+          "end": 3,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            267,
+            0,
+            1874,
+            2856
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 2,
+          "start": 3,
+          "end": 5.5,
+          "source": "assets/IMG_4602.webp",
+          "sha256": "d0db3d5a5fdc9aa4d382e78a6a741f4fe8c8b3e80fc6462f0dd8a9afe903f297",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            307,
+            0,
+            1834,
+            2713
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 3,
+          "start": 5.5,
+          "end": 8.0,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            771,
+            799,
+            1927,
+            2856
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 4,
+          "start": 8.0,
+          "end": 10.5,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            267,
+            0,
+            1874,
+            2856
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 5,
+          "start": 10.5,
+          "end": 13.0,
+          "source": "assets/IMG_4602.webp",
+          "sha256": "d0db3d5a5fdc9aa4d382e78a6a741f4fe8c8b3e80fc6462f0dd8a9afe903f297",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            0,
+            257,
+            1156,
+            2313
+          ],
+          "motion": "3% planar translation only"
+        },
+        {
+          "shot": 6,
+          "start": 13.0,
+          "end": 15.0,
+          "source": "assets/IMG_4600.webp",
+          "sha256": "5cc09a7ee0c2aa6a711cb1ead6a13d2d606e9fdc8db41d0abf5db80cf9d92be0",
+          "orientedSize": [
+            2142,
+            2856
+          ],
+          "crop": [
+            267,
+            0,
+            1874,
+            2856
+          ],
+          "motion": "3% planar translation only"
+        }
+      ],
+      "videoSha256": "63a7716112f77db0ad136e219e330e3e4832eb94386ea22ddfdde74bd4cb1471",
+      "posterSha256": "4e42b4e56e040b48e8dd8a20cae50c37e07d48b94d33129a1bf125f6017b3b40"
+    }
+  }
+}

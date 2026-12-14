@@ -20,6 +20,7 @@ export function mountReveal(host: HTMLElement, id: "S01" | "S04") {
       !policy.visible ||
       policy.suspended
     ) {
+      if (ratio > 0) seen = true;
       settle();
       return;
     }

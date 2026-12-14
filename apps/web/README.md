@@ -1,9 +1,8 @@
-# THARA — R02 design foundation
+# THARA — private R02–R04 review
 
 Private review application: Next.js App Router + strict TypeScript, native RTL,
-Amiri display and an OFL-compliant web subset of IBM Plex Sans Arabic. This is a
-component specimen, **not the homepage**. No booking transport, database, accounts,
-pricing, notifications, analytics, 3D or animation library is connected.
+Amiri display and an OFL-compliant web subset of IBM Plex Sans Arabic. The current routes are `/opening` (H01 only), `/design-system`, and `/motion-lab`.
+No booking transport, database, accounts, pricing, notifications, analytics or 3D is connected. The opening and all four motion-lab signatures use native video, WAAPI and CSS sticky. No GSAP, Three.js or WebGL dependency is included.
 
 Use Node **24.22.3** and npm **11.19.1**, from this directory:
 
@@ -13,14 +12,14 @@ npm run lint
 npm run format:check
 npm run typecheck
 npm test
-NEXT_TELEMETRY_DISABLED=1 npm run build
-NEXT_TELEMETRY_DISABLED=1 npm run start -- --port 3000
+THARA_PREVIEW_ONLY=1 NEXT_TELEMETRY_DISABLED=1 npm run build
+THARA_PREVIEW_ONLY=1 NEXT_TELEMETRY_DISABLED=1 npm run start -- --port 3000
 ```
 
 Open `/design-system` through the owner's authenticated Cloud HTTP preview. A
 listener or `noindex` alone is not authentication. Do not expose this app through
 a public tunnel or create hosting resources. Its Cloud session is temporary.
-`/` redirects to the specimen; unimplemented paths return HTTP 404. CSP blocks
+`/` redirects to `/opening`; unimplemented paths return HTTP 404. CSP blocks
 external transport and form submission. The specimen only validates in memory.
 
 With the production server running, Chromium installed at `/usr/bin/chromium`:
@@ -64,6 +63,35 @@ Engine reuse requires a later R08 decision after BK approval and reconciliation
 of identity, quote/policy consent, capability-scoped idempotency, ambiguous pricing
 and inventory concurrency. B/C/D and owner leads never enter the booking port.
 
-R02 review does not authorize R03, merging or deployment. Roll back by closing
+R03 and R04 were authorized together after foundational R02 acceptance. The owner rejected the earlier R03/R04 delivery and requested refinement. This updated version awaits visual review; R05, merging and deployment require separate owner authorization. Roll back by closing
 the draft PR and stopping this isolated server; `main` and its deployment remain
-at the accepted baseline. Never reset shared history or touch booking data.
+at its preserved baseline. Never reset shared history or touch booking data.
+
+
+## Temporary opening media
+
+Original film and commercial rights are pending. A clearly marked 15s/24fps still-photo montage tests playback only, never final identity or filmed facilities. Derived media are ignored under `public/preview-media/`; they are not in public Git. Build/start reject a missing `THARA_PREVIEW_ONLY=1`; this flag does not itself grant authorization to publish.
+
+Prepare original-pixel derivatives outside Git using Python/Pillow and system FFmpeg:
+
+```sh
+THARA_PREVIEW_ONLY=1 THARA_MEDIA_OUT=/workspace/work/r04-refinement/materials python scripts/prepare-preview-media.py
+mkdir -p public/preview-media
+cp /workspace/work/r04-refinement/materials/*.webp /workspace/work/r04-refinement/materials/*.mp4 public/preview-media/
+```
+
+Do not replace, synthesize or relabel source property details. The source/crop/hash manifest and temporary permission are in `../../docs/thara/evidence/refinement/media-manifest.json`. With the owner-only server running, `tests/lab/opening-audit.mjs`, `opening-measure.mjs`, `opening-trace.mjs` and `opening-capture.mjs` write private evidence outside Git. Set `PLAYWRIGHT_BROWSERS_PATH` to the installed Playwright cache for video capture, and override `EVIDENCE_DIR` where required. Never publish full traces, photos or recordings in this public repository. Per-document memory preserves video-pause/reveal intent across SPA returns only. Reload starts a fresh autoplay visit. No local/session storage controls playback and no personal or booking data is stored.
+
+## R03/R04 refinement review
+
+The current review is `../../docs/thara/R03-R04-REFINEMENT-REVIEW.md`; previous reports are historical. `src/content/hero-media.ts` owns sources, dimensions, focal points, temporary status and alt text. Replace original film assets here after rights/identity approval, then rerun crop, contrast, loading and performance checks. No new hero controller is needed. Reduced motion/SaveData/2g/autoplay denial retain the poster and an accessible manual play control.
+
+With the isolated production server running:
+
+```sh
+EVIDENCE_DIR=/path/out node tests/lab/refinement-browsers.mjs
+EVIDENCE_DIR=/path/out node tests/lab/refinement-contrast.mjs
+EVIDENCE_DIR=/path/out python tests/lab/refinement-contrast.py
+```
+
+The three-engine script defaults to this Cloud's provisioned Firefox and user-owned WebKit launcher. For a different executor, set `CHROMIUM_PATH`, `FIREFOX_PATH`, `WEBKIT_PATH` and `PREVIEW_BASE_URL`; Linux WebKit is not an iOS Safari test. Host libraries were extracted into a private sysroot without system installation. Raw images, media, traces and sysroot are outside Git. The summary records **all** mobile Lighthouse runs, including the slow one; startup stability, physical devices and manual screen readers remain open.

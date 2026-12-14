@@ -74,6 +74,10 @@ test("S03 commits only the latest explicit intent, independently of animation", 
     "data-committed",
     "2",
   );
+  await expect(page.locator("[data-index-panel] img")).toHaveAttribute(
+    "src",
+    /lab-index-2/,
+  );
   await expect(page.locator("[data-committed-label]")).toHaveText(
     "الدراسة الثانية",
   );
@@ -264,4 +268,107 @@ test("native RAF activity stops outside the scene, beyond scoped counters", asyn
     JSON.stringify({ before, after, delta: after - before, waitingMs: 600 }),
   );
   await context.close();
+});
+test("S02 native timeline keeps exact three poses and does not collapse geometry under pause", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/motion-lab");
+  const host = page.locator("[data-motion-pin]");
+  await host.scrollIntoViewIfNeeded();
+  await expect(host).toHaveAttribute("data-pin", "active");
+  for (const [progress, left, scale] of [
+    [0, 58, 1.06],
+    [0.45, 28, 1.035],
+    [1, 0, 1],
+  ]) {
+    await page.evaluate((p) => {
+      const h = document.querySelector("[data-motion-pin]") as HTMLElement;
+      scrollTo(
+        0,
+        Number(h.dataset.scrollStart) + Number(h.dataset.scrollRange) * p,
+      );
+    }, progress);
+    await page.waitForTimeout(70);
+    const pose = await page.locator("[data-pin-media]").evaluate((e) => ({
+      clip: getComputedStyle(e).clipPath,
+      scale: new DOMMatrixReadOnly(getComputedStyle(e).transform).a,
+    }));
+    expect(pose.scale).toBeCloseTo(scale, 2);
+    const parts = pose.clip.replace("inset(", "").replace(")", "").split(" ");
+    expect(Math.abs(parseFloat(parts.at(-1)!) - left)).toBeLessThan(0.2);
+  }
+  const before = await host.evaluate((e) => e.getBoundingClientRect().height);
+  await page.getByRole("button", { name: "إيقاف الحركة", exact: true }).click();
+  expect(await host.evaluate((e) => e.getBoundingClientRect().height)).toBe(
+    before,
+  );
+  expect(
+    await page.evaluate(() => window.__THARA_MOTION__!.snapshot().animations),
+  ).toBe(0);
+});
+test("S03 cancellation, readiness failure and offscreen completion preserve the committed view", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/motion-lab");
+  const host = page.locator("[data-motion-index]");
+  await host.scrollIntoViewIfNeeded();
+  await page.waitForFunction(
+    () => window.__THARA_MOTION__?.snapshot().scopes === 4,
+  );
+  await host.evaluate((e) => {
+    (e as HTMLElement).dataset.readinessError = "2";
+    (e as HTMLElement).dataset.readinessDelay = "150";
+  });
+  await page.locator('[data-preview="2"]').click();
+  await expect(page.locator("[data-index-status]")).toContainText("تعذّر");
+  await expect(page.locator("[data-index-panel]")).toHaveAttribute(
+    "data-committed",
+    "1",
+  );
+  await page.evaluate(() => {
+    (
+      document.querySelector("[data-motion-index]") as HTMLElement
+    ).dataset.readinessDelay = "500";
+    (document.querySelector('[data-preview="3"]') as HTMLButtonElement).click();
+    scrollTo(0, 0);
+  });
+  await expect(page.locator("[data-index-panel]")).toHaveAttribute(
+    "data-committed",
+    "3",
+  );
+  expect(
+    await page
+      .locator("[data-index-panel]")
+      .evaluate((e) => e.getAnimations().length),
+  ).toBe(0);
+});
+test("S03 real image decode failure keeps the old picture; leaving during readiness cancels work", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.route("**/lab-index-3.webp", (r) => r.abort());
+  await page.goto("/motion-lab");
+  await page.locator("[data-motion-index]").scrollIntoViewIfNeeded();
+  await page.locator('[data-preview="3"]').click();
+  await expect(page.locator("[data-index-status]")).toContainText("تعذّر");
+  await expect(page.locator("[data-index-panel]")).toHaveAttribute(
+    "data-committed",
+    "1",
+  );
+  await expect(page.locator("[data-index-panel] img")).toHaveAttribute(
+    "src",
+    /lab-index-1/,
+  );
+  await page
+    .locator("[data-motion-index]")
+    .evaluate((e) => ((e as HTMLElement).dataset.readinessDelay = "500"));
+  await page.locator('[data-preview="2"]').click();
+  await page.getByRole("link", { name: "نظام التصميم ←", exact: true }).click();
+  await expect(page).toHaveURL(/design-system$/);
+  await page.waitForTimeout(600);
+  expect(
+    await page.evaluate(() => window.__THARA_MOTION__!.snapshot().scopes),
+  ).toBe(0);
 });
