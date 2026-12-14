@@ -1,0 +1,33 @@
+{
+  "start": 1917.800000000745,
+  "tasks": [
+    {
+      "t": 1460.8999999985099,
+      "d": 52
+    },
+    {
+      "t": 5567.10000000149,
+      "d": 94
+    }
+  ],
+  "scope": {
+    "scopes": 2,
+    "listeners": 25,
+    "observers": 2,
+    "timers": 0,
+    "frames": 0,
+    "animations": 0,
+    "triggers": 0,
+    "ids": [
+      "H01-S01",
+      "H02-H03"
+    ]
+  },
+  "videoPaused": true,
+  "detail": {
+    "state": "static",
+    "runs": "1"
+  },
+  "p95FrameMs": 16.799999999999955,
+  "environment": "Linux Chromium390x844 touch emulation, CPU4, native wheel scroll, intrusive CDP trace plus temporary RAF probe; not device or field INP"
+}

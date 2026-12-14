@@ -4,11 +4,12 @@ import { Suspense, type CSSProperties } from "react";
 import { heroMedia } from "@/content/hero-media";
 import { OpeningHeader } from "@/components/home/opening-header";
 import { HeroVideo } from "@/components/home/hero-video";
+import { HomeStory } from "@/components/home/home-story";
 import { Icon } from "@/components/ui/icon";
 import "./opening.css";
 export const metadata: Metadata = {
-  title: "ثرا — هنا، يتّسع الوقت. | معاينة R04",
-  description: "معاينة خاصة للافتتاحية السينمائية. الصور والمونتاج مؤقتان.",
+  title: "ثرا — من العتبة إلى المكان | معاينة R05",
+  description: "معاينة خاصة للافتتاحية وكلمة ثرا وأريحا. المواد البصرية مؤقتة.",
 };
 export default function OpeningPreview() {
   return (
@@ -67,12 +68,16 @@ export default function OpeningPreview() {
                   فلل خاصة في أريحا، من مجموعة ثرا.
                 </p>
                 <div className="opening-actions">
-                  <a className="button" href="#booking">
+                  <Link className="button" href="#booking" prefetch={false}>
                     تحقّق من التوفّر <Icon name="arrow" />
-                  </a>
-                  <a className="text-link" href="#preview-collection">
+                  </Link>
+                  <Link
+                    className="text-link"
+                    href="#preview-collection"
+                    prefetch={false}
+                  >
                     اكتشف الفلل <Icon name="arrow" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
@@ -82,41 +87,38 @@ export default function OpeningPreview() {
           </noscript>
         </section>
         <div id="opening-end" aria-hidden="true" />
+        <HomeStory />
         <aside
           id="preview-scope"
           className="container opening-scope"
           aria-label="حدود المعاينة الخاصة"
         >
           <p className="eyebrow">
-            <bdi>R04 / H01</bdi> · حدود المعاينة
+            <bdi>R05 / H01–H03</bdi> · حدود المعاينة
           </p>
-          <h2>العتبة الأولى فقط.</h2>
           <p id="opening-media-note">
-            مواد مؤقتة للمعاينة الخاصة. هذه معاينة الافتتاحية. المونتاج التجريبي
-            حركة ثنائية الأبعاد لصور أصلية، وليس الفيلم الأصلي. هوية العقار
-            وحقوق النشر النهائية بانتظار الاعتماد.
+            معاينة خاصة بمواد مؤقتة. الفيلم مونتاج متحرك من صور أصلية، ريثما يصل
+            الفيديو الحقيقي وحقوقه. صور أريحا وإذن استخدامها مؤكّدان من المالك؛
+            اختيارها وقصّها النهائي قيد المراجعة.
           </p>
           <div className="opening-scope-grid">
             <div id="booking">
               <h3>تحقّق من التوفّر</h3>
               <p>
-                وجهة الحجز محجوزة هنا للفيلا المميزة. لا تقويم أو دفع أو قبول
-                طلبات في هذه المرحلة.
+                وجهة الفيلا المميزة محجوزة للمرحلة المخصّصة للحجز. لا تقويم أو
+                دفع أو استقبال طلبات هنا.
               </p>
             </div>
             <div id="preview-collection">
               <h3>مجموعة ثرا</h3>
               <p>
-                الفيلا المميزة للحجز؛ فيلا الريف وفيلا الأناقة وفيلا الهدوء
-                للاستفسار. عرض المجموعة لم يُبنَ بعد.
+                المميزة للحجز؛ الريف والأناقة والهدوء للاستفسار. عرض المجموعة في
+                مرحلته اللاحقة.
               </p>
             </div>
             <div id="preview-owners">
               <h3>خدمات الملاك</h3>
-              <p>
-                تأتي صفحة الملاك في مرحلتها المستقلة. لا نموذج إرسال أو إشعار
-                فعلي هنا.
-              </p>
+              <p>صفحة مستقلة في مرحلتها المخصّصة؛ لا إرسال أو إشعار فعلي هنا.</p>
             </div>
           </div>
           <nav aria-label="أدوات مراجعة المعاينة">

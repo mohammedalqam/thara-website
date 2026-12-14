@@ -1,0 +1,445 @@
+{
+  "method": "Computed foreground and actual opaque ancestor background; all H02/H03 text outside images on flat stone, no scrim or opacity. All text tested against4.5 even large headings.",
+  "rows": [
+    {
+      "width": 1440,
+      "text": "ثرا، مجموعة فلل خاصة في أريحا.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "المكان ليس مجرّد عنوان.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "من الصورة إلى المعلومة، تبدأ معرفة المكان قبل الوصول إليه.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "اقترب من المكان",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "أريحا، فلسطين",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "ضوء على حافة الماء.صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "ضوء على حافة الماء.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "للضوء هنا طريقته.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "في أريحا، يبدأ اختيار مكان الإقامة من تفاصيله الصغيرة.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "text": "والظل، من قرب.",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "ثرا، مجموعة فلل خاصة في أريحا.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "المكان ليس مجرّد عنوان.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "من الصورة إلى المعلومة، تبدأ معرفة المكان قبل الوصول إليه.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "اقترب من المكان",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "أريحا، فلسطين",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "ضوء على حافة الماء.صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "ضوء على حافة الماء.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "للضوء هنا طريقته.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "في أريحا، يبدأ اختيار مكان الإقامة من تفاصيله الصغيرة.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "text": "والظل، من قرب.",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "ثرا، مجموعة فلل خاصة في أريحا.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "المكان ليس مجرّد عنوان.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "من الصورة إلى المعلومة، تبدأ معرفة المكان قبل الوصول إليه.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "اقترب من المكان",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "أريحا، فلسطين",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "ضوء على حافة الماء.صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "ضوء على حافة الماء.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "للضوء هنا طريقته.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "في أريحا، يبدأ اختيار مكان الإقامة من تفاصيله الصغيرة.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "text": "والظل، من قرب.",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "ثرا، مجموعة فلل خاصة في أريحا.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "المكان ليس مجرّد عنوان.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "من الصورة إلى المعلومة، تبدأ معرفة المكان قبل الوصول إليه.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "اقترب من المكان",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "أريحا، فلسطين",
+      "color": "rgb(145, 67, 45)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.714078645097736,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "ضوء على حافة الماء.صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "ضوء على حافة الماء.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "صور أصلية من أريحا · مواد مؤقتة للمعاينة",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "للضوء هنا طريقته.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "في أريحا، يبدأ اختيار مكان الإقامة من تفاصيله الصغيرة.",
+      "color": "rgb(38, 55, 46)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 10.42812941885493,
+      "minimum": 4.5,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "text": "والظل، من قرب.",
+      "color": "rgb(84, 91, 80)",
+      "background": "rgb(241, 233, 217)",
+      "opacity": "1",
+      "ratio": 5.820107713781993,
+      "minimum": 4.5,
+      "pass": true
+    }
+  ]
+}

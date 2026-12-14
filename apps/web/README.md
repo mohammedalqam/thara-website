@@ -95,3 +95,23 @@ EVIDENCE_DIR=/path/out python tests/lab/refinement-contrast.py
 ```
 
 The three-engine script defaults to this Cloud's provisioned Firefox and user-owned WebKit launcher. For a different executor, set `CHROMIUM_PATH`, `FIREFOX_PATH`, `WEBKIT_PATH` and `PREVIEW_BASE_URL`; Linux WebKit is not an iOS Safari test. Host libraries were extracted into a private sysroot without system installation. Raw images, media, traces and sysroot are outside Git. The summary records **all** mobile Lighthouse runs, including the slow one; startup stability, physical devices and manual screen readers remain open.
+
+## R05: from the opening to the place
+
+The owner accepted updated R03/R04 at `e694318561f054cf8f47efd36935ec287503a4c1` for preview, preserving final-film, startup-performance and physical-device gates. This branch adds **H02/H03 only**. `/opening` now presents H01 → a quiet manifesto → a local photographic composition, followed by compact private-review notes. R06 is not authorized.
+
+- `src/content/home-ar.ts`: editorial Arabic, source slots, alt text and art-directed variants.
+- `src/components/home/manifesto.tsx`, `place.tsx`, `home-story.module.css`: server-rendered story with independent mobile order.
+- `story-motion.tsx`: one 420ms line reveal and an 18/8px detail entry; all base content remains visible, without parallax, pin or opacity effects.
+- `scripts/prepare-place-media.py`: original-pixel crops of IMG_6884/IMG_6885. The owner confirmed Jericho and permission; final crop/art approval remains pending.
+
+```sh
+THARA_PREVIEW_ONLY=1 THARA_MEDIA_OUT=/path/private-materials python scripts/prepare-place-media.py
+cp /path/private-materials/place-*.webp public/preview-media/
+EVIDENCE_DIR=/path/evidence node tests/lab/story-audit.mjs
+PLAYWRIGHT_BROWSERS_PATH=/path/playwright-cache EVIDENCE_DIR=/path/evidence node tests/lab/story-capture.mjs
+```
+
+The browser audit accepts `CHROMIUM_PATH`, `FIREFOX_PATH`, `WEBKIT_PATH` and `PREVIEW_BASE_URL`. Default Firefox/WebKit paths refer to this Cloud's installed user-owned test tools, not shipping dependencies. No-JS image checks follow reading order: native lazy loading need not fetch an image skipped by a direct anchor jump. Tests wait for actual seek completion and loop wrap, and for native reduced-motion policy changes.
+
+Internal fragment links render genuine anchors and use Next Link enhancement with prefetch disabled to preserve SPA history. No-JS retains native anchors and a header that scrolls away. See `../../docs/thara/R05-REVIEW.md` and `evidence/r05/` for results and remaining gates. Source photos, derived media, screenshots, recordings and raw traces stay private/outside Git. No booking service, production deployment or main merge is included.

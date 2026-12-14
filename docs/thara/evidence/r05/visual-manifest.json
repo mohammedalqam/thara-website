@@ -1,0 +1,226 @@
+[
+  {
+    "file": "R05-1440-H02.png",
+    "width": 2880,
+    "height": 1299,
+    "bytes": 100238,
+    "sha256": "6756817dbc40f73b81ad1e456e223d744ef127752ed6c8f554f2f2f58a8f1dbb"
+  },
+  {
+    "file": "R05-1440-H03.png",
+    "width": 2880,
+    "height": 2470,
+    "bytes": 1863681,
+    "sha256": "2f5c3f06719d1db1af03240deb818c24d389efd95dcb8f9defba30046db67f1a"
+  },
+  {
+    "file": "R05-1440-full.png",
+    "width": 2880,
+    "height": 6260,
+    "bytes": 6233807,
+    "sha256": "cf5d585c0ee1be236bc097f2bad1fa92b429621bf9ea831075dc2cfb76225342"
+  },
+  {
+    "file": "R05-1440-journey.png",
+    "width": 2880,
+    "height": 5571,
+    "bytes": 6189592,
+    "sha256": "8bf73a24f24e736d135a6626fa5963250054a60f950a67c57f76a36b18cd074d"
+  },
+  {
+    "file": "R05-1440-text200.png",
+    "width": 2880,
+    "height": 11752,
+    "bytes": 7185693,
+    "sha256": "e58dbef88f92d9b8eca2e3fb2bf19d2dd2c30309cfdd422792869be669ea4cb4"
+  },
+  {
+    "file": "R05-320-H02.png",
+    "width": 640,
+    "height": 1004,
+    "bytes": 45417,
+    "sha256": "99755f1ee983b310096970e9bd0496edfdc5e02f1bbb298454b8f17be310526e"
+  },
+  {
+    "file": "R05-320-H03.png",
+    "width": 640,
+    "height": 2196,
+    "bytes": 637287,
+    "sha256": "959202b9ce4edc233da363b0b1b9cf5e60ec7ce8b1afb2a34ba1f9efcdbbae9d"
+  },
+  {
+    "file": "R05-320-full.png",
+    "width": 640,
+    "height": 5772,
+    "bytes": 1579377,
+    "sha256": "5fb2c9ceb0063571aa12ea4e2ec774944dd39d6ef5436862de0d48671dcb9039"
+  },
+  {
+    "file": "R05-320-journey.png",
+    "width": 640,
+    "height": 4602,
+    "bytes": 1489934,
+    "sha256": "afd3f08c4553371d694b39337aafe3765c0037ebd00ed13f41d5bdef1fac85bd"
+  },
+  {
+    "file": "R05-320-text200.png",
+    "width": 640,
+    "height": 12084,
+    "bytes": 1797666,
+    "sha256": "eabed8405ae968829074ba2c8b60187734677d802116a7b4d19baebd2a452440"
+  },
+  {
+    "file": "R05-390-H02.png",
+    "width": 780,
+    "height": 1100,
+    "bytes": 53147,
+    "sha256": "a4de0c526c4b24e0063e0712d346a38ebc0c33200d12eaad69786138ab43b42e"
+  },
+  {
+    "file": "R05-390-H03.png",
+    "width": 780,
+    "height": 2367,
+    "bytes": 889596,
+    "sha256": "d374b042e7c20509b5257fe0dbcbd7a3a67469587a8d5876177118c2fcd57978"
+  },
+  {
+    "file": "R05-390-fallback-H02.png",
+    "width": 780,
+    "height": 1100,
+    "bytes": 59049,
+    "sha256": "1bb6b0e8acd6122c5a80d2cbb553866e44e2f0fe93dd8a397adcbb5902c0986b"
+  },
+  {
+    "file": "R05-390-fallback-H03.png",
+    "width": 780,
+    "height": 2367,
+    "bytes": 847643,
+    "sha256": "9e97c5da6c94ce80047aa1a6419f560308e4bd839680daf494df1825ac055919"
+  },
+  {
+    "file": "R05-390-forced-H02.png",
+    "width": 780,
+    "height": 1100,
+    "bytes": 46955,
+    "sha256": "5baee269e1af2d65b043b25aefb81a7878159f69f11fe9256832f88d33c71756"
+  },
+  {
+    "file": "R05-390-forced-H03.png",
+    "width": 780,
+    "height": 2367,
+    "bytes": 834127,
+    "sha256": "878ddf009a717a016ce6079acedc8a0745d890c0bcb7308b0aa1ea987b3d1fa1"
+  },
+  {
+    "file": "R05-390-full.png",
+    "width": 780,
+    "height": 6238,
+    "bytes": 2171896,
+    "sha256": "04d2facc51900824112d3a14d9f8b02670454e7b8cfb979aeb9a13b15c01a943"
+  },
+  {
+    "file": "R05-390-journey.png",
+    "width": 780,
+    "height": 5157,
+    "bytes": 2083043,
+    "sha256": "8313ceecf097b4a0eb9b06e17832eee4712dddde03259fd8c50724b4fb0d28dc"
+  },
+  {
+    "file": "R05-390-noJS-H02.png",
+    "width": 780,
+    "height": 1100,
+    "bytes": 53147,
+    "sha256": "a4de0c526c4b24e0063e0712d346a38ebc0c33200d12eaad69786138ab43b42e"
+  },
+  {
+    "file": "R05-390-noJS-H03.png",
+    "width": 780,
+    "height": 2367,
+    "bytes": 870688,
+    "sha256": "cbf6605ae5f75cac0583abc97c37a60af5d79f583d93e5a78d3c3da022b1e99f"
+  },
+  {
+    "file": "R05-390-text200.png",
+    "width": 780,
+    "height": 12328,
+    "bytes": 2299985,
+    "sha256": "bad109b155fa43f5087f073b1550b56afd30efa597a8a35abc58d0cb7bc17629"
+  },
+  {
+    "file": "R05-768-H02.png",
+    "width": 1536,
+    "height": 1324,
+    "bytes": 68623,
+    "sha256": "7b0f85cfda5af26683e9966689f2224ca4c1c7fab61cf9bf29f9e176573fa6c8"
+  },
+  {
+    "file": "R05-768-H03.png",
+    "width": 1536,
+    "height": 2137,
+    "bytes": 1257124,
+    "sha256": "f8f253fad29e83a2596de0721c73eabb92354ad9365c5e57a65ca5de19cb008f"
+  },
+  {
+    "file": "R05-768-full.png",
+    "width": 1536,
+    "height": 6244,
+    "bytes": 3940666,
+    "sha256": "3ca7246ae52cc794045fff4c4f4a00a2a38dc2a788155693c6f0c41cda6911a0"
+  },
+  {
+    "file": "R05-768-journey.png",
+    "width": 1536,
+    "height": 5511,
+    "bytes": 3832094,
+    "sha256": "30a06350f4a6dd96b13d4bbc1afc882ab5d2dddeaf2b6d5a528d1a2e81dedf93"
+  },
+  {
+    "file": "R05-768-text200.png",
+    "width": 1536,
+    "height": 10162,
+    "bytes": 3858825,
+    "sha256": "15d679d1df59ab0c5203ac6e16f5638aac5db6c9f6a252baa673016abc07e2c0"
+  },
+  {
+    "file": "R05-chromium-1440-viewport.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 238009,
+    "sha256": "397c13edb9b2f60c499d1b06b65c3ecf300413ccead8a26c187bc8554e92cb77"
+  },
+  {
+    "file": "R05-chromium-390-viewport.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 137627,
+    "sha256": "43c26273c18f0a483daafa51029ce434d33e812f30b8df7005561740c39188d0"
+  },
+  {
+    "file": "R05-firefox-1440-viewport.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 315053,
+    "sha256": "f1e0deaec5158317764e27bedfd66e28762393bd13102bc133016d1595ed9267"
+  },
+  {
+    "file": "R05-firefox-390-viewport.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 176085,
+    "sha256": "9be36d2c814566ea1605588258a62c580996db82d7fb8bb667aea30a57a1812f"
+  },
+  {
+    "file": "R05-webkit-1440-viewport.png",
+    "width": 1440,
+    "height": 900,
+    "bytes": 264085,
+    "sha256": "d6822ccd936bfb088a98e2947c57e9aa8449908a80178e0ff4821fb61e4dc4af"
+  },
+  {
+    "file": "R05-webkit-390-viewport.png",
+    "width": 390,
+    "height": 844,
+    "bytes": 154545,
+    "sha256": "d90c66a7b21431ec3cf1e70ca3f87a19c9e5297b99507633fe4601cdcd402c1f"
+  }
+]

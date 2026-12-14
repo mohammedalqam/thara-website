@@ -109,13 +109,16 @@ test("pin is locally reverted at resize and mid-animation reduced preference", a
       .evaluate((el) => getComputedStyle(el).position),
   ).toBe("sticky");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect.poll(() => page.locator(".pin-spacer").count()).toBe(0);
-  expect(
-    await page.evaluate(() => window.__THARA_MOTION__!.snapshot().animations),
-  ).toBe(0);
+  // Await the native policy change; an absent GSAP spacer never indicated readiness.
+  await expect(host).toHaveAttribute("data-pin", "static");
+  await expect(host).toHaveAttribute("data-pin-eligible", "false");
+  await expect
+    .poll(() =>
+      page.evaluate(() => window.__THARA_MOTION__!.snapshot().animations),
+    )
+    .toBe(0);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.setViewportSize({ width: 768, height: 900 });
-  await expect.poll(() => page.locator(".pin-spacer").count()).toBe(0);
   await expect(host).toHaveAttribute("data-pin-eligible", "false");
 });
 test("twenty client route cycles leave zero scene listeners, triggers and active work", async ({

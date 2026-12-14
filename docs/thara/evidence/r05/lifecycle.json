@@ -1,0 +1,359 @@
+{
+  "initial": {
+    "duration": 15,
+    "muted": true,
+    "loop": true,
+    "ready": 4,
+    "reveal": "850"
+  },
+  "bfcache": {
+    "events": [
+      {
+        "persisted": false
+      },
+      {
+        "persisted": true
+      }
+    ],
+    "paused": true
+  },
+  "idle": {
+    "nativeRafDelta": 0,
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "paused": true
+  },
+  "cleanup": [
+    {
+      "cycle": 1,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 2,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 3,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 4,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 5,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 6,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 7,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 8,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 9,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 10,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 11,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 12,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 13,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 14,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 15,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 16,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 17,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 18,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 19,
+      "documents": 3,
+      "nodes": 1472,
+      "jsEventListeners": 678,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    },
+    {
+      "cycle": 20,
+      "documents": 3,
+      "nodes": 1735,
+      "jsEventListeners": 718,
+      "scope": {
+        "scopes": 0,
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": []
+      }
+    }
+  ]
+}
