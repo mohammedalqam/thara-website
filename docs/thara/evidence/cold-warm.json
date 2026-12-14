@@ -1,0 +1,1454 @@
+{
+  "environment": "Chromium on Linux; localhost production build; CDP network/CPU simulation, not field data",
+  "profiles": {
+    "mobile": {
+      "viewport": "390x844",
+      "latency": 150,
+      "downloadMbps": 1.6,
+      "cpuSlowdown": 4
+    },
+    "desktop": {
+      "viewport": "1440x1000",
+      "latency": 40,
+      "downloadMbps": 10,
+      "cpuSlowdown": 1
+    }
+  },
+  "runs": [
+    {
+      "profile": "mobile",
+      "iteration": 1,
+      "cache": "cold",
+      "lcp": 1024,
+      "cls": 0.0032964996639442403,
+      "longTasks": [
+        {
+          "start": 691.5999999996275,
+          "duration": 264
+        },
+        {
+          "start": 2442.7000000011176,
+          "duration": 217
+        }
+      ],
+      "domContentLoaded": 693,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 10079,
+          "duration": 2677.300000000745,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 83464,
+          "decoded": 83464,
+          "transfer": 83764,
+          "duration": 1901.199999999255,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 6000,
+          "duration": 277.69999999925494,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 2280,
+          "duration": 287.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 7984,
+          "duration": 412,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 47818,
+          "duration": 1387.4000000003725,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 72558,
+          "duration": 1852.800000000745,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 3815,
+          "duration": 547.1999999992549,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 4465,
+          "duration": 570,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 3658,
+          "duration": 652.6999999992549,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 5590,
+          "duration": 884.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 46992,
+          "decoded": 46992,
+          "transfer": 47292,
+          "duration": 1498.300000000745,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 49184,
+          "decoded": 49184,
+          "transfer": 49484,
+          "duration": 1555.3999999985099,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "iteration": 1,
+      "cache": "warm",
+      "lcp": 696,
+      "cls": 0.00002254770004820543,
+      "longTasks": [
+        {
+          "start": 402,
+          "duration": 173
+        }
+      ],
+      "domContentLoaded": 405.59999999962747,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 300,
+          "duration": 671.1999999992549,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 156.69999999925494,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 158.2999999988824,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 163.69999999925494,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "iteration": 2,
+      "cache": "cold",
+      "lcp": 708,
+      "cls": 0.0032964996639442403,
+      "longTasks": [
+        {
+          "start": 495.5,
+          "duration": 169
+        }
+      ],
+      "domContentLoaded": 496.30000000074506,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 10079,
+          "duration": 2260.5999999996275,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 83464,
+          "decoded": 83464,
+          "transfer": 83764,
+          "duration": 1899.9000000003725,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 6000,
+          "duration": 286.90000000037253,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 2280,
+          "duration": 248.39999999850988,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 7984,
+          "duration": 392.40000000037253,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 47818,
+          "duration": 1381,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 72558,
+          "duration": 1845.0999999996275,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 4465,
+          "duration": 532.9000000003725,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 3815,
+          "duration": 547.3000000007451,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 3658,
+          "duration": 636.1999999992549,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 5590,
+          "duration": 1010.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 46992,
+          "decoded": 46992,
+          "transfer": 47292,
+          "duration": 1484.0999999996275,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 49184,
+          "decoded": 49184,
+          "transfer": 49484,
+          "duration": 1515.199999999255,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "iteration": 2,
+      "cache": "warm",
+      "lcp": 700,
+      "cls": 0,
+      "longTasks": [
+        {
+          "start": 335.2999999988824,
+          "duration": 190
+        },
+        {
+          "start": 529.6999999992549,
+          "duration": 55
+        },
+        {
+          "start": 585.3999999985099,
+          "duration": 82
+        }
+      ],
+      "domContentLoaded": 340.59999999962747,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 300,
+          "duration": 587.1999999992549,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 157.5,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 154.80000000074506,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 157.69999999925494,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "iteration": 3,
+      "cache": "cold",
+      "lcp": 684,
+      "cls": 0.0032964996639442403,
+      "longTasks": [
+        {
+          "start": 519.5999999996275,
+          "duration": 122
+        }
+      ],
+      "domContentLoaded": 521.0999999996275,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 10079,
+          "duration": 2248.7999999988824,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 83464,
+          "decoded": 83464,
+          "transfer": 83764,
+          "duration": 1898,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 6000,
+          "duration": 307.7999999988824,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 2280,
+          "duration": 232.7999999988824,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 7984,
+          "duration": 374.40000000037253,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 47818,
+          "duration": 1349.300000000745,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 4465,
+          "duration": 523.0999999996275,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 3815,
+          "duration": 577.1999999992549,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 72558,
+          "duration": 1822.199999999255,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 3658,
+          "duration": 614.0999999996275,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 5590,
+          "duration": 988.8000000007451,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 46992,
+          "decoded": 46992,
+          "transfer": 47292,
+          "duration": 1455.5999999996275,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 49184,
+          "decoded": 49184,
+          "transfer": 49484,
+          "duration": 1503.5,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "iteration": 3,
+      "cache": "warm",
+      "lcp": 564,
+      "cls": 0.0005788417371750237,
+      "longTasks": [
+        {
+          "start": 281.5,
+          "duration": 126
+        },
+        {
+          "start": 550.7999999988824,
+          "duration": 69
+        }
+      ],
+      "domContentLoaded": 284.90000000037253,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 300,
+          "duration": 552.2999999988824,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 157.2000000011176,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 159,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 154.80000000074506,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "iteration": 1,
+      "cache": "cold",
+      "lcp": 376,
+      "cls": 0.005954172581802179,
+      "longTasks": [
+        {
+          "start": 196.7999999988824,
+          "duration": 112
+        },
+        {
+          "start": 329.2999999988824,
+          "duration": 109
+        }
+      ],
+      "domContentLoaded": 196.90000000037253,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 10079,
+          "duration": 481.2999999988824,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 83464,
+          "decoded": 83464,
+          "transfer": 83764,
+          "duration": 261.5,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 6000,
+          "duration": 122.80000000074506,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 2280,
+          "duration": 116.30000000074506,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 7984,
+          "duration": 123.40000000037253,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 47818,
+          "duration": 244.19999999925494,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 72558,
+          "duration": 275.7999999988824,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 3815,
+          "duration": 183.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 4465,
+          "duration": 186.69999999925494,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 3658,
+          "duration": 215.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 5590,
+          "duration": 246.69999999925494,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 46992,
+          "decoded": 46992,
+          "transfer": 47292,
+          "duration": 232.5,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 49184,
+          "decoded": 49184,
+          "transfer": 49484,
+          "duration": 224.30000000074506,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "iteration": 1,
+      "cache": "warm",
+      "lcp": 144,
+      "cls": 0,
+      "longTasks": [],
+      "domContentLoaded": 66.5,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 300,
+          "duration": 116.60000000149012,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 43,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 44.09999999962747,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 45.30000000074506,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "iteration": 2,
+      "cache": "cold",
+      "lcp": 260,
+      "cls": 0.006682095389660494,
+      "longTasks": [],
+      "domContentLoaded": 139.2999999988824,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 10079,
+          "duration": 405.2999999988824,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 83464,
+          "decoded": 83464,
+          "transfer": 83764,
+          "duration": 318.59999999962747,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 2280,
+          "duration": 54.80000000074506,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 6000,
+          "duration": 72.59999999962747,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 7984,
+          "duration": 79.20000000111759,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 47818,
+          "duration": 213,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 4465,
+          "duration": 114.19999999925494,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 3815,
+          "duration": 129.39999999850988,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 3658,
+          "duration": 136.7999999988824,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 72558,
+          "duration": 290.59999999962747,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 5590,
+          "duration": 214.59999999962747,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 46992,
+          "decoded": 46992,
+          "transfer": 47292,
+          "duration": 231.90000000037253,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 49184,
+          "decoded": 49184,
+          "transfer": 49484,
+          "duration": 239.2000000011176,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "iteration": 2,
+      "cache": "warm",
+      "lcp": 156,
+      "cls": 0,
+      "longTasks": [],
+      "domContentLoaded": 62.09999999962747,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 300,
+          "duration": 117.09999999962747,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 42.80000000074506,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 43.09999999962747,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 42.70000000111759,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "iteration": 3,
+      "cache": "cold",
+      "lcp": 268,
+      "cls": 0.006682095389660494,
+      "longTasks": [],
+      "domContentLoaded": 140,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 10079,
+          "duration": 418.59999999962747,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 83464,
+          "decoded": 83464,
+          "transfer": 83764,
+          "duration": 316.09999999962747,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 2280,
+          "duration": 54.19999999925494,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 6000,
+          "duration": 65.69999999925494,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 7984,
+          "duration": 81.70000000111759,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 47818,
+          "duration": 219.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 72558,
+          "duration": 295.5,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 4465,
+          "duration": 114.40000000037253,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 3815,
+          "duration": 122.29999999888241,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 3658,
+          "duration": 138.59999999962747,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 5590,
+          "duration": 214,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 46992,
+          "decoded": 46992,
+          "transfer": 47292,
+          "duration": 245.30000000074506,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 49184,
+          "decoded": 49184,
+          "transfer": 49484,
+          "duration": 247.19999999925494,
+          "kind": "font"
+        }
+      ]
+    },
+    {
+      "profile": "desktop",
+      "iteration": 3,
+      "cache": "warm",
+      "lcp": 200,
+      "cls": 0.0000030208333333333334,
+      "longTasks": [],
+      "domContentLoaded": 98,
+      "entries": [
+        {
+          "name": "http://127.0.0.1:3000/design-system",
+          "encoded": 9779,
+          "decoded": 50627,
+          "transfer": 300,
+          "duration": 181.80000000074506,
+          "kind": "html"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/amiri-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 44,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kzgmm9g_by36.css",
+          "encoded": 5700,
+          "decoded": 26117,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "css"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+          "encoded": 1980,
+          "decoded": 5361,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "encoded": 7684,
+          "decoded": 28724,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+          "encoded": 47518,
+          "decoded": 170912,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+          "encoded": 72258,
+          "decoded": 229533,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "encoded": 4165,
+          "decoded": 10548,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/12zzghlqdi8c5.js",
+          "encoded": 3515,
+          "decoded": 13756,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/2-ue40fbvxqhl.js",
+          "encoded": 3358,
+          "decoded": 7871,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/_next/static/chunks/1_ip6nws6kduj.js",
+          "encoded": 5290,
+          "decoded": 16261,
+          "transfer": 0,
+          "duration": 0,
+          "kind": "js"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-regular.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 47.59999999962747,
+          "kind": "font"
+        },
+        {
+          "name": "http://127.0.0.1:3000/fonts/thara-ui-medium.woff2",
+          "encoded": 0,
+          "decoded": 0,
+          "transfer": 300,
+          "duration": 50.90000000037253,
+          "kind": "font"
+        }
+      ]
+    }
+  ]
+}

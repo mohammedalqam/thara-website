@@ -1,0 +1,63 @@
+{
+  "package": "THARA_2027_DEVELOPER_HANDOFF_FINAL.zip",
+  "packageSha256": "df3784e1826e56d5c8a9f916f1fa731e5848fa3f5567e8b8ed2a34d925005d7f",
+  "authority": "Owner R02 message + DEC-ART-01/TECH acceptance override historical candidate fonts. Source package is unchanged.",
+  "sources": [
+    {
+      "path": "PROJECT-CONSTITUTION.md",
+      "sha256": "ae376e8876199d1c970d6a76e3cad6513883f63b46c85543f55acc1a2dbd2368"
+    },
+    {
+      "path": "DECISION-LOG.md",
+      "sha256": "2379747f22f2f5d5600e3cfa41245a531c601f48b9e3415b84c0e98d412e0aac"
+    },
+    {
+      "path": "START-HERE.md",
+      "sha256": "b38dc49a477c8afff4921fdacac77b8c9487db8c6170f992f1656c830bd1b2ea"
+    },
+    {
+      "path": "ACCESS_AND_PROTECTION.md",
+      "sha256": "589d119d2ec63339c6f6a0dbb584a09919130334d27b03adbd385bbeab02af18"
+    },
+    {
+      "path": "CONTEXT_MAINTENANCE_PROTOCOL.md",
+      "sha256": "098a9cad63618171dc780d13e914f9b67bda16936ac842cebae4ff17552e8c6b"
+    },
+    {
+      "path": "COMPLETE_EXECUTION_MESSAGE_SEQUENCE.md",
+      "sha256": "737d48658deeb42f49057d1a61b974926e0b539509762a4d93838ff8330fbbc1"
+    },
+    {
+      "path": "Execution_Prompts/R02.md",
+      "sha256": "1baf80955b8b8c628285534be3c0ecf2f8db1dfed55b4648d0c4e80a3d137ef9"
+    },
+    {
+      "path": "Documents/03_THARA_Digital_Brand_Design_System_AR.md",
+      "sha256": "55563f54081211350d78f1d5d2fc23f23a2cc0dbbeafe82312e1d301679c607c"
+    },
+    {
+      "path": "Documents/06_THARA_Motion_Design_Bible_AR.md",
+      "sha256": "e2a5723d1f39bca7d93cd431c3ba32ca008afe5c257cab05184feb922a2bd076"
+    },
+    {
+      "path": "Documents/07_THARA_Mobile_Experience_Blueprint_AR.md",
+      "sha256": "b6bdc10d2b74aa257b23d248b333a2fbb7a5107bd67b1bde395fb8233b941cf6"
+    },
+    {
+      "path": "Documents/10_THARA_Technical_Architecture_Booking_Specification_AR.md",
+      "sha256": "6c20c33dac43474cd0f41d9c0bd95a9c06678684ba8fd8aa0a1f2950bb25e99e"
+    },
+    {
+      "path": "Documents/11_THARA_Complete_Implementation_Roadmap_AR.md",
+      "sha256": "d6fe54598d47802466ecd2d6b9903a0ac458aae5993ab9b17e2d23dccc84c9e1"
+    },
+    {
+      "path": "Documents/12_THARA_Master_Implementation_Prompt_AR.md",
+      "sha256": "7936a6b4d8c89efc138c2898309f8a1b2fe5db20c226c5c7f34e0fc2ebf30579"
+    },
+    {
+      "path": "Documents/14_THARA_Quality_Assurance_Award_Readiness_AR.md",
+      "sha256": "d56168120608b8e0c2c92f3c372c4b091d56d35fb8dfcaa469b85701f1345b17"
+    }
+  ]
+}

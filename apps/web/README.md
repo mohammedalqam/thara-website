@@ -10,6 +10,7 @@ Use Node **24.22.3** and npm **11.19.1**, from this directory:
 ```sh
 npm ci --ignore-scripts
 npm run lint
+npm run format:check
 npm run typecheck
 npm test
 NEXT_TELEMETRY_DISABLED=1 npm run build
@@ -27,6 +28,7 @@ With the production server running, Chromium installed at `/usr/bin/chromium`:
 ```sh
 npm run test:e2e
 node tests/lab/measure.mjs
+npx playwright install ffmpeg
 node tests/lab/capture.mjs
 ```
 

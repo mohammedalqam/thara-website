@@ -1,0 +1,778 @@
+{
+  "raqm": true,
+  "checks": 87,
+  "failed": [],
+  "rasterDifferences": [
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": false
+    }
+  ],
+  "note": "Amiri's Arabic-only display subset preserves Arabic rasterization and all measured advances. Latin punctuation/numeral antialiasing can differ after subsetting; whole-text raster differences are retained, not counted as Arabic shaping failures. Latin labels and numeric codes use the UI font in the app.",
+  "results": [
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 18,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 42,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "amiri-regular.woff2",
+      "size": 88,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": false
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 18,
+      "text": "THARA–DEMO–07 / name@example.test",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 42,
+      "text": "THARA–DEMO–07 / name@example.test",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-regular.woff2",
+      "size": 88,
+      "text": "THARA–DEMO–07 / name@example.test",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 18,
+      "text": "THARA–DEMO–07 / name@example.test",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 42,
+      "text": "THARA–DEMO–07 / name@example.test",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "ثرا",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "تحقّق من التوفّر",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "الإقامة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "هنا، يتّسع الوقت.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "لغةٌ تُشبه المكان.",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "أُفق وشُرفة وإضاءة",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "الفيلا التجريبية ذات الاسم العربي الطويل",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "لا إله إلا الله",
+      "advanceMatch": true,
+      "arabicPixelMatch": true,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "0123456789 / 12–15",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    },
+    {
+      "font": "thara-ui-medium.woff2",
+      "size": 88,
+      "text": "THARA–DEMO–07 / name@example.test",
+      "advanceMatch": true,
+      "arabicPixelMatch": null,
+      "wholeTextRasterMatch": true
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# TECHNICAL_DECISIONS.md | THARA
+
+| ADR | القرار والبدائل | التفويض | المخاطر/الحماية/التراجع |
+|---|---|---|---|
+| TECH-01 | Next.js App Router + TypeScript، تطبيق منفصل apps/web؛ البديل HTML فقط لا يلبي تشغيل الحجز لاحقاً | المالك، قبول المسار ثم R02 | إطار ثابت في lock؛ root Pages محفوظ. إغلاق PR وإيقاف المعاينة يعيدان الوضع السابق دون مساس main |
+| TECH-PREVIEW-02 | Cloud HTTP قائم ومصادق، port3000، لا حساب/خدمة/تكلفة جديدة | المالك، TECH/R02 | مؤقت مرتبط بعمر Cloud؛ لا تحويله لاستضافة عامة، ولا نشر Vercel |
+| TECH-ENGINE-02 | حفظ المحرك وقاعدته، contracts فقط دون adapter أو اتصال | المالك، R00 ثم R02 | سد فجوات idempotency/quotes/pricing/identity قبل R08؛ لا بيانات تشغيل هنا |
+| TECH-DEP-02 | ws 8.22.0→8.23.2 في legacy lock فقط | مراجعة تبعيات R02 | عولج GHSA-37g9-w4hg-h9qr؛ 11 اختباراً قديماً و build/check ناجحة؛ ملفات الموقع دون تغيير |
+| TECH-LINT-02 | ESLint10 مع إضافات Next/TypeScript/Hooks ذات peers متوافقة | تفصيل تنفيذي R02 | تجنب eslint-config-next الذي يجلب plugins مقيدة بـ 9؛ lint/typecheck/axe فعلية؛ لا peer override أو --force |
+| TECH-FONT-02 | WOFF2 محلي، subset مرخص قابل لإعادة الإنتاج؛ الاسم المحجوز Plex محمي بإعادة تسمية النسخة المعدلة | الخطوط من المالك، التفصيل الترخيصي R02 | لا تغيير رسوم/وزن؛ حقوق ومصدر وتغطية وقياسات في FONTS.md |
+| TECH-SEC-02 | noindex/robots + Cloud auth، CSP محلي ومنع form-action/خدمات خارجية | R02 | noindex ليس حماية؛ CSP inline للـ Next preview فقط ويعاد تدقيق الإنتاج R23 |
+
+Node24.22.3/npm11.19.1، Next16.5.1/React19.3.1/TS5.9.3 مثبتة. قاعدة البيانات والاستضافة النهائية وإعدادات main لم تتغير. لم تُعتمد فرضية Vercel أو غيابه عالمياً من البحث المحدود.
