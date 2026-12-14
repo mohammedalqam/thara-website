@@ -176,6 +176,25 @@ test("R05 refinement: phone reading order and enlarged-text detail layout remain
       expect(state.detail).toBeGreaterThan(state.body);
       expect(state.caption).toBeLessThanOrEqual(Math.ceil(state.captionWidth));
       expect(state.overflow).toBe(0);
+      if (factor === 1) {
+        const balanced = await page
+          .locator("[data-story-detail] figcaption")
+          .evaluate((e) => {
+            const text = e.firstChild!;
+            const rect = (word: string) => {
+              const start = text.textContent!.indexOf(word);
+              const range = document.createRange();
+              range.setStart(text, start);
+              range.setEnd(text, start + word.length);
+              return range.getBoundingClientRect().top;
+            };
+            return Math.abs(rect("من") - rect("قرب")) < 2;
+          });
+        expect(
+          balanced,
+          "the caption must not strand قرب on its own line",
+        ).toBe(true);
+      }
     }
     await context.close();
   }
