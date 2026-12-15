@@ -1,4 +1,5 @@
 import type { GalleryImage } from "@/content/gallery-preview";
+import { gallerySizes } from "./gallery-media";
 // Pre-optimized private fixture derivatives. Never send these through an external image service.
 export function GalleryPicture({
   item,
@@ -14,12 +15,12 @@ export function GalleryPicture({
       <source
         media="(min-width: 900px)"
         srcSet={`${item.desktopSmall} 960w, ${item.desktop} 1440w`}
-        sizes="(min-width: 1440px) 846px, 64vw"
+        sizes={gallerySizes.desktop}
       />
       <img
         src={item.mobileSmall}
         srcSet={`${item.mobileSmall} 480w, ${item.mobile} 800w`}
-        sizes="(min-width: 600px) 90vw, 100vw"
+        sizes={gallerySizes.mobile}
         width="800"
         height="1000"
         alt={item.alt}

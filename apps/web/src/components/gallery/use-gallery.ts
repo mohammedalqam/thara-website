@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GalleryImage } from "@/content/gallery-preview";
+import { gallerySizes } from "./gallery-media";
 
 export type Direction = "next" | "previous";
 export type PendingImage = {
@@ -25,22 +26,30 @@ export function decodeGalleryImage(
   signal: AbortSignal,
 ): Promise<string> {
   return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException("Superseded gallery intent", "AbortError"));
+      return;
+    }
     const image = new Image();
+    const picture = document.createElement("picture");
+    const source = expanded ? null : document.createElement("source");
     const release = () => {
       image.onload = null;
       image.onerror = null;
       signal.removeEventListener("abort", abort);
+      // Connected picture ownership lets the browser unregister responsive viewport
+      // listeners on removal. A detached Image with srcset is retained by Chromium's
+      // MediaQueryMatcher even after decode. The current URL is captured before release.
+      source?.removeAttribute("srcset");
+      image.removeAttribute("srcset");
+      image.removeAttribute("sizes");
+      image.removeAttribute("src");
+      picture.remove();
     };
     const abort = () => {
       release();
-      image.removeAttribute("srcset");
-      image.removeAttribute("src");
       reject(new DOMException("Superseded gallery intent", "AbortError"));
     };
-    if (signal.aborted) {
-      abort();
-      return;
-    }
     signal.addEventListener("abort", abort, { once: true });
     image.onload = async () => {
       try {
@@ -60,16 +69,21 @@ export function decodeGalleryImage(
     };
     image.decoding = "async";
     image.fetchPriority = expanded ? "auto" : "low";
+    picture.hidden = true;
+    picture.setAttribute("aria-hidden", "true");
+    picture.style.display = "none";
+    if (source) picture.append(source);
+    picture.append(image);
+    document.body.append(picture);
     if (expanded) image.src = item.expanded;
     else {
-      const desktop = window.matchMedia("(min-width: 900px)").matches;
-      image.sizes = desktop
-        ? "(min-width: 1440px) 846px, 64vw"
-        : "(min-width: 600px) 90vw, 100vw";
-      image.srcset = desktop
-        ? `${item.desktopSmall} 960w, ${item.desktop} 1440w`
-        : `${item.mobileSmall} 480w, ${item.mobile} 800w`;
-      image.src = desktop ? item.desktopSmall : item.mobileSmall;
+      source!.media = "(min-width: 900px)";
+      source!.sizes = gallerySizes.desktop;
+      source!.srcset = `${item.desktopSmall} 960w, ${item.desktop} 1440w`;
+      image.alt = "";
+      image.sizes = gallerySizes.mobile;
+      image.srcset = `${item.mobileSmall} 480w, ${item.mobile} 800w`;
+      image.src = item.mobileSmall;
     }
   });
 }

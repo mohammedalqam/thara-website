@@ -566,3 +566,48 @@ test("R07: client-side route Back restores the committed photo; a fresh reload s
   await page.reload();
   await index(page, 0);
 });
+
+test("R07: settled responsive decode helpers do not accumulate detached DOM nodes", async ({
+  page,
+  context,
+}, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await ready(page);
+  await page.evaluate(() => document.fonts.ready);
+  const client = await context.newCDPSession(page);
+  async function cycle(n: number) {
+    for (let i = 0; i < n; i++) {
+      await page
+        .getByRole("button", { name: "الصورة التالية", exact: true })
+        .click();
+      await expect(page.locator(root)).toHaveAttribute(
+        "data-gallery-status",
+        "ready",
+      );
+    }
+  }
+  await cycle(5);
+  await page.getByRole("link", { name: "عرض الصورة بحجم أكبر" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.waitForTimeout(150);
+  await client.send("HeapProfiler.collectGarbage");
+  const before = await client.send("Memory.getDOMCounters");
+  await cycle(30);
+  for (let i = 0; i < 10; i++) {
+    await page.getByRole("link", { name: "عرض الصورة بحجم أكبر" }).click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+  await page.waitForTimeout(150);
+  await client.send("HeapProfiler.collectGarbage");
+  const after = await client.send("Memory.getDOMCounters");
+  await testInfo.attach("responsive-decode-memory.json", {
+    body: JSON.stringify({ before, after }),
+    contentType: "application/json",
+  });
+  expect(after.nodes - before.nodes).toBeLessThan(40);
+  expect(after.jsEventListeners - before.jsEventListeners).toBeLessThan(8);
+});
