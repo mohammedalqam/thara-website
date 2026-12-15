@@ -37,3 +37,7 @@ R03: العينات الهندسية CSS أصلية للمختبر وليست ص
 IMG_6885 محفوظ بحجم1512×2016. مركز القص الواسع(.50,.44) بنسبة16:10 والهاتف(.50,.45) بنسبة4:5؛ مشتقات1440/960/780/576، أكبرها71376B و47324B. تفصيل IMG_6884 كما في R05 بنسبة3:4، بمقاسي480/320 ووزني33322/18688B وبصمات مطابقة. إقرار المالك يؤكد أريحا والاستخدام، ولا يحدد A/B/C/D.
 
 قص وإعادة تحجيم فقط، دون EXIF في المشتقات الست، مع manifest وguard موثقين. الصور ضمن13 fixture خاصة خارج Git؛ Excel15 لم يتغير والقبول الفني لم يكتمل. R05-REFINEMENT-PHOTO-BRIEF.md يحدد صورة واسعة3200×2000 وهاتف1600×2000 وتفصيل1200×1600 من المكان نفسه وحقوقها؛ ليست شرطاً لعرض المعاينة الحالية. الفيلم الأصلي لم يرد.
+
+## R06 — 2026-12-15
+
+W02 and VL remain preview fixtures under the latest owner permission. H04 uses IMG_4602.JPG with EXIF transpose and independent wide/phone crops; H05 uses IMG_4622.webp and IMG_6860.webp. No image identity as A is asserted; visible captions say another property. Eight WebP derivatives are crop/resize only, with no generated or retouched details and no derivative EXIF. prepare-featured-media.py, private manifest, hashes and measured bytes are preserved. There are21 private ignored runtime fixtures; no property media is pushed to Git. Excel15 remains unchanged. True A photos/film/rights and confirmed VL facts are required before final acceptance; the shooting brief is in R06-REVIEW§8, not a blocker for the authorized current preview.

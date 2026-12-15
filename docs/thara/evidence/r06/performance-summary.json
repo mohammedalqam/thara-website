@@ -1,0 +1,130 @@
+[
+  {
+    "label": "base",
+    "profile": "mobile",
+    "cache": "cold",
+    "n": 3,
+    "scoreRange": [
+      99,
+      100
+    ],
+    "tbtMedian": 58,
+    "tbtWorst": 98.5,
+    "lcpMedian": 917.7886000000001,
+    "lcpWorst": 927.4699,
+    "clsWorst": 0.0037698804163475525,
+    "a11yWorst": 100
+  },
+  {
+    "label": "base",
+    "profile": "mobile",
+    "cache": "warm",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 20.001857757568303,
+    "tbtWorst": 31.50185775756836,
+    "lcpMedian": 685.4738922424316,
+    "lcpWorst": 695.6633,
+    "clsWorst": 0.003645200486026731,
+    "a11yWorst": 100
+  },
+  {
+    "label": "base",
+    "profile": "desktop",
+    "cache": "cold",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 0,
+    "tbtWorst": 6,
+    "lcpMedian": 257.0619,
+    "lcpWorst": 258.6385,
+    "clsWorst": 0.03575475141191846,
+    "a11yWorst": 100
+  },
+  {
+    "label": "base",
+    "profile": "desktop",
+    "cache": "warm",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 0,
+    "tbtWorst": 50.5,
+    "lcpMedian": 197.57129224243164,
+    "lcpWorst": 199.15394224243164,
+    "clsWorst": 0.03950006976397838,
+    "a11yWorst": 100
+  },
+  {
+    "label": "r06",
+    "profile": "mobile",
+    "cache": "cold",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 58.5,
+    "tbtWorst": 70.5,
+    "lcpMedian": 912.4958999999999,
+    "lcpWorst": 917.9212,
+    "clsWorst": 0.0037698804163475525,
+    "a11yWorst": 100
+  },
+  {
+    "label": "r06",
+    "profile": "mobile",
+    "cache": "warm",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 15,
+    "tbtWorst": 57,
+    "lcpMedian": 658.5372,
+    "lcpWorst": 675.11595,
+    "clsWorst": 0.0037698804163475525,
+    "a11yWorst": 100
+  },
+  {
+    "label": "r06",
+    "profile": "desktop",
+    "cache": "cold",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 0,
+    "tbtWorst": 0,
+    "lcpMedian": 253.8404,
+    "lcpWorst": 254.57119999999998,
+    "clsWorst": 0.03800194242315441,
+    "a11yWorst": 100
+  },
+  {
+    "label": "r06",
+    "profile": "desktop",
+    "cache": "warm",
+    "n": 3,
+    "scoreRange": [
+      100,
+      100
+    ],
+    "tbtMedian": 0,
+    "tbtWorst": 0,
+    "lcpMedian": 205.62164224243165,
+    "lcpWorst": 233.0302,
+    "clsWorst": 0.04024913343439037,
+    "a11yWorst": 100
+  }
+]

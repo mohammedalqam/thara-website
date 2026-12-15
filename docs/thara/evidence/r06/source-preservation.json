@@ -1,0 +1,71 @@
+{
+  "runtime": "cf33f70e226d27f8377f6226553a0816f56adb08",
+  "base": "6a345d57da04acb44f252290157c2a5a8c78482c",
+  "checked": [
+    {
+      "path": "apps/web/package-lock.json",
+      "unchanged": true,
+      "sha256": "8ecd77658fa957184636d62e3bb46f3b05f6156bbd17dee98eefae9dbcde36be"
+    },
+    {
+      "path": "apps/web/package.json",
+      "unchanged": true,
+      "sha256": "cf8a1630f2c9ba5b5957791ac713d62d4fe5a7a5b3e44204f8e99d5f634042f3"
+    },
+    {
+      "path": "apps/web/public/fonts/LICENSE-Amiri.txt",
+      "unchanged": true,
+      "sha256": "72de68e5954f4fdd24702292ef5a32f003ca960ec9330dc86e5eefb5dffb9b22"
+    },
+    {
+      "path": "apps/web/public/fonts/LICENSE-IBM-Plex.txt",
+      "unchanged": true,
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da"
+    },
+    {
+      "path": "apps/web/public/fonts/amiri-regular.woff2",
+      "unchanged": true,
+      "sha256": "ebee7e47028f5cb4f0dc7579687ffb4f780744fb785a744e3501249010f66cd0"
+    },
+    {
+      "path": "apps/web/public/fonts/thara-ui-medium.woff2",
+      "unchanged": true,
+      "sha256": "e49ca32885d9eff9cf1435aee06019139d85324041ce18ddd9a03d903c9d6950"
+    },
+    {
+      "path": "apps/web/public/fonts/thara-ui-regular.woff2",
+      "unchanged": true,
+      "sha256": "f37c75f3e1a8763775d8cb5874b60fab2c63f6b9118ab37404422baa26457120"
+    },
+    {
+      "path": "apps/web/src/components/home/home-story.module.css",
+      "unchanged": true,
+      "sha256": "513c93fd0dab67567c751d1317c607c6c4dac32d69869f57ca39521e2e8aee32"
+    },
+    {
+      "path": "apps/web/src/components/home/story-motion.tsx",
+      "unchanged": true,
+      "sha256": "cb0351e6fdef908d4e7b67e50229b770b15e5128c64a0c0e21843a14d86ff5d0"
+    },
+    {
+      "path": "apps/web/src/content/home-ar.ts",
+      "unchanged": true,
+      "sha256": "a201cc5a36cd25bebbb87bf7f3479cdcacc6f61223f6aff15a359afcf0426ee8"
+    },
+    {
+      "path": "apps/web/src/content/villas.ts",
+      "unchanged": true,
+      "sha256": "302de03065c3ce92c2c1f1ec2e8af533a92a47fb05f13ddeb7c6e31d6bec9962"
+    },
+    {
+      "path": "apps/web/src/styles/fonts.css",
+      "unchanged": true,
+      "sha256": "6095df878dbea6498670838bb197c6c6813dc193bf085b9a23b74cad8420a7d2"
+    }
+  ],
+  "explicitExceptions": [
+    "H01 HeroVideo critical-font readiness logic only; same visual markup/animation.",
+    "Shared Scope clears cancelled animation Set synchronously; native cancellation independently tested.",
+    "Opening page appends H04/H05 and review footer, metadata updated."
+  ]
+}

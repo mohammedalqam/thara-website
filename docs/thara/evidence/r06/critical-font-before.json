@@ -1,0 +1,37 @@
+{
+  "source": "6971b70875cdf3b409e783b7e7712c555fd0a04d",
+  "method": "Diagnostic only: hold below-fold medium weight while regular/display critical fonts and poster load;no application/source/quality change.",
+  "intercepted": true,
+  "before": {
+    "time": 1727.7000000001863,
+    "readyState": "interactive",
+    "fontStatus": "loading",
+    "fonts": [
+      {
+        "family": "Amiri",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "THARA UI Preview",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "THARA UI Preview",
+        "weight": "500",
+        "status": "loading"
+      }
+    ],
+    "videoSrc": null,
+    "posterComplete": true,
+    "posterWidth": 720
+  },
+  "after": {
+    "time": 1850.5,
+    "readyState": "complete",
+    "fontStatus": "loaded",
+    "playing": true,
+    "videoSrc": "/preview-media/opening-mobile.mp4"
+  }
+}

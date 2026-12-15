@@ -47,3 +47,7 @@ SHA والأدلة والنتائج النهائية في إيصال التسل�
 base dae362bd141927cef1803c247756824980956cdb؛ runtime C1ff8ce09 ثم C2 883b20ee1e726664b3621a23a77b3969a2f38467. ثمانية ملفات تطبيق واختبارات: تكوين H02/H03، قص مشتقات محلية، عمق أصلي اختياري، alt دقيق، تعليق متوازن، خمس حالات جديدة وتحديث الاختبارات القديمة. لا تغيير H01 أو التبعيات أو الرموز العامة.
 
 58e2e ثم14 إعادة نهائية و4unit؛ ميزانيات الموارد Pass وثبات البدء P1 Open. السجلات والأدلة والفهرس في التزام التسليم فقط، وSHA النهائي في الإيصال لتجنب self-hash. التراجع إلى worktree الأساس بأصولها الخاصة أو تعطيل العمق مع SSR؛ لا reset مشترك أو force-push أو main أو DB. الفن للمراجعة؛ لا R06.
+
+## 2026-12-15 — R06 + R06-A / resume and delivery
+
+Base6a345d57da04acb44f252290157c2a5a8c78482c;runtimecf33f70e226d27f8377f6226553a0816f56adb08. Added featured reveal, labelled fixture facts,8 private derivatives, bounded native sticky/WAAPI S02 and independent mobile rules. Fixed below-fold-font video startup dependency, Scope cancellation count, sticky reservation and200% overflow. Resume verified Git object connectivity and preserved existing commits; code pushed first, draft PR23 targets the accepted R05 branch.71e2e/4unit, matrix, visual evidence and all performance samples are documented in R06-REVIEW. Final delivery commit is documentation/evidence only; exact SHA in private receipt. Rollback by feature flag or accepted baseline. No main/hosting/publish/DNS/database/engine changes. Art awaits owner; no R07.

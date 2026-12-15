@@ -1,0 +1,140 @@
+[
+  {
+    "source": "cf33f70e226d27f8377f6226553a0816f56adb08",
+    "mode": "desktop-followup-1",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "reduced": false,
+    "cpu": 4,
+    "start": 2673.5,
+    "tasks": [],
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "videoPaused": true,
+    "pin": "active",
+    "p95FrameMs": 16.800000000000182,
+    "maxFrameMs": 16.800000000000182,
+    "cpuBefore": "usage_usec 3238114731\nuser_usec 2545063821\nsystem_usec 693050909\nnice_usec 0\nnr_periods 30299\nnr_throttled 8991\nthrottled_usec 519302531\nnr_bursts 0\nburst_usec 0\n",
+    "cpuAfter": "usage_usec 3249280179\nuser_usec 2555950409\nsystem_usec 693329769\nnice_usec 0\nnr_periods 30358\nnr_throttled 9008\nthrottled_usec 519663817\nnr_bursts 0\nburst_usec 0\n",
+    "method": "Actual browser trace with native wheel gestures and bounded5s measurement RAF after asset/font readiness;not physical-deviceFPS orfieldINP;normal/reduced modes are separate samples.",
+    "afterLeave": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  },
+  {
+    "source": "cf33f70e226d27f8377f6226553a0816f56adb08",
+    "mode": "desktop-followup-2",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "reduced": false,
+    "cpu": 4,
+    "start": 2225.7000000001863,
+    "tasks": [],
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "videoPaused": true,
+    "pin": "active",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "cpuBefore": "usage_usec 3254202669\nuser_usec 2560206748\nsystem_usec 693995921\nnice_usec 0\nnr_periods 30383\nnr_throttled 9027\nthrottled_usec 520862218\nnr_bursts 0\nburst_usec 0\n",
+    "cpuAfter": "usage_usec 3265353201\nuser_usec 2570884135\nsystem_usec 694469065\nnice_usec 0\nnr_periods 30441\nnr_throttled 9041\nthrottled_usec 521125900\nnr_bursts 0\nburst_usec 0\n",
+    "method": "Actual browser trace with native wheel gestures and bounded5s measurement RAF after asset/font readiness;not physical-deviceFPS orfieldINP;normal/reduced modes are separate samples.",
+    "afterLeave": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  },
+  {
+    "source": "cf33f70e226d27f8377f6226553a0816f56adb08",
+    "mode": "desktop-followup-3",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "reduced": false,
+    "cpu": 4,
+    "start": 2327.4000000003725,
+    "tasks": [],
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "videoPaused": true,
+    "pin": "active",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "cpuBefore": "usage_usec 3270588398\nuser_usec 2575639236\nsystem_usec 694949161\nnice_usec 0\nnr_periods 30468\nnr_throttled 9062\nthrottled_usec 522276231\nnr_bursts 0\nburst_usec 0\n",
+    "cpuAfter": "usage_usec 3281787488\nuser_usec 2586605478\nsystem_usec 695182010\nnice_usec 0\nnr_periods 30526\nnr_throttled 9075\nthrottled_usec 522511409\nnr_bursts 0\nburst_usec 0\n",
+    "method": "Actual browser trace with native wheel gestures and bounded5s measurement RAF after asset/font readiness;not physical-deviceFPS orfieldINP;normal/reduced modes are separate samples.",
+    "afterLeave": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  }
+]

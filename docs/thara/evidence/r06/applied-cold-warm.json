@@ -1,0 +1,575 @@
+{
+  "method": "R06 runtimecf33f70.Three fresh-context cold/warm pairs per profile.CDP mobile390x844 CPU4/down1.6Mbps/up750kbps/RTT150ms;desktop1440x900 CPU1/down10.24Mbps/up10.24Mbps/RTT40ms.Video autoplays at original quality.Menu open/Escape event timing is lab only,not fieldINP.",
+  "results": [
+    {
+      "profile": "mobile",
+      "pair": 1,
+      "cache": "cold",
+      "startup": {
+        "lcp": 920,
+        "cls": 0.006898822757367742,
+        "tasks": [
+          {
+            "start": 647,
+            "duration": 161
+          },
+          {
+            "start": 2685.600000000559,
+            "duration": 224
+          }
+        ],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 72,
+            "interactionId": 7702
+          },
+          {
+            "name": "pointerup",
+            "duration": 72,
+            "interactionId": 7702
+          },
+          {
+            "name": "click",
+            "duration": 72,
+            "interactionId": 7702
+          },
+          {
+            "name": "keydown",
+            "duration": 64,
+            "interactionId": 7709
+          },
+          {
+            "name": "keyup",
+            "duration": 16,
+            "interactionId": 7709
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3008572783\nuser_usec 2350871106\nsystem_usec 657701676\nnice_usec 0\nnr_periods 27530\nnr_throttled 8636\nthrottled_usec 501010258\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3016785452\nuser_usec 2358042801\nsystem_usec 658742650\nnice_usec 0\nnr_periods 27600\nnr_throttled 8641\nthrottled_usec 501257649\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "mobile",
+      "pair": 1,
+      "cache": "warm",
+      "startup": {
+        "lcp": 436,
+        "cls": 0,
+        "tasks": [],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 48,
+            "interactionId": 1837
+          },
+          {
+            "name": "pointerup",
+            "duration": 48,
+            "interactionId": 1837
+          },
+          {
+            "name": "click",
+            "duration": 48,
+            "interactionId": 1837
+          },
+          {
+            "name": "keydown",
+            "duration": 40,
+            "interactionId": 1844
+          },
+          {
+            "name": "keyup",
+            "duration": 16,
+            "interactionId": 1844
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3016788809\nuser_usec 2358045425\nsystem_usec 658743383\nnice_usec 0\nnr_periods 27600\nnr_throttled 8641\nthrottled_usec 501257649\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3020896044\nuser_usec 2361714416\nsystem_usec 659181628\nnice_usec 0\nnr_periods 27636\nnr_throttled 8641\nthrottled_usec 501257649\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "mobile",
+      "pair": 2,
+      "cache": "cold",
+      "startup": {
+        "lcp": 828,
+        "cls": 0.0021594862644767465,
+        "tasks": [
+          {
+            "start": 610.3999999994412,
+            "duration": 141
+          },
+          {
+            "start": 2633.5999999996275,
+            "duration": 184
+          }
+        ],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 96,
+            "interactionId": 2875
+          },
+          {
+            "name": "pointerup",
+            "duration": 96,
+            "interactionId": 2875
+          },
+          {
+            "name": "click",
+            "duration": 96,
+            "interactionId": 2875
+          },
+          {
+            "name": "keydown",
+            "duration": 40,
+            "interactionId": 2882
+          },
+          {
+            "name": "keyup",
+            "duration": 24,
+            "interactionId": 2882
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3021365459\nuser_usec 2362033903\nsystem_usec 659331555\nnice_usec 0\nnr_periods 27638\nnr_throttled 8642\nthrottled_usec 501315481\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3029232896\nuser_usec 2369219040\nsystem_usec 660013855\nnice_usec 0\nnr_periods 27707\nnr_throttled 8647\nthrottled_usec 501596502\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "mobile",
+      "pair": 2,
+      "cache": "warm",
+      "startup": {
+        "lcp": 460,
+        "cls": 0.004756981727636256,
+        "tasks": [],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 40,
+            "interactionId": 3457
+          },
+          {
+            "name": "pointerup",
+            "duration": 40,
+            "interactionId": 3457
+          },
+          {
+            "name": "click",
+            "duration": 40,
+            "interactionId": 3457
+          },
+          {
+            "name": "keydown",
+            "duration": 24,
+            "interactionId": 3464
+          },
+          {
+            "name": "keyup",
+            "duration": 24,
+            "interactionId": 3464
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3029234835\nuser_usec 2369220557\nsystem_usec 660014278\nnice_usec 0\nnr_periods 27707\nnr_throttled 8647\nthrottled_usec 501596502\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3033246797\nuser_usec 2372951576\nsystem_usec 660295221\nnice_usec 0\nnr_periods 27742\nnr_throttled 8647\nthrottled_usec 501596502\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "mobile",
+      "pair": 3,
+      "cache": "cold",
+      "startup": {
+        "lcp": 792,
+        "cls": 0.0021594862644767465,
+        "tasks": [
+          {
+            "start": 604.7000000001863,
+            "duration": 116
+          },
+          {
+            "start": 2595.899999999441,
+            "duration": 185
+          }
+        ],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 72,
+            "interactionId": 2672
+          },
+          {
+            "name": "pointerup",
+            "duration": 72,
+            "interactionId": 2672
+          },
+          {
+            "name": "click",
+            "duration": 72,
+            "interactionId": 2672
+          },
+          {
+            "name": "keydown",
+            "duration": 40,
+            "interactionId": 2679
+          },
+          {
+            "name": "keyup",
+            "duration": 24,
+            "interactionId": 2679
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3033540669\nuser_usec 2373159423\nsystem_usec 660381246\nnice_usec 0\nnr_periods 27743\nnr_throttled 8647\nthrottled_usec 501596502\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3041278855\nuser_usec 2380154103\nsystem_usec 661124751\nnice_usec 0\nnr_periods 27812\nnr_throttled 8651\nthrottled_usec 501753752\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "mobile",
+      "pair": 3,
+      "cache": "warm",
+      "startup": {
+        "lcp": 444,
+        "cls": 0,
+        "tasks": [],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 40,
+            "interactionId": 855
+          },
+          {
+            "name": "pointerup",
+            "duration": 40,
+            "interactionId": 855
+          },
+          {
+            "name": "click",
+            "duration": 40,
+            "interactionId": 855
+          },
+          {
+            "name": "keydown",
+            "duration": 48,
+            "interactionId": 862
+          },
+          {
+            "name": "keyup",
+            "duration": 16,
+            "interactionId": 862
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3041281468\nuser_usec 2380156148\nsystem_usec 661125320\nnice_usec 0\nnr_periods 27812\nnr_throttled 8651\nthrottled_usec 501753752\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3045200143\nuser_usec 2383873672\nsystem_usec 661326470\nnice_usec 0\nnr_periods 27847\nnr_throttled 8651\nthrottled_usec 501753752\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "desktop",
+      "pair": 1,
+      "cache": "cold",
+      "startup": {
+        "lcp": 364,
+        "cls": 0.032085230999228394,
+        "tasks": [
+          {
+            "start": 188.8999999994412,
+            "duration": 56
+          }
+        ],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 40,
+            "interactionId": 774
+          },
+          {
+            "name": "pointerup",
+            "duration": 40,
+            "interactionId": 774
+          },
+          {
+            "name": "click",
+            "duration": 40,
+            "interactionId": 774
+          },
+          {
+            "name": "keydown",
+            "duration": 24,
+            "interactionId": 781
+          },
+          {
+            "name": "keyup",
+            "duration": 16,
+            "interactionId": 781
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3045532442\nuser_usec 2384081123\nsystem_usec 661451318\nnice_usec 0\nnr_periods 27849\nnr_throttled 8652\nthrottled_usec 501768919\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3049492136\nuser_usec 2387175018\nsystem_usec 662317117\nnice_usec 0\nnr_periods 27886\nnr_throttled 8656\nthrottled_usec 501884417\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "desktop",
+      "pair": 1,
+      "cache": "warm",
+      "startup": {
+        "lcp": 192,
+        "cls": 0.039054366801697535,
+        "tasks": [],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "interactionId": 3829
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "interactionId": 3829
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "interactionId": 3829
+          },
+          {
+            "name": "keydown",
+            "duration": 40,
+            "interactionId": 3836
+          },
+          {
+            "name": "keyup",
+            "duration": 24,
+            "interactionId": 3836
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3049492863\nuser_usec 2387175018\nsystem_usec 662317844\nnice_usec 0\nnr_periods 27886\nnr_throttled 8656\nthrottled_usec 501884417\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3051792908\nuser_usec 2389156483\nsystem_usec 662636425\nnice_usec 0\nnr_periods 27916\nnr_throttled 8656\nthrottled_usec 501884417\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "desktop",
+      "pair": 2,
+      "cache": "cold",
+      "startup": {
+        "lcp": 416,
+        "cls": 0.032085230999228394,
+        "tasks": [
+          {
+            "start": 203.79999999981374,
+            "duration": 91
+          }
+        ],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 48,
+            "interactionId": 2816
+          },
+          {
+            "name": "pointerup",
+            "duration": 48,
+            "interactionId": 2816
+          },
+          {
+            "name": "click",
+            "duration": 48,
+            "interactionId": 2816
+          },
+          {
+            "name": "keydown",
+            "duration": 24,
+            "interactionId": 2823
+          },
+          {
+            "name": "keyup",
+            "duration": 24,
+            "interactionId": 2823
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3052148583\nuser_usec 2389418089\nsystem_usec 662730493\nnice_usec 0\nnr_periods 27918\nnr_throttled 8657\nthrottled_usec 501900614\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3056216350\nuser_usec 2392709733\nsystem_usec 663506617\nnice_usec 0\nnr_periods 27956\nnr_throttled 8662\nthrottled_usec 502116474\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "desktop",
+      "pair": 2,
+      "cache": "warm",
+      "startup": {
+        "lcp": 204,
+        "cls": 0.011111111111111112,
+        "tasks": [],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "interactionId": 5556
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "interactionId": 5556
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "interactionId": 5556
+          },
+          {
+            "name": "keydown",
+            "duration": 40,
+            "interactionId": 5563
+          },
+          {
+            "name": "keyup",
+            "duration": 24,
+            "interactionId": 5563
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3056218502\nuser_usec 2392711418\nsystem_usec 663507084\nnice_usec 0\nnr_periods 27956\nnr_throttled 8662\nthrottled_usec 502116474\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3058642546\nuser_usec 2394739040\nsystem_usec 663903506\nnice_usec 0\nnr_periods 27986\nnr_throttled 8663\nthrottled_usec 502116661\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "desktop",
+      "pair": 3,
+      "cache": "cold",
+      "startup": {
+        "lcp": 332,
+        "cls": 0.032085230999228394,
+        "tasks": [
+          {
+            "start": 158.29999999981374,
+            "duration": 81
+          }
+        ],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 40,
+            "interactionId": 3228
+          },
+          {
+            "name": "pointerup",
+            "duration": 40,
+            "interactionId": 3228
+          },
+          {
+            "name": "click",
+            "duration": 40,
+            "interactionId": 3228
+          },
+          {
+            "name": "keydown",
+            "duration": 32,
+            "interactionId": 3235
+          },
+          {
+            "name": "keyup",
+            "duration": 32,
+            "interactionId": 3235
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3059011900\nuser_usec 2394980485\nsystem_usec 664031415\nnice_usec 0\nnr_periods 27987\nnr_throttled 8664\nthrottled_usec 502116846\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3062980750\nuser_usec 2398363843\nsystem_usec 664616907\nnice_usec 0\nnr_periods 28025\nnr_throttled 8668\nthrottled_usec 502331711\nnr_bursts 0\nburst_usec 0\n"
+    },
+    {
+      "profile": "desktop",
+      "pair": 3,
+      "cache": "warm",
+      "startup": {
+        "lcp": 200,
+        "cls": 0.04113770013503087,
+        "tasks": [],
+        "events": [],
+        "videoPlaying": true
+      },
+      "interactions": {
+        "events": [
+          {
+            "name": "pointerdown",
+            "duration": 32,
+            "interactionId": 6005
+          },
+          {
+            "name": "pointerup",
+            "duration": 32,
+            "interactionId": 6005
+          },
+          {
+            "name": "click",
+            "duration": 32,
+            "interactionId": 6005
+          },
+          {
+            "name": "keydown",
+            "duration": 32,
+            "interactionId": 6012
+          },
+          {
+            "name": "keyup",
+            "duration": 16,
+            "interactionId": 6012
+          }
+        ],
+        "dialogOpen": false
+      },
+      "before": "usage_usec 3062981467\nuser_usec 2398364404\nsystem_usec 664617063\nnice_usec 0\nnr_periods 28025\nnr_throttled 8668\nthrottled_usec 502331711\nnr_bursts 0\nburst_usec 0\n",
+      "after": "usage_usec 3065247556\nuser_usec 2400399556\nsystem_usec 664848000\nnice_usec 0\nnr_periods 28055\nnr_throttled 8668\nthrottled_usec 502331711\nnr_bursts 0\nburst_usec 0\n"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "phase": "R06",
+  "status": "temporary-preview-fixtures",
+  "identity": "Other-property photographs permitted by owner for this preview; not verified as featured villa.",
+  "permission": "Current owner explicitly permits invented preview facts and images of other villas.",
+  "edits": "Original crop and resize only;no retouch/generation/property changes",
+  "variants": [
+    {
+      "slot": "H04",
+      "source": "assets/IMG_4602.JPG",
+      "sourceSha256": "a59bd615c017fe368000c9533debe58bd4452604d6e4bc87f6415e45fb3121f7",
+      "sourceSize": [
+        4284,
+        5712
+      ],
+      "crop": [
+        0,
+        1534,
+        4284,
+        3950
+      ],
+      "file": "featured-wide-1440.webp",
+      "width": 1440,
+      "height": 812,
+      "bytes": 145330,
+      "sha256": "609a3a26ad12512c6966f6a13bdb6e20a79b7cc07c0c300bbe8ba3b47b655cbf"
+    },
+    {
+      "slot": "H04",
+      "source": "assets/IMG_4602.JPG",
+      "sourceSha256": "a59bd615c017fe368000c9533debe58bd4452604d6e4bc87f6415e45fb3121f7",
+      "sourceSize": [
+        4284,
+        5712
+      ],
+      "crop": [
+        0,
+        1532,
+        4284,
+        3951
+      ],
+      "file": "featured-wide-960.webp",
+      "width": 960,
+      "height": 542,
+      "bytes": 78010,
+      "sha256": "8dbe197d6629f90f1e07d32877d6bcd77067c9f7aa1c0d21d43f3646b02351eb"
+    },
+    {
+      "slot": "H04",
+      "source": "assets/IMG_4602.JPG",
+      "sourceSha256": "a59bd615c017fe368000c9533debe58bd4452604d6e4bc87f6415e45fb3121f7",
+      "sourceSize": [
+        4284,
+        5712
+      ],
+      "crop": [
+        0,
+        178,
+        4284,
+        5534
+      ],
+      "file": "featured-mobile-780.webp",
+      "width": 780,
+      "height": 975,
+      "bytes": 101796,
+      "sha256": "b3c471e4556c9b66fe0674c7ebfe94c492c457e8362896a3d9e2003831fe793a"
+    },
+    {
+      "slot": "H04",
+      "source": "assets/IMG_4602.JPG",
+      "sourceSha256": "a59bd615c017fe368000c9533debe58bd4452604d6e4bc87f6415e45fb3121f7",
+      "sourceSize": [
+        4284,
+        5712
+      ],
+      "crop": [
+        0,
+        178,
+        4284,
+        5534
+      ],
+      "file": "featured-mobile-576.webp",
+      "width": 576,
+      "height": 720,
+      "bytes": 61726,
+      "sha256": "686696cfbcc24eb6a70b598e97fd116d710ef874159bb13f8c9f156b7a714b4c"
+    },
+    {
+      "slot": "H05",
+      "source": "assets/IMG_4622.webp",
+      "sourceSha256": "718f92c531749a7b046164b9a5fac23b067262fd32b8b3a79e6db2c0bbe31c6c",
+      "sourceSize": [
+        2142,
+        2856
+      ],
+      "crop": [
+        0,
+        853,
+        2142,
+        2460
+      ],
+      "file": "featured-living-1000.webp",
+      "width": 1000,
+      "height": 750,
+      "bytes": 79712,
+      "sha256": "39964850c4369f3ef103331cdd971749d30239712c06894d3194417709b6ad77"
+    },
+    {
+      "slot": "H05",
+      "source": "assets/IMG_4622.webp",
+      "sourceSha256": "718f92c531749a7b046164b9a5fac23b067262fd32b8b3a79e6db2c0bbe31c6c",
+      "sourceSize": [
+        2142,
+        2856
+      ],
+      "crop": [
+        0,
+        853,
+        2142,
+        2460
+      ],
+      "file": "featured-living-640.webp",
+      "width": 640,
+      "height": 480,
+      "bytes": 38782,
+      "sha256": "8f2a82e3cf41b85cbf8456100d1a16db5640bc80793ba964dd024c1a38768722"
+    },
+    {
+      "slot": "H05-detail",
+      "source": "assets/IMG_6860.webp",
+      "sourceSha256": "30d99e4e994e009195ccbf81712c7238a3115f4f891c276a00fccf43bc1d181d",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        0,
+        0,
+        1512,
+        2016
+      ],
+      "file": "featured-detail-480.webp",
+      "width": 480,
+      "height": 640,
+      "bytes": 27556,
+      "sha256": "7019b71ac9d289e8846897f76effd28380f0425aeb9f65674ab5a9d694a7fbf8"
+    },
+    {
+      "slot": "H05-detail",
+      "source": "assets/IMG_6860.webp",
+      "sourceSha256": "30d99e4e994e009195ccbf81712c7238a3115f4f891c276a00fccf43bc1d181d",
+      "sourceSize": [
+        1512,
+        2016
+      ],
+      "crop": [
+        1,
+        0,
+        1511,
+        2016
+      ],
+      "file": "featured-detail-320.webp",
+      "width": 320,
+      "height": 427,
+      "bytes": 15222,
+      "sha256": "9630a5df8f883caeb701042db3fce64203b0140a9c334e28bd342b586ce4ca71"
+    }
+  ]
+}

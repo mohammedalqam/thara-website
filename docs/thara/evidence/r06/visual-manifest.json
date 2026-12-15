@@ -1,0 +1,202 @@
+[
+  {
+    "file": "R06-1440-journey-1x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 1440,
+    "scale": 1,
+    "pixelWidth": 1440,
+    "pixelHeight": 5492,
+    "bytes": 4099410,
+    "sha256": "ae2adfaea55c10d005c520f7b8d093dd7ed304942f626fa4304ce7f5dadbbcc9"
+  },
+  {
+    "file": "R06-1440-journey-2x-part1.png",
+    "kind": "H01-H03 with 64CSSpx overlap",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 5086,
+    "bytes": 5981224,
+    "sha256": "1fc0434036b080b7b54c35ba0a4c3bbb321a6141a46330968cd5742b439af5c7"
+  },
+  {
+    "file": "R06-1440-journey-2x-part2.png",
+    "kind": "H04-H05 through preview footer",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 6026,
+    "bytes": 4528397,
+    "sha256": "ebb773629e8ce843907899742a50b2555e9c1fb02134af96347a63febacf0164"
+  },
+  {
+    "file": "R06-H04-1440-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 2441,
+    "bytes": 2676820,
+    "sha256": "9ec8986858ac6dafd969c5a5062f7f0194d345b59feed17a9f48e5a9daf8759e"
+  },
+  {
+    "file": "R06-H05-1440-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 2895,
+    "bytes": 1742122,
+    "sha256": "cf757160add7c445fd4c91f9599c93ee5e26d25f81a552c00b8542929a6fbe6c"
+  },
+  {
+    "file": "R06-768-journey-1x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 768,
+    "scale": 1,
+    "pixelWidth": 768,
+    "pixelHeight": 5722,
+    "bytes": 2499262,
+    "sha256": "902175560f8e746ccd803ef76c19d458b441def67ce03be4db964a0366eb9cfd"
+  },
+  {
+    "file": "R06-768-journey-2x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 768,
+    "scale": 2,
+    "pixelWidth": 1536,
+    "pixelHeight": 11444,
+    "bytes": 6515423,
+    "sha256": "3f328707d074fd22f8bc008783ca69123bc9cc88494464e4b7b736ce46a91b30"
+  },
+  {
+    "file": "R06-H04-768-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 768,
+    "scale": 2,
+    "pixelWidth": 1536,
+    "pixelHeight": 1935,
+    "bytes": 1296147,
+    "sha256": "4179f716fff0a3e25171d10d44bd1456e206d0e7498cd3278af6033521d3be5d"
+  },
+  {
+    "file": "R06-H05-768-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 768,
+    "scale": 2,
+    "pixelWidth": 1536,
+    "pixelHeight": 3391,
+    "bytes": 1326925,
+    "sha256": "630e6f68141fc9c920b7f2026dba3d83218b1281b2ea86116854f4dae852e5bc"
+  },
+  {
+    "file": "R06-390-journey-1x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 390,
+    "scale": 1,
+    "pixelWidth": 390,
+    "pixelHeight": 5510,
+    "bytes": 1319662,
+    "sha256": "addfb6e17983a5febd0002bf42a01cf82f5c4ddb09db60f052690d5e370d822e"
+  },
+  {
+    "file": "R06-390-journey-2x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 780,
+    "pixelHeight": 11020,
+    "bytes": 3439296,
+    "sha256": "06223ec76a6f7bffadeb52f37f1dfdc20075c5fd8e0a199c34942ddcd2188481"
+  },
+  {
+    "file": "R06-H04-390-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 780,
+    "pixelHeight": 2123,
+    "bytes": 781952,
+    "sha256": "aa044a4a53d1ac46fe61a4694496df4481f29c462636ae8b8782f42dddd4639f"
+  },
+  {
+    "file": "R06-H05-390-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 780,
+    "pixelHeight": 2826,
+    "bytes": 670941,
+    "sha256": "859c21b55ba74d6d8bb06717226ba644927d18501bedc4ad63f328438b55d718"
+  },
+  {
+    "file": "R06-320-journey-1x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 320,
+    "scale": 1,
+    "pixelWidth": 320,
+    "pixelHeight": 5094,
+    "bytes": 986231,
+    "sha256": "84d3e846cdfbb60b812116a8d487ed028123ba4d061092433bccbefd8658acc1"
+  },
+  {
+    "file": "R06-320-journey-2x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 320,
+    "scale": 2,
+    "pixelWidth": 640,
+    "pixelHeight": 10188,
+    "bytes": 2515989,
+    "sha256": "181b7b1e5fe1a63a60a98dd1232d4c53c976e12276596ae4f8b02cbc2fa6ae17"
+  },
+  {
+    "file": "R06-H04-320-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 320,
+    "scale": 2,
+    "pixelWidth": 640,
+    "pixelHeight": 1969,
+    "bytes": 580018,
+    "sha256": "1cc69ab3ef945fe9c940e99d9b54cffe222667ec72ba02e26e28439f6faf29a0"
+  },
+  {
+    "file": "R06-H05-320-2x.png",
+    "kind": "exact full-page pixel crop; header not duplicated",
+    "viewportCssWidth": 320,
+    "scale": 2,
+    "pixelWidth": 640,
+    "pixelHeight": 2696,
+    "bytes": 477027,
+    "sha256": "a2bcd21a8fb9fa07528fc72f397fa435a7e637661f5ff21f9e19b8032ce15926"
+  },
+  {
+    "file": "R06-S02-000.png",
+    "kind": "actual normal-motion browser viewport",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 1800,
+    "bytes": 1081005,
+    "sha256": "14d5ff450871bd7eaac3269dc4bd1a3bf5645a08dc0a70dd905d22cb399e7e93"
+  },
+  {
+    "file": "R06-S02-045.png",
+    "kind": "actual normal-motion browser viewport",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 1800,
+    "bytes": 1946569,
+    "sha256": "82d6c6a52d29654797dcbcb8a417a3c4b773f12615a0d8b63ef998ebbee894e2"
+  },
+  {
+    "file": "R06-S02-100.png",
+    "kind": "actual normal-motion browser viewport",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 1800,
+    "bytes": 2583412,
+    "sha256": "90dd696a6f0a3069389f9e7520bab9ef5eaca12c6b88e4fe9ebcd72985c5b00c"
+  }
+]

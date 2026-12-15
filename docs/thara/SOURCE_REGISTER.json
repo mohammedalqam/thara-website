@@ -1,7 +1,7 @@
 {
   "package": "THARA_2027_DEVELOPER_HANDOFF_FINAL.zip",
   "packageSha256": "df3784e1826e56d5c8a9f916f1fa731e5848fa3f5567e8b8ed2a34d925005d7f",
-  "authority": "Original v1.0 package unchanged. Latest owner R05 refinement request governs local visual changes; accepted DEC-ART-01 Amiri/IBM and TECH remain. Prior R05 technical accepted, visual refinement pending.",
+  "authority": "Original v1.0 unchanged. Owner accepted R05 at6a345d5, authorized conditional full R06 + other-villa photos/fictional facts for private preview;R06 art pending. No R07.",
   "sources": [
     {
       "path": "PROJECT-CONSTITUTION.md",
@@ -78,6 +78,14 @@
     {
       "path": "Documents/08_THARA_Arabic_Content_Copywriting_AR.md",
       "sha256": "6f8eca8aaf3e5878c900bfe0bae05b860042ea23bafd366cba2871cab1edd3b9"
+    },
+    {
+      "path": "Execution_Prompts/R06.md",
+      "sha256": "f23e5edecba5cb8aedb8f1741cb98c79427c41831739a060eff76db4bca3102a"
+    },
+    {
+      "path": "Execution_Prompts/R06-A.md",
+      "sha256": "d9d524191599433a00f37f9e845ebeecb0ad27cde741294dadc6bbdc7ed130d4"
     }
   ]
 }
