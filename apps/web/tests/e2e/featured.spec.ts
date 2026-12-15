@@ -376,3 +376,54 @@ test("R06 refinement: v1 inquiry uses the existing WhatsApp number without booki
   await expect(page.locator("#booking input, #booking form")).toHaveCount(0);
   expect(operational).toEqual([]);
 });
+
+test("R06 refinement: static phone and reduced fallback do no synchronous stage geometry work on scroll", async ({
+  page,
+}) => {
+  for (const [width, reduced] of [
+    [390, false],
+    [1440, true],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({
+      reducedMotion: reduced ? "reduce" : "no-preference",
+    });
+    await page.goto("/opening");
+    await page.waitForFunction(() =>
+      (
+        window as Window & {
+          __THARA_MOTION__?: { snapshot: () => { ids: string[] } };
+        }
+      ).__THARA_MOTION__
+        ?.snapshot()
+        .ids.includes("H04-S02"),
+    );
+    await page.evaluate(() =>
+      scrollTo(
+        0,
+        document.querySelector("[data-featured-stage]")!.getBoundingClientRect()
+          .top +
+          scrollY -
+          innerHeight * 0.5,
+      ),
+    );
+    await expect(page.locator("[data-featured-stage]")).toHaveAttribute(
+      "data-media-ready",
+      "true",
+    );
+    const reads = await page
+      .locator("[data-featured-stage]")
+      .evaluate((stage) => {
+        const original = stage.getBoundingClientRect;
+        let count = 0;
+        stage.getBoundingClientRect = function () {
+          count++;
+          return original.call(this);
+        };
+        window.dispatchEvent(new Event("scroll"));
+        stage.getBoundingClientRect = original;
+        return count;
+      });
+    expect(reads).toBe(0);
+  }
+});

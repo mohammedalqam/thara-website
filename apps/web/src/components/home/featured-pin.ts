@@ -17,6 +17,7 @@ export function mountFeaturedPin(stage: HTMLElement) {
     entered = false,
     queued = false;
   let clip: Animation | undefined, scale: Animation | undefined;
+  let stopScroll: (() => void) | undefined;
   let lastProgress = 0;
   let start = 0,
     range = 1;
@@ -59,6 +60,15 @@ export function mountFeaturedPin(stage: HTMLElement) {
   };
   const update = () => {
     if (!policy || scope.disposed) return;
+    // Static phone/reduced fallbacks never install a geometry-reading scroll listener.
+    if (policy.pinLayout && near && !failed) {
+      stopScroll ??= scope.listen(window, "scroll", onScroll, {
+        passive: true,
+      });
+    } else {
+      stopScroll?.();
+      stopScroll = undefined;
+    }
     const rect = stage.getBoundingClientRect();
     if (!armed && rect.top < offset()) passed = true;
     if (rect.top >= innerHeight) {
@@ -176,20 +186,15 @@ export function mountFeaturedPin(stage: HTMLElement) {
   });
   scope.observe(resize);
   resize.observe(stage.closest("main") ?? stage);
-  scope.listen(
-    window,
-    "scroll",
-    () => {
-      if (!armed) {
-        if (near && stage.getBoundingClientRect().top < offset()) passed = true;
-        return;
-      }
-      if (queued || !near || !allowed() || !clip) return;
-      queued = true;
-      scope.frame(draw);
-    },
-    { passive: true },
-  );
+  function onScroll() {
+    if (!armed) {
+      if (near && stage.getBoundingClientRect().top < offset()) passed = true;
+      return;
+    }
+    if (queued || !near || !allowed() || !clip) return;
+    queued = true;
+    scope.frame(draw);
+  }
   scope.listen(image, "error", () => {
     failed = true;
     stage.dataset.mediaFailed = "true";
@@ -200,6 +205,8 @@ export function mountFeaturedPin(stage: HTMLElement) {
     update();
   });
   scope.cleanups.push(() => {
+    stopScroll?.();
+    stopScroll = undefined;
     clear();
     stage.dataset.pinEligible = "false";
     delete stage.dataset.progress;
