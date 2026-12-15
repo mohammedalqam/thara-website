@@ -353,3 +353,41 @@ test("opening: intermediate breakpoints and 200% text reflow without losing book
     ).toBeFocused();
   }
 });
+
+test("opening: a pending below-fold font never blocks the ready first-screen film", async ({
+  page,
+}) => {
+  let release!: () => void;
+  const hold = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let blocked = false;
+  await page.route("**/fonts/thara-ui-medium.woff2", async (route) => {
+    blocked = true;
+    await hold;
+    await route.continue();
+  });
+  try {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/opening", { waitUntil: "domcontentloaded" });
+    await expect.poll(() => blocked).toBe(true);
+    await expect
+      .poll(() =>
+        page.locator("video").evaluate((v: HTMLVideoElement) => v.readyState),
+      )
+      .toBeGreaterThanOrEqual(2);
+    expect(
+      await page.locator("video").evaluate((v: HTMLVideoElement) => v.paused),
+    ).toBe(false);
+    expect(
+      await page.evaluate(() =>
+        [...document.fonts].some(
+          (f) => f.weight === "500" && f.status === "loading",
+        ),
+      ),
+    ).toBe(true);
+    await expect(page.locator("#opening-title")).toBeVisible();
+  } finally {
+    release();
+  }
+});
