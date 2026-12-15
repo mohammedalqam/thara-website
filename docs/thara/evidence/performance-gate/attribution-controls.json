@@ -1,0 +1,336 @@
+[
+  {
+    "run": "control-contention-mobile",
+    "mainThread": [
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 598.8359999999993
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 597.1160000000003
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 518.452
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 182.29999999999998
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 148.53199999999998
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 28.26400000000001
+      }
+    ],
+    "scriptAttribution": [
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "total": 894.6,
+        "scripting": 24.183999999999987,
+        "scriptParseCompile": 106.812
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+        "total": 397.86400000000003,
+        "scripting": 203.53599999999994,
+        "scriptParseCompile": 46.692
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+        "total": 347.7840000000004,
+        "scripting": 346.62400000000036,
+        "scriptParseCompile": 0.668
+      },
+      {
+        "url": "Unattributable",
+        "total": 337.8040000000007,
+        "scripting": 0.8320000000000001,
+        "scriptParseCompile": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/3b2e2hlmp0878.js",
+        "duration": 351,
+        "startTime": 3879.0854999999992
+      },
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "duration": 245.9999999999999,
+        "startTime": 867.0285
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+        "duration": 145,
+        "startTime": 4230.085499999999
+      },
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "duration": 134,
+        "startTime": 733.0285
+      },
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "duration": 110,
+        "startTime": 1113.0285
+      },
+      {
+        "url": "Unattributable",
+        "duration": 100,
+        "startTime": 627.0285
+      }
+    ],
+    "topTraceTasks": [
+      {
+        "durationMs": 123.197,
+        "threadDurationMs": 21.44,
+        "thread": 2177
+      },
+      {
+        "durationMs": 87.641,
+        "threadDurationMs": 35.055,
+        "thread": 2177
+      },
+      {
+        "durationMs": 54.255,
+        "threadDurationMs": 12.036,
+        "thread": 2242
+      },
+      {
+        "durationMs": 45.527,
+        "threadDurationMs": 8.699,
+        "thread": 2196
+      },
+      {
+        "durationMs": 43.146,
+        "threadDurationMs": 17.082,
+        "thread": 2196
+      }
+    ]
+  },
+  {
+    "run": "control-recovery-mobile",
+    "mainThread": [
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 311.09600000000023
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 240.0600000000003
+      },
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 232.544
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 54.67600000000001
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 29.944000000000003
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 23.192000000000018
+      }
+    ],
+    "scriptAttribution": [
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "total": 356.47200000000004,
+        "scripting": 12.267999999999999,
+        "scriptParseCompile": 18.232000000000006
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+        "total": 305.56399999999974,
+        "scripting": 277.2279999999997,
+        "scriptParseCompile": 16.732
+      },
+      {
+        "url": "Unattributable",
+        "total": 171.13600000000028,
+        "scripting": 0.6560000000000001,
+        "scriptParseCompile": 0
+      }
+    ],
+    "longTasks": [
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+        "duration": 162,
+        "startTime": 3783.19905
+      },
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "duration": 107,
+        "startTime": 669.06635
+      },
+      {
+        "url": "Unattributable",
+        "duration": 57,
+        "startTime": 611.06635
+      }
+    ],
+    "topTraceTasks": [
+      {
+        "durationMs": 53.324,
+        "threadDurationMs": 19.124,
+        "thread": 2636
+      },
+      {
+        "durationMs": 40.521,
+        "threadDurationMs": 36.19,
+        "thread": 2636
+      },
+      {
+        "durationMs": 15.517,
+        "threadDurationMs": 0.219,
+        "thread": 2685
+      },
+      {
+        "durationMs": 14.328,
+        "threadDurationMs": 9.505,
+        "thread": 2636
+      },
+      {
+        "durationMs": 13.461,
+        "threadDurationMs": 10.858,
+        "thread": 2604
+      }
+    ]
+  },
+  {
+    "run": "lh-base-1",
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 327.484
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 305.1760000000003
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 286.644
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 71.616
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 45.55999999999999
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 27.592
+      }
+    ],
+    "scriptAttribution": [
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "total": 473.424,
+        "scripting": 9.456,
+        "scriptParseCompile": 5.555999999999999
+      },
+      {
+        "url": "Unattributable",
+        "total": 242.91200000000055,
+        "scripting": 0.468,
+        "scriptParseCompile": 0
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+        "total": 146.45199999999997,
+        "scripting": 135.25599999999997,
+        "scriptParseCompile": 10.736
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/0rv3z29efv-iz.js",
+        "total": 145.58800000000033,
+        "scripting": 118.76800000000033,
+        "scriptParseCompile": 19.192
+      }
+    ],
+    "longTasks": [
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "duration": 153.0000000000001,
+        "startTime": 793.51065
+      },
+      {
+        "url": "http://127.0.0.1:3000/_next/static/chunks/2kditb2q_1a8m.js",
+        "duration": 148,
+        "startTime": 3781.5319500000005
+      },
+      {
+        "url": "Unattributable",
+        "duration": 69,
+        "startTime": 662.51065
+      },
+      {
+        "url": "http://127.0.0.1:3000/opening",
+        "duration": 61,
+        "startTime": 732.51065
+      },
+      {
+        "url": "Unattributable",
+        "duration": 52,
+        "startTime": 610.51065
+      }
+    ],
+    "topTraceTasks": [
+      {
+        "durationMs": 76.417,
+        "threadDurationMs": 26.037,
+        "thread": 868
+      },
+      {
+        "durationMs": 37.071,
+        "threadDurationMs": 36.196,
+        "thread": 868
+      },
+      {
+        "durationMs": 17.301,
+        "threadDurationMs": 11.208,
+        "thread": 868
+      },
+      {
+        "durationMs": 15.463,
+        "threadDurationMs": 6.827,
+        "thread": 767
+      },
+      {
+        "durationMs": 15.167,
+        "threadDurationMs": 5.138,
+        "thread": 868
+      }
+    ]
+  }
+]

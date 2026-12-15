@@ -1,0 +1,80 @@
+[
+  {
+    "mode": "desktop-depth",
+    "width": 1440,
+    "height": 900,
+    "start": 2013,
+    "tasks": [],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "on",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "paintEvents": 0,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  },
+  {
+    "mode": "desktop-static-control",
+    "width": 1440,
+    "height": 900,
+    "start": 1634.5,
+    "tasks": [],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "on",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "paintEvents": 2,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  },
+  {
+    "mode": "phone-static",
+    "width": 390,
+    "height": 844,
+    "start": 1696.399999999965,
+    "tasks": [],
+    "scope": {
+      "scopes": 2,
+      "listeners": 25,
+      "observers": 2,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03"
+      ]
+    },
+    "videoPaused": true,
+    "depth": "off",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "paintEvents": 5,
+    "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+  }
+]
