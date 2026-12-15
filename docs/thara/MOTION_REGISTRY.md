@@ -42,3 +42,7 @@ S01: الفيديو فقط8%→0 وscale1.025→1،850/420/0؛ النص والف
 H02: خط عند30%، مدة420ms. H03: التفصيل عند20% بعد decode، إزاحة18px للكمبيوتر و8px للهاتف لمدة420ms مرة واحدة. الجديد: عمق الصورة الواسعة ±12px عبر native ScrollTimeline داخل إطار ثابت، بعرض1100 أو أكثر ومؤشر دقيق، مع شروط الخط والتكبير والدعم والسياسة والرؤية. لا opacity أو مستمع تمرير JS أو RAF تطبيقي. الهاتف وreduced/unsupported/no-JS ثابتة؛ إلغاء عند الحوار أو الإيقاف أو الإخفاء أو الخروج أو التنقل.
 
 الدليل: خمس حالات جديدة، وثلاثة محركات، وتسجيلات عادية ومخفضة. p95 الكمبيوتر نحو16.7ms دون مهام طويلة في عينة العمق؛ الهاتف المعزول16.8ms مع مهمتين55/131ms. لا ضمان60fps. S01–S04 ومختبراتها دون تغيير؛ لا R06. الفن ينتظر المالك.
+
+## R06-A / S02 — 2026-12-15
+
+Actual H04: left clip58/28/0% and scale1.06/1.035/1 atp0/.45/1; start below header+16px;75vh added range capped by90vh. Native sticky with reserved ::after only for eligible≥1200×700, fine pointer, zoom1, font≤20px, supported APIs, pre-arrival assets and motion permission. Language/actions remain outside the mask. Two paused WAAPI effects share one clock; native scroll coalesces RAF near the stage, with no permanent loop. Phone is full4:5; eligible tablet420ms once; reduced/no-JS/failure stay static. Resize/reduced remove the range while preserving the visible frame; pause preserves geometry; actual BFCache restoresp=.45. Tests,4MP4 and5s traces are preserved. Final p95≈16.7–16.8ms; one77ms task is retained as a monitor item. Outside stage+600px:0RAF/0effects. S01 art is preserved, S03/S04 studies remain intact; H06 is not built.

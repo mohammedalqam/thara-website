@@ -1,0 +1,122 @@
+[
+  {
+    "preset": "mobile",
+    "pair": 1,
+    "cache": "cold",
+    "score": 100,
+    "lcp": 919.4309000000001,
+    "tbt": 85.49999999999977,
+    "cls": 0.0001246799303208217,
+    "benchmark": 2579
+  },
+  {
+    "preset": "mobile",
+    "pair": 1,
+    "cache": "warm",
+    "score": 100,
+    "lcp": 678.2136422424317,
+    "tbt": 18.25092887878418,
+    "cls": 0.003645200486026731,
+    "benchmark": 2420.5
+  },
+  {
+    "preset": "mobile",
+    "pair": 2,
+    "cache": "cold",
+    "score": 100,
+    "lcp": 916.5753,
+    "tbt": 63.5,
+    "cls": 0.0037698804163475525,
+    "benchmark": 2799.5
+  },
+  {
+    "preset": "mobile",
+    "pair": 2,
+    "cache": "warm",
+    "score": 100,
+    "lcp": 678.5602922424316,
+    "tbt": 9.5,
+    "cls": 0.003645200486026731,
+    "benchmark": 2834.5
+  },
+  {
+    "preset": "mobile",
+    "pair": 3,
+    "cache": "cold",
+    "score": 100,
+    "lcp": 916.2509,
+    "tbt": 85,
+    "cls": 0.0037698804163475525,
+    "benchmark": 2723.5
+  },
+  {
+    "preset": "mobile",
+    "pair": 3,
+    "cache": "warm",
+    "score": 100,
+    "lcp": 711.6912922424316,
+    "tbt": 0,
+    "cls": 0,
+    "benchmark": 2665
+  },
+  {
+    "preset": "desktop",
+    "pair": 1,
+    "cache": "cold",
+    "score": 100,
+    "lcp": 251.90679999999998,
+    "tbt": 0,
+    "cls": 0.03650381508233044,
+    "benchmark": 2808.5
+  },
+  {
+    "preset": "desktop",
+    "pair": 1,
+    "cache": "warm",
+    "score": 100,
+    "lcp": 188.81969224243164,
+    "tbt": 0,
+    "cls": 0.03950006976397838,
+    "benchmark": 2758.5
+  },
+  {
+    "preset": "desktop",
+    "pair": 2,
+    "cache": "cold",
+    "score": 100,
+    "lcp": 261.4133,
+    "tbt": 30.5,
+    "cls": 0.04024913343439037,
+    "benchmark": 2853
+  },
+  {
+    "preset": "desktop",
+    "pair": 2,
+    "cache": "warm",
+    "score": 100,
+    "lcp": 190.44164224243164,
+    "tbt": 0,
+    "cls": 0.03575475141191846,
+    "benchmark": 2798.5
+  },
+  {
+    "preset": "desktop",
+    "pair": 3,
+    "cache": "cold",
+    "score": 100,
+    "lcp": 258.2152,
+    "tbt": 0,
+    "cls": 0.03800194242315441,
+    "benchmark": 2819
+  },
+  {
+    "preset": "desktop",
+    "pair": 3,
+    "cache": "warm",
+    "score": 100,
+    "lcp": 199.34325,
+    "tbt": 0,
+    "cls": 0.03950006976397838,
+    "benchmark": 2806.5
+  }
+]

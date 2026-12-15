@@ -52,3 +52,13 @@ R02 مقبولة تأسيسياً بالـSHA380d35a، وفجواتها محفو
 | R05-RF-02 | H01 المقبولة e694318 | مصادر وأصول وتبعيات مطابقة، 4PNG ثابتة متطابقة | الفيلم والأداء والأجهزة |
 | R05-RF-03 | الوثيقة14 §03–06/15 | 58e2e ثم14 إعادة R05 و4unit؛ ميزانيات Pass؛ جميع17LH محفوظة | P1 ثبات البدء؛ أجهزة وAT وfield غير منفذة |
 | R05-RF-04 | بروتوكول الاستمرارية | السجلات والأدلة وdiff وتصدير خاص؛ الدستور ثابت | مراجعة R05 فقط؛ R06 غير مفوضة |
+
+## R06 — 2026-12-15
+
+| ID | Authorization/dependency | Implementation evidence | Acceptance/open gate |
+|---|---|---|---|
+| P1.gate | Accepted R05 at6a; conditional R06 | 20 normal LH +2 diagnostic controls; lab gate before code | Historical cause unresolved; monitor/devices/field open |
+| R06.base | M09 and explicit full R06; preview fixtures allowed | H04/H05 server composition;fac8dbc;5 base checks | Await owner art; final assets open |
+| R06-A | Explicit authorization for all R06 subtasks | S02 paused WAAPI/native sticky;6971;fallback/resize/deep-link/Tab | Pass-lab; no self-approval of art |
+| R06.perf-fix | Reproduced below-fold font dependency | cf33 first-screen readiness;71 suite tests | Fixed-lab for this defect only |
+| R06.delivery | 11§03, continuity protocol and resume instruction | Four sizes/4MP4/87LHR/records/diff/draft PR23 | Await owner; no R07/merge/publish |

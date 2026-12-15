@@ -199,6 +199,21 @@ test("pause, hidden/persisted lifecycle and navigation from an open modal", asyn
   expect(
     await page.evaluate(() => window.__THARA_MOTION__!.snapshot().animations),
   ).toBe(0);
+  expect(
+    await page.evaluate(
+      () =>
+        document.getAnimations().filter((a) => {
+          const target = (a.effect as KeyframeEffect | null)?.target;
+          return (
+            a.playState === "running" &&
+            target instanceof Element &&
+            !!target.closest("#motion-lab") &&
+            !target.closest("button,a")
+          );
+        }).length,
+    ),
+  ).toBe(0);
+
   await page.evaluate(() =>
     dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })),
   );

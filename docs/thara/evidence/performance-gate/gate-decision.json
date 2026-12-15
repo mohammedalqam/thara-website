@@ -1,0 +1,359 @@
+{
+  "phase": "P1-PERFORMANCE-GATE",
+  "acceptedSha": "6a345d57da04acb44f252290157c2a5a8c78482c",
+  "applicationChanged": false,
+  "visualQualityChanged": false,
+  "gate": "PASS-LAB-FOR-CONTINUING-R06",
+  "normalLighthouseRuns": 20,
+  "diagnosticContentionRuns": 2,
+  "pairedColdWarmRuns": 12,
+  "appliedColdWarmRuns": 12,
+  "profiles": "mobile/desktop; details in raw settings and applied-cold-warm.json",
+  "scoreRange": [
+    100,
+    100
+  ],
+  "normalTbtWorstMs": 85.49999999999977,
+  "normalLcpWorstMs": 925.8382999999999,
+  "normalClsWorst": 0.04024913343439037,
+  "motionFiveSecondTraces": [
+    {
+      "mode": "desktop-depth",
+      "width": 1440,
+      "height": 900,
+      "start": 2013,
+      "tasks": [],
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "videoPaused": true,
+      "depth": "on",
+      "p95FrameMs": 16.700000000000728,
+      "maxFrameMs": 16.800000000000182,
+      "paintEvents": 0,
+      "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+    },
+    {
+      "mode": "desktop-static-control",
+      "width": 1440,
+      "height": 900,
+      "start": 1634.5,
+      "tasks": [],
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "videoPaused": true,
+      "depth": "on",
+      "p95FrameMs": 16.700000000000728,
+      "maxFrameMs": 16.800000000000182,
+      "paintEvents": 2,
+      "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+    },
+    {
+      "mode": "phone-static",
+      "width": 390,
+      "height": 844,
+      "start": 1696.399999999965,
+      "tasks": [],
+      "scope": {
+        "scopes": 2,
+        "listeners": 25,
+        "observers": 2,
+        "timers": 0,
+        "frames": 0,
+        "animations": 0,
+        "triggers": 0,
+        "ids": [
+          "H01-S01",
+          "H02-H03"
+        ]
+      },
+      "videoPaused": true,
+      "depth": "off",
+      "p95FrameMs": 16.700000000000728,
+      "maxFrameMs": 16.800000000000182,
+      "paintEvents": 5,
+      "method": "Linux Chromium CPU4, native wheel gestures. Intrusive CDP trace and temporary measurement RAF; not physical device FPS or field INP. Static control changes only the measured image animation, not the application source."
+    }
+  ],
+  "resourceBudget": [
+    {
+      "label": "accepted",
+      "width": 1440,
+      "window": "navigation + fonts.ready + 1500ms; fresh browser context, no scroll or screenshots",
+      "html": 5947,
+      "js": 145890,
+      "css": 9551,
+      "font": 130456,
+      "shell": 291844,
+      "images": 342374,
+      "selectedImages": [
+        "/preview-media/opening-desktop.webp",
+        "/preview-media/place-rf-wide-1440.webp",
+        "/preview-media/place-detail-480.webp"
+      ],
+      "entries": [
+        {
+          "path": "/opening",
+          "type": "html",
+          "encoded": 5947,
+          "transfer": 6247,
+          "start": 0
+        },
+        {
+          "path": "/fonts/amiri-regular.woff2",
+          "type": "font",
+          "encoded": 83464,
+          "transfer": 83764,
+          "start": 83.10000000003492
+        },
+        {
+          "path": "/_next/static/chunks/2kzgmm9g_by36.css",
+          "type": "css",
+          "encoded": 5700,
+          "transfer": 6000,
+          "start": 90.40000000002328
+        },
+        {
+          "path": "/_next/static/chunks/0fbeb7ozh7k62.css",
+          "type": "css",
+          "encoded": 3851,
+          "transfer": 4151,
+          "start": 90.40000000002328
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "type": "js",
+          "encoded": 1980,
+          "transfer": 2280,
+          "start": 90.60000000003492
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "type": "js",
+          "encoded": 7684,
+          "transfer": 7984,
+          "start": 90.60000000003492
+        },
+        {
+          "path": "/_next/static/chunks/2kditb2q_1a8m.js",
+          "type": "js",
+          "encoded": 47518,
+          "transfer": 47818,
+          "start": 90.60000000003492
+        },
+        {
+          "path": "/preview-media/opening-desktop.webp",
+          "type": "image",
+          "encoded": 237676,
+          "transfer": 237976,
+          "start": 90.70000000001164
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "type": "js",
+          "encoded": 4165,
+          "transfer": 4465,
+          "start": 90.70000000001164
+        },
+        {
+          "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+          "type": "js",
+          "encoded": 3515,
+          "transfer": 3815,
+          "start": 90.70000000001164
+        },
+        {
+          "path": "/_next/static/chunks/1q15d1gdt74-i.js",
+          "type": "js",
+          "encoded": 8770,
+          "transfer": 9070,
+          "start": 90.70000000001164
+        },
+        {
+          "path": "/_next/static/chunks/0rv3z29efv-iz.js",
+          "type": "js",
+          "encoded": 72258,
+          "transfer": 72558,
+          "start": 90.70000000001164
+        },
+        {
+          "path": "/fonts/thara-ui-regular.woff2",
+          "type": "font",
+          "encoded": 46992,
+          "transfer": 47292,
+          "start": 216.40000000002328
+        },
+        {
+          "path": "/preview-media/place-rf-wide-1440.webp",
+          "type": "image",
+          "encoded": 71376,
+          "transfer": 71676,
+          "start": 330.4000000000233
+        },
+        {
+          "path": "/preview-media/place-detail-480.webp",
+          "type": "image",
+          "encoded": 33322,
+          "transfer": 33622,
+          "start": 330.6000000000349
+        },
+        {
+          "path": "/preview-media/opening-desktop.mp4",
+          "type": "film",
+          "encoded": 1868037,
+          "transfer": 1868337,
+          "start": 592.8000000000466
+        }
+      ]
+    },
+    {
+      "label": "accepted",
+      "width": 390,
+      "window": "navigation + fonts.ready + 1500ms; fresh browser context, no scroll or screenshots",
+      "html": 5947,
+      "js": 145890,
+      "css": 9551,
+      "font": 130456,
+      "shell": 291844,
+      "images": 140132,
+      "selectedImages": [
+        "/preview-media/opening-mobile.webp",
+        "/preview-media/place-rf-mobile-576.webp"
+      ],
+      "entries": [
+        {
+          "path": "/opening",
+          "type": "html",
+          "encoded": 5947,
+          "transfer": 6247,
+          "start": 0
+        },
+        {
+          "path": "/fonts/amiri-regular.woff2",
+          "type": "font",
+          "encoded": 83464,
+          "transfer": 83764,
+          "start": 50.300000000046566
+        },
+        {
+          "path": "/_next/static/chunks/2kzgmm9g_by36.css",
+          "type": "css",
+          "encoded": 5700,
+          "transfer": 6000,
+          "start": 51.40000000002328
+        },
+        {
+          "path": "/_next/static/chunks/0fbeb7ozh7k62.css",
+          "type": "css",
+          "encoded": 3851,
+          "transfer": 4151,
+          "start": 51.5
+        },
+        {
+          "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+          "type": "js",
+          "encoded": 1980,
+          "transfer": 2280,
+          "start": 51.90000000002328
+        },
+        {
+          "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+          "type": "js",
+          "encoded": 7684,
+          "transfer": 7984,
+          "start": 52.100000000034925
+        },
+        {
+          "path": "/_next/static/chunks/2kditb2q_1a8m.js",
+          "type": "js",
+          "encoded": 47518,
+          "transfer": 47818,
+          "start": 52.20000000001164
+        },
+        {
+          "path": "/_next/static/chunks/0rv3z29efv-iz.js",
+          "type": "js",
+          "encoded": 72258,
+          "transfer": 72558,
+          "start": 52.300000000046566
+        },
+        {
+          "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+          "type": "js",
+          "encoded": 4165,
+          "transfer": 4465,
+          "start": 52.40000000002328
+        },
+        {
+          "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+          "type": "js",
+          "encoded": 3515,
+          "transfer": 3815,
+          "start": 52.5
+        },
+        {
+          "path": "/_next/static/chunks/1q15d1gdt74-i.js",
+          "type": "js",
+          "encoded": 8770,
+          "transfer": 9070,
+          "start": 53.90000000002328
+        },
+        {
+          "path": "/preview-media/opening-mobile.webp",
+          "type": "image",
+          "encoded": 108382,
+          "transfer": 108682,
+          "start": 54.100000000034925
+        },
+        {
+          "path": "/fonts/thara-ui-regular.woff2",
+          "type": "font",
+          "encoded": 46992,
+          "transfer": 47292,
+          "start": 157.10000000003492
+        },
+        {
+          "path": "/preview-media/place-rf-mobile-576.webp",
+          "type": "image",
+          "encoded": 31750,
+          "transfer": 32050,
+          "start": 249.20000000001164
+        },
+        {
+          "path": "/preview-media/opening-mobile.mp4",
+          "type": "film",
+          "encoded": 978428,
+          "transfer": 978728,
+          "start": 392
+        }
+      ]
+    }
+  ],
+  "diagnosis": "Temporary CPU contention reproducibly inflated mobile TBT308ms versus recovery56ms, with unchanged source and quality. Trace task123.2ms consumed21.44ms thread CPU; scheduling/waiting inflated wall time. This proves environmental sensitivity, not the exact historical cause. Current accepted base has no reproduced multi-second JS task or motion loop. No speculative application fix made.",
+  "historicalLimitation": "All17 earlier Lighthouse results retained. Historical16.6sTBT source cannot be conclusively reconstructed: no corresponding raw startup trace/process/cgroup data was saved. Do not claim proven historical root cause or delete outliers.",
+  "p1Status": "Audited; not reproduced under controlled current reference protocol; monitor. Historical causality unresolved. Lab gate passes current baseline only.",
+  "physicalDevices": "Not run",
+  "fieldCWV": "Insufficient data/not measured",
+  "R06ConditionalAuthorization": "Owner authorized all R06 subtasks if lab gate passes; conditions now measured pass; no R07/main/production/backend/hosting."
+}

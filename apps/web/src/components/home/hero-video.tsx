@@ -201,10 +201,48 @@ export function HeroVideo({ media }: { media: HeroMedia }) {
       reconcile();
     });
     const critical = async () => {
-      await Promise.allSettled([poster.decode(), document.fonts.ready]);
-      if (document.readyState !== "complete")
+      // Read actual first-screen faces after their stylesheet rules are available.
+      // A font used below the fold must not hold the cinematic opening behind window.load.
+      const sheets = [
+        ...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]'),
+      ];
+      await Promise.allSettled(
+        sheets.map((link) =>
+          link.sheet
+            ? Promise.resolve()
+            : new Promise<void>((resolve) => {
+                let removeLoad = () => {},
+                  removeError = () => {};
+                const done = () => {
+                  removeLoad();
+                  removeError();
+                  resolve();
+                };
+                removeLoad = scope.listen(link, "load", done, { once: true });
+                removeError = scope.listen(link, "error", done, { once: true });
+              }),
+        ),
+      );
+      if (scope.disposed) return;
+      const firstScreen = [
+        ...hero.querySelectorAll<HTMLElement>(
+          "h1,.opening-intro,.opening-actions a",
+        ),
+        ...document.querySelectorAll<HTMLElement>(".opening-header a"),
+      ];
+      const fonts = firstScreen.map((element) => {
+        const style = getComputedStyle(element);
+        return document.fonts.load(
+          `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`,
+          element.textContent ?? "",
+        );
+      });
+      await Promise.allSettled([poster.decode(), ...fonts]);
+      if (document.readyState === "loading")
         await new Promise<void>((resolve) =>
-          scope.listen(window, "load", () => resolve(), { once: true }),
+          scope.listen(document, "DOMContentLoaded", () => resolve(), {
+            once: true,
+          }),
         );
       if (scope.disposed) return;
       scope.frame(() =>

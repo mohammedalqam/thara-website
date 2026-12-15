@@ -61,9 +61,11 @@ test("R05: H01→H02→H03, direct identity, connected headings, original photos
         .locator("#manifesto-title")
         .evaluate((e) => getComputedStyle(e).letterSpacing),
     ).toBe("normal");
-    expect(await page.locator('canvas, [data-home-story="H04"]').count()).toBe(
+    // R06 is now authorized; preserve the 2D guard and stop before R07/H06.
+    expect(await page.locator('canvas, [data-home-story="H06"]').count()).toBe(
       0,
     );
+    expect(await page.locator('[data-home-story="H04"]').count()).toBe(1);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });

@@ -96,3 +96,19 @@ R03/R04 أصبحتا Accepted-preview برسالة المالك الأحدث. ا
 | R05-RF-05 | P2 أدوات: مسجل لا يجدFFmpeg ومسبار يعتمد attribute جديدة | استخدام cache قائم ومحدد مشترك؛ إعادة التسجيل والتتبع دون اعتماد جديد | Resolved-harness |
 
 الأجهزة وAT وfieldCWV لم تختبر، والفيلم الأصلي لم يصل. لا P0 جديدة مرصودة في نطاق المعاينة، ولا إغلاق لأي P0 حجز قديمة. أول trace تداخل مع CLI فحُفظ وأضيف تحكم هاتف معزول؛ سجل مهمتين55/131ms، ولا يصح إخفاؤهما أو ادعاء انعدام المهام الطويلة.
+
+## R06 وتدقيق P1 — 2026-12-15
+
+| ID | Severity/evidence | Resolution/status |
+|---|---|---|
+| R05-RF-01 update | Prior R05 art review | Accepted by owner at6a345d5; final photo replacement remains |
+| P1-PERF-history | Historical D33/TBT16620.5ms without corresponding raw startup trace | Audited/Monitor; not Fixed.20 normal baseline runs100; CPU controls show sensitivity, not the historical cause. All87LHR retained |
+| R06-01 | P1 sticky range using padding did not constrain actual frame | Fixed-lab:reserved ::after; actual0/.45/1 and reverse/resize geometry tested |
+| R06-02 | P1 overflow at600px/200% from fixed gap | Fixed-lab:responsive grid-gap;22 geometry cases pass |
+| R06-03 | P2 cancelled effects remained in Scope counter pending cancel event | Fixed-lab:synchronous clear after actual cancel, native effects independently asserted;71 suite pass |
+| R06-04 | P1 H01 waited for below-fold500 font/window.load | Fixed-lab atcf33; controlled held-font before/after proof and regression test; visuals unchanged |
+| R06-05 | P2 one mediaReady10s timeout in browser matrix | Monitor/unresolved:5 probes and final15 profiles+22geometry passed; no cause claimed |
+| R06-06 | P1 one CPU4 desktop motion task77ms/frame83.3ms | Monitor:3 follow-ups during separate image processing and1 isolated follow-up had0longtasks; no reproducible code cause established; all traces retained |
+| R06-07 | P0 before final acceptance:unverified A photos/facts | Authorized labelled fixtures now; Blocked-final-assets for A identity/VL/rights |
+
+R02-03 physical devices/AT and fieldCWV remain open; local WebKit is not Safari. R00/BK P0 issues remain at their R08/R23 gates. No engine/data access or operational booking test here. R06 art awaits owner review; R07 is not authorized.

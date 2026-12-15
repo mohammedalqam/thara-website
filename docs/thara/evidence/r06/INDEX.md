@@ -1,0 +1,3 @@
+# R06 evidence
+
+This folder contains nonsecret metrics and hashes only. Original PNG/MP4, full traces/LHR and every failed/intermediate attempt are in the private delivery archives. R06-REVIEW explains source versions, conditions and limits; the CSV indexes all87LHR without selection. Four resting H01 screenshots match the accepted baseline; code exceptions are explicitly documented. Final full-suite-final-font reports71/71; raw JSON/logs are in the private export. No engine/production/physical-device test is claimed. Original constitution/package/Excel/source assets/dependencies are unchanged.

@@ -37,3 +37,13 @@ H02/H03 مكوّنان من الخادم، مع محتوى ومصادر مستق
 عمق صورة H03 اختياري ±12px باستخدام CSS ScrollTimeline الأصلية، بدلاً من حلقة تمرير JS أو SDK أو تحريك النص. التفعيل مشروط بعرض1100 أو أكثر ومؤشر دقيق وخط≤20px وتكبير1 ودعم API ورؤية الإطار وإذن الحركة. الهاتف وreduced/no-JS/unsupported ثابتة. طلب المالك الأحدث يجيز عمقاً هادئاً ثنائي الأبعاد؛ يعدل هذا الخيار الساكن السابق للمشهد ولا يلزم بقية المشاهد.
 
 المخاطر: تفاوت دعم المتصفحات وأداء البدء المفتوح. اختبرت الحدود والتعطيل والتنظيف محلياً؛ لا ضمان أجهزة فعلية. التراجع: إزالة animation/ScrollTimeline مع الحفاظ على SSR والهندسة. لا اعتماد برمجي جديد أو API أو ربط حجز أو تعديل DB. سبب تفاوت البدء غير مثبت، فلا ينسب إلى CSS دون دليل.
+
+## ADR-PERF-01 — 2026-12-15
+
+بوابة مختبر الأساسPass دون تعديل كود أو جودة. التنافس على المعالج عامل مثبت باختبار مقابل/recovery؛سبب outlier16.6s التاريخي غير محسوم لغياب raw trace المقابل. جميع العينات محفوظة. PERFORMANCE-GATE-REVIEW.md يوضح حدود القرار. يتفعل تفويض R06 المشروط، ولا R07 أو نشر.
+
+## ADR-R06-01 / ADR-R06-FONT-01 — 2026-12-15
+
+S02 has one progress clock driving two paused WAAPI effects: wrapper clip and image scale. Native CSS sticky reserves75vh through ::after. Eligibility is bounded; pause preserves geometry and leaving the stage plus600px preparation margin releases effects and RAF. Native BFCache, resize, Tab, direct anchors, reduced motion, API failure and image failure were tested. Rollback:motionEnabled=false preserves complete SSR. No SDK, backend, database or hosting change.
+
+HeroVideo now waits for CSS, actual first-screen fonts and poster readiness instead of window.load/document.fonts.ready. A held below-fold500 font reproduced the old blockage; before/after probes and a regression test prove the fix. H01 design, S01 and media quality are preserved. Scope clears its Set after actual cancel to avoid stale counts while cancel events are queued; native getAnimations() is independently asserted. Visual rollback need not remove this startup fix. Risks remain physical devices, final media and field performance.

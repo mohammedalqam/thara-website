@@ -1,0 +1,38 @@
+[
+  {
+    "mode": "contention",
+    "preset": "mobile",
+    "score": 93,
+    "lcp": 1013.0285,
+    "tbt": 307.9999999999999,
+    "main": 2073.4999999999995,
+    "bench": 1360.5
+  },
+  {
+    "mode": "contention",
+    "preset": "desktop",
+    "score": 100,
+    "lcp": 274.3123,
+    "tbt": 0,
+    "main": 530.4129999999997,
+    "bench": 1746.5
+  },
+  {
+    "mode": "recovery",
+    "preset": "mobile",
+    "score": 100,
+    "lcp": 922.1327000000001,
+    "tbt": 56,
+    "main": 891.5120000000006,
+    "bench": 2680.5
+  },
+  {
+    "mode": "recovery",
+    "preset": "desktop",
+    "score": 100,
+    "lcp": 252.35860000000002,
+    "tbt": 0,
+    "main": 239.05800000000005,
+    "bench": 2589
+  }
+]

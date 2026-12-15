@@ -1,0 +1,74 @@
+[
+  {
+    "label": "base-1",
+    "preset": "mobile",
+    "method": "simulate",
+    "score": 100,
+    "lcp": 921.0213000000001,
+    "tbt": 49,
+    "cls": 0.0037698804163475525,
+    "bench": 2781.5,
+    "main": 1064.0720000000003,
+    "script": 299.43200000000024
+  },
+  {
+    "label": "base-2",
+    "preset": "mobile",
+    "method": "simulate",
+    "score": 100,
+    "lcp": 925.8382999999999,
+    "tbt": 82,
+    "cls": 0.0037698804163475525,
+    "bench": 2588.5,
+    "main": 1154.476000000001,
+    "script": 382.4
+  },
+  {
+    "label": "base-3",
+    "preset": "mobile",
+    "method": "simulate",
+    "score": 100,
+    "lcp": 915.8963000000001,
+    "tbt": 58,
+    "cls": 0.0037698804163475525,
+    "bench": 2605,
+    "main": 1004.2520000000009,
+    "script": 353.7360000000002
+  },
+  {
+    "label": "base-d1",
+    "preset": "desktop",
+    "method": "simulate",
+    "score": 100,
+    "lcp": 254.4379,
+    "tbt": 0,
+    "cls": 0.038751006093566395,
+    "bench": 2466.5,
+    "main": 236.69600000000014,
+    "script": 87.29099999999987
+  },
+  {
+    "label": "base-d2",
+    "preset": "desktop",
+    "method": "simulate",
+    "score": 100,
+    "lcp": 276.3032,
+    "tbt": 5,
+    "cls": 0.03126036938944655,
+    "bench": 2510.5,
+    "main": 282.39200000000045,
+    "script": 108.26200000000031
+  },
+  {
+    "label": "base-d3",
+    "preset": "desktop",
+    "method": "simulate",
+    "score": 100,
+    "lcp": 251.58530000000002,
+    "tbt": 0.5,
+    "cls": 0.03126036938944655,
+    "bench": 2569,
+    "main": 326.9480000000001,
+    "script": 96.17399999999999
+  }
+]

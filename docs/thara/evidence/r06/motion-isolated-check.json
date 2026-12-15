@@ -1,0 +1,48 @@
+[
+  {
+    "source": "cf33f70e226d27f8377f6226553a0816f56adb08",
+    "mode": "desktop-isolated-check",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "reduced": false,
+    "cpu": 4,
+    "start": 2211.300000000745,
+    "tasks": [],
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "videoPaused": true,
+    "pin": "active",
+    "p95FrameMs": 16.700000000000728,
+    "maxFrameMs": 16.800000000000182,
+    "cpuBefore": "usage_usec 3310255400\nuser_usec 2613347668\nsystem_usec 696907732\nnice_usec 0\nnr_periods 30829\nnr_throttled 9089\nthrottled_usec 523276572\nnr_bursts 0\nburst_usec 0\n",
+    "cpuAfter": "usage_usec 3315752431\nuser_usec 2618340077\nsystem_usec 697412354\nnice_usec 0\nnr_periods 30886\nnr_throttled 9089\nthrottled_usec 523276572\nnr_bursts 0\nburst_usec 0\n",
+    "method": "Actual browser trace with native wheel gestures and bounded5s measurement RAF after asset/font readiness;not physical-deviceFPS orfieldINP;normal/reduced modes are separate samples.",
+    "afterLeave": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  }
+]
