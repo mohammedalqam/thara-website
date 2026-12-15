@@ -47,3 +47,8 @@ H02/H03 مكوّنان من الخادم، مع محتوى ومصادر مستق
 S02 has one progress clock driving two paused WAAPI effects: wrapper clip and image scale. Native CSS sticky reserves75vh through ::after. Eligibility is bounded; pause preserves geometry and leaving the stage plus600px preparation margin releases effects and RAF. Native BFCache, resize, Tab, direct anchors, reduced motion, API failure and image failure were tested. Rollback:motionEnabled=false preserves complete SSR. No SDK, backend, database or hosting change.
 
 HeroVideo now waits for CSS, actual first-screen fonts and poster readiness instead of window.load/document.fonts.ready. A held below-fold500 font reproduced the old blockage; before/after probes and a regression test prove the fix. H01 design, S01 and media quality are preserved. Scope clears its Set after actual cancel to avoid stale counts while cancel events are queued; native getAnimations() is independently asserted. Visual rollback need not remove this startup fix. Risks remain physical devices, final media and field performance.
+
+
+## ADR-V1-STATIC-01 — قرار مالك معتمد
+
+DEC-V1-STATIC-01 يحكم الإصدار الأول: static export قابل للاستضافة على خادم ملفات،لا API أو DB أو admin أو payment أو realtime availability. Next.js للعرض والبناء فقط؛Vercel خيار لاحق غير إلزامي. رقم واتساب من main/index.html؛لا إرسال تلقائي. المحرك وقاعدته محفوظان خارج نطاق الإصدار. الصقل الفني R06 فقط،ولا R07 أو نشر.

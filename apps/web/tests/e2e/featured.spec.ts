@@ -17,7 +17,7 @@ for (const width of [1440, 768, 390, 320]) {
       reveal.getByText("صورة مؤقتة من عقار آخر · للمعاينة فقط"),
     ).toBeVisible();
     await expect(
-      reveal.getByRole("link", { name: "تحقّق من التوفّر" }),
+      reveal.getByRole("link", { name: "استفسر عن الإقامة" }),
     ).toHaveAttribute("href", "#booking");
     expect(
       await page
@@ -232,7 +232,7 @@ test("R06-A direct booking bypasses the reveal and Tab actions stay outside the 
     .focus();
   await page.keyboard.press("Tab");
   await expect(
-    page.locator("#featured").getByRole("link", { name: "تحقّق من التوفّر" }),
+    page.locator("#featured").getByRole("link", { name: "استفسر عن الإقامة" }),
   ).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#booking")).toBeInViewport();
@@ -254,7 +254,7 @@ test("R06-A failed image keeps complete server geometry and truthful fallback", 
     await stage.evaluate((e) => getComputedStyle(e, "::after").height),
   ).toBe("0px");
   await expect(
-    page.locator("#featured").getByRole("link", { name: "تحقّق من التوفّر" }),
+    page.locator("#featured").getByRole("link", { name: "استفسر عن الإقامة" }),
   ).toBeVisible();
 });
 
@@ -354,4 +354,25 @@ test("R06-A eligibility respects height, width, touch and unsupported animation 
     await stage.evaluate((e) => getComputedStyle(e, "::after").height),
   ).toBe("0px");
   await context.close();
+});
+
+test("R06 refinement: v1 inquiry uses the existing WhatsApp number without booking API or automatic sending", async ({
+  page,
+}) => {
+  const operational: string[] = [];
+  page.on("request", (request) => {
+    if (/\/api\/|neon|supabase|villa-booking-platform/.test(request.url()))
+      operational.push(request.url());
+  });
+  await page.goto("/opening");
+  await page.locator('.opening-actions a[href="#booking"]').click();
+  const inquiry = page.locator('#booking a[href^="https://wa.me/"]');
+  await expect(inquiry).toBeVisible();
+  const url = new URL((await inquiry.getAttribute("href"))!);
+  expect(url.pathname).toBe("/972584429998");
+  expect(url.searchParams.get("text")).toContain("أود الاستفسار");
+  await expect(inquiry).toHaveAttribute("target", "_blank");
+  await expect(inquiry).toHaveAttribute("rel", "noopener noreferrer");
+  await expect(page.locator("#booking input, #booking form")).toHaveCount(0);
+  expect(operational).toEqual([]);
 });

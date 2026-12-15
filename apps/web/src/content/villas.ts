@@ -9,7 +9,7 @@ type BaseVilla = {
 };
 export type FeaturedVilla = BaseVilla & {
   readonly key: "featured";
-  readonly intent: "booking";
+  readonly intent: "inquiry";
 };
 export type InquiryVilla = BaseVilla & {
   readonly key: "reef" | "anaqa" | "hudoo";
@@ -24,7 +24,7 @@ const pending = {
   approvedSlug: null,
 } as const;
 export const villas = [
-  { ...pending, key: "featured", name: "الفيلا المميزة", intent: "booking" },
+  { ...pending, key: "featured", name: "الفيلا المميزة", intent: "inquiry" },
   { ...pending, key: "reef", name: "فيلا الريف", intent: "inquiry" },
   { ...pending, key: "anaqa", name: "فيلا الأناقة", intent: "inquiry" },
   { ...pending, key: "hudoo", name: "فيلا الهدوء", intent: "inquiry" },

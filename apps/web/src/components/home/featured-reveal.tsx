@@ -11,7 +11,6 @@ export function FeaturedReveal() {
     <section
       id="featured"
       className={styles.featured}
-      data-theme="dark"
       data-home-story="H04"
       aria-labelledby="featured-title"
     >
@@ -20,14 +19,27 @@ export function FeaturedReveal() {
           <p className={styles.kicker}>
             <span aria-hidden="true">٠١</span> من مجموعة ثرا
           </p>
-          <h2 id="featured-title">{content.title}</h2>
+          <h2 id="featured-title">
+            <span className={styles.titlePrefix}>الفيلا</span>{" "}
+            <span className={styles.titleName}>المميزة</span>
+          </h2>
         </div>
-        <p className={styles.lead}>{content.intro}</p>
+        <div className={styles.introAside}>
+          <p className={styles.lead}>
+            بين الضوء والظل،
+            <br />
+            نكتشف المكان.
+          </p>
+          <p className={styles.chapter}>
+            أريحا <span aria-hidden="true">/</span> مجموعة ثرا
+          </p>
+        </div>
       </div>
       <div
         className={styles.stage}
         data-featured-motion={content.motionEnabled ? "enabled" : "disabled"}
         data-featured-stage
+        data-theme="dark"
         data-pin-eligible="false"
       >
         <div className={styles.sticky} data-featured-sticky>
@@ -67,14 +79,21 @@ export function FeaturedReveal() {
                 اكتشف الفيلا <Icon name="arrow" />
               </Link>
               <Link className="button" href="#booking" prefetch={false}>
-                تحقّق من التوفّر <Icon name="arrow" />
+                استفسر عن الإقامة <Icon name="arrow" />
               </Link>
             </div>
           </div>
         </div>
       </div>
-      <div className={`container ${styles.closingLine}`} aria-hidden="true">
-        <span />
+      <div className={styles.closingStatement} data-theme="dark">
+        <div className={`container ${styles.statementInner}`}>
+          <p>للمكان حضوره.</p>
+          <span>
+            الفيلا المميزة
+            <br />
+            <span className={styles.statementRule} aria-hidden="true" />
+          </span>
+        </div>
       </div>
       <Suspense>
         <FeaturedMotion />

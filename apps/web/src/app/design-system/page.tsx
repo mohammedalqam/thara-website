@@ -245,19 +245,15 @@ export default function DesignSystem() {
                 <div className="catalog-contract" key={villa.key}>
                   <bdi className="contract-number">0{index + 1}</bdi>
                   <h3>{villa.name}</h3>
-                  <span>
-                    {villa.intent === "booking"
-                      ? "حجز موحد لاحقاً · غير متصل"
-                      : "استفسار فقط"}
-                  </span>
+                  <span>استفسار عبر واتساب</span>
                 </div>
               ))}
             </div>
             <div className="contract-note">
               <Icon name="info" />
               <p>
-                المميزة وحدها مصدر حجز واحد بين الرئيسية وصفحتها. الاستفسارات
-                وخدمات الملاك مساران مستقلان. لا أسعار أو إتاحة أو سياسة مفترضة.
+                الإصدار الأول موقع تسويقي ثابت. جميع الفلل للاستفسار عبر واتساب،
+                دون محرك حجز أو قاعدة بيانات أو لوحة إدارة.
               </p>
             </div>
           </div>

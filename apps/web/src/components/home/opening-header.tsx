@@ -65,7 +65,7 @@ export function OpeningHeader() {
               href="#booking"
               prefetch={false}
             >
-              تحقّق من التوفّر <Icon name="arrow" />
+              استفسر عن الإقامة <Icon name="arrow" />
             </Link>
             <button
               ref={trigger}
@@ -87,7 +87,7 @@ export function OpeningHeader() {
           className="opening-fallback-nav"
           aria-label="روابط ثرا دون JavaScript"
         >
-          <a href="#booking">تحقّق من التوفّر</a>
+          <a href="#booking">استفسر عن الإقامة</a>
           <a href="#preview-collection">الفلل</a>
           <a href="#preview-owners">للملاك</a>
         </nav>
@@ -107,7 +107,7 @@ export function OpeningHeader() {
                 ["#opening", "البداية"],
                 ["#preview-collection", "مجموعة الفلل"],
                 ["#preview-owners", "خدمات الملاك"],
-                ["#booking", "تحقّق من التوفّر"],
+                ["#booking", "استفسر عن الإقامة"],
               ].map(([href, label], i) => (
                 <Link
                   href={href}

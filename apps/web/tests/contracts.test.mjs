@@ -27,11 +27,11 @@ function contrast(a, b) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-test("approved content cannot silently become four bookable villas or publish historical facts", () => {
+test("v1 keeps every villa inquiry-only and never publishes invented real facts", () => {
   assert.equal(villas.length, 4);
   assert.deepEqual(
     villas.filter((v) => v.intent === "booking").map((v) => v.key),
-    ["featured"],
+    [],
   );
   for (const villa of villas) {
     assert.equal(villa.engineId, null);
