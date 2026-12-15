@@ -1,0 +1,222 @@
+[
+  {
+    "file": "R06RF-1440-journey-1x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 1440,
+    "scale": 1,
+    "pixelWidth": 1440,
+    "pixelHeight": 5481,
+    "bytes": 4145874,
+    "sha256": "0d96f9e0543b76c8beb6e63651bafcd60352731fb7be18905821c52681c54b14"
+  },
+  {
+    "file": "R06RF-1440-journey-2x-part1.png",
+    "kind": "first half with64CSSpx overlap",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 5086,
+    "bytes": 6227417,
+    "sha256": "30f168a0590d00f79b54dbba20f2715c9db8b6dd8b12090ea6a39df723dc006e"
+  },
+  {
+    "file": "R06RF-1440-journey-2x-part2.png",
+    "kind": "second half through preview footer",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 6004,
+    "bytes": 4455633,
+    "sha256": "f80c20eca3e371d9f5e4521870c7f1cf13392eb3e4da7a320630675106d5a133"
+  },
+  {
+    "file": "R06RF-H04-1440-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 2838,
+    "bytes": 2816408,
+    "sha256": "a5dc623580ff824c518c09d1a2a70df6bb97efa0209bd03450b094da54e82d7c"
+  },
+  {
+    "file": "R06RF-H05-1440-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 2387,
+    "bytes": 1518311,
+    "sha256": "74bd892a6b89e8d62de6c7131588e1284ec58397bc1587cbde545a9c59b6a845"
+  },
+  {
+    "file": "R06RF-768-journey-2x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 768,
+    "scale": 2,
+    "pixelWidth": 1536,
+    "pixelHeight": 10922,
+    "bytes": 6770766,
+    "sha256": "500cc36aa90bcfac58bbf4d98c7082376a5eb5d42fea94064e33b7fb560f9487"
+  },
+  {
+    "file": "R06RF-H04-768-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 768,
+    "scale": 2,
+    "pixelWidth": 1536,
+    "pixelHeight": 2065,
+    "bytes": 1360743,
+    "sha256": "16efdf89291ce0020fa235960d4ba1b7fa80b2c1492ffdb312f64a4e0e689aa1"
+  },
+  {
+    "file": "R06RF-H05-768-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 768,
+    "scale": 2,
+    "pixelWidth": 1536,
+    "pixelHeight": 2650,
+    "bytes": 1346966,
+    "sha256": "d39e6133ec70655ee07ccf3094eae91aaf4250000ef05b59b79a9780d4def31e"
+  },
+  {
+    "file": "R06RF-390-journey-2x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 780,
+    "pixelHeight": 10996,
+    "bytes": 3452543,
+    "sha256": "42ab8eb7f84bdb01f4dab880ce2a93bc74dae29ab02b159d151942b4d4d383b3"
+  },
+  {
+    "file": "R06RF-H04-390-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 780,
+    "pixelHeight": 2481,
+    "bytes": 835470,
+    "sha256": "970e9d2024e7b2adf96f9b0a0c068aa7b77a105945bdd2efda241ad01e3c9c1e"
+  },
+  {
+    "file": "R06RF-H05-390-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 780,
+    "pixelHeight": 2356,
+    "bytes": 535912,
+    "sha256": "d819fcbf2cb94dd08e93b4f884e1777a61e7c21b375f825e13deaa090f0b92f0"
+  },
+  {
+    "file": "R06RF-320-journey-2x.png",
+    "kind": "connected H01-H05 reduced resting view",
+    "viewportCssWidth": 320,
+    "scale": 2,
+    "pixelWidth": 640,
+    "pixelHeight": 10394,
+    "bytes": 2555520,
+    "sha256": "a49f21b0ade831927a865cc0d2e6d3632fef5ae26db4f3a3896ba86c645903ce"
+  },
+  {
+    "file": "R06RF-H04-320-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 320,
+    "scale": 2,
+    "pixelWidth": 640,
+    "pixelHeight": 2441,
+    "bytes": 614089,
+    "sha256": "064128ae13c081f8d5735d8a1722498239498b220c2ebc7bc17dc55b54608e70"
+  },
+  {
+    "file": "R06RF-H05-320-2x.png",
+    "kind": "exact full-page pixel crop; no duplicated fixed header",
+    "viewportCssWidth": 320,
+    "scale": 2,
+    "pixelWidth": 640,
+    "pixelHeight": 2342,
+    "bytes": 418149,
+    "sha256": "d1487f62e860d15a5ae1f925033a82e00abef2076095a43e0471bf1b8b266284"
+  },
+  {
+    "file": "R06RF-before-after-H04-1440.png",
+    "kind": "before right/after left; actual2x original screenshot pixels; neutral canvas beyond shorter capture",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 5792,
+    "pixelHeight": 3014,
+    "bytes": 5636430,
+    "sha256": "0ae34a9ba59ab4ac19c933072509623020244458e693aad7c6ebf7be7c9a41ac"
+  },
+  {
+    "file": "R06RF-before-after-H05-1440.png",
+    "kind": "before right/after left; actual2x original screenshot pixels; neutral canvas beyond shorter capture",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 5792,
+    "pixelHeight": 3071,
+    "bytes": 3380928,
+    "sha256": "1be2580421634dcbfa0b247b291d8db556baa881d987e0d4fdcdde9822559ce0"
+  },
+  {
+    "file": "R06RF-before-after-H04-390.png",
+    "kind": "before right/after left; actual2x original screenshot pixels; neutral canvas beyond shorter capture",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 1592,
+    "pixelHeight": 2657,
+    "bytes": 1690578,
+    "sha256": "fbfd354798851f4c2b5e6d0c90eb8012c8caf61d307c89aa9a27db0beb45fb32"
+  },
+  {
+    "file": "R06RF-before-after-H05-390.png",
+    "kind": "before right/after left; actual2x original screenshot pixels; neutral canvas beyond shorter capture",
+    "viewportCssWidth": 390,
+    "scale": 2,
+    "pixelWidth": 1592,
+    "pixelHeight": 3002,
+    "bytes": 1260496,
+    "sha256": "4f904fc3d6b56204566a6a7a1ed2c0f572ddf41292d41da6ddda0a7eeb345d0c"
+  },
+  {
+    "file": "R06RF-S02-000.png",
+    "kind": "actual normal-motion browser viewport",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 1800,
+    "bytes": 1096907,
+    "sha256": "f4233f5e1f35956261b2ce25f4b54e5f6623108f0f86b270ee9d2f24db25d37d"
+  },
+  {
+    "file": "R06RF-S02-045.png",
+    "kind": "actual normal-motion browser viewport",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 1800,
+    "bytes": 1992524,
+    "sha256": "5ce3582490536e55d69a6dc61d775932bbe05f81981c3cea7860e31ab43607da"
+  },
+  {
+    "file": "R06RF-S02-100.png",
+    "kind": "actual normal-motion browser viewport",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 2880,
+    "pixelHeight": 1800,
+    "bytes": 2677846,
+    "sha256": "d215b23e37fd948718a02a32e767cf6168646cce29593ebbf9a8ce244631fa28"
+  },
+  {
+    "file": "R06RF-S02-storyboard.png",
+    "kind": "three actual browser captures; p0/.45/1",
+    "viewportCssWidth": 1440,
+    "scale": 2,
+    "pixelWidth": 8640,
+    "pixelHeight": 1900,
+    "bytes": 5725225,
+    "sha256": "fe5330e85b35ec3260c82225355dd18e2f2a8226509b006a1a72a0ea6d502363"
+  }
+]

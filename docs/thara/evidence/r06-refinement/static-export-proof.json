@@ -1,0 +1,51 @@
+{
+  "source": "1e1758820ec3da50bd22d6110d0ff9d3c1ae259c",
+  "mode": "actual exported HTML/CSS/JS served by Python file server; no Next/Node runtime",
+  "servedLocallyForBrowserCheck": true,
+  "publiclyPublished": false,
+  "rows": [
+    {
+      "source": "1e1758820ec3da50bd22d6110d0ff9d3c1ae259c",
+      "width": 1440,
+      "font": 16,
+      "errors": [],
+      "bad": [],
+      "states": [
+        {
+          "progress": "0.000",
+          "clip": "inset(0% 0% 0% 58%)"
+        },
+        {
+          "progress": "0.450",
+          "clip": "inset(0% 0% 0% 27.9882%)"
+        },
+        {
+          "progress": "1.000",
+          "clip": "inset(0%)"
+        }
+      ],
+      "inquiry": "existing-main-number; no external link opened",
+      "allRequestsStaticSameOrigin": true
+    },
+    {
+      "source": "1e1758820ec3da50bd22d6110d0ff9d3c1ae259c",
+      "width": 390,
+      "font": 16,
+      "errors": [],
+      "bad": [],
+      "states": [],
+      "inquiry": "existing-main-number; no external link opened",
+      "allRequestsStaticSameOrigin": true
+    },
+    {
+      "source": "1e1758820ec3da50bd22d6110d0ff9d3c1ae259c",
+      "width": 320,
+      "font": 32,
+      "errors": [],
+      "bad": [],
+      "states": [],
+      "inquiry": "existing-main-number; no external link opened",
+      "allRequestsStaticSameOrigin": true
+    }
+  ]
+}

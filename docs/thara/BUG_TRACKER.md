@@ -112,3 +112,16 @@ R03/R04 أصبحتا Accepted-preview برسالة المالك الأحدث. ا
 | R06-07 | P0 before final acceptance:unverified A photos/facts | Authorized labelled fixtures now; Blocked-final-assets for A identity/VL/rights |
 
 R02-03 physical devices/AT and fieldCWV remain open; local WebKit is not Safari. R00/BK P0 issues remain at their R08/R23 gates. No engine/data access or operational booking test here. R06 art awaits owner review; R07 is not authorized.
+
+## R06-REFINEMENT — 2026-12-15
+
+| ID | البند والدليل | الحالة |
+|---|---|---|
+| R06-RF-01 | المالك رفض الفن النهائي لـH04/H05 | تكوين جديد ومقارنات أصلية؛Await owner art |
+| R06-RF-02 | تجاوز3px للحمّامات عند320/200% | Fixed-lab:أعمدة مرنة وكلمات كاملة؛22هندسة وsuite نهائية |
+| R06-RF-03 | أول static export فشل علىrobots | Fixed-lab:force-static،ثم بناء ومتصفح ملفات فعليان |
+| R06-RF-04 | قراءة هندسة تمرير في حالات S02 الساكنة | Fixed-lab للعيب المحدد:1قبل/0بعد،مستمع مشروط وتنظيف محلي |
+| R06-RF-05 | توقفات مختبرية في native tasks/dispatch أثناء الحركة | كل النسخ والضوابط والتتبعات محفوظة؛المراقبة مستمرة،لا نسبة شاملة إلى البيئة أو S02 بلا برهان |
+| V1-SCOPE | مخاطر محرك R00 | خارج v1 بموجب قرار المالك،وليست Fixed؛المحرك والقاعدة محفوظان |
+
+الفيديو والصور والحقائق والحقوق النهائية،الأجهزة وAT وfieldCWV مفتوحة. لاR07،ولا اعتماد فني من نجاحbuild أوsuite.

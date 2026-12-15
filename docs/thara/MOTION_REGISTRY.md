@@ -46,3 +46,7 @@ H02: خط عند30%، مدة420ms. H03: التفصيل عند20% بعد decode،
 ## R06-A / S02 — 2026-12-15
 
 Actual H04: left clip58/28/0% and scale1.06/1.035/1 atp0/.45/1; start below header+16px;75vh added range capped by90vh. Native sticky with reserved ::after only for eligible≥1200×700, fine pointer, zoom1, font≤20px, supported APIs, pre-arrival assets and motion permission. Language/actions remain outside the mask. Two paused WAAPI effects share one clock; native scroll coalesces RAF near the stage, with no permanent loop. Phone is full4:5; eligible tablet420ms once; reduced/no-JS/failure stay static. Resize/reduced remove the range while preserving the visible frame; pause preserves geometry; actual BFCache restoresp=.45. Tests,4MP4 and5s traces are preserved. Final p95≈16.7–16.8ms; one77ms task is retained as a monitor item. Outside stage+600px:0RAF/0effects. S01 art is preserved, S03/S04 studies remain intact; H06 is not built.
+
+## R06-REFINEMENT — 2026-12-15
+
+S02 قيمه وهندسته الأصلية محفوظة:58/28/0% و1.06/1.035/1،75vh/startheader+16،والأهلية≥1200×700. المستوى الحجري/الظل خلف الإطار يتحرك مع الصفحة الأصلية؛لا محرك أوRAF أوeffect جديد. مستمع التمرير لا يركب على الهاتف/reduced أو خارج هامش المشهد. الهاتف4:5 كامل،والـfallback يبقى ساكناً ومقروءاً. S01/S03/S04 دون تغيير؛H06 غير مبنية. كلtraces والمهام الطويلة وp95 في التقرير،ولا ضمان60fps أو اختبار جهاز فعلي.

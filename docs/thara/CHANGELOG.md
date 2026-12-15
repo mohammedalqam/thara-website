@@ -51,3 +51,7 @@ base dae362bd141927cef1803c247756824980956cdb؛ runtime C1ff8ce09 ثم C2 883b20
 ## 2026-12-15 — R06 + R06-A / resume and delivery
 
 Base6a345d57da04acb44f252290157c2a5a8c78482c;runtimecf33f70e226d27f8377f6226553a0816f56adb08. Added featured reveal, labelled fixture facts,8 private derivatives, bounded native sticky/WAAPI S02 and independent mobile rules. Fixed below-fold-font video startup dependency, Scope cancellation count, sticky reservation and200% overflow. Resume verified Git object connectivity and preserved existing commits; code pushed first, draft PR23 targets the accepted R05 branch.71e2e/4unit, matrix, visual evidence and all performance samples are documented in R06-REVIEW. Final delivery commit is documentation/evidence only; exact SHA in private receipt. Rollback by feature flag or accepted baseline. No main/hosting/publish/DNS/database/engine changes. Art awaits owner; no R07.
+
+## R06-REFINEMENT — 2026-12-15
+
+Base 3d2dd62f105482507b4f541c3e2fa1ea7150482f؛runtime 1e1758820ec3da50bd22d6110d0ff9d3c1ae259c. صقل H04/H05 ونسخة الهاتف،وتثبيت DEC-V1-STATIC-01 بالتصدير الفعلي ومسار واتساب. عولج تجاوز التكبير وrobots وقراءة هندسة الهاتف/reduced،مع حفظ جميع المحاولات. المصدر السابق ووسائط العقارات والخطوط والتبعيات محفوظة.73suite/4unit و15حالة محركات و22هندسة؛الأداء كاملاً في التقرير دون انتقاء. التزام التسليم اللاحق للسجلات والأدلة فقط. لاmain/نشر/DNS/محرك/DB/استضافة أوR07.
