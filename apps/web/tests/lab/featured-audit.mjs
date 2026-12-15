@@ -225,9 +225,19 @@ for (const width of [320, 390, 599, 600, 768, 899, 900, 1199, 1200, 1440, 1920])
     const result = await p.evaluate(() => {
       const bad = [];
       for (const e of document.querySelectorAll(
-        "#featured h2,#featured p,#featured a,#featured-facts h2,#featured-facts p,#featured-facts dt,#featured-facts dd",
+        "#featured h2,#featured p,#featured a,#featured-facts h2,#featured-facts p,#featured-facts dt,#featured-facts dd,#featured-facts bdi",
       )) {
         const r = e.getBoundingClientRect();
+        if (e.tagName === "BDI" && !e.textContent.trim().includes(" ")) {
+          const word = document.createRange();
+          word.selectNodeContents(e);
+          if (word.getClientRects().length > 1)
+            bad.push({
+              tag: "BDI",
+              text: e.textContent,
+              problem: "word split across lines",
+            });
+        }
         if (
           r.left < -0.5 ||
           r.right > innerWidth + 0.5 ||
