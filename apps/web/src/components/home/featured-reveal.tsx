@@ -1,0 +1,78 @@
+import Link from "next/link";
+import { Icon } from "@/components/ui/icon";
+import { featuredPreview as content } from "@/content/featured-preview";
+import styles from "./featured.module.css";
+
+/** R06.base: readable, complete server render; the image alone may be enhanced. */
+export function FeaturedReveal() {
+  return (
+    <section
+      id="featured"
+      className={styles.featured}
+      data-theme="dark"
+      data-home-story="H04"
+      aria-labelledby="featured-title"
+    >
+      <div className={`container ${styles.introduction}`}>
+        <div>
+          <p className={styles.kicker}>
+            <span aria-hidden="true">٠١</span> من مجموعة ثرا
+          </p>
+          <h2 id="featured-title">{content.title}</h2>
+        </div>
+        <p className={styles.lead}>{content.intro}</p>
+      </div>
+      <div
+        className={styles.stage}
+        data-featured-stage
+        data-pin-eligible="false"
+      >
+        <div className={styles.sticky} data-featured-sticky>
+          <div className={styles.frame} data-featured-frame>
+            <span className={styles.frameEdge} aria-hidden="true" />
+            <div className={styles.media} data-featured-media>
+              <picture>
+                <source
+                  media="(min-width: 900px)"
+                  srcSet={`${content.media.wideSmall} 960w, ${content.media.wide} 1440w`}
+                  sizes="(min-width: 1300px) 1170px, calc(100vw - 80px)"
+                  width="1440"
+                  height="812"
+                />
+                <img
+                  src={content.media.mobileSmall}
+                  srcSet={`${content.media.mobileSmall} 576w, ${content.media.mobile} 780w`}
+                  sizes="(min-width: 600px) 75vw, calc(100vw - 40px)"
+                  width="780"
+                  height="975"
+                  loading="lazy"
+                  decoding="async"
+                  fetchPriority="low"
+                  alt="صورة مؤقتة من عقار آخر: مسبح تحت سقف قوسي؛ لا تثبت هوية الفيلا المميزة."
+                />
+              </picture>
+            </div>
+          </div>
+          <div className={styles.actions}>
+            <p className={styles.mediaNote}>{content.mediaNotice}</p>
+            <div className={styles.links}>
+              <Link
+                className={styles.discover}
+                href="#featured-facts"
+                prefetch={false}
+              >
+                اكتشف الفيلا <Icon name="arrow" />
+              </Link>
+              <Link className="button" href="#booking" prefetch={false}>
+                تحقّق من التوفّر <Icon name="arrow" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className={`container ${styles.closingLine}`} aria-hidden="true">
+        <span />
+      </div>
+    </section>
+  );
+}

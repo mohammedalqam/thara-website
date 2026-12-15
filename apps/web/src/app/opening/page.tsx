@@ -4,6 +4,8 @@ import { Suspense, type CSSProperties } from "react";
 import { heroMedia } from "@/content/hero-media";
 import { OpeningHeader } from "@/components/home/opening-header";
 import { HeroVideo } from "@/components/home/hero-video";
+import { FeaturedReveal } from "@/components/home/featured-reveal";
+import { VillaFacts } from "@/components/home/villa-facts";
 import { HomeStory } from "@/components/home/home-story";
 import { Icon } from "@/components/ui/icon";
 import "./opening.css";
@@ -88,18 +90,21 @@ export default function OpeningPreview() {
         </section>
         <div id="opening-end" aria-hidden="true" />
         <HomeStory />
+        <FeaturedReveal />
+        <VillaFacts />
         <aside
           id="preview-scope"
           className="container opening-scope"
           aria-label="حدود المعاينة الخاصة"
         >
           <p className="eyebrow">
-            <bdi>R05 / H01–H03</bdi> · حدود المعاينة
+            <bdi>R06 / H01–H05</bdi> · حدود المعاينة
           </p>
           <p id="opening-media-note">
             معاينة خاصة بمواد مؤقتة. الفيلم مونتاج متحرك من صور أصلية، ريثما يصل
             الفيديو الحقيقي وحقوقه. صور أريحا وإذن استخدامها مؤكّدان من المالك؛
-            اختيارها وقصّها النهائي قيد المراجعة.
+            استبدال الأصول المؤقتة مطلوب للقبول النهائي. صور المميزة وحقائقها في
+            هذه المعاينة تجريبية ولا توثق العقار.
           </p>
           <div className="opening-scope-grid">
             <div id="booking">
