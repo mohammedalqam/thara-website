@@ -1,7 +1,7 @@
-# THARA — private R02–R04 review
+# THARA — private R07 review
 
 Private review application: Next.js App Router + strict TypeScript, native RTL,
-Amiri display and an OFL-compliant web subset of IBM Plex Sans Arabic. The current routes are `/opening` (H01 only), `/design-system`, and `/motion-lab`.
+Amiri display and an OFL-compliant web subset of IBM Plex Sans Arabic. The current routes are `/opening` (H01–H06), `/design-system`, and `/motion-lab`.
 No booking transport, database, accounts, pricing, notifications, analytics or 3D is connected. The opening and all four motion-lab signatures use native video, WAAPI and CSS sticky. No GSAP, Three.js or WebGL dependency is included.
 
 Use Node **24.22.3** and npm **11.19.1**, from this directory:
@@ -82,7 +82,7 @@ cp /workspace/work/r04-refinement/materials/*.webp /workspace/work/r04-refinemen
 
 Do not replace, synthesize or relabel source property details. The source/crop/hash manifest and temporary permission are in `../../docs/thara/evidence/refinement/media-manifest.json`. With the owner-only server running, `tests/lab/opening-audit.mjs`, `opening-measure.mjs`, `opening-trace.mjs` and `opening-capture.mjs` write private evidence outside Git. Set `PLAYWRIGHT_BROWSERS_PATH` to the installed Playwright cache for video capture, and override `EVIDENCE_DIR` where required. Never publish full traces, photos or recordings in this public repository. Per-document memory preserves video-pause/reveal intent across SPA returns only. Reload starts a fresh autoplay visit. No local/session storage controls playback and no personal or booking data is stored.
 
-## R03/R04 refinement review
+## Historical R03/R04 refinement review
 
 The current review is `../../docs/thara/R03-R04-REFINEMENT-REVIEW.md`; previous reports are historical. `src/content/hero-media.ts` owns sources, dimensions, focal points, temporary status and alt text. Replace original film assets here after rights/identity approval, then rerun crop, contrast, loading and performance checks. No new hero controller is needed. Reduced motion/SaveData/2g/autoplay denial retain the poster and an accessible manual play control.
 
@@ -115,3 +115,20 @@ PLAYWRIGHT_BROWSERS_PATH=/path/playwright-cache EVIDENCE_DIR=/path/evidence node
 The browser audit accepts `CHROMIUM_PATH`, `FIREFOX_PATH`, `WEBKIT_PATH` and `PREVIEW_BASE_URL`. Default Firefox/WebKit paths refer to this Cloud's installed user-owned test tools, not shipping dependencies. No-JS image checks follow reading order: native lazy loading need not fetch an image skipped by a direct anchor jump. Tests wait for actual seek completion and loop wrap, and for native reduced-motion policy changes.
 
 Internal fragment links render genuine anchors and use Next Link enhancement with prefetch disabled to preserve SPA history. No-JS retains native anchors and a header that scrolls away. See `../../docs/thara/R05-REVIEW.md` and `evidence/r05/` for results and remaining gates. Source photos, derived media, screenshots, recordings and raw traces stay private/outside Git. No booking service, production deployment or main merge is included.
+
+
+## Current R07 scope
+
+The owner accepted R06-REFINEMENT at c8c78a8c9e8229086977e3de950055a42380f86a and authorized R07.base + R07.A only. The current release decision is DEC-V1-STATIC-01: static marketing, WhatsApp inquiries for all four villas, no engine/database/admin/payment or required host. Historical stage restrictions above describe their dates; R08 and later remain unauthorized.
+
+H06 is an editorial photo folio with a single decoded current index, latest-intent cancellation, exact RTL DEC-H06 420ms clips, optional touch swipe preserving vertical scroll, and a lazy native 240/180ms expanded dialog. Reduced/paused/unsupported motion is direct. The server-rendered photo links remain usable with scripts disabled or blocked. No autoplay, permanent RAF, gallery pin, image service or extra dependency.
+
+Prepare the five owner-authorized fixture sources from the existing repository, without retouching:
+
+```sh
+THARA_PREVIEW_ONLY=1 python scripts/prepare-gallery-fixtures.py
+```
+
+Pillow is a local evidence/asset preparation tool, not a runtime dependency. Existing H01–H05 private fixture files are still required; restore the private fixture pack or use the previous documented preparation scripts. The full 51-file fixture pack and original artboards/recordings are in the private R07 delivery. Do not commit or publicly publish these derivatives. The content records for real villas remain unchanged. The five-photo sequence intentionally mixes existing assets for this expressly authorized private preview, visibly labelled; a real spatial sequence from A must replace it before final acceptance.
+
+`THARA_STATIC_EXPORT=1 THARA_PREVIEW_ONLY=1 npm run build` is the optional static export. Authentication and hosting headers must be applied by an approved host before any release; no deployment or host selection is authorized. See `../../docs/thara/R07-REVIEW.md` for source SHAs, all results, limitations and rollback.

@@ -104,7 +104,9 @@ test("opening: autoplay refusal retains poster and accepts explicit play with no
     };
   });
   await page.goto("/opening");
-  await expect(page.getByRole("status")).toContainText("الصورة الثابتة متاحة");
+  await expect(page.locator("#opening").getByRole("status")).toContainText(
+    "الصورة الثابتة متاحة",
+  );
   await expect(page.locator("#opening-poster")).toBeVisible();
   await page
     .getByRole("button", { name: "تشغيل الفيديو", exact: true })
@@ -181,7 +183,9 @@ test("opening: poster/video failure, font failure and 200% text do not remove co
     );
     await p.goto("/opening");
     if (mode === "video") {
-      await expect(p.getByRole("status")).toContainText("الصورة الثابتة متاحة");
+      await expect(p.locator("#opening").getByRole("status")).toContainText(
+        "الصورة الثابتة متاحة",
+      );
     } else {
       await expect(p.locator("#opening")).toHaveAttribute(
         "data-poster",

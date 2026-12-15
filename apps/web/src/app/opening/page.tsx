@@ -6,14 +6,15 @@ import { OpeningHeader } from "@/components/home/opening-header";
 import { HeroVideo } from "@/components/home/hero-video";
 import { FeaturedReveal } from "@/components/home/featured-reveal";
 import { VillaFacts } from "@/components/home/villa-facts";
+import { HomeGallery } from "@/components/home/home-gallery";
 import { HomeStory } from "@/components/home/home-story";
 import { inquiryHref } from "@/content/release";
 import { Icon } from "@/components/ui/icon";
 import "./opening.css";
 export const metadata: Metadata = {
-  title: "ثرا — من المكان إلى المميزة | صقل R06",
+  title: "ثرا — دفتر المكان | معرض R07",
   description:
-    "معاينة خاصة للافتتاحية وكلمة ثرا وأريحا وكشف الفيلا المميزة. الصور والحقائق التجريبية مؤقتة.",
+    "معاينة خاصة متصلة من الافتتاحية إلى المعرض. الصور والحقائق التجريبية مؤقتة.",
 };
 export default function OpeningPreview() {
   return (
@@ -94,13 +95,14 @@ export default function OpeningPreview() {
         <HomeStory />
         <FeaturedReveal />
         <VillaFacts />
+        <HomeGallery />
         <aside
           id="preview-scope"
           className="container opening-scope"
           aria-label="حدود المعاينة الخاصة"
         >
           <p className="eyebrow">
-            <bdi>R06 / H01–H05</bdi> · حدود المعاينة
+            <bdi>R07 / H01–H06</bdi> · حدود المعاينة
           </p>
           <p id="opening-media-note">
             معاينة خاصة بمواد مؤقتة. الفيلم مونتاج متحرك من صور أصلية، ريثما يصل
