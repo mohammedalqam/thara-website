@@ -17,7 +17,10 @@ export function HomeGallery() {
           <span>ثرا / دفتر المكان</span>
           <span>الفيلا المميزة — تصور تجريبي</span>
         </div>
-        <PhotoGallery items={galleryPreview} />
+        <PhotoGallery
+          items={galleryPreview}
+          galleryKey="H06-featured-preview-v1"
+        />
         <div className={styles.fallbackRegion}>
           <p>اختاروا صورة لعرضها كاملة.</p>
           <ul className={styles.fallback}>

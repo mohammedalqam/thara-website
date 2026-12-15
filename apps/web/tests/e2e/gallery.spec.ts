@@ -527,3 +527,42 @@ test("R07: blocked client scripts keep all five full-image links available in se
   );
   await expect(page.locator("#gallery button:visible")).toHaveCount(0);
 });
+
+test("R07: desktop text doubling reflows the folio instead of overlapping its photographic column", async ({
+  page,
+}) => {
+  await ready(page, 1200);
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  await page.evaluate(() => document.fonts.ready);
+  const typography = await page.locator("#gallery h2").evaluate((e) => ({
+    client: e.clientWidth,
+    scroll: e.scrollWidth,
+    size: parseFloat(getComputedStyle(e).fontSize),
+  }));
+  expect(typography.scroll).toBeLessThanOrEqual(typography.client + 1);
+  expect(typography.size).toBeGreaterThanOrEqual(120);
+  expect(
+    await page
+      .locator(root)
+      .evaluate(
+        (e) => getComputedStyle(e).gridTemplateColumns.split(" ").length,
+      ),
+  ).toBe(1);
+});
+
+test("R07: client-side route Back restores the committed photo; a fresh reload starts the gallery anew", async ({
+  page,
+}) => {
+  await ready(page);
+  await choice(page, 3).click();
+  await index(page, 3);
+  await page.locator('#preview-scope a[href="/design-system"]').click();
+  await page.waitForURL("**/design-system");
+  await page.goBack();
+  await index(page, 3);
+  await expect(
+    page.locator("[data-gallery-frame] picture img"),
+  ).toHaveAttribute("alt", /سرير/);
+  await page.reload();
+  await index(page, 0);
+});

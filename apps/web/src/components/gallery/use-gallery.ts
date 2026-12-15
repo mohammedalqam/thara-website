@@ -14,6 +14,9 @@ type State = {
   pending: PendingImage | null;
   status: "ready" | "loading" | "revealing" | "error";
 };
+// Per-document navigation memory: identifiers only, no media objects, storage, or visitor data.
+// A reload creates a new document; a client-side Back restores the last committed photograph.
+const selections = new Map<string, string>();
 
 /** One bounded, abortable request. Decode, not just download, is the readiness boundary. */
 export function decodeGalleryImage(
@@ -72,22 +75,33 @@ export function decodeGalleryImage(
 }
 
 /** Shared selection contract for H06 and future galleries; no route, booking, or scroll ownership. */
-export function useGallery(items: readonly GalleryImage[], near: boolean) {
-  const [state, setState] = useState<State>({
-    current: 0,
+export function useGallery(
+  items: readonly GalleryImage[],
+  near: boolean,
+  galleryKey: string,
+) {
+  const [state, setState] = useState<State>(() => ({
+    current: Math.max(
+      0,
+      items.findIndex((item) => item.id === selections.get(galleryKey)),
+    ),
     pending: null,
     status: "ready",
-  });
-  const committed = useRef(0);
-  const intent = useRef(0);
+  }));
+  const committed = useRef(state.current);
+  const intent = useRef(state.current);
   const sequence = useRef(0);
   const request = useRef<AbortController | null>(null);
   const lastExpanded = useRef(false);
-  const complete = useCallback((token: number, index: number) => {
-    if (sequence.current !== token) return;
-    committed.current = index;
-    setState({ current: index, pending: null, status: "ready" });
-  }, []);
+  const complete = useCallback(
+    (token: number, index: number) => {
+      if (sequence.current !== token) return;
+      committed.current = index;
+      selections.set(galleryKey, items[index].id);
+      setState({ current: index, pending: null, status: "ready" });
+    },
+    [galleryKey, items],
+  );
   const cancel = useCallback(() => {
     sequence.current++;
     request.current?.abort();
@@ -158,7 +172,7 @@ export function useGallery(items: readonly GalleryImage[], near: boolean) {
       sequence.current++;
       request.current?.abort();
     },
-    [],
+    [galleryKey, items],
   );
   const { current, status, pending } = state;
   useEffect(() => {

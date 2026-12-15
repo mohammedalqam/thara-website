@@ -6,6 +6,8 @@
   margin-block-start: 6rem;
 }
 .inner {
+  container-type: inline-size;
+  container-name: gallery;
   max-inline-size: 1280px;
   margin-inline: auto;
   inline-size: calc(100% - 2 * var(--page-margin));
@@ -34,6 +36,7 @@
 .kicker {
   font-size: 0.8125rem;
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
   color: var(--color-dark-muted);
@@ -133,6 +136,7 @@
 }
 .photoFoot {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
@@ -281,6 +285,7 @@
 }
 .coda {
   display: flex;
+  flex-wrap: wrap;
   align-items: end;
   justify-content: space-between;
   gap: 1.5rem;
@@ -538,10 +543,42 @@
     display: block;
   }
 }
+/* A text-size-aware reflow changes the layout, never shrinks the user's type. */
+@media (min-width: 1200px) {
+  @container gallery (max-width: 55em) {
+    .gallery {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+    .editorial,
+    .visual,
+    .navigation,
+    .fixtureNote,
+    .galleryFoot {
+      grid-column: 1;
+      grid-row: auto;
+    }
+    .editorial {
+      padding: 0 0 2rem;
+    }
+    .editorial h2 span {
+      display: inline;
+    }
+    .navigation,
+    .fixtureNote {
+      margin-inline-start: 0;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .section *,
   .lightbox {
     animation-duration: 0ms !important;
     transition-duration: 0ms !important;
+  }
+}
+@container gallery (max-width: 16em) {
+  .editorial h2 span:last-child {
+    margin-inline-start: 0;
   }
 }

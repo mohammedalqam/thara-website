@@ -57,7 +57,13 @@ const subscribe = () => () => {};
 const enhanced = () => true;
 const server = () => false;
 
-export function PhotoGallery({ items }: { items: readonly GalleryImage[] }) {
+export function PhotoGallery({
+  items,
+  galleryKey,
+}: {
+  items: readonly GalleryImage[];
+  galleryKey: string;
+}) {
   const ready = useSyncExternalStore(subscribe, enhanced, server);
   const root = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLImageElement>(null);
@@ -68,7 +74,7 @@ export function PhotoGallery({ items }: { items: readonly GalleryImage[] }) {
   const [failed, setFailed] = useState<string | null>(null);
   const [reload, setReload] = useState(0);
   const gesture = useRef<{ x: number; y: number; id: number } | null>(null);
-  const gallery = useGallery(items, near);
+  const gallery = useGallery(items, near, galleryKey);
   const { pending, complete, current, status } = gallery;
   const item = items[current];
   useEffect(() => {
