@@ -1,0 +1,217 @@
+[
+  {
+    "source": "4c7521f12b2bc81dc193b4aa4c27cdbad2fa1e29",
+    "frameBox": {
+      "x": 514.671875,
+      "y": 100.09375,
+      "width": 845.328125,
+      "height": 563.546875
+    },
+    "buttonPoint": {
+      "x": 80.015625,
+      "y": 626.046875,
+      "width": 46,
+      "height": 46
+    },
+    "mode": "desktop-native",
+    "width": 1440,
+    "reduced": false,
+    "cpu": 1,
+    "method": "7s bounded measurement RAF; ten warm image transitions driven by native pointer at one premeasured stable button point. No repeated selector/ARIA queries during measurement. CPU4 lab diagnostic, not fieldFPS or INP.",
+    "p95": 16.700000000000728,
+    "max": 16.80000000000109,
+    "start": 3204.10000000149,
+    "tasks": [],
+    "status": "ready",
+    "effects": 0,
+    "videoPaused": true,
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H02-H03",
+        "H04-S02",
+        "H01-S01"
+      ]
+    }
+  },
+  {
+    "source": "4c7521f12b2bc81dc193b4aa4c27cdbad2fa1e29",
+    "frameBox": {
+      "x": 514.671875,
+      "y": 100.09375,
+      "width": 845.328125,
+      "height": 563.546875
+    },
+    "buttonPoint": {
+      "x": 80.015625,
+      "y": 626.046875,
+      "width": 46,
+      "height": 46
+    },
+    "mode": "desktop-cpu4",
+    "width": 1440,
+    "reduced": false,
+    "cpu": 4,
+    "method": "7s bounded measurement RAF; ten warm image transitions driven by native pointer at one premeasured stable button point. No repeated selector/ARIA queries during measurement. CPU4 lab diagnostic, not fieldFPS or INP.",
+    "p95": 16.800000000000182,
+    "max": 50.099999999999454,
+    "start": 4012.39999999851,
+    "tasks": [
+      {
+        "start": 2116.2000000029802,
+        "duration": 52
+      }
+    ],
+    "status": "ready",
+    "effects": 0,
+    "videoPaused": true,
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  },
+  {
+    "source": "4c7521f12b2bc81dc193b4aa4c27cdbad2fa1e29",
+    "frameBox": {
+      "x": 20,
+      "y": 99.625,
+      "width": 350,
+      "height": 437.5
+    },
+    "buttonPoint": {
+      "x": 20,
+      "y": 671.125,
+      "width": 46,
+      "height": 46
+    },
+    "mode": "phone-cpu4",
+    "width": 390,
+    "reduced": false,
+    "cpu": 4,
+    "method": "7s bounded measurement RAF; ten warm image transitions driven by native pointer at one premeasured stable button point. No repeated selector/ARIA queries during measurement. CPU4 lab diagnostic, not fieldFPS or INP.",
+    "p95": 16.799999999999272,
+    "max": 66.59999999999945,
+    "start": 3981.7000000029802,
+    "tasks": [
+      {
+        "start": 2914.7999999970198,
+        "duration": 55
+      }
+    ],
+    "status": "ready",
+    "effects": 0,
+    "videoPaused": true,
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  },
+  {
+    "source": "4c7521f12b2bc81dc193b4aa4c27cdbad2fa1e29",
+    "frameBox": {
+      "x": 20,
+      "y": 99.625,
+      "width": 350,
+      "height": 437.5
+    },
+    "buttonPoint": {
+      "x": 20,
+      "y": 671.125,
+      "width": 46,
+      "height": 46
+    },
+    "mode": "phone-reduced-cpu4",
+    "width": 390,
+    "reduced": true,
+    "cpu": 4,
+    "method": "7s bounded measurement RAF; ten warm image transitions driven by native pointer at one premeasured stable button point. No repeated selector/ARIA queries during measurement. CPU4 lab diagnostic, not fieldFPS or INP.",
+    "p95": 16.700000000000728,
+    "max": 33.399999999999636,
+    "start": 2117.7000000029802,
+    "tasks": [],
+    "status": "ready",
+    "effects": 0,
+    "videoPaused": true,
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  },
+  {
+    "source": "4c7521f12b2bc81dc193b4aa4c27cdbad2fa1e29",
+    "frameBox": {
+      "x": 514.671875,
+      "y": 100.09375,
+      "width": 845.328125,
+      "height": 563.546875
+    },
+    "buttonPoint": {
+      "x": 80.015625,
+      "y": 626.046875,
+      "width": 46,
+      "height": 46
+    },
+    "mode": "desktop-reduced-cpu4",
+    "width": 1440,
+    "reduced": true,
+    "cpu": 4,
+    "method": "7s bounded measurement RAF; ten warm image transitions driven by native pointer at one premeasured stable button point. No repeated selector/ARIA queries during measurement. CPU4 lab diagnostic, not fieldFPS or INP.",
+    "p95": 16.799999999999272,
+    "max": 66.69999999999982,
+    "start": 2078.5999999940395,
+    "tasks": [],
+    "status": "ready",
+    "effects": 0,
+    "videoPaused": true,
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    }
+  }
+]

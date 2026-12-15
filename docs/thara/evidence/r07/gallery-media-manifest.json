@@ -1,0 +1,321 @@
+{
+  "status": "private-owner-authorized-fixtures-not-A",
+  "retouching": false,
+  "images": [
+    {
+      "id": "threshold",
+      "source": "IMG_4597.webp",
+      "sourceSha256": "913ed6eca16366d6e4891f8abf34aee975de892bdbd97a86555f640f4c11c9e3",
+      "original": [
+        2142,
+        2856
+      ],
+      "focal": [
+        0.5,
+        0.48
+      ],
+      "variants": [
+        {
+          "file": "gallery-threshold-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 121686,
+          "budget": 250000,
+          "sha256": "8c36a6e2d5bba6d9731931792f5d84fbce6bc430d21dd83472bdb38c0303f6ad"
+        },
+        {
+          "file": "gallery-threshold-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 69644,
+          "budget": 250000,
+          "sha256": "7b57488b09ee96d8bf27c7801071ed1d3f71da92283aad661365d3c20000c14e"
+        },
+        {
+          "file": "gallery-threshold-800.webp",
+          "width": 800,
+          "height": 1000,
+          "bytes": 86536,
+          "budget": 150000,
+          "sha256": "ce335efe86f26529d0788a77c92a9802cec763679241c12bd527d3da24ac2cd8"
+        },
+        {
+          "file": "gallery-threshold-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 38856,
+          "budget": 150000,
+          "sha256": "30f50624873b06c26aaf659d43f0c43161cf9ce16769d542039f533f74f30eac"
+        },
+        {
+          "file": "gallery-threshold-thumb.webp",
+          "width": 96,
+          "height": 72,
+          "bytes": 1982,
+          "budget": 20000,
+          "sha256": "7bb855bcd287399a526374d94f2c034b8d3153671fc028f5e579c7e57dff25b6"
+        },
+        {
+          "file": "gallery-threshold-expanded.webp",
+          "width": 1350,
+          "height": 1800,
+          "bytes": 255138,
+          "budget": 800000,
+          "sha256": "139ea92afc7b6d046524eb7f31dedbc04ba884e04a4aba3b1c1138fe05e4aae8"
+        }
+      ]
+    },
+    {
+      "id": "passage",
+      "source": "IMG_4621.webp",
+      "sourceSha256": "af6f3ec2b06df63fa85c22c8e3a0bccca9ddbb4164e3a5f2d0e6c941e577c911",
+      "original": [
+        2142,
+        2856
+      ],
+      "focal": [
+        0.5,
+        0.54
+      ],
+      "variants": [
+        {
+          "file": "gallery-passage-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 34412,
+          "budget": 250000,
+          "sha256": "53727fa650067868108f91effdcb39e13addbae8f6a03d941d040d9cab998d63"
+        },
+        {
+          "file": "gallery-passage-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 19586,
+          "budget": 250000,
+          "sha256": "71ca03168facb1cde8d137099c7667594544536058f26d227d60468d7a26399e"
+        },
+        {
+          "file": "gallery-passage-800.webp",
+          "width": 800,
+          "height": 1000,
+          "bytes": 30858,
+          "budget": 150000,
+          "sha256": "7103d80b4dd9788b7ff67ce79455715d32402bb001c7ddaac749cd7987ee2a1e"
+        },
+        {
+          "file": "gallery-passage-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 14500,
+          "budget": 150000,
+          "sha256": "2e1a10acf0ec6cfcc1a84201f292313fbb1249fba6fd2bfba5f4f60f257efc2a"
+        },
+        {
+          "file": "gallery-passage-thumb.webp",
+          "width": 96,
+          "height": 72,
+          "bytes": 710,
+          "budget": 20000,
+          "sha256": "f8c61342c4685d5db32e00818ebfcb89afbb7570e915ca6ea0e418518dbae58f"
+        },
+        {
+          "file": "gallery-passage-expanded.webp",
+          "width": 1350,
+          "height": 1800,
+          "bytes": 89138,
+          "budget": 800000,
+          "sha256": "3c5d8a173764a43b8e4b01b0394247799cac3f11c71f1790dc7cc00dc071e7dc"
+        }
+      ]
+    },
+    {
+      "id": "gathering",
+      "source": "IMG_4623.webp",
+      "sourceSha256": "1c12fbf24315ff14ca70086c6754a41cb9972127e20ee61420a8603f74fe7e2b",
+      "original": [
+        2142,
+        2856
+      ],
+      "focal": [
+        0.5,
+        0.57
+      ],
+      "variants": [
+        {
+          "file": "gallery-gathering-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 113726,
+          "budget": 250000,
+          "sha256": "bd029dc5601203430fd4f14698dec5ca7053be78843f68f8ff45d8c91c58b26f"
+        },
+        {
+          "file": "gallery-gathering-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 62808,
+          "budget": 250000,
+          "sha256": "279e08f25bad1fd9a65d00d193dc9a7a39628fc312cf0c8089dce5ea15095f65"
+        },
+        {
+          "file": "gallery-gathering-800.webp",
+          "width": 800,
+          "height": 1000,
+          "bytes": 66196,
+          "budget": 150000,
+          "sha256": "30284623b4c1a1c00591b726e2cb63e2374c49840ad0a41042e50ebf742ff85f"
+        },
+        {
+          "file": "gallery-gathering-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 29262,
+          "budget": 150000,
+          "sha256": "5746dd81bd25d71ece927751db7f885b0e976021624206e609436b591d84af94"
+        },
+        {
+          "file": "gallery-gathering-thumb.webp",
+          "width": 96,
+          "height": 72,
+          "bytes": 1522,
+          "budget": 20000,
+          "sha256": "f151e8a5d5dcf7f63485ccd5737eb41d9c12976542961fe7cb98fa30777a2749"
+        },
+        {
+          "file": "gallery-gathering-expanded.webp",
+          "width": 1350,
+          "height": 1800,
+          "bytes": 186756,
+          "budget": 800000,
+          "sha256": "aab4dff176a395ee62a716d24e5aeac83703021f037095dd8f23de01bff4f858"
+        }
+      ]
+    },
+    {
+      "id": "rest",
+      "source": "IMG_4614.webp",
+      "sourceSha256": "90a506d09885c93241a570fde4ed45b4b25ba4ce4d7ce1900f59d290c97a9b60",
+      "original": [
+        2142,
+        2856
+      ],
+      "focal": [
+        0.5,
+        0.58
+      ],
+      "variants": [
+        {
+          "file": "gallery-rest-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 92884,
+          "budget": 250000,
+          "sha256": "65e743e86c1ec952715d6a98b825db8466c65616996b988245d30eca89a1f057"
+        },
+        {
+          "file": "gallery-rest-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 51944,
+          "budget": 250000,
+          "sha256": "0f3594f42a227f0bc20ffff97270d968310da89d5af4ca44a61d3aefaf230aa5"
+        },
+        {
+          "file": "gallery-rest-800.webp",
+          "width": 800,
+          "height": 1000,
+          "bytes": 52460,
+          "budget": 150000,
+          "sha256": "1451231cfd554420be7de9fda3e762e10ebe6e6ba716e44ce9d0df37a607361b"
+        },
+        {
+          "file": "gallery-rest-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 23018,
+          "budget": 150000,
+          "sha256": "354e2e8bf5983f665b9d795acbae7cbdc4ef200cebe116873b2080c4fc41d0ed"
+        },
+        {
+          "file": "gallery-rest-thumb.webp",
+          "width": 96,
+          "height": 72,
+          "bytes": 1444,
+          "budget": 20000,
+          "sha256": "f2f96f6da61d45731c0590ef964f60b971ac7824cf05ada70c882ff00b42ba5c"
+        },
+        {
+          "file": "gallery-rest-expanded.webp",
+          "width": 1350,
+          "height": 1800,
+          "bytes": 153012,
+          "budget": 800000,
+          "sha256": "6cc34c626f0f62fb6586414f862508d83d595bc176d6dc08c4c69b30094a6eae"
+        }
+      ]
+    },
+    {
+      "id": "detail",
+      "source": "IMG_6883.webp",
+      "sourceSha256": "fa5eeeda28413d1c6552b6be4a833b9fc726209233f199be69f73342dff60e54",
+      "original": [
+        1512,
+        2016
+      ],
+      "focal": [
+        0.5,
+        0.44
+      ],
+      "variants": [
+        {
+          "file": "gallery-detail-1440.webp",
+          "width": 1440,
+          "height": 960,
+          "bytes": 90404,
+          "budget": 250000,
+          "sha256": "a46e6f9dd5023d1fec84086a56d18102009de964ec0b3fe770112d438b7a2c45"
+        },
+        {
+          "file": "gallery-detail-960.webp",
+          "width": 960,
+          "height": 640,
+          "bytes": 54734,
+          "budget": 250000,
+          "sha256": "ca75dce9ce445f5241d2172f6a131c1579586065f75a4b6ddc38ce874807c171"
+        },
+        {
+          "file": "gallery-detail-800.webp",
+          "width": 800,
+          "height": 1000,
+          "bytes": 74786,
+          "budget": 150000,
+          "sha256": "9e963ce6657653c3558e051a7ba1d47e6c8ac92fd388d3cc4272849e119ad642"
+        },
+        {
+          "file": "gallery-detail-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 34178,
+          "budget": 150000,
+          "sha256": "3f32eddec1bc81a5489729cbb8a1bdf356a767f4a8ad326e4b45cf62ca0c9c39"
+        },
+        {
+          "file": "gallery-detail-thumb.webp",
+          "width": 96,
+          "height": 72,
+          "bytes": 1388,
+          "budget": 20000,
+          "sha256": "189fafec7b75fa935dd6ad21eccd7b65ca506943f3562979ba06eaa4742a7d09"
+        },
+        {
+          "file": "gallery-detail-expanded.webp",
+          "width": 1350,
+          "height": 1800,
+          "bytes": 206042,
+          "budget": 800000,
+          "sha256": "b3c404f23c135b631d79eaa99449b7c48bdf2758506fef3f3a8010ee977792ea"
+        }
+      ]
+    }
+  ]
+}

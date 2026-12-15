@@ -1,0 +1,41 @@
+[
+  {
+    "mode": "off-DOM-responsive",
+    "before": {
+      "documents": 4,
+      "nodes": 23,
+      "jsEventListeners": 0
+    },
+    "after": {
+      "documents": 1,
+      "nodes": 45,
+      "jsEventListeners": 0
+    }
+  },
+  {
+    "mode": "connected-picture",
+    "before": {
+      "documents": 4,
+      "nodes": 23,
+      "jsEventListeners": 0
+    },
+    "after": {
+      "documents": 1,
+      "nodes": 5,
+      "jsEventListeners": 0
+    }
+  },
+  {
+    "mode": "fixed-source",
+    "before": {
+      "documents": 4,
+      "nodes": 23,
+      "jsEventListeners": 0
+    },
+    "after": {
+      "documents": 1,
+      "nodes": 5,
+      "jsEventListeners": 0
+    }
+  }
+]

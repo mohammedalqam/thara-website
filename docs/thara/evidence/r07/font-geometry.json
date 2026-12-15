@@ -1,0 +1,502 @@
+{
+  "geometry": [
+    {
+      "width": 320,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 599,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 599,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 600,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 600,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 899,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 899,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 900,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1199,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1199,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1200,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1200,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "font": 16,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 1920,
+      "font": 32,
+      "documentOverflow": false,
+      "overflow": [],
+      "faces": [
+        {
+          "family": "Amiri",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        },
+        {
+          "family": "THARA UI Preview",
+          "status": "loaded"
+        }
+      ]
+    }
+  ],
+  "blockedFonts": [
+    {
+      "width": 1440,
+      "font": 16,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 1440,
+      "font": 32,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 768,
+      "font": 16,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 768,
+      "font": 32,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 390,
+      "font": 16,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 390,
+      "font": 32,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 320,
+      "font": 16,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    },
+    {
+      "width": 320,
+      "font": 32,
+      "overflow": false,
+      "heading": "Amiri, \"Times New Roman\", serif",
+      "ui": "\"THARA UI Preview\", Arial, sans-serif"
+    }
+  ]
+}

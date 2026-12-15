@@ -1,0 +1,105 @@
+{
+  "method": "Native DOM click for memory diagnostic avoids selector element handles. Dialog lazy-loaded before baseline. Double forcedGC after500ms at each sample. Original initial samples retained. All explicit wait handles disposed; Locator.waitFor returns void.",
+  "rows": [
+    {
+      "label": "warm both image and lazy dialog paths",
+      "dom": {
+        "documents": 1,
+        "nodes": 628,
+        "jsEventListeners": 445
+      },
+      "heap": {
+        "usedSize": 4505612,
+        "totalSize": 5390336,
+        "embedderHeapUsedSize": 2589288,
+        "backingStorageSize": 507869
+      },
+      "live": {
+        "elements": 301,
+        "images": 16,
+        "dialogs": 0,
+        "effects": 0
+      }
+    },
+    {
+      "label": "batch1:100choices10dialogs",
+      "dom": {
+        "documents": 1,
+        "nodes": 628,
+        "jsEventListeners": 445
+      },
+      "heap": {
+        "usedSize": 5026784,
+        "totalSize": 5914624,
+        "embedderHeapUsedSize": 2649536,
+        "backingStorageSize": 507869
+      },
+      "live": {
+        "elements": 301,
+        "images": 16,
+        "dialogs": 0,
+        "effects": 0
+      }
+    },
+    {
+      "label": "batch2:100choices10dialogs",
+      "dom": {
+        "documents": 1,
+        "nodes": 628,
+        "jsEventListeners": 445
+      },
+      "heap": {
+        "usedSize": 5143512,
+        "totalSize": 5914624,
+        "embedderHeapUsedSize": 2687616,
+        "backingStorageSize": 507869
+      },
+      "live": {
+        "elements": 301,
+        "images": 16,
+        "dialogs": 0,
+        "effects": 0
+      }
+    },
+    {
+      "label": "batch3:100choices10dialogs",
+      "dom": {
+        "documents": 1,
+        "nodes": 628,
+        "jsEventListeners": 445
+      },
+      "heap": {
+        "usedSize": 5235576,
+        "totalSize": 5914624,
+        "embedderHeapUsedSize": 2702680,
+        "backingStorageSize": 507869
+      },
+      "live": {
+        "elements": 301,
+        "images": 16,
+        "dialogs": 0,
+        "effects": 0
+      }
+    },
+    {
+      "label": "after navigating away",
+      "dom": {
+        "documents": 1,
+        "nodes": 4,
+        "jsEventListeners": 0
+      },
+      "heap": {
+        "usedSize": 970856,
+        "totalSize": 1310720,
+        "embedderHeapUsedSize": 732768,
+        "backingStorageSize": 164
+      },
+      "live": {
+        "elements": 3,
+        "images": 0,
+        "dialogs": 0,
+        "effects": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "method": "Actual full-document navigation and nativeBack with defaultdisableBFCache removed;pageshow.persisted true required, not synthetic.",
+  "before": {
+    "y": 5283,
+    "index": "3"
+  },
+  "after": {
+    "y": 5283,
+    "index": "3",
+    "restores": [
+      false,
+      true
+    ],
+    "effects": 0
+  }
+}
