@@ -110,6 +110,8 @@ export class MotionScope {
   }
   settle() {
     for (const a of [...this.animations]) a.cancel();
+    // cancel events arrive asynchronously; ownership is already settled synchronously.
+    this.animations.clear();
     for (const f of this.frames) cancelAnimationFrame(f);
     this.frames.clear();
   }

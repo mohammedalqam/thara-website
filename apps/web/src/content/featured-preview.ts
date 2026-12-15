@@ -3,6 +3,7 @@ import { villas } from "./villas";
 export const featuredPreview = {
   villa: villas.find((villa) => villa.key === "featured")!,
   status: "preview-fixture",
+  motionEnabled: true,
   fixtureNotice: "بيانات وصور تجريبية للتصميم؛ لا تصف الفيلا المميزة.",
   mediaNotice: "صورة مؤقتة من عقار آخر · للمعاينة فقط",
   title: "الفيلا المميزة",

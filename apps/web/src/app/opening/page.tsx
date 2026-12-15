@@ -10,8 +10,9 @@ import { HomeStory } from "@/components/home/home-story";
 import { Icon } from "@/components/ui/icon";
 import "./opening.css";
 export const metadata: Metadata = {
-  title: "ثرا — من العتبة إلى المكان | معاينة R05",
-  description: "معاينة خاصة للافتتاحية وكلمة ثرا وأريحا. المواد البصرية مؤقتة.",
+  title: "ثرا — من المكان إلى المميزة | معاينة R06",
+  description:
+    "معاينة خاصة للافتتاحية وكلمة ثرا وأريحا وكشف الفيلا المميزة. الصور والحقائق التجريبية مؤقتة.",
 };
 export default function OpeningPreview() {
   return (

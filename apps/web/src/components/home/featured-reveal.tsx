@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { FeaturedMotion } from "./featured-motion";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { featuredPreview as content } from "@/content/featured-preview";
@@ -24,6 +26,7 @@ export function FeaturedReveal() {
       </div>
       <div
         className={styles.stage}
+        data-featured-motion={content.motionEnabled ? "enabled" : "disabled"}
         data-featured-stage
         data-pin-eligible="false"
       >
@@ -33,7 +36,7 @@ export function FeaturedReveal() {
             <div className={styles.media} data-featured-media>
               <picture>
                 <source
-                  media="(min-width: 900px)"
+                  media="(min-width: 600px)"
                   srcSet={`${content.media.wideSmall} 960w, ${content.media.wide} 1440w`}
                   sizes="(min-width: 1300px) 1170px, calc(100vw - 80px)"
                   width="1440"
@@ -73,6 +76,9 @@ export function FeaturedReveal() {
       <div className={`container ${styles.closingLine}`} aria-hidden="true">
         <span />
       </div>
+      <Suspense>
+        <FeaturedMotion />
+      </Suspense>
     </section>
   );
 }

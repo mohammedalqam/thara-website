@@ -23,6 +23,7 @@ export function VillaFacts() {
         </p>
       </div>
       <figure className={styles.living}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- private pre-optimized derivatives, no external image service */}
         <img
           src={content.media.livingSmall}
           srcSet={`${content.media.livingSmall} 640w, ${content.media.living} 1000w`}
@@ -48,6 +49,7 @@ export function VillaFacts() {
         ))}
       </dl>
       <figure className={styles.detail}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- private pre-optimized derivatives, explicit sizes and byte budgets */}
         <img
           src={content.media.detailSmall}
           srcSet={`${content.media.detailSmall} 320w, ${content.media.detail} 480w`}
