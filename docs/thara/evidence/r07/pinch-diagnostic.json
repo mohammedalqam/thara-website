@@ -1,0 +1,35 @@
+{
+  "method": "Original native gesture attempt remained at1 and was NOT a pass. Follow-up includes accepted page/control document and maxTouchPoints5. Explicit CDP visual zoom is distinct from physical or native gesture acceptance.",
+  "rows": [
+    {
+      "label": "r07",
+      "gesture": {
+        "scale": 1,
+        "maxTouchPoints": 5,
+        "meta": "width=device-width, initial-scale=1, viewport-fit=cover"
+      },
+      "explicitVisualZoom": 2,
+      "gestureResult": "Blocked-not-observed-in-headless"
+    },
+    {
+      "label": "accepted",
+      "gesture": {
+        "scale": 1,
+        "maxTouchPoints": 5,
+        "meta": "width=device-width, initial-scale=1, viewport-fit=cover"
+      },
+      "explicitVisualZoom": 2,
+      "gestureResult": "Blocked-not-observed-in-headless"
+    },
+    {
+      "label": "control",
+      "gesture": {
+        "scale": 1,
+        "maxTouchPoints": 5,
+        "meta": "width=device-width,initial-scale=1"
+      },
+      "explicitVisualZoom": 2,
+      "gestureResult": "Blocked-not-observed-in-headless"
+    }
+  ]
+}

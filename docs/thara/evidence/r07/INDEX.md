@@ -1,0 +1,5 @@
+# R07 evidence index
+
+Source4c7521f; basec8c78a8. SummaryJSONandhashesonlyinGit. OriginalPNG/MP4/WEBM/ChromeTrace/heap/LHR/testoutputs/nativecontrols/scriptsandprivate51fixturesareinowner-onlyR07Pageandarchives. Previous135LHRremaininR06privatearchives.
+
+All12currentLHRarelisted;notbest-selected. Earliermemorytrialsandmethodologycorrectionsremainprivate,labelledbysource/trial. Finalmemory-all-connectedisstable628/445after300choices30dialogsafterwarmup. Nativegesturepinchwasnotobservedoncontroloracceptedpage;explicitvisualzoom2works. Physical/AT/fieldnotclaimed.

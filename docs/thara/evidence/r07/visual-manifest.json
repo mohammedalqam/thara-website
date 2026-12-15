@@ -1,0 +1,358 @@
+[
+  {
+    "file": "H01-H06-1440-2x.png",
+    "bytes": 12652248,
+    "sha256": "9a1bb3a2132c3aa12d0632974ccf9645cee3dfb4dff887eef14a5e1fe52b8152",
+    "pixels": [
+      2880,
+      13496
+    ]
+  },
+  {
+    "file": "H01-H06-1440-normal.mp4",
+    "bytes": 2201650,
+    "sha256": "c2c53e0c873a4c59a56e88a0cd244f78812ecf811aafd67a8980c721abd78f7d"
+  },
+  {
+    "file": "H01-H06-1440-normal.webm",
+    "bytes": 6150762,
+    "sha256": "99ba0d4f4628ade565f61a155a1b607405b41b5fa2456c1da6fa4f2489df22eb"
+  },
+  {
+    "file": "H01-H06-1440-reduced.mp4",
+    "bytes": 1725309,
+    "sha256": "af3c380004c41b5842c450d7d879db9b0485bda5bf6fd77ed9b1b6556059a777"
+  },
+  {
+    "file": "H01-H06-1440-reduced.webm",
+    "bytes": 5634454,
+    "sha256": "91ec66eff3b8777ebaf42eb863e87d15d78cbaedaf74bb94186e0ce0d452d567"
+  },
+  {
+    "file": "H01-H06-1440.png",
+    "bytes": 4902320,
+    "sha256": "6afffa71572b1c0dc30087ebcd4848a85d73c9c96e7e006fc1f55a6c83590fad",
+    "pixels": [
+      1440,
+      6748
+    ]
+  },
+  {
+    "file": "H01-H06-320-2x.png",
+    "bytes": 3231391,
+    "sha256": "ec166258aa7e177f773d616b90155f10a04fdd8133e231630f480a0459f9e0e7",
+    "pixels": [
+      640,
+      13458
+    ]
+  },
+  {
+    "file": "H01-H06-320.png",
+    "bytes": 1285312,
+    "sha256": "a7d8ff28470966c307a6593e84fdd593f13cd5485941a2e7dc36d0eb547a81d8",
+    "pixels": [
+      320,
+      6729
+    ]
+  },
+  {
+    "file": "H01-H06-390-2x.png",
+    "bytes": 4325451,
+    "sha256": "3154298bd51b7c71a949fc0ff4cc23f205e0a35e2ba276518b4053580d18c774",
+    "pixels": [
+      780,
+      14060
+    ]
+  },
+  {
+    "file": "H01-H06-390-normal.mp4",
+    "bytes": 901607,
+    "sha256": "1c16d98b8dd45f1af4fa4b3defb671b1c7611ac56414a94aea008467fee51696"
+  },
+  {
+    "file": "H01-H06-390-normal.webm",
+    "bytes": 2276827,
+    "sha256": "9f96fb63283aad6ea13538bfa3f40ddd36cbb643a546b5350c54d26f3de472be"
+  },
+  {
+    "file": "H01-H06-390-reduced.mp4",
+    "bytes": 686962,
+    "sha256": "df9c617f3880b85626519b9a6b8b1e776443bf7a18e0f8cbe99cf3d929136fd2"
+  },
+  {
+    "file": "H01-H06-390-reduced.webm",
+    "bytes": 2040863,
+    "sha256": "5c3f524858d24167f70294e16fbad55888add839541d02755254d6ea0809fb64"
+  },
+  {
+    "file": "H01-H06-390.png",
+    "bytes": 1691600,
+    "sha256": "6caafdad0bccb3b8d26eb1e65eb0e1df102de36aebf1a7860dbebfa9e947d6b1",
+    "pixels": [
+      390,
+      7030
+    ]
+  },
+  {
+    "file": "H01-H06-768-2x.png",
+    "bytes": 8212883,
+    "sha256": "afbf3324090f4fccdcff014a74f310289510922a816d517d9c8f43e1c7cb48e7",
+    "pixels": [
+      1536,
+      14062
+    ]
+  },
+  {
+    "file": "H01-H06-768.png",
+    "bytes": 3178278,
+    "sha256": "337184d4532aaad70f4692f1a3d2a77e155beda29ea68dbef86620014928a1c2",
+    "pixels": [
+      768,
+      7031
+    ]
+  },
+  {
+    "file": "H05-H06-connection-1440.png",
+    "bytes": 2539087,
+    "sha256": "ecf437218ea5867653692d2f2554c5ab4318edfa2c6544be266cc6147db79243",
+    "pixels": [
+      2880,
+      3610
+    ]
+  },
+  {
+    "file": "H05-H06-connection-390.png",
+    "bytes": 1017456,
+    "sha256": "1236e7811317af02ad70e67d2bbd5d4b7c5fa9b1f1855a041399dc573a14692f",
+    "pixels": [
+      780,
+      4124
+    ]
+  },
+  {
+    "file": "H06-1440.png",
+    "bytes": 1914014,
+    "sha256": "769582d37c76430437dfa94d02cb4b1def9afeb1c91d65581199361db0438c55",
+    "pixels": [
+      2880,
+      2344
+    ]
+  },
+  {
+    "file": "H06-320.png",
+    "bytes": 709069,
+    "sha256": "84fadcdb0230c684fe04871ffd02fac48a8dcffb2fc8eb80db8d950a0558b26a",
+    "pixels": [
+      640,
+      2871
+    ]
+  },
+  {
+    "file": "H06-390.png",
+    "bytes": 903805,
+    "sha256": "f0c8aa89e2cdbb82130ac0ea7091b17dff991d3742dcb8ebb887755a2390a86e",
+    "pixels": [
+      780,
+      2871
+    ]
+  },
+  {
+    "file": "H06-768.png",
+    "bytes": 1438655,
+    "sha256": "9f2d74237eef81d081d6444145c4d0c5afcff0ecfa37d5c1e2a8fe91ef8e6b91",
+    "pixels": [
+      1536,
+      2950
+    ]
+  },
+  {
+    "file": "H06-dialog-1440.png",
+    "bytes": 930480,
+    "sha256": "faadabe3b8cfaf93aa1de4e66db45f3e20f16f08efc21a14083ce8980f20e1fe",
+    "pixels": [
+      2880,
+      1800
+    ]
+  },
+  {
+    "file": "H06-dialog-320.png",
+    "bytes": 351551,
+    "sha256": "c0b9e11b309e4bb5e8516a04eeebbed47ad7ba1bb00b04cc6c7e352a182b479f",
+    "pixels": [
+      640,
+      1400
+    ]
+  },
+  {
+    "file": "H06-dialog-390.png",
+    "bytes": 497087,
+    "sha256": "49c7e8a0e046936d17269f40e587c852e4aed6b6f965b709bf02c5611da63f38",
+    "pixels": [
+      780,
+      1688
+    ]
+  },
+  {
+    "file": "H06-dialog-768.png",
+    "bytes": 952033,
+    "sha256": "76f1f0b781c3d674ffe9ba70d76556738832203b104a82ecc59febb332c57a94",
+    "pixels": [
+      1536,
+      2048
+    ]
+  },
+  {
+    "file": "H06-reveal-1440-0.png",
+    "bytes": 572911,
+    "sha256": "8962f619f633cb24d0480b996d6843c13644133749d969a95a51acb3b454c5c5",
+    "pixels": [
+      845,
+      564
+    ]
+  },
+  {
+    "file": "H06-reveal-1440-210.png",
+    "bytes": 231853,
+    "sha256": "e9bc79b7e04d1199085313a2e8f74f5e685b3887d3dda2072c034505d3b2c8f5",
+    "pixels": [
+      845,
+      564
+    ]
+  },
+  {
+    "file": "H06-reveal-1440-419.png",
+    "bytes": 233861,
+    "sha256": "628067a8ca5f62233fbefe7578ae08e16cb5a927a53957e8e0601e9f719b6232",
+    "pixels": [
+      845,
+      564
+    ]
+  },
+  {
+    "file": "H06-reveal-390-0.png",
+    "bytes": 211743,
+    "sha256": "a7487efc724fdc21a602cde24d4795c56c0adad3dd7155e3eb51c485bbe284f9",
+    "pixels": [
+      350,
+      438
+    ]
+  },
+  {
+    "file": "H06-reveal-390-210.png",
+    "bytes": 125079,
+    "sha256": "f5542ff63757b3298f48d938d2adb14b6d3342cdc0ad025b96c1e5d4fd22b54d",
+    "pixels": [
+      350,
+      438
+    ]
+  },
+  {
+    "file": "H06-reveal-390-419.png",
+    "bytes": 120029,
+    "sha256": "ea9cab5229e954011c8af2319e67a622e9dae8b9e1d088039b10c89fdf884e0b",
+    "pixels": [
+      350,
+      438
+    ]
+  },
+  {
+    "file": "H06-selected-1440-raw.png",
+    "bytes": 12420980,
+    "sha256": "e2834968dc0dc9872ae0f87701e067f81d33cb15328e0b2a7de778efdb0583cd",
+    "pixels": [
+      2880,
+      13496
+    ]
+  },
+  {
+    "file": "H06-selected-1440.png",
+    "bytes": 1697996,
+    "sha256": "2187bdf0348ed2d1235d141b44db8499d338d5c412dd212ef0ad282a8d38bfd6",
+    "pixels": [
+      2880,
+      2344
+    ]
+  },
+  {
+    "file": "H06-selected-320-raw.png",
+    "bytes": 3052533,
+    "sha256": "e87420297a51444e7e896d3e374e39d9bc66b8b84b4af489d2a4a17dea95f822",
+    "pixels": [
+      640,
+      13458
+    ]
+  },
+  {
+    "file": "H06-selected-320.png",
+    "bytes": 541021,
+    "sha256": "ed22dcc333a39ec3af406fada7747f5826f292a6460b25aa4931bc74d0a41679",
+    "pixels": [
+      640,
+      2871
+    ]
+  },
+  {
+    "file": "H06-selected-390-raw.png",
+    "bytes": 4081893,
+    "sha256": "adccfdad693ea45012b994e438c0892f028f8bffb088a45dd10a82143ba12ebd",
+    "pixels": [
+      780,
+      14060
+    ]
+  },
+  {
+    "file": "H06-selected-390.png",
+    "bytes": 673337,
+    "sha256": "c235b99f8a6e3297566f2c645f2b906ba17423d5332016bf92d5da2aad9aeb86",
+    "pixels": [
+      780,
+      2871
+    ]
+  },
+  {
+    "file": "H06-selected-768-raw.png",
+    "bytes": 8032689,
+    "sha256": "e4f3d54ea0f9dd1ce42eb68a8a67b9992adef91a529a1edf72fe3b76708a5e03",
+    "pixels": [
+      1536,
+      14062
+    ]
+  },
+  {
+    "file": "H06-selected-768.png",
+    "bytes": 1267409,
+    "sha256": "6a61d74b71e97354bc85f357e56eb2f4671b6f36d68c95b8a687a60730cb8b7c",
+    "pixels": [
+      1536,
+      2950
+    ]
+  },
+  {
+    "file": "H06-storyboard-1440.png",
+    "bytes": 1343441,
+    "sha256": "51dab255167cad1bf420141ef27b0374dd80eb764f0d742535b3b553d6becfa5",
+    "pixels": [
+      1024,
+      2163
+    ]
+  },
+  {
+    "file": "H06-storyboard-390.png",
+    "bytes": 860120,
+    "sha256": "45d628047d19ba1ddf9d56c9d6be587b8f9b6efab0957e8ba1d5f7c34312794e",
+    "pixels": [
+      584,
+      2193
+    ]
+  },
+  {
+    "file": "R07-race-1440.mp4",
+    "bytes": 787338,
+    "sha256": "2da4ba6f8366e274ae4629f40224ca9e7e4512319efab1c31a92faff8b795611"
+  },
+  {
+    "file": "R07-race-1440.webm",
+    "bytes": 2313405,
+    "sha256": "d08e04aa942ab7a66caea06869c6d7a190f986a6ab4285b9ad5ef39e4ebe0603"
+  }
+]

@@ -1,0 +1,966 @@
+{
+  "method": "Fresh phone DPR2,150ms RTT,1.6Mbps down,750kbps up,CPU4 applied byCDP;choosing un-preloaded frame4. 4s bounded observationRAF. No blank old photo;notfieldINP.",
+  "elapsed": 1321,
+  "requests": [
+    {
+      "url": "/preview-media/gallery-threshold-800.webp",
+      "time": 1797364956880
+    },
+    {
+      "url": "/preview-media/gallery-threshold-thumb.webp",
+      "time": 1797364956880
+    },
+    {
+      "url": "/preview-media/gallery-passage-thumb.webp",
+      "time": 1797364956880
+    },
+    {
+      "url": "/preview-media/gallery-gathering-thumb.webp",
+      "time": 1797364956880
+    },
+    {
+      "url": "/preview-media/gallery-rest-thumb.webp",
+      "time": 1797364956880
+    },
+    {
+      "url": "/preview-media/gallery-detail-thumb.webp",
+      "time": 1797364956881
+    },
+    {
+      "url": "/preview-media/gallery-passage-800.webp",
+      "time": 1797364956913
+    },
+    {
+      "url": "/preview-media/gallery-passage-480.webp",
+      "time": 1797364958103
+    },
+    {
+      "url": "/preview-media/gallery-rest-800.webp",
+      "time": 1797364958660
+    },
+    {
+      "url": "/preview-media/gallery-rest-480.webp",
+      "time": 1797364959354
+    },
+    {
+      "url": "/preview-media/gallery-detail-800.webp",
+      "time": 1797364959886
+    },
+    {
+      "url": "/preview-media/gallery-detail-480.webp",
+      "time": 1797364960810
+    }
+  ],
+  "samples": [
+    {
+      "t": 4988.39999999851,
+      "index": "0",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 4992.79999999702,
+      "index": "0",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5008.39999999851,
+      "index": "0",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5025.79999999702,
+      "index": "0",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5080,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5083.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5094.39999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5108.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5125.20000000298,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5142.29999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5158.39999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5175.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5192.5,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5209.10000000149,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5225.5,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5242.20000000298,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5259.5,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5275.60000000149,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5292.10000000149,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5308.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5325.39999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5341.70000000298,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5359,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5375.5,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5391.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5408.39999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5425.70000000298,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5442.29999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5458.60000000149,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5475.29999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5492.29999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5509,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5525.60000000149,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5542.89999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5559,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5575.29999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5591.89999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5609.20000000298,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5625.39999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5642.29999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5659.39999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5675.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5691.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5708.5,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5725.10000000149,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5741.89999999851,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5758.79999999702,
+      "index": "0",
+      "status": "loading",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5783.5,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5797.39999999851,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5808.5,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5826.20000000298,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5842,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5858.39999999851,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5919.5,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5940.29999999702,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 5947,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6033.89999999851,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6064,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6075.20000000298,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6092.20000000298,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6108.79999999702,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6126.20000000298,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6142.39999999851,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6158.5,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6175.5,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6192.29999999702,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6213.29999999702,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6225.60000000149,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6248.60000000149,
+      "index": "0",
+      "status": "revealing",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6277.79999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6311.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6315.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6325.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6342.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6358.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6376.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6391.79999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6408.89999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6425.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6442.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6459.29999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6475.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6491.89999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6509.5,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6525.29999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6542.29999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6558.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6575.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6594.89999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6610.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6625.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6641.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6658.79999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6675.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6692.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6708.5,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6725.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6742.29999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6758.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6775.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6792,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6809.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6825.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6841.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6858.79999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6875.89999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6892.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6908.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6925.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6941.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6960.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6975.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 6992.29999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7008.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7025,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7042.60000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7060.79999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7075.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7092.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7108.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7125.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7141.89999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7158.79999999702,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7175.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7191.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7212.10000000149,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7228.20000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7242.5,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7259.39999999851,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    },
+    {
+      "t": 7275.70000000298,
+      "index": "3",
+      "status": "ready",
+      "complete": true,
+      "valid": true
+    }
+  ]
+}

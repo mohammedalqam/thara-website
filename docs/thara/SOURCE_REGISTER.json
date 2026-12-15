@@ -1,7 +1,7 @@
 {
   "package": "THARA_2027_DEVELOPER_HANDOFF_FINAL.zip",
   "packageSha256": "df3784e1826e56d5c8a9f916f1fa731e5848fa3f5567e8b8ed2a34d925005d7f",
-  "authority": "Original v1.0 unchanged. Owner accepts R06 technical basis only; authorizes R06-REFINEMENT and DEC-V1-STATIC-01 (static marketing, all villas WhatsApp inquiry, no engine/DB/admin/mandatoryVercel). Art awaits owner; no R07.",
+  "authority": "Original v1.0 archive unchanged. Owner accepts R06-REFINEMENT c8; authorizes all R07.base/A only. DEC-ART-01 and DEC-V1-STATIC-01 remain binding. R07 art awaits owner; no later phase/merge/publish.",
   "sources": [
     {
       "path": "PROJECT-CONSTITUTION.md",
@@ -86,6 +86,18 @@
     {
       "path": "Execution_Prompts/R06-A.md",
       "sha256": "d9d524191599433a00f37f9e845ebeecb0ad27cde741294dadc6bbdc7ed130d4"
+    },
+    {
+      "path": "Execution_Prompts/R07.md",
+      "sha256": "3a69158da97ad4dd4226c79556cb92c2a962bd3ebf6442cc56068479c1a33d01"
+    },
+    {
+      "path": "Execution_Prompts/R07-A.md",
+      "sha256": "f64de4b11c18f24cddddd1168d20688b83874d20ee7f897a04b30f056a2d5431"
+    },
+    {
+      "path": "Documents/05_THARA_Full_Website_Page_Specifications_AR.md",
+      "sha256": "cd3709edc5322dcb11aea90748528b18a7e6ad109747a32d48f89838ac8f53fe"
     }
   ],
   "ownerDecisionOverrides": [

@@ -13,3 +13,15 @@
 | الحماية والاستمرارية |11§03 وCONTEXT_MAINTENANCE_PROTOCOL | branch/PRمسودة/معاينة خاصة/سجلات؛لاmain أونشر أوR07 |
 
 الوثائق الأصلية المؤرشفة ليست معدلة. قضايا المحرك التاريخية خارج v1،وليست محلولة أو ترخيصاً لإعادة الربط.
+
+## R07 — 2026-12-15
+
+| المتطلب | المرجع | التنفيذ والدليل | الحالة |
+|---|---|---|---|
+|8/4 و3:2 وهاتف4:5 و44px و96×72 |04H06/07§07| CSS واللوحات وgeometry | Pass-lab؛ الفن ينتظر المالك |
+| DEC-H06 وonecurrent وlatestintent وdecode و20اختياراً |06§09/§17 وR07-A| controller و98e2e وraceMP4 | Pass-lab |
+| dialog240/180 وEscape/Back/Focus |05V10/06§09| gallery-lightbox و18browserprofiles | Pass-lab |
+| fallback والتحميل والميزانيات |04H06/09§11/12| HTML و5staticprofiles وmanifest وموارد وLHR12 | Pass-lab |
+| الذاكرة والآثار والتنظيف |06§21/11§03| nativecontrols وheap و300/30 و5motionprofiles | Fixednewleak؛ CPU4/field مفتوحة |
+| هويةA ورابط صفحتها |05V10/09§11| fixtures مأذونة وapprovedSlugnull | بوابات مواد وربط لاحقة |
+| DEC-V1 وحماية المشروع | قرار المالك الأحدث |static/inquiry وpreservation وPR25draft | محفوظ؛ لا نشر أو مرحلة لاحقة |

@@ -1,0 +1,28 @@
+[
+  {
+    "mode": "fixed-source",
+    "before": {
+      "documents": 4,
+      "nodes": 23,
+      "jsEventListeners": 0
+    },
+    "after": {
+      "documents": 1,
+      "nodes": 5,
+      "jsEventListeners": 0
+    }
+  },
+  {
+    "mode": "fixed-source-cleared",
+    "before": {
+      "documents": 4,
+      "nodes": 23,
+      "jsEventListeners": 0
+    },
+    "after": {
+      "documents": 1,
+      "nodes": 245,
+      "jsEventListeners": 0
+    }
+  }
+]

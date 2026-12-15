@@ -1,0 +1,14 @@
+{
+  "source": "4c7521f12b2bc81dc193b4aa4c27cdbad2fa1e29",
+  "labOnly": true,
+  "fieldCWV": false,
+  "candidateRuns": 6,
+  "allRunsRetained": 12,
+  "thresholds": {
+    "score": 90,
+    "LCPms": 2500,
+    "TBTms": 200,
+    "CLS": 0.1
+  },
+  "result": "Pass-lab"
+}
