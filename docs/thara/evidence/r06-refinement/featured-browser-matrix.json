@@ -1,0 +1,518 @@
+[
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.79",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      {
+        "p": 0,
+        "clip": "inset(0% 0% 0% 58%)",
+        "scale": 1.06,
+        "top": 96.09375,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0.45,
+        "clip": "inset(0% 0% 0% 27.9882%)",
+        "scale": 1.03499,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 1,
+        "clip": "inset(0%)",
+        "scale": 1,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0.45,
+        "clip": "inset(0% 0% 0% 27.9882%)",
+        "scale": 1.03499,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0,
+        "clip": "inset(0% 0% 0% 58%)",
+        "scale": 1.06,
+        "top": 96.09375,
+        "header": 80,
+        "range": 675
+      }
+    ],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Pass",
+    "errors": []
+  },
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.79",
+    "width": 768,
+    "height": 1024,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Not run",
+    "errors": []
+  },
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.79",
+    "width": 390,
+    "height": 844,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Pass",
+    "errors": []
+  },
+  {
+    "engine": "chromium",
+    "version": "156.0.8078.79",
+    "width": 320,
+    "height": 700,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Not run",
+    "errors": []
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "noJS": true,
+    "completeImage": true,
+    "clip": "none"
+  },
+  {
+    "engine": "firefox",
+    "version": "162.0",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      {
+        "p": 0,
+        "clip": "inset(0% 0% 0% 58%)",
+        "scale": 1.059999942779541,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0.45,
+        "clip": "inset(0% 0% 0% 28%)",
+        "scale": 1.034999966621399,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 1,
+        "clip": "inset(0%)",
+        "scale": 1,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0.45,
+        "clip": "inset(0% 0% 0% 28%)",
+        "scale": 1.034999966621399,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0,
+        "clip": "inset(0% 0% 0% 58%)",
+        "scale": 1.059999942779541,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      }
+    ],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Pass",
+    "errors": []
+  },
+  {
+    "engine": "firefox",
+    "version": "162.0",
+    "width": 768,
+    "height": 1024,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Not run",
+    "errors": []
+  },
+  {
+    "engine": "firefox",
+    "version": "162.0",
+    "width": 390,
+    "height": 844,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Pass",
+    "errors": []
+  },
+  {
+    "engine": "firefox",
+    "version": "162.0",
+    "width": 320,
+    "height": 700,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Not run",
+    "errors": []
+  },
+  {
+    "engine": "firefox",
+    "width": 390,
+    "noJS": true,
+    "completeImage": true,
+    "clip": "none"
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 1440,
+    "height": 900,
+    "states": [
+      {
+        "p": 0,
+        "clip": "inset(0% 0% 0% 58%)",
+        "scale": 1.06,
+        "top": 96.0625,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0.449,
+        "clip": "inset(0% 0% 0% 28.080246%)",
+        "scale": 1.035067,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 1,
+        "clip": "inset(0%)",
+        "scale": 1,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0.449,
+        "clip": "inset(0% 0% 0% 28.080246%)",
+        "scale": 1.035067,
+        "top": 96,
+        "header": 80,
+        "range": 675
+      },
+      {
+        "p": 0,
+        "clip": "inset(0% 0% 0% 58%)",
+        "scale": 1.06,
+        "top": 96.0625,
+        "header": 80,
+        "range": 675
+      }
+    ],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Pass",
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 768,
+    "height": 1024,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Not run",
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 390,
+    "height": 844,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Pass",
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 320,
+    "height": 700,
+    "states": [],
+    "dir": "rtl",
+    "overflow": false,
+    "fonts": [
+      "Amiri",
+      "THARA UI Preview",
+      "THARA UI Preview"
+    ],
+    "facts": "preview-fixture",
+    "scope": {
+      "scopes": 3,
+      "listeners": 36,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 0,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "axe": "Not run",
+    "errors": []
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "noJS": true,
+    "completeImage": true,
+    "clip": "none"
+  }
+]

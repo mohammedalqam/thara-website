@@ -62,3 +62,14 @@ R02 مقبولة تأسيسياً بالـSHA380d35a، وفجواتها محفو
 | R06-A | Explicit authorization for all R06 subtasks | S02 paused WAAPI/native sticky;6971;fallback/resize/deep-link/Tab | Pass-lab; no self-approval of art |
 | R06.perf-fix | Reproduced below-fold font dependency | cf33 first-screen readiness;71 suite tests | Fixed-lab for this defect only |
 | R06.delivery | 11§03, continuity protocol and resume instruction | Four sizes/4MP4/87LHR/records/diff/draft PR23 | Await owner; no R07/merge/publish |
+
+## R06-REFINEMENT — 2026-12-15
+
+| ID | التفويض/التبعية | التنفيذ | الاعتماد/المتبقي |
+|---|---|---|---|
+| R06.TECH | قبول المالك لنتائج R06 | قاعدة3d محفوظة | تقني مقبول؛الفن غير معتمد |
+| R06.RF.H04 | صقل R06 فقط | تركيب حجر/ظل وكتابة عربية ونهاية ثابتة،S02 محفوظ | Await owner art |
+| R06.RF.H05 | صقل R06 فقط | صور/تفصيل متصل ومواصفات Amiri وتدفق مستقل للهاتف | Await owner art؛حقائق نهائية لاحقاً |
+| R06.RF.PERF | الحفاظ على الأداء والإتاحة | إصلاح قراءة الهندسة غير اللازمة واختبار0reads؛كل القياسات محفوظة | Pass-lab ضمن الحالات؛المراقبة والأجهزة/field مفتوحة |
+| DEC-V1-STATIC-01 | قرار المالك الصريح | inquiry للأربع،واتساب،static export فعلي | قرار معتمد؛ليس إذن نشر أو مرحلة جديدة |
+| R06.RF.delivery | بروتوكول الاستمرارية | branch/PR24/صور أصلية/قبل وبعد/تسجيلات/اختبارات/diff/سجلات | توقف للمراجعة؛لاR07 |

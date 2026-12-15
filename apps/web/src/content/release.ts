@@ -1,0 +1,13 @@
+/** DEC-V1-STATIC-01. Number sourced from the unchanged main index.html. */
+export const release = {
+  decision: "DEC-V1-STATIC-01",
+  mode: "static-marketing",
+  channel: "whatsapp",
+  bookingEngine: false,
+  database: false,
+  admin: false,
+  requiredHost: null,
+} as const;
+export const inquiryHref =
+  "https://wa.me/972584429998?text=" +
+  encodeURIComponent("مرحباً ثرا، أود الاستفسار عن الفلل والتوفّر في أريحا.");

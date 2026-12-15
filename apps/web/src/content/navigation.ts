@@ -19,25 +19,25 @@ export const plannedRoutes = [
   {
     key: "featured",
     path: null,
-    status: "needs-approved-slug-and-id",
+    status: "needs-approved-slug",
     legacy: [],
   },
   {
     key: "reef",
     path: null,
-    status: "needs-approved-slug-and-id",
+    status: "needs-approved-slug",
     legacy: ["/villas/al-reef/"],
   },
   {
     key: "anaqa",
     path: null,
-    status: "needs-approved-slug-and-id",
+    status: "needs-approved-slug",
     legacy: ["/villas/al-anaqa/"],
   },
   {
     key: "hudoo",
     path: null,
-    status: "needs-approved-slug-and-id",
+    status: "needs-approved-slug",
     legacy: ["/villas/al-hudoo/"],
   },
   { key: "owners", path: "/owners", status: "proposed", legacy: [] },
@@ -66,7 +66,7 @@ export const plannedRoutes = [
     legacy: ["/privacy.html"],
   },
   { key: "terms", path: "/terms", status: "proposed", legacy: ["/terms.html"] },
-  { key: "booking-policy", path: null, status: "needs-BK", legacy: [] },
+  { key: "booking-policy", path: null, status: "out-of-v1-scope", legacy: [] },
   {
     key: "booking-status",
     path: null,

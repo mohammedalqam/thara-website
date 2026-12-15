@@ -1,0 +1,32 @@
+{
+  "source": "1e1758820ec3da50bd22d6110d0ff9d3c1ae259c",
+  "method": "Native full document navigation and Back;Playwright defaultBFCache-disable flag omitted;actualpageshow.persisted recorded,not synthetic event.",
+  "before": {
+    "scrollY": 3102,
+    "progress": "0.450"
+  },
+  "after": {
+    "events": [
+      false,
+      true
+    ],
+    "scrollY": 3102,
+    "progress": "0.450",
+    "pin": "active",
+    "scope": {
+      "scopes": 3,
+      "listeners": 37,
+      "observers": 5,
+      "timers": 0,
+      "frames": 0,
+      "animations": 2,
+      "triggers": 0,
+      "ids": [
+        "H01-S01",
+        "H02-H03",
+        "H04-S02"
+      ]
+    },
+    "videoPaused": true
+  }
+}

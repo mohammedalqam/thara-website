@@ -1,4 +1,6 @@
 /**
+ * Historical future scope only. DEC-V1-STATIC-01 excludes this entire port from
+ * v1. No runtime consumer; reactivation requires a separate owner decision.
  * Future H07/A07 integration boundary, NOT an adapter or an operational API.
  * No fetch, database driver, environment secret, engine import or live endpoint.
  * Document 10 v1.0 supersedes the historical engine payloads. R08 must reconcile
@@ -56,4 +58,4 @@ export interface FutureBookingPort {
   // Creation/contact/status capability contracts stay blocked until BK + security
   // review. Never infer an authorization scope from an idempotency key alone.
 }
-export const bookingIntegrationState = "not-connected" as const;
+export const bookingIntegrationState = "out-of-v1-scope" as const;

@@ -41,3 +41,7 @@ IMG_6885 محفوظ بحجم1512×2016. مركز القص الواسع(.50,.44) 
 ## R06 — 2026-12-15
 
 W02 and VL remain preview fixtures under the latest owner permission. H04 uses IMG_4602.JPG with EXIF transpose and independent wide/phone crops; H05 uses IMG_4622.webp and IMG_6860.webp. No image identity as A is asserted; visible captions say another property. Eight WebP derivatives are crop/resize only, with no generated or retouched details and no derivative EXIF. prepare-featured-media.py, private manifest, hashes and measured bytes are preserved. There are21 private ignored runtime fixtures; no property media is pushed to Git. Excel15 remains unchanged. True A photos/film/rights and confirmed VL facts are required before final acceptance; the shooting brief is in R06-REVIEW§8, not a blocker for the authorized current preview.
+
+## R06-REFINEMENT — 2026-12-15
+
+لا صورة أو مشتق عقار جديد. الصور نفسها استعملت لإثبات الفرق بالتكوين؛21fixture خاصة خارج Git،مع بصمات المصادر والحقوق السابقة محفوظة. الصور والحقائق التجريبية في H04/H05 مأذونة وموسومة،ولا تدخل سجلات حقيقة الفيلا أو نص واتساب. اللوحات ومقارنات قبل/بعد لقطات متصفح فعلية؛المساحة الرمادية خارج اللقطة الأقصر. أصل الفيلم ومواد الإطلاق وحقوقها وحقائقVL للقبول النهائي؛لا مانع جديد لمراجعة الصقل الحالي. Excel15 وأصل الحزمة لم يتغيرا.

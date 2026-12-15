@@ -1,0 +1,46 @@
+[
+  {
+    "file": "R06RF-before-after-H04-1440.png",
+    "scene": "H04",
+    "viewportCssWidth": 1440,
+    "beforeSource": "3d2dd62 (runtimecf33)",
+    "afterSource": "1e17588",
+    "beforeCssHeight": 1220.5,
+    "afterCssHeight": 1419.0,
+    "beforeSha256": "9ec8986858ac6dafd969c5a5062f7f0194d345b59feed17a9f48e5a9daf8759e",
+    "afterSha256": "a5dc623580ff824c518c09d1a2a70df6bb97efa0209bd03450b094da54e82d7c"
+  },
+  {
+    "file": "R06RF-before-after-H05-1440.png",
+    "scene": "H05",
+    "viewportCssWidth": 1440,
+    "beforeSource": "3d2dd62 (runtimecf33)",
+    "afterSource": "1e17588",
+    "beforeCssHeight": 1447.5,
+    "afterCssHeight": 1193.5,
+    "beforeSha256": "cf757160add7c445fd4c91f9599c93ee5e26d25f81a552c00b8542929a6fbe6c",
+    "afterSha256": "74bd892a6b89e8d62de6c7131588e1284ec58397bc1587cbde545a9c59b6a845"
+  },
+  {
+    "file": "R06RF-before-after-H04-390.png",
+    "scene": "H04",
+    "viewportCssWidth": 390,
+    "beforeSource": "3d2dd62 (runtimecf33)",
+    "afterSource": "1e17588",
+    "beforeCssHeight": 1061.5,
+    "afterCssHeight": 1240.5,
+    "beforeSha256": "aa044a4a53d1ac46fe61a4694496df4481f29c462636ae8b8782f42dddd4639f",
+    "afterSha256": "970e9d2024e7b2adf96f9b0a0c068aa7b77a105945bdd2efda241ad01e3c9c1e"
+  },
+  {
+    "file": "R06RF-before-after-H05-390.png",
+    "scene": "H05",
+    "viewportCssWidth": 390,
+    "beforeSource": "3d2dd62 (runtimecf33)",
+    "afterSource": "1e17588",
+    "beforeCssHeight": 1413.0,
+    "afterCssHeight": 1178.0,
+    "beforeSha256": "859c21b55ba74d6d8bb06717226ba644927d18501bedc4ad63f328438b55d718",
+    "afterSha256": "d819fcbf2cb94dd08e93b4f884e1777a61e7c21b375f825e13deaa090f0b92f0"
+  }
+]

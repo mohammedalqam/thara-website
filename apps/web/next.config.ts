@@ -7,6 +7,7 @@ if (process.env.THARA_PREVIEW_ONLY !== "1") {
 }
 
 const config: NextConfig = {
+  output: process.env.THARA_STATIC_EXPORT === "1" ? "export" : undefined,
   poweredByHeader: false,
   reactStrictMode: true,
   allowedDevOrigins: ["127.0.0.1"],
@@ -14,6 +15,7 @@ const config: NextConfig = {
   outputFileTracingRoot: process.cwd(),
   // This application is an authenticated Cloud preview, never the Pages build.
   async headers() {
+    if (process.env.THARA_STATIC_EXPORT === "1") return [];
     return [
       {
         source: "/:path*",

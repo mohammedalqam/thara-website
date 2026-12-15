@@ -1,0 +1,34 @@
+[
+  {
+    "label": "base",
+    "width": 390,
+    "reduced": false,
+    "reads": 1,
+    "pin": "static",
+    "eligible": "false"
+  },
+  {
+    "label": "base",
+    "width": 1440,
+    "reduced": true,
+    "reads": 1,
+    "pin": "static",
+    "eligible": "false"
+  },
+  {
+    "label": "candidate",
+    "width": 390,
+    "reduced": false,
+    "reads": 0,
+    "pin": "static",
+    "eligible": "false"
+  },
+  {
+    "label": "candidate",
+    "width": 1440,
+    "reduced": true,
+    "reads": 0,
+    "pin": "static",
+    "eligible": "false"
+  }
+]

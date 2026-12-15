@@ -1,0 +1,156 @@
+[
+  {
+    "width": 320,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 320,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 390,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 390,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 599,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 599,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 600,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 600,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 768,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 768,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 899,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 899,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 900,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 900,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1199,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1199,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1200,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1200,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1440,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1440,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1920,
+    "font": 16,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  },
+  {
+    "width": 1920,
+    "font": 32,
+    "overflow": 0,
+    "bad": [],
+    "eligible": "false"
+  }
+]

@@ -7,10 +7,11 @@ import { HeroVideo } from "@/components/home/hero-video";
 import { FeaturedReveal } from "@/components/home/featured-reveal";
 import { VillaFacts } from "@/components/home/villa-facts";
 import { HomeStory } from "@/components/home/home-story";
+import { inquiryHref } from "@/content/release";
 import { Icon } from "@/components/ui/icon";
 import "./opening.css";
 export const metadata: Metadata = {
-  title: "ثرا — من المكان إلى المميزة | معاينة R06",
+  title: "ثرا — من المكان إلى المميزة | صقل R06",
   description:
     "معاينة خاصة للافتتاحية وكلمة ثرا وأريحا وكشف الفيلا المميزة. الصور والحقائق التجريبية مؤقتة.",
 };
@@ -72,7 +73,7 @@ export default function OpeningPreview() {
                 </p>
                 <div className="opening-actions">
                   <Link className="button" href="#booking" prefetch={false}>
-                    تحقّق من التوفّر <Icon name="arrow" />
+                    استفسر عن الإقامة <Icon name="arrow" />
                   </Link>
                   <Link
                     className="text-link"
@@ -109,17 +110,25 @@ export default function OpeningPreview() {
           </p>
           <div className="opening-scope-grid">
             <div id="booking">
-              <h3>تحقّق من التوفّر</h3>
+              <h3>استفسر عن الإقامة</h3>
               <p>
-                وجهة الفيلا المميزة محجوزة للمرحلة المخصّصة للحجز. لا تقويم أو
-                دفع أو استقبال طلبات هنا.
+                للاستفسار عن الإقامة والتوفّر، تواصلوا مع ثرا عبر واتساب. لا يوجد
+                تأكيد آلي أو دفع إلكتروني.
               </p>
+              <a
+                className="text-link"
+                href={inquiryHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                تواصل عبر واتساب <Icon name="arrow" />
+              </a>
             </div>
             <div id="preview-collection">
               <h3>مجموعة ثرا</h3>
               <p>
-                المميزة للحجز؛ الريف والأناقة والهدوء للاستفسار. عرض المجموعة في
-                مرحلته اللاحقة.
+                المميزة والريف والأناقة والهدوء؛ الاستفسارات عبر واتساب. عرض
+                المجموعة في مرحلته اللاحقة.
               </p>
             </div>
             <div id="preview-owners">

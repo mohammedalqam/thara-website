@@ -1,0 +1,22 @@
+[
+  {
+    "mode": "refined-desktop",
+    "method": "Max FunctionCall in the chunk containing H04-S02, not a whole-task root-cause claim",
+    "maxCallMs": 3.636
+  },
+  {
+    "mode": "refined-phone",
+    "method": "Max FunctionCall in the chunk containing H04-S02, not a whole-task root-cause claim",
+    "maxCallMs": 1.198
+  },
+  {
+    "mode": "refined-phone-reduced",
+    "method": "Max FunctionCall in the chunk containing H04-S02, not a whole-task root-cause claim",
+    "maxCallMs": 0.05
+  },
+  {
+    "mode": "refined-phone-cpu1",
+    "method": "Max FunctionCall in the chunk containing H04-S02, not a whole-task root-cause claim",
+    "maxCallMs": 0.107
+  }
+]

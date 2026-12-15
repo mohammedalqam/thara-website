@@ -42,3 +42,7 @@
 ## DEC-R06-01 — 2026-12-15 — proposed for owner review
 
 H04 uses the architectural shadow stage, an image aperture and a fixed frame edge; title and actions remain outside the clip. H05 changes to stone, typographic facts and a smaller detail. Mobile has a separate full4:5 composition without pinning. References:04H04/H05,06S02,07 and DEC-ART-01. Other-villa photos and fictional facts are explicitly authorized and visibly labelled only for this private preview. They do not describe A or update real records. Evidence is in the private R06 review Page. R05 art at6a remains accepted; R06 art awaits the owner.
+
+## R06-REFINEMENT — 2026-12-15
+
+DEC-R06-RF-01 مقترح فني للمراجعة: H04 يعبر من الحجر إلى الظل ويمنح الصورة سياقاً معمارياً وكتابة ونهاية كاملة،بدلاً من إطار داكن منفرد. H05 يجمع التفصيل والصورة وصفوف المواصفات. الهاتف تركيب مستقل دون pin. الصور نفسها في قبل/بعد؛لا إعادة توليد أو اختراع تفاصيل. المراجع04/06/07/14 وDEC-ART-01. لا اعتماد للفن نيابة عن المالك،ولا إعادة تصميم H01–H03.
