@@ -41,3 +41,7 @@ Corrected C passed 13/13 (49883556559) and four-size openings/desktop overview i
 
 ## R16.1 source checkpoint
 R15 31/31 and D visual comparison reviewed; qualified for intermediate progression, actual property identities/rights and final metrics still blocked. Explicit owner R16 authorization. M28/O01–04 source refined, O04 omitted for lack of OW proof; source c66a8b9dae2c3da0a0fbd05755b7699add2fee2f, CI 8e853778843c35809fe28c9e1cc09c5166247167, run 49890077085 pending. M29/M30/M31 pending. No R17/merge/publication.
+
+
+## R16.2 source checkpoint
+R16.1 9/9 passed, lab budgets and four-size openings/O02/O03 reviewed. O05–07 source refined with discussion-only scope, 30%/420ms line, native FAQ. CI candidate ea49d24de843dcdfa7557bcd3829846f55eccd78 / run 49890957402 pending verification. O08–09/M30 and R16.close/M31 not started. OW approvals remain blocked.
