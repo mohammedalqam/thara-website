@@ -18,6 +18,7 @@
 .page[data-recipe="edge"] .storyDetail { margin-inline-start: 0; margin-inline-end: auto; }
 .page[data-recipe="album"] .storyTitle { border-block-start: 1px solid var(--color-border); padding-block-start: var(--space-5); }
 @container other-villa (min-width: 64rem) {
+  .albumMobileDetail { display: none; }
   .heroInner, .story { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
   .page[data-recipe="horizon"] .heroCopy { grid-column: 1 / 9; }
   .page[data-recipe="horizon"] .heroImage { grid-column: 1 / -1; }
