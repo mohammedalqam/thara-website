@@ -52,7 +52,8 @@ for (const villa of villas) {
       await page.goto(route);
       for (const fontSize of ["16px", "32px"]) {
         await page.locator("html").evaluate((el, size) => { el.style.fontSize = size; }, fontSize);
-        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        const actual = await page.evaluate(() => document.documentElement.scrollWidth);
+        expect(actual, `${villa.key} at ${width}px / ${fontSize}`).toBeLessThanOrEqual(width + 1);
       }
       await expect(page.locator("h1")).toBeVisible();
     });
@@ -93,4 +94,25 @@ test("R15 album shows two images at tablet width and one on phone", async ({ pag
   await expect(images).toHaveCount(2);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(images).toHaveCount(1);
+});
+
+test("R15 three independent desktop and mobile hero recipes", async ({ page }) => {
+  for (const [key, recipe] of [["reef","horizon"],["anaqa","edge"],["hudoo","album"]] as const) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/villas/preview-" + key);
+    const hero = page.locator("[data-villa-scene]").first();
+    const h = (await hero.locator("h1").boundingBox())!;
+    const photo = (await hero.locator("[data-detail-image]").first().boundingBox())!;
+    if (recipe === "edge") expect(Math.abs(h.x-photo.x)).toBeGreaterThan(100);
+    else expect(photo.y).toBeGreaterThan(h.y+h.height);
+    await expect(hero.locator("[data-detail-image]:visible")).toHaveCount(recipe==="album"?2:1);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(hero.locator("[data-detail-image]:visible")).toHaveCount(1);
+    const mobileTitle = (await hero.locator("h1").boundingBox())!;
+    const mobilePhoto = (await hero.locator("[data-detail-image]").first().boundingBox())!;
+    if(recipe==="edge") expect(mobilePhoto.y).toBeLessThan(mobileTitle.y);
+    else expect(mobileTitle.y).toBeLessThan(mobilePhoto.y);
+    await expect(page.locator("[data-inquiry-recovery]")).toContainText("واتساب");
+  }
 });

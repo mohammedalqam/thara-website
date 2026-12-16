@@ -21,10 +21,10 @@ export const ownerTopics = [
 ] as const;
 
 export const ownerSteps = [
-  { number: "٠١", title: "عرّفونا بالمكان", description: "ابدؤوا باسم الفيلا والمنطقة وفكرة أولية عن احتياجاتكم." },
-  { number: "٠٢", title: "نتحدث معاً", description: "نناقش طبيعة المكان وأهدافكم من التعاون." },
-  { number: "٠٣", title: "نتفق على النطاق", description: "تُحدد المسؤوليات والشروط قبل الالتزام." },
-  { number: "٠٤", title: "نبدأ باتفاق", description: "لا يبدأ التعاون إلا بعد موافقة الطرفين." },
+  { number: "٠١", title: "عرّفونا بالمكان", description: "ابدؤوا باسم الفيلا والمنطقة وفكرة أولية عن احتياجاتكم.", actor: "المالك", outcome: "تعريف أولي بالمكان" },
+  { number: "٠٢", title: "نتحدث معاً", description: "نناقش طبيعة المكان وأهدافكم من التعاون.", actor: "المالك وثرا", outcome: "فهم الاحتياجات والأولويات" },
+  { number: "٠٣", title: "نتفق على النطاق", description: "تُحدد المسؤوليات والشروط قبل الالتزام.", actor: "المالك وثرا", outcome: "نطاق وشروط قابلة للمراجعة" },
+  { number: "٠٤", title: "نبدأ باتفاق", description: "لا يبدأ التعاون إلا بعد موافقة الطرفين.", actor: "الطرفان", outcome: "اتفاق واضح إذا تم اعتماده" },
 ] as const;
 
 export const ownerFaq = [

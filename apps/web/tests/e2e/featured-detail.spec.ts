@@ -108,3 +108,22 @@ test("R14 gallery keyboard and arrival details preserve focus", async ({ page })
   await expect(summary.locator("..")).toHaveAttribute("open", "");
   await expect(summary).toBeFocused();
 });
+
+test("R14 copy selection works and failure leaves a manual read-only recovery", async ({ browser }) => {
+  const ctx=await browser.newContext({ permissions:["clipboard-read","clipboard-write"] });
+  try {
+    const page=await ctx.newPage();
+    await page.goto(route+"#inquiry");
+    await page.locator('label:has(input[value="place"])').click();
+    await page.getByRole("button",{name:"نسخ الرسالة"}).click();
+    await expect(page.getByRole("status").filter({hasText:"نُسخت الرسالة"})).toBeVisible();
+    expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain("تفاصيل الفيلا المميزة");
+    await page.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:()=>Promise.reject(new Error("denied"))}}));
+    await page.getByRole("button",{name:"نسخ الرسالة"}).click();
+    const manual=page.locator("#inquiry-manual");
+    await expect(manual).toBeVisible();
+    await expect(manual).toHaveAttribute("readonly","");
+    await expect(manual).toBeFocused();
+    await expect(manual).toHaveValue(/تفاصيل الفيلا المميزة/);
+  } finally { await ctx.close(); }
+});

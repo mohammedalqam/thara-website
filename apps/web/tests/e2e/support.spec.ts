@@ -71,3 +71,28 @@ test("R17 legal contents and contact links work without JavaScript", async ({ br
     await expect(page.locator("[data-contact-kind]")).toHaveCount(3);
   } finally { await context.close(); }
 });
+
+test("R17 routes are private preview, booking and admin routes stay absent", async ({ request }) => {
+  for (const route of ["/about", "/contact", "/privacy", "/terms"]) {
+    const response = await request.get(route);
+    expect(response.status(),route).toBe(200);
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+  }
+  for (const route of ["/booking/status", "/checkout", "/admin", "/missing-r17-test"]) {
+    const response = await request.get(route);
+    expect(response.status(),route).toBe(404);
+    expect(response.headers()["x-robots-tag"]).toContain("noindex");
+  }
+});
+
+test("R17 draft status stays visible in print; mobile 404 prioritizes recovery", async ({ page }) => {
+  await page.goto("/terms");
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByText("مسودة هيكلية غير معتمدة، وليست سياسة نافذة.")).toBeVisible();
+  await page.emulateMedia({ media: "screen" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/missing-r17-test");
+  const h = (await page.locator("h1").boundingBox())!;
+  const art = (await page.locator('main [aria-hidden="true"]').first().boundingBox())!;
+  expect(h.y).toBeLessThan(art.y);
+});

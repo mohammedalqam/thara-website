@@ -24,7 +24,7 @@ export default function OwnersPage() {
             <Link href="/villas" prefetch={false}>مجموعة الفلل</Link>
             <a href="#owners-title" aria-current="page">خدمات الملاك</a>
           </nav>
-          <a href="#partner" className="text-link">ابدأ الحديث معنا <Icon name="arrow" /></a>
+          <a href="#partner" className="text-link"><span>ابدأ الحديث معنا</span> <Icon name="arrow" /></a>
         </div>
       </header>
       <main>
@@ -33,9 +33,9 @@ export default function OwnersPage() {
             <div className={styles.heroCopy}>
               <p className={styles.chapter}>ثرا / لأصحاب الفلل</p>
               <h1 id="owners-title" tabIndex={-1}>تعاون يبدأ<br /><span>بفهم فيلتكم.</span></h1>
-              <p className={styles.lead}>ثرا تعمل في تسويق وإدارة الفلل الخاصة في أريحا. لنتحدث عن الطريقة التي يمكن أن نقدّم بها مكانكم للضيوف.</p>
-              <a href="#partner" className="button">ابدأ الحديث معنا <Icon name="arrow" /></a>
-              <p className={styles.notice}>معاينة خاصة؛ نطاق الخدمات والشروط التفصيلية قيد الاعتماد.</p>
+              <p className={styles.lead}>لكل فيلا طابعها. نناقش معكم كيف تُقدَّم للضيوف، وكيف يتضح نطاق التعاون في التسويق والإدارة، قبل أي اتفاق.</p>
+              <a href="#partner" className="button"><span>ابدأ الحديث معنا</span> <Icon name="arrow" /></a>
+              <p className={styles.notice}>لأصحاب الفلل في أريحا · نطاق الخدمات والشروط التفصيلية قيد الاعتماد.</p>
             </div>
             <div className={styles.heroArt} data-owner-motion="hero">
               <VillaPicture photo={ownerMedia.hero} caption={ownerPreview.imageNotice} priority />
@@ -61,7 +61,7 @@ export default function OwnersPage() {
             <h2 id="owners-method">المكان أولاً.<br />ثم طريقة تقديمه.</h2>
             <p className={styles.lead}>لكل فيلا تفاصيلها، ولكل مالك أولوياته.</p>
             <p>نناقش تفاصيل فيلتكم وأهدافكم ونحدد نطاق تعاون مناسب قبل البدء. لا نضع خدمة أو التزاماً ضمن الاتفاق قبل أن يكون واضحاً للطرفين.</p>
-            <Link href="/villas" className="text-link" prefetch={false}>تعرّفوا إلى مجموعة ثرا <Icon name="arrow" /></Link>
+            <Link href="/villas" className="text-link" prefetch={false}><span>تعرّفوا إلى مجموعة ثرا</span> <Icon name="arrow" /></Link>
           </div>
           <VillaPicture photo={ownerMedia.method} caption={ownerPreview.imageNotice} className={styles.methodArt} />
         </section>
@@ -72,7 +72,7 @@ export default function OwnersPage() {
             <div className={styles.scopeIntro}>
               <p className="eyebrow">المسؤوليات / ٠٥</p>
               <h2 id="owners-scope">نتفق على التفاصيل<br />قبل أن نبدأ.</h2>
-              <p>أربعة محاور للنقاش، وليست قائمة خدمات تعاقدية أو التزامات جاهزة.</p>
+              <p>نحدد معاً نطاق الخدمة، ومن يتولى كل مسؤولية، والشروط التجارية. هذه محاور للنقاش وليست خدمات تعاقدية معتمدة.</p>
             </div>
             <dl className={styles.scopeList}>
               {ownerTopics.map((topic, i) => (
@@ -95,6 +95,7 @@ export default function OwnersPage() {
                 <li key={step.number}>
                   <bdi className={styles.stepNumber} aria-hidden="true">{step.number}</bdi>
                   <h3>{step.title}</h3><p>{step.description}</p>
+                  <dl className={styles.stepDetails}><div><dt>المسؤول</dt><dd>{step.actor}</dd></div><div><dt>النتيجة المقترحة</dt><dd>{step.outcome}</dd></div></dl>
                 </li>
               ))}
             </ol>
@@ -117,13 +118,13 @@ export default function OwnersPage() {
           <div className={styles.partnerCopy}>
             <p className="eyebrow">باب الشراكة / ٠٨</p>
             <h2 id="owners-partner">حدّثونا<br />عن فيلتكم.</h2>
-            <p>يمكنكم بدء الحديث باسم الفيلا والمنطقة العامة وما ترغبون بمناقشته. لا حاجة لإرسال مستندات أو معلومات حساسة.</p>
+            <p>ابدؤوا برسالة قصيرة عن فيلتكم والمنطقة العامة وهدف التعاون. أضيفوا التفاصيل داخل واتساب، دون مستندات أو معلومات حساسة.</p>
           </div>
           <div className={styles.letter}>
             <div className={styles.letterTop}><span>مراسلات ثرا</span><span>استفسار مالك</span></div>
             <p className={styles.message}>{ownerMessage}</p>
-            <p>يفتح الرابط واتساب برسالة جاهزة لمراجعتها وتعديلها وإرسالها بأنفسكم.</p>
-            <a className="button" data-owner-inquiry href={ownerInquiryHref} target="_blank" rel="noopener noreferrer">نبدأ عبر واتساب <Icon name="arrow" /></a>
+            <p>اختاروا بدء الحديث، ثم راجعوا الرسالة وأضيفوا ما يناسبكم داخل واتساب.</p>
+            <a className="button" data-owner-inquiry href={ownerInquiryHref} target="_blank" rel="noopener noreferrer"><span>نبدأ عبر واتساب</span> <Icon name="arrow" /></a>
             <p className={styles.notice}>لا يستقبل الموقع بياناتكم أو يرسل الطلب تلقائياً. التواصل لا ينشئ التزاماً أو قبولاً.</p>
             <InquiryRecovery className={styles.notice} />
           </div>
@@ -134,8 +135,8 @@ export default function OwnersPage() {
             <div><p className="eyebrow">ثرا / تعاون</p><h2 id="owners-end">لنبدأ<br />بفهم المكان.</h2></div>
             <div className={styles.finaleActions}>
               <p>تواصلوا معنا لمناقشة شكل التعاون الذي يناسب فيلتكم.</p>
-              <a href="#partner" className="button">ابدأ الحديث <Icon name="arrow" /></a>
-              <a href={ownerInquiryHref} data-owner-inquiry className="text-link" target="_blank" rel="noopener noreferrer">واتساب الملاك <Icon name="arrow" /></a>
+              <a href="#partner" className="button"><span>ابدأ الحديث</span> <Icon name="arrow" /></a>
+              <a href={ownerInquiryHref} data-owner-inquiry className="text-link" target="_blank" rel="noopener noreferrer"><span>واتساب الملاك</span> <Icon name="arrow" /></a>
             </div>
           </div>
           <footer className={`container ${styles.footer}`}>
@@ -143,7 +144,7 @@ export default function OwnersPage() {
             <span>أريحا، فلسطين</span>
             <Link href="/about" prefetch={false} className="text-link">عن ثرا</Link>
             <Link href="/contact" prefetch={false} className="text-link">تواصل معنا</Link>
-            <Link href="/villas" className="text-link" prefetch={false}>مجموعة الفلل <Icon name="arrow" /></Link>
+            <Link href="/villas" className="text-link" prefetch={false}><span>مجموعة الفلل</span> <Icon name="arrow" /></Link>
           </footer>
         </section>
       </main>

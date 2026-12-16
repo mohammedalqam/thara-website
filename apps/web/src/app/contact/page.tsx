@@ -25,11 +25,11 @@ export default function ContactPage() {
         </div>
         <div className={styles.contactRows}>
           {contactOptions.map((option) => (
-            <article key={option.kind} className={styles.contactRow}>
+            <article key={option.kind} data-contact-lane={option.kind} className={styles.contactRow}>
               <p className="eyebrow">{option.kind === "owner" ? "لأصحاب الفلل" : "للضيوف"}</p>
               <h2>{option.title}</h2>
               <p>{option.description}</p>
-              <a data-contact-kind={option.kind} href={option.href} target="_blank" rel="noopener noreferrer" className="text-link">{option.action} <Icon name="arrow" /></a>
+              <a data-contact-kind={option.kind} href={option.href} target="_blank" rel="noopener noreferrer" className="text-link"><span>{option.action}</span> <Icon name="arrow" /></a>
             </article>
           ))}
           <p className={styles.muted}>قناة التواصل الحالية: واتساب. تُعتمد تفاصيل التواصل وساعات الرد قبل الإطلاق.</p>

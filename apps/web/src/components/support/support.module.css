@@ -59,3 +59,35 @@
   .legalGrid { display: block; }
   .legalBody section { break-inside: avoid; }
 }
+
+/* R17: calm editorial hierarchy, distinct contact lanes, legal legibility and recovery. */
+.aboutIntro .copy h1, .contact .copy h1, .notFound .copy h1 { font-size: var(--type-display); line-height: var(--leading-display); }
+.aboutPaths > div > a { justify-self: start; }
+.contactRows { gap: 0; }
+.contactRow { position: relative; padding-inline-start: var(--space-5); }
+.contactRow::before { content: ""; position: absolute; inset-inline-start: 0; inset-block: var(--space-6); inline-size: 2px; background: var(--color-olive); }
+.contactRow[data-contact-lane="owner"] { background: var(--color-paper); padding-inline-end: var(--space-4); }
+.contactRow[data-contact-lane="owner"]::before { background: var(--color-clay-deep); }
+.contactRows > p, .contactRows > a { margin-block-start: var(--space-3); }
+.legalBody section + section { border-block-start: var(--line-hair) solid var(--color-rule); padding-block-start: var(--space-6); }
+.legalBody section:target { border-inline-start: var(--line-focus) solid var(--color-olive); padding-inline-start: var(--space-4); }
+.noticeBox { background: var(--color-stone); }
+.toc { align-self: start; }
+.toc a { overflow-wrap: anywhere; }
+.missingArt { min-inline-size: 0; }
+.missingArt i { inset: 0 0 0 66%; }
+.missingArt::before { content: ""; position: absolute; inset: 12% 7% 12% 28%; border: var(--line-hair) solid var(--color-border); z-index: -1; }
+.page :global(.button) > span, .page :global(.text-link) > span { min-inline-size: 0; overflow-wrap: anywhere; }
+@container support (min-width: 44rem) and (max-width: 63.999rem) {
+  .aboutIntro, .aboutPaths { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: center; }
+  .aboutIntro .copy h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+}
+@media (max-width: 599px) {
+  .notFound .copy { order: -1; }
+  .missingArt { min-block-size: 10rem; }
+  .aboutIntro .copy h1, .contact .copy h1, .notFound .copy h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+}
+@media print {
+  .noticeBox { background: none; }
+  .legalBody section:target { border-inline-start: 0; padding-inline-start: 0; }
+}
