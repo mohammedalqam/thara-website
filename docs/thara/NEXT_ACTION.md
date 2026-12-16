@@ -33,3 +33,7 @@ Check run 49882493467 on 51ac0366ab98c80ab68f952a87e14882b6b20ba9, fix any C-spe
 
 ## R15.C latest verification gate
 Verify 49883556559 against a89656da8e8b70796b298aacf241c7cd180aed35. Corrected resource budgets, 320 CTA and V10 ratio are mandatory, then inspect new private evidence. Earlier 13/13 not final. Stop before R15.D; no merge/deploy. Actual property photographs and rights remain blockers.
+
+
+## Latest next action — D and R15 comparison only
+Verify 49886805521 on ef0c924cdb07c5289cd945aba63b3844f960b74b. Fix D-specific failures if any, inspect D four-size/motion captures and B/C/D same-commit comparative captures, log R15 intermediate gate. Final VL and approved imagery remain blocked. Stop before M28/R16; no merge or deployment.
