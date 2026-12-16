@@ -29,3 +29,7 @@ R15.B corrected candidate cc4faa367ea76db82e3d78db04fba2156eadafc7 / run 4988110
 
 ## Latest next action — R15.C only
 Check run 49882493467 on 51ac0366ab98c80ab68f952a87e14882b6b20ba9, fix any C-specific failures, inspect encrypted four-size and motion captures, compare B/C, record evidence. Stop before M27/D until explicit owner authorization. Keep all final assets/rights/slug and launch gates separate.
+
+
+## R15.C latest verification gate
+Verify 49883556559 against a89656da8e8b70796b298aacf241c7cd180aed35. Corrected resource budgets, 320 CTA and V10 ratio are mandatory, then inspect new private evidence. Earlier 13/13 not final. Stop before R15.D; no merge/deploy. Actual property photographs and rights remain blockers.
