@@ -12,7 +12,9 @@ export function CollectionMotion() {
     let policy: MotionPolicy | undefined;
     const desktop = () => window.matchMedia("(min-width: 900px)").matches;
     const allowed = () =>
-      desktop() && policy && !policy.reduced && !policy.paused &&
+      desktop() && (window.visualViewport?.scale ?? 1) <= 1.01 &&
+      parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20 &&
+      policy && !policy.reduced && !policy.paused &&
       policy.visible && !policy.suspended;
     const visible = new Map<Element, boolean>();
     const seen = new Set<Element>();
