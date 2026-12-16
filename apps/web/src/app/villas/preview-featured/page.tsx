@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
-import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
+import { InquiryLetter } from "@/components/inquiry/inquiry-letter";
 import { VillaPicture } from "@/components/villa/villa-picture";
 import { VillaGallery } from "@/components/villa/villa-gallery";
 import { VillaDetailMotion } from "@/components/villa/villa-detail-motion";
@@ -17,18 +17,17 @@ export const metadata: Metadata = {
 };
 
 const inquiry = villaInquiryLink(detail.villa);
-const inquiryMessage = new URL(inquiry).searchParams.get("text");
 const [titlePrefix, ...titleRest] = detail.villa.name.split(" ");
 
 export default function FeaturedVillaPage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.featured}`}>
       <a className="skip-link" href="#villa-title">تجاوز إلى المحتوى</a>
       <header className={styles.header}>
         <div className={`container ${styles.headerInner}`}>
           <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
-          <Link href="/villas" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
-          <a className="text-link" href="#inquiry">استفسر عن الإقامة <Icon name="arrow" /></a>
+          <Link href="/villas#collection-featured" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
+          <a className="text-link" href="#inquiry"><span>استفسر عن الإقامة</span> <Icon name="arrow" /></a>
         </div>
       </header>
       <main>
@@ -39,8 +38,8 @@ export default function FeaturedVillaPage() {
               <h1 id="villa-title" tabIndex={-1}>{titlePrefix}<br /><span>{titleRest.join(" ")}</span></h1>
               <p className={styles.lead}>مساحة لوقتكم الخاص.</p>
               <p className={styles.notice}>معاينة خاصة؛ لا تصف الصور والمواصفات المؤقتة العقار الحقيقي.</p>
-              <a href="#inquiry" className="button">استفسر عن الإقامة <Icon name="arrow" /></a>
-              <Link href="/villas#collection-featured" prefetch={false} className="text-link">العودة إلى المجموعة <Icon name="arrow" /></Link>
+              <a href="#inquiry" className="button"><span>استفسر عن الإقامة</span> <Icon name="arrow" /></a>
+              <Link href="/villas#collection-featured" prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
             </div>
             <VillaPicture photo={detail.photos.hero} caption={detail.fixtureNote} priority className={styles.heroPicture} />
           </div>
@@ -50,7 +49,7 @@ export default function FeaturedVillaPage() {
           <div className={styles.sectionIntro}>
             <p className="eyebrow">الإقامة / ٠٢</p>
             <h2 id="villa-facts">المكان بتفاصيله.</h2>
-            <p>تُعتمد سعة الفيلا ومرافقها قبل نشر الصفحة. القيم التالية هي بيانات المعاينة نفسها المستخدمة في H05.</p>
+            <p>تعرّفوا إلى تفاصيل المكان قبل الإقامة. تُستكمل معلومات السعة والمرافق بعد اعتماد سجل الفيلا.</p>
           </div>
           <dl className={styles.facts} aria-label="مواصفات تجريبية غير معتمدة">
             {detail.facts.map((fact) => (
@@ -104,20 +103,13 @@ export default function FeaturedVillaPage() {
           </div>
         </section>
 
-        <section data-villa-scene="A07" id="inquiry" className={`container ${styles.inquiry}`} aria-labelledby="villa-inquiry">
-          <div>
-            <p className="eyebrow">بداية الإقامة / ٠٧</p>
-            <h2 id="villa-inquiry">إقامتكم،<br />نبدأها بحديث.</h2>
-          </div>
-          {/* Temporary native handoff; the final shared R09 component must replace this boundary. */}
-          <div className={styles.letter}>
-            <p className="eyebrow">مراسلات ثرا / الفيلا المميزة</p>
-            <p className={styles.letterText}>{inquiryMessage}</p>
-            <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer">
-              نكمل عبر واتساب <Icon name="arrow" />
-            </a>
-            <p className={styles.notice}>يفتح واتساب لتراجعوا رسالتكم وترسلوها بأنفسكم. لا إرسال تلقائي أو تأكيد حجز أو سعر مباشر.</p>
-            <InquiryRecovery className={styles.notice} />
+        <section data-villa-scene="A07" id="inquiry" className={styles.featuredInquiry} aria-labelledby="inquiry-title">
+          <div className="container">
+            <div className={styles.inquiryFolio}>
+              <span>ثرا / بداية الإقامة</span>
+              <span>٠٧ / مراسلات ثرا</span>
+            </div>
+            <InquiryLetter />
           </div>
         </section>
 
@@ -143,7 +135,7 @@ export default function FeaturedVillaPage() {
             <h2 id="villa-finale">هنا، تبدأ<br />حكاية إقامتكم.</h2>
             <div>
               <p>تحدثوا معنا عن الفيلا المميزة.</p>
-              <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer">استفسر عن الإقامة <Icon name="arrow" /></a>
+              <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer"><span>استفسر عن الإقامة</span> <Icon name="arrow" /></a>
               <Link href="/villas" prefetch={false} className="text-link">اكتشفوا المجموعة <Icon name="arrow" /></Link>
             </div>
           </div>

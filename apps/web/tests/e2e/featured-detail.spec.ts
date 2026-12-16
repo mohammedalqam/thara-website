@@ -49,7 +49,8 @@ for (const width of [320, 390, 768, 1440]) {
     await page.goto(route);
     for (const fontSize of ["16px", "32px"]) {
       await page.locator("html").evaluate((el, size) => { el.style.fontSize = size; }, fontSize);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      const geometry = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, overflowing: [...document.querySelectorAll("main *")].filter(el => { const b = el.getBoundingClientRect(); return b.width > 0 && (b.left < -2 || b.right > innerWidth + 2) && !el.closest('[role="group"]'); }).slice(0,8).map(el => ({tag:el.tagName, className: String(el.className).slice(0,90)})) }));
+      expect(geometry.document, JSON.stringify(geometry)).toBeLessThanOrEqual(width + 1);
     }
     await expect(page.locator("h1")).toBeVisible();
   });
@@ -64,9 +65,46 @@ test("R14 private photo derivatives load and no-JS links work", async ({ browser
       await img.scrollIntoViewIfNeeded();
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
-    await expect(page.locator("[data-detail-inquiry]")).toHaveCount(2);
+    await expect(page.locator("[data-detail-inquiry]")).toHaveCount(1);
+    await expect(page.locator("[data-inquiry-open]:visible")).toHaveCount(1);
     await expect(page.locator("#gallery a[href*='-expanded.webp']")).toHaveCount(5);
   } finally {
     await context.close();
   }
+});
+
+test("R14 reuses the H07 letter with three native choices and no sending", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  try {
+    const page = await context.newPage();
+    await page.goto(route + "#inquiry");
+    await expect(page.locator("[data-inquiry]")).toHaveCount(1);
+    for (const [id, phrase] of [["stay","الإقامة والتوفّر"],["place","تفاصيل الفيلا المميزة"],["arrangements","ترتيبات الإقامة"]]) {
+      await page.locator(`label:has(input[value="${id}"])`).click();
+      const link = page.locator("[data-inquiry-open]:visible");
+      await expect(link).toHaveCount(1);
+      const url = new URL((await link.getAttribute("href"))!);
+      expect(url.origin).toBe("https://wa.me");
+      expect(url.pathname).toBe("/972584429998");
+      expect(url.searchParams.get("text")).toContain(phrase);
+      await expect(page.locator("[data-inquiry-message]")).toContainText(phrase);
+    }
+    await page.locator("#inquiry summary").click();
+    await expect(page.locator("#inquiry details bdi")).toContainText("+972");
+    await expect(page.locator("form, iframe, input[type=text], input[type=email], input[type=tel]")).toHaveCount(0);
+  } finally { await context.close(); }
+});
+
+test("R14 gallery keyboard and arrival details preserve focus", async ({ page }) => {
+  await page.goto(route + "#gallery");
+  const gallery = page.locator("[data-gallery-variant=detail]");
+  await expect(gallery).toHaveAttribute("data-gallery-enhanced", "true");
+  await gallery.getByRole("button", {name:"الصورة التالية"}).focus();
+  await page.keyboard.press("ArrowLeft");
+  await expect(gallery).toHaveAttribute("data-gallery-index", "1");
+  const summary = page.locator('[data-villa-scene="A06"] summary').first();
+  await summary.focus();
+  await page.keyboard.press("Enter");
+  await expect(summary.locator("..")).toHaveAttribute("open", "");
+  await expect(summary).toBeFocused();
 });
