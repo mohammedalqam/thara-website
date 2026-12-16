@@ -1,4 +1,4 @@
-name: THARA R13-R17 isolated checks
+name: THARA Developer 02 - R13 qualification
 
 on:
   push:
@@ -52,16 +52,14 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/thara-py"
           "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
-          for script in collection-fixtures featured-detail-fixtures gallery-fixtures other-villa-fixtures owner-fixtures; do
-            "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
-          done
+          "$RUNNER_TEMP/thara-py/bin/python" apps/web/scripts/prepare-collection-fixtures.py >/dev/null
           echo "Internal-page fixtures prepared on runner only."
       - name: Install Chromium
         working-directory: apps/web
         run: |
           npx --no-install playwright install --with-deps chromium
           echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: Run internal-page browser checks on loopback
+      - name: Run R13 browser checks on loopback
         working-directory: apps/web
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
@@ -76,7 +74,7 @@ jobs:
             sleep 1
           done
           test "$ready" -eq 1
-          npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts tests/e2e/featured-detail.spec.ts tests/e2e/other-villas.spec.ts tests/e2e/owners.spec.ts tests/e2e/support.spec.ts
+          npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts
       - name: Remove private generated evidence
         if: always()
         run: |

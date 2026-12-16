@@ -48,7 +48,7 @@ export function CollectionVilla({
               <source
                 media="(min-width: 1024px)"
                 srcSet={`${media.desktopSmall} 960w, ${media.desktop} 1440w`}
-                sizes={art.scene === "C05" ? "(min-width: 1440px) 1064px, 80vw" : "(min-width: 1440px) 845px, 65vw"}
+                sizes={art.scene === "C05" ? "(min-width: 1440px) 1064px, 75vw" : art.scene === "C02" ? "(min-width: 1440px) 845px, 62vw" : art.scene === "C03" ? "(min-width: 1440px) 737px, 55vw" : "(min-width: 1440px) 628px, 48vw"}
                 width={1440}
                 height={desktopHeight}
               />
@@ -56,7 +56,7 @@ export function CollectionVilla({
               <img
                 src={media.mobileSmall}
                 srcSet={`${media.mobileSmall} 480w, ${media.mobile} 800w`}
-                sizes="(min-width: 600px) 85vw, calc(100vw - 40px)"
+                sizes={art.scene === "C05" ? "(min-width: 600px) calc(100vw - 64px), (min-width: 390px) calc(100vw - 40px), calc(100vw - 32px)" : "(min-width: 720px) 46vw, (min-width: 600px) calc(100vw - 64px), (min-width: 390px) calc(100vw - 40px), calc(100vw - 32px)"}
                 width={800}
                 height={mobileHeight}
                 alt={art.alt}
@@ -75,18 +75,18 @@ export function CollectionVilla({
           <p className={styles.location}>أريحا · فلسطين</p>
           {/* No speculative facilities, capacities, prices or availability. */}
           <div className={styles.actions}>
-            <Link className="text-link" href={villaPreviewPath(villa.key)} prefetch={false} aria-label={`اكتشف الفيلا: ${villa.name}`}>
-              اكتشف الفيلا <Icon name="arrow" />
+            <Link className="button" href={villaPreviewPath(villa.key)} prefetch={false} aria-label={`اكتشف الفيلا: ${villa.name}`}>
+              <span>اكتشف الفيلا</span> <Icon name="arrow" />
             </Link>
             <a
-              className="button"
+              className="text-link"
               data-villa-inquiry={villa.key}
               aria-label={`استفسر عن هذه الفيلا: ${villa.name}`}
               href={villaInquiryLink(villa)}
               target="_blank"
               rel="noopener noreferrer"
             >
-              استفسر عن هذه الفيلا <Icon name="arrow" />
+              <span>استفسر عن هذه الفيلا</span> <Icon name="arrow" />
             </a>
           </div>
           <p className={styles.detailPending}>المواصفات والصور في صفحة التفاصيل قيد التحقق.</p>

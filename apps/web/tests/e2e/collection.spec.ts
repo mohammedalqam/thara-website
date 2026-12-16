@@ -80,3 +80,37 @@ test("R13 photo links have distinct accessible names and preserve the collection
   await page.goBack();
   await expect(page).toHaveURL(/\/villas$/);
 });
+
+test("R13 every detail route returns to its collection anchor", async ({ page }) => {
+  for (const key of keys) {
+    await page.goto(`/villas#collection-${key}`);
+    const row = page.locator(`[data-villa-key="${key}"]`);
+    await row.getByRole("link", { name: /اكتشف الفيلا:/ }).click();
+    await expect(page).toHaveURL(new RegExp(`/villas/preview-${key}$`));
+    await page.goBack();
+    await expect(page).toHaveURL(new RegExp(`#collection-${key}$`));
+    await expect(row.getByRole("heading")).toBeVisible();
+  }
+});
+
+test("R13 mobile stacks and tablet pairs retain four identities", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/villas");
+  for (const key of keys) {
+    const row = page.locator(`[data-villa-key="${key}"]`);
+    const image = (await row.locator("figure").boundingBox())!;
+    const heading = (await row.getByRole("heading").boundingBox())!;
+    expect(image.y + image.height).toBeLessThan(heading.y);
+    await expect(row.locator("[data-villa-inquiry]")).toBeVisible();
+  }
+  await page.setViewportSize({ width: 768, height: 1024 });
+  for (const key of ["featured", "reef", "anaqa"]) {
+    const row = page.locator(`[data-villa-key="${key}"]`);
+    const image = (await row.locator("figure").boundingBox())!;
+    const heading = (await row.getByRole("heading").boundingBox())!;
+    expect(heading.x).not.toBeCloseTo(image.x, 0);
+    expect(heading.y).toBeLessThan(image.y + image.height);
+  }
+  await expect(page.locator("[data-inquiry-recovery]")).toContainText("واتساب");
+});

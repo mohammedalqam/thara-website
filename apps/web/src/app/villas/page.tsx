@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { CollectionMotion } from "@/components/catalog/collection-motion";
 import { CollectionVilla } from "@/components/catalog/collection-villa";
 import { collectionPreview, villaInquiryLink } from "@/content/collection-preview";
@@ -70,11 +71,12 @@ export default function CollectionPage() {
             <div className={styles.finaleCopy}>
               <p>تواصلوا معنا لنناقش تفاصيل الإقامة والفيلا التي تناسبكم.</p>
               <a className="button" href={villaInquiryLink(collectionPreview[0].villa)} target="_blank" rel="noopener noreferrer">
-                استفسر عن الفيلا المميزة <Icon name="arrow" />
+                <span>استفسر عن الفيلا المميزة</span> <Icon name="arrow" />
               </a>
               <a className="text-link" href={inquiryHref} target="_blank" rel="noopener noreferrer">
-                استفسار عام عن المجموعة <Icon name="arrow" />
+                <span>استفسار عام عن المجموعة</span> <Icon name="arrow" />
               </a>
+              <InquiryRecovery className={styles.finaleRecovery} />
             </div>
           </div>
           <footer className={`container ${styles.footer}`}>
