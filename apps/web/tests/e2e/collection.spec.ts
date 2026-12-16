@@ -114,3 +114,37 @@ test("R13 mobile stacks and tablet pairs retain four identities", async ({ page 
   }
   await expect(page.locator("[data-inquiry-recovery]")).toContainText("واتساب");
 });
+
+
+test("R13 refined C01 has readable compact anchors and all CTAs remain direct", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/villas");
+    await page.evaluate(() => document.fonts.ready);
+    const intro = page.locator('[data-collection-scene="C01"]');
+    const hero = page.locator('[data-collection-scene="C02"] figure');
+    const links = intro.getByRole("navigation").getByRole("link");
+    await expect(links).toHaveCount(4);
+    for (const link of await links.all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    expect((await hero.boundingBox())!.y).toBeLessThan(844 * 2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width + 1);
+    const h1 = intro.getByRole("heading", { level: 1 });
+    expect(await h1.evaluate(el => getComputedStyle(el).fontSize)).toBe(width === 320 ? "34px" : "42px");
+    expect(await page.locator('[data-collection-scene="C06"] h2').evaluate(el => getComputedStyle(el).fontSize)).toBe("34px");
+  }
+});
+
+test("R13 C05 groups identity separately from the secondary motion actor", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/villas");
+  const row = page.locator('[data-collection-scene="C05"]');
+  const actor = row.locator('[data-collection-copy="C05"]');
+  await expect(actor.getByRole("link", { name: /اكتشف الفيلا:/ })).toBeVisible();
+  await expect(actor.getByRole("heading")).toHaveCount(0);
+  const title = (await row.getByRole("heading").boundingBox())!;
+  const action = (await actor.boundingBox())!;
+  expect(Math.abs(title.x - action.x)).toBeGreaterThan(100);
+  expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
+});
