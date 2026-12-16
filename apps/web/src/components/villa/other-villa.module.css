@@ -133,3 +133,67 @@
 @media (prefers-reduced-motion: reduce) {
   .page .relatedGrid > a:hover img { transform: none; }
 }
+
+/* R15.B / B01–B09, isolated horizon refinement. C-V/D and A are unchanged. */
+.page[data-villa-detail="reef"] .hero { padding-block: var(--space-8); }
+.page[data-villa-detail="reef"] .heroCopy { max-inline-size: none; gap: var(--space-3); }
+.horizonActions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); min-inline-size: 0; }
+.horizonFacts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin: 0; border-block-start: var(--line-hair) solid var(--color-border); }
+.horizonFacts > div { min-inline-size: 0; padding: var(--space-4) var(--space-2); border-block-end: var(--line-hair) solid var(--color-border); }
+.horizonFacts dt { color: var(--color-muted); font-size: var(--type-caption); }
+.horizonFacts dd { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: var(--type-h3); line-height: var(--leading-h3); overflow-wrap: anywhere; }
+.page[data-villa-detail="reef"] .storyDetail { inline-size: 100%; margin-inline: 0; }
+.page[data-villa-detail="reef"] [data-villa-scene="B04"] { margin-block-start: 0; }
+.page[data-villa-detail="reef"] .letter { border-block-start: var(--line-hair) solid var(--color-border); background: var(--color-paper); }
+.page[data-villa-detail="reef"] .relatedGrid img { transform: none; transition: none; }
+.page[data-villa-detail="reef"] .relatedGrid a:hover img { transform: none; }
+.page[data-villa-detail="reef"] .relatedGrid a > span:nth-child(2) { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color var(--motion-micro) var(--ease-state); }
+.page[data-villa-detail="reef"] .relatedGrid a:is(:hover,:focus-visible) > span:nth-child(2) { text-decoration-color: currentColor; }
+.page[data-villa-detail="reef"] :global(.text-link) { text-decoration-color: currentColor; transition: text-decoration-color var(--motion-micro) var(--ease-state); }
+@container other-villa (min-width: 44rem) {
+  .page[data-villa-detail="reef"] .heroCopy { grid-column: 1 / -1; grid-template-columns: repeat(8,minmax(0,1fr)); align-items: end; }
+  .page[data-villa-detail="reef"] .heroCopy > :first-child { grid-column: 1 / -1; }
+  .page[data-villa-detail="reef"] .heroCopy h1 { grid-column: 1 / 6; }
+  .page[data-villa-detail="reef"] .heroCopy .lead { grid-column: 1 / 6; grid-row: 3; }
+  .page[data-villa-detail="reef"] .horizonActions { grid-column: 6 / -1; grid-row: 2 / 4; }
+  .page[data-villa-detail="reef"] .heroCopy > :last-child { grid-column: 1 / -1; }
+  .page[data-villa-detail="reef"] .horizonFacts { grid-column: 1 / -1; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .horizonFacts > div + div { border-inline-start: var(--line-hair) solid var(--color-rule); }
+  .page[data-villa-detail="reef"] .story { grid-template-columns: repeat(8,minmax(0,1fr)); align-items: start; }
+  .page[data-villa-detail="reef"] .storyTitle { grid-column: 6 / 9; grid-row: 1; }
+  .page[data-villa-detail="reef"] .storyWide { grid-column: 1 / 6; grid-row: 1; }
+  .page[data-villa-detail="reef"] .storyDetail { grid-column: 4 / 9; grid-row: 2; }
+  .page[data-villa-detail="reef"] .amenities,
+  .page[data-villa-detail="reef"] [data-villa-scene="B06"] > div,
+  .page[data-villa-detail="reef"] [data-villa-scene="B09"] > div:first-child { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .page[data-villa-detail="reef"] .inquiry { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: var(--space-8); }
+}
+@container other-villa (min-width: 64rem) {
+  .page[data-villa-detail="reef"] .heroCopy { grid-template-columns: repeat(12,minmax(0,1fr)); }
+  .page[data-villa-detail="reef"] .heroCopy h1, .page[data-villa-detail="reef"] .heroCopy .lead { grid-column: 1 / 8; }
+  .page[data-villa-detail="reef"] .horizonActions { grid-column: 8 / -1; }
+  .page[data-villa-detail="reef"] .heroImage { padding-block-start: var(--space-4); }
+  .page[data-villa-detail="reef"] .story { grid-template-columns: repeat(12,minmax(0,1fr)); row-gap: var(--space-12); }
+  .page[data-villa-detail="reef"] .storyTitle { grid-column: 8 / 13; }
+  .page[data-villa-detail="reef"] .storyWide { grid-column: 1 / 8; }
+  .page[data-villa-detail="reef"] .storyDetail { grid-column: 6 / 13; }
+  .page[data-villa-detail="reef"] [data-villa-scene="B09"] > div:first-child { padding-block: var(--section-quiet); }
+}
+@media (max-width: 599px) {
+  .page[data-villa-detail="reef"] header > div { gap: var(--space-1) var(--space-3); padding-block: var(--space-2); }
+  .page[data-villa-detail="reef"] .hero { padding-block: var(--space-5) var(--space-8); }
+  .page[data-villa-detail="reef"] .heroInner { gap: var(--space-4); }
+  .page[data-villa-detail="reef"] .horizonActions { flex-direction: column; align-items: flex-start; }
+  .page[data-villa-detail="reef"] .factsIntro,
+  .page[data-villa-detail="reef"] .story,
+  .page[data-villa-detail="reef"] .amenities,
+  .page[data-villa-detail="reef"] .inquiry,
+  .page[data-villa-detail="reef"] .related,
+  .page[data-villa-detail="reef"] [data-villa-scene="B06"] { padding-block: var(--space-8); gap: var(--space-4); }
+  .page[data-villa-detail="reef"] .story { row-gap: var(--space-8); }
+  .page[data-villa-detail="reef"] .letter :global(.button) { inline-size: 100%; }
+  .page[data-villa-detail="reef"] [data-villa-scene="B09"] > div:first-child { padding-block: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page[data-villa-detail="reef"] .relatedGrid a > span:nth-child(2), .page[data-villa-detail="reef"] :global(.text-link) { transition: none; }
+}
