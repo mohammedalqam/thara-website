@@ -45,3 +45,7 @@ Check run 49890077085 on 8e853778843c35809fe28c9e1cc09c5166247167. Inspect nine 
 
 ## Latest next action — M29 / R16.2
 Verify 49890957402, eleven expected browser cases, lab budgets, O05–07 protected screenshots and motion. Correct actual defects. Stop at M29 gate before M30/O08–09; final OW remains open. No R17, merge or publication.
+
+
+## Latest next action — R16.3 / M30
+Verify 49893049359, expected 13 R16 browser cases, four-size lab budgets, O08–09 scene captures, normal/reduced scroll and mocked 320 external failure/retry evidence. Correct actual defects and inspect skip-link behavior before final page acceptance. No real WA message, form, API or receipt. Stop at intermediate M30 gate before M31/R16.close; no R17/publication/merge.
