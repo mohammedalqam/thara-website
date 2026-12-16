@@ -25,3 +25,7 @@ R14 automated SUCCESS 13/13, run 49878475298. R15.B only: source candidate 1980e
 
 ## R15.B — corrected candidate verified
 Run 49881102528 SUCCESS, 12/12. Head of application candidate cc4faa367ea76db82e3d78db04fba2156eadafc7. Corrected four-size openings reviewed; full 1280px desktop image, resource budgets pass in lab, encrypted artifact 17037114472. Intermediate page gate only; final assets/facts and three-way comparison pending. Stop at B. Next M26/R15.C after explicit owner instruction.
+
+
+## R15.C source checkpoint
+Owner authorized M26. R15.B corrected intermediate candidate verified previously. C application 15e4fc437224df6bdce022883240405761bb7757 / CI 51ac0366ab98c80ab68f952a87e14882b6b20ba9, run 49882493467 pending. See qualification scene table. No D or deployment. Real VL-C/photo rights and visual gate open.
