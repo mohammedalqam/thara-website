@@ -13,3 +13,7 @@ On the independent branch `codex/developer-02-r13-r17-qualification` only: R13�
 
 ## R13-only refinement gate — 2026-12-16
 Candidate `f546fa1b72e4af4a84dc5d540736efdc0fa623e4` on PR34; source changes made only to collection page/component/CSS/motion/tests and scoped CI. CI results and protected visual review pending. Owner instructed stop at R13; do not start R14 or integrate/publish. See DEVELOPER-02-QUALIFICATION.md for exact changes and open gates.
+
+
+## R14 checkpoint — latest scope
+R13 numeric lab and 12/12 passed in run 49873059928. R14 owner authorized and application candidate 2126728be2738f549519bad860e84367fba6db47 saved, scoped CI candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122. Run 49878475298 pending final results. See DEVELOPER-02-QUALIFICATION.md scene table. No R15, R19, merge or publication.
