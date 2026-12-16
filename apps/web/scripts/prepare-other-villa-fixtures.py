@@ -17,6 +17,7 @@ sources = {
 # Exact recipe hero/story/detail derivatives, deduplicated.
 recipes = [
     ("gathering", (16, 9), (4, 3)), ("room", (3, 4), (3, 4)),
+    ("gathering", (16, 10), (16, 10)), ("room", (4, 3), (4, 3)),
     ("kitchen", (4, 3), (4, 3)), ("arches", (3, 4), (4, 5)),
     ("threshold", (3, 4), (3, 4)), ("water", (4, 3), (4, 3)),
     ("courtyard", (4, 3), (4, 3)),
@@ -54,3 +55,7 @@ for key in sources:
     save(thumb, dest / f"{prefix}-thumb.webp", 20000)
     image.thumbnail((1440, 1920), Image.Resampling.LANCZOS)
     save(image, dest / f"{prefix}-expanded.webp", 600000)
+
+# B04 only: true 4:3 derivatives (not an extra crop of C/D gallery media).
+for key in ("gathering", "room", "kitchen"):
+    variants(key, f"r15-b-gallery-{key}", (4, 3), (4, 3))
