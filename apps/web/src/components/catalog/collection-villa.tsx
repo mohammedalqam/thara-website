@@ -1,0 +1,87 @@
+import Link from "next/link";
+import type { CSSProperties } from "react";
+import { Icon } from "@/components/ui/icon";
+import { villaInquiryLink, type CollectionEntry } from "@/content/collection-preview";
+import styles from "./collection.module.css";
+
+export function CollectionVilla({
+  entry,
+  priority,
+}: {
+  entry: CollectionEntry;
+  priority: boolean;
+}) {
+  const { villa, art, media } = entry;
+  const desktopHeight = Math.round(1440 * art.desktopRatio[1] / art.desktopRatio[0]);
+  const mobileHeight = Math.round(800 * art.mobileRatio[1] / art.mobileRatio[0]);
+  return (
+    <article
+      id={art.anchor}
+      data-collection-scene={art.scene}
+      data-villa-key={villa.key}
+      className={styles.villa}
+      aria-labelledby={`${art.anchor}-title`}
+    >
+      <div className={styles.rowRule} aria-hidden="true">
+        <bdi>{art.number}</bdi><span />
+      </div>
+      <div className={styles.villaGrid}>
+        <figure className={styles.figure}>
+          <div
+            className={styles.frame}
+            data-collection-visual={art.scene}
+            style={{
+              "--collection-ratio": art.desktopRatio.join(" / "),
+              "--collection-mobile-ratio": art.mobileRatio.join(" / "),
+            } as CSSProperties}
+          >
+            <picture>
+              <source
+                media="(min-width: 1024px)"
+                srcSet={`${media.desktopSmall} 960w, ${media.desktop} 1440w`}
+                sizes={art.scene === "C05" ? "(min-width: 1440px) 1064px, 80vw" : "(min-width: 1440px) 845px, 65vw"}
+                width={1440}
+                height={desktopHeight}
+              />
+              <img
+                src={media.mobileSmall}
+                srcSet={`${media.mobileSmall} 480w, ${media.mobile} 800w`}
+                sizes="(min-width: 600px) 85vw, calc(100vw - 40px)"
+                width={800}
+                height={mobileHeight}
+                alt={art.alt}
+                loading={priority ? "eager" : "lazy"}
+                decoding="async"
+                fetchPriority={priority ? "high" : "low"}
+              />
+            </picture>
+          </div>
+          <figcaption>{art.caption}</figcaption>
+        </figure>
+        <div className={styles.villaCopy} data-collection-copy={art.scene}>
+          <p className={styles.kicker}>{villa.key === "featured" ? "من مجموعة ثرا · المميزة" : "من مجموعة ثرا"}</p>
+          <h2 id={`${art.anchor}-title`}>{villa.name}</h2>
+          <p className={styles.location}>أريحا · فلسطين</p>
+          {/* No speculative facilities, capacities, prices or availability. */}
+          <div className={styles.actions}>
+            {villa.key === "featured" && (
+              <Link className="text-link" href="/opening#featured" prefetch={false}>
+                شاهد مشهد الفيلا المميزة <Icon name="arrow" />
+              </Link>
+            )}
+            <a
+              className="button"
+              data-villa-inquiry={villa.key}
+              href={villaInquiryLink(villa)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              استفسر عن هذه الفيلا <Icon name="arrow" />
+            </a>
+          </div>
+          <p className={styles.detailPending}>صفحة التفاصيل والمواصفات قيد الإعداد.</p>
+        </div>
+      </div>
+    </article>
+  );
+}
