@@ -1,0 +1,52 @@
+import type { CSSProperties } from "react";
+import type { DetailPhoto } from "@/content/villa-detail-preview";
+import styles from "./villa-detail.module.css";
+
+export function VillaPicture({
+  photo,
+  caption,
+  priority = false,
+  className,
+}: {
+  photo: DetailPhoto;
+  caption: string;
+  priority?: boolean;
+  className?: string;
+}) {
+  const prefix = `/preview-media/detail-${photo.key}`;
+  return (
+    <figure className={`${styles.figure} ${className ?? ""}`}>
+      <div
+        className={styles.photo}
+        style={{
+          "--detail-ratio": photo.desktopRatio.join(" / "),
+          "--detail-mobile-ratio": photo.mobileRatio.join(" / "),
+        } as CSSProperties}
+        data-detail-image={photo.key}
+      >
+        <picture>
+          <source
+            media="(min-width: 1024px)"
+            srcSet={`${prefix}-960.webp 960w, ${prefix}-1440.webp 1440w`}
+            sizes="(min-width: 1440px) 860px, 65vw"
+            width={1440}
+            height={Math.round(1440 * photo.desktopRatio[1] / photo.desktopRatio[0])}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element -- private, local responsive derivatives */}
+          <img
+            src={`${prefix}-480.webp`}
+            srcSet={`${prefix}-480.webp 480w, ${prefix}-800.webp 800w`}
+            sizes="(min-width: 600px) 85vw, calc(100vw - 40px)"
+            width={800}
+            height={Math.round(800 * photo.mobileRatio[1] / photo.mobileRatio[0])}
+            alt={photo.alt}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "low"}
+            decoding="async"
+          />
+        </picture>
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}

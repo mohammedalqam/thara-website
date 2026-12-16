@@ -60,9 +60,11 @@ const server = () => false;
 export function PhotoGallery({
   items,
   galleryKey,
+  variant = "home",
 }: {
   items: readonly GalleryImage[];
   galleryKey: string;
+  variant?: "home" | "detail";
 }) {
   const ready = useSyncExternalStore(subscribe, enhanced, server);
   const root = useRef<HTMLDivElement>(null);
@@ -120,7 +122,7 @@ export function PhotoGallery({
           },
           { clipPath: "inset(0 0 0 0)" },
         ],
-        { duration: 420, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" },
+        { duration: variant === "detail" ? 320 : 420, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" },
       );
       animation.finished.then(finish, finish);
     } catch {
@@ -135,7 +137,7 @@ export function PhotoGallery({
       document.removeEventListener("thara:motion-policy", onReduced);
       document.removeEventListener("visibilitychange", onReduced);
     };
-  }, [pending, complete]);
+  }, [pending, complete, variant]);
   useEffect(() => {
     rail.current?.scrollTo({
       left: -104 * Math.max(0, current - 2),
@@ -148,6 +150,7 @@ export function PhotoGallery({
     <div
       ref={root}
       className={styles.gallery}
+      data-gallery-variant={variant}
       data-gallery-index={current}
       data-gallery-enhanced={ready}
       data-gallery-status={status}

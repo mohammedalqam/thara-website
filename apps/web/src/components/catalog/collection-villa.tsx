@@ -65,8 +65,8 @@ export function CollectionVilla({
           {/* No speculative facilities, capacities, prices or availability. */}
           <div className={styles.actions}>
             {villa.key === "featured" && (
-              <Link className="text-link" href="/opening#featured" prefetch={false}>
-                شاهد مشهد الفيلا المميزة <Icon name="arrow" />
+              <Link className="text-link" href="/villas/preview-featured" prefetch={false}>
+                اكتشف الفيلا <Icon name="arrow" />
               </Link>
             )}
             <a
@@ -79,7 +79,7 @@ export function CollectionVilla({
               استفسر عن هذه الفيلا <Icon name="arrow" />
             </a>
           </div>
-          <p className={styles.detailPending}>صفحة التفاصيل والمواصفات قيد الإعداد.</p>
+          <p className={styles.detailPending}>{villa.key === "featured" ? "المواصفات والصور في صفحة التفاصيل تجريبية." : "صفحة التفاصيل والمواصفات قيد الإعداد."}</p>
         </div>
       </div>
     </article>

@@ -582,3 +582,23 @@
     margin-inline-start: 0;
   }
 }
+
+/* R14: the same controller, with an optional wider detail-page composition. */
+@media (min-width: 1200px) {
+  @container gallery (min-width: 56em) {
+    .gallery[data-gallery-variant="detail"] .visual,
+    .gallery[data-gallery-variant="detail"] .galleryFoot {
+      grid-column: 1/10;
+    }
+    .gallery[data-gallery-variant="detail"] .editorial,
+    .gallery[data-gallery-variant="detail"] .navigation,
+    .gallery[data-gallery-variant="detail"] .fixtureNote {
+      grid-column: 10/13;
+      margin-inline-start: 0;
+      padding-inline: 0;
+    }
+    .gallery[data-gallery-variant="detail"] .editorial h2 {
+      font-size: clamp(2.75rem, 3.6vw, 3.75rem);
+    }
+  }
+}
