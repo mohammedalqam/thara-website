@@ -12,6 +12,7 @@ import styles from "./other-villa.module.css";
 
 export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
   const { villa, art, fixtureNote } = detail;
+  const horizon = villa.key === "reef";
   const inquiry = villaInquiryLink(villa);
   const message = new URL(inquiry).searchParams.get("text");
   const scene = (n: number) => art.scenePrefix + String(n).padStart(2, "0");
@@ -24,7 +25,7 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
         <div className={`container ${shared.headerInner}`}>
           <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
           <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>مجموعة الفلل</span> <Icon name="arrow" /></Link>
-          <a href="#inquiry" className="text-link"><span>استفسر عن الفيلا</span> <Icon name="arrow" /></a>
+          <a href="#inquiry" className="text-link"><span>{horizon ? "استفسر عن هذه الفيلا" : "استفسر عن الفيلا"}</span> <Icon name="arrow" /></a>
         </div>
       </header>
       <main>
@@ -34,12 +35,21 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
               <p className="eyebrow">{art.index} / مجموعة ثرا · أريحا</p>
               <h1 id="villa-title" tabIndex={-1}>{villa.name}</h1>
               <p className={styles.lead}>{art.headline}</p>
-              <a href="#inquiry" className="button"><span>استفسر عن الفيلا</span> <Icon name="arrow" /></a>
-              <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
-              <p className={shared.notice}>معاينة خاصة. {fixtureNote}</p>
+              {horizon ? (
+                <div className={styles.horizonActions}>
+                  <a href="#inquiry" className="button"><span>استفسر عن هذه الفيلا</span> <Icon name="arrow" /></a>
+                  <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
+                </div>
+              ) : (
+                <>
+                  <a href="#inquiry" className="button"><span>استفسر عن الفيلا</span> <Icon name="arrow" /></a>
+                  <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
+                </>
+              )}
+              <p className={shared.notice}>{horizon ? "معاينة خاصة؛ المواصفات قيد الاعتماد." : `معاينة خاصة. ${fixtureNote}`}</p>
             </div>
             <div className={styles.heroImage} data-recipe-motion={art.recipe === "album" ? undefined : art.recipe}>
-              <VillaPicture photo={detail.hero} caption={fixtureNote} priority />
+              <VillaPicture photo={detail.hero} caption={fixtureNote} priority tabletPhoto={horizon ? detail.heroTablet : undefined} fullWidth={horizon} />
             </div>
             {art.recipe === "album" && (
               <div className={styles.heroDetail} data-recipe-motion="album">
@@ -51,14 +61,21 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
         <section data-villa-scene={scene(2)} className={`container ${styles.factsIntro}`} aria-labelledby="villa-facts">
           <div>
             {chapter("٠٢", "عن الإقامة")}
-            <h2 id="villa-facts">قبل أن تختاروا المكان.</h2>
+            <h2 id="villa-facts">{horizon ? "الإقامة في أرقام" : "قبل أن تختاروا المكان."}</h2>
           </div>
           <div className={styles.context}>
             <p>{villa.name}، من مجموعة ثرا في أريحا.</p>
-            <p>اسألوا عن سعة الإقامة، عدد الغرف والمرافق التي تحتاجونها.</p>
-            <p className={shared.notice}>المواصفات غير المعتمدة لا تُعرض هنا كحقائق.</p>
+            <p>{horizon ? "تُستكمل معلومات الإقامة بعد اعتماد سجل الفيلا." : "اسألوا عن سعة الإقامة، عدد الغرف والمرافق التي تحتاجونها."}</p>
+            {!horizon && <p className={shared.notice}>المواصفات غير المعتمدة لا تُعرض هنا كحقائق.</p>}
             <a href="#inquiry" className="text-link"><span>استوضحوا المواصفات</span> <Icon name="arrow" /></a>
           </div>
+          {horizon && (
+            <dl className={styles.horizonFacts} data-reef-facts="pending" aria-label="مواصفات فيلا الريف قيد الاعتماد">
+              {["سعة الإقامة", "غرف النوم", "الحمّامات", "المرافق"].map(label => (
+                <div key={label}><dt>{label}</dt><dd>قيد الاعتماد</dd></div>
+              ))}
+            </dl>
+          )}
         </section>
         <section data-villa-scene={scene(3)} className={`container ${styles.story}`} aria-labelledby="villa-story">
           <div className={styles.storyTitle}>
@@ -73,7 +90,7 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
         <section data-villa-scene={scene(5)} className={`container ${styles.amenities}`} aria-labelledby="villa-amenities">
           <div>
             {chapter("٠٥", "المساحات والمرافق")}
-            <h2 id="villa-amenities">ما الذي يهمكم في الإقامة؟</h2>
+            <h2 id="villa-amenities">{horizon ? "المساحات والمرافق" : "ما الذي يهمكم في الإقامة؟"}</h2>
           </div>
           <div className={styles.context}>
             <p>تحدثوا معنا عن احتياجاتكم قبل اختيار الفيلا. اسألوا عن التفاصيل التي تهم إقامتكم. معلومات المرافق قيد التحقق.</p>
@@ -87,7 +104,7 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
         </section>
         <section data-villa-scene={scene(6)} className={shared.arrival} aria-labelledby="villa-arrival">
           <div className={`container ${shared.arrivalInner}`}>
-            <div>{chapter("٠٦", "قبل الوصول")}<h2 id="villa-arrival">إقامة بتفاصيل واضحة.</h2></div>
+            <div>{chapter("٠٦", "قبل الوصول")}<h2 id="villa-arrival">{horizon ? "قبل الوصول" : "إقامة بتفاصيل واضحة."}</h2></div>
             <div className={shared.arrivalList}>
               <details><summary>مواعيد الدخول والمغادرة</summary><p>ناقشوا المواعيد المناسبة مع ثرا قبل الاتفاق.</p></details>
               <details><summary>القواعد والتجهيزات</summary><p>تُستكمل المعلومات بعد اعتمادها لكل فيلا. اسألوا عن احتياجاتكم مباشرة.</p></details>
@@ -106,7 +123,7 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
           </div>
         </section>
         <section data-villa-scene={scene(8)} className={`container ${shared.related} ${styles.related}`} aria-labelledby="villa-related">
-          {chapter("٠٨", "مجموعة ثرا")}<h2 id="villa-related">أماكن أخرى من ثرا.</h2>
+          {chapter("٠٨", "مجموعة ثرا")}<h2 id="villa-related">{horizon ? "فلل أخرى من ثرا" : "أماكن أخرى من ثرا."}</h2>
           <div className={`${shared.relatedGrid} ${styles.relatedGrid}`}>
             {collectionPreview.filter((entry) => entry.villa.key !== villa.key).map((entry) => (
               <Link key={entry.villa.key} href={villaPreviewPath(entry.villa.key)} prefetch={false} className={shared.relatedLink} data-related-villa={entry.villa.key}>
@@ -122,10 +139,10 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
         </section>
         <section data-villa-scene={scene(9)} data-theme="dark" className={shared.finale} aria-labelledby="villa-finale">
           <div className={`container ${shared.finaleInner}`}>
-            <h2 id="villa-finale">اختيار المكان،<br />بداية الحكاية.</h2>
+            <h2 id="villa-finale">{horizon ? "اختاروا مكانكم" : <>اختيار المكان،<br />بداية الحكاية.</>}</h2>
             <div>
               <p>تحدثوا معنا عن {villa.name}.</p>
-              <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer"><span>استفسر عن الفيلا</span> <Icon name="arrow" /></a>
+              <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer"><span>{horizon ? "استفسر عن هذه الفيلا" : "استفسر عن الفيلا"}</span> <Icon name="arrow" /></a>
               <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
             </div>
           </div>
