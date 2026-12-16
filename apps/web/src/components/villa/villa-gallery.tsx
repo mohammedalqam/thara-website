@@ -17,7 +17,7 @@ export function VillaGallery({
     <section id="gallery" data-villa-scene={scene} data-theme="dark" className={styles.section} aria-labelledby="gallery-title">
       <div className={styles.inner}>
         <p className={styles.chapter}>ثرا / دفتر الصور · معاينة خاصة</p>
-        <PhotoGallery items={items} galleryKey={galleryKey} variant="detail" fixtureLabel={fixtureLabel} detailTransition={scene === "A04" || scene === "B04"} editorialTitle={scene === "B04" ? "شاهدوا المكان" : undefined} />
+        <PhotoGallery items={items} galleryKey={galleryKey} variant="detail" fixtureLabel={fixtureLabel} detailTransition={scene === "A04" || scene === "B04" || scene === "C-V04"} editorialTitle={scene === "B04" ? "شاهدوا المكان" : scene === "C-V04" ? "جولة في المكان" : undefined} />
         <div className={styles.fallbackRegion}>
           <p>اختاروا صورة لعرضها كاملة.</p>
           <ul className={styles.fallback}>
