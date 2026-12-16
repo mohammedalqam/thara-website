@@ -8,6 +8,10 @@ export const release = {
   admin: false,
   requiredHost: null,
 } as const;
+export const whatsappContact = {
+  digits: "972584429998",
+  display: "+972 58 442 9998",
+} as const;
 export const inquiryHref =
   "https://wa.me/972584429998?text=" +
   encodeURIComponent("مرحباً ثرا، أود الاستفسار عن الفلل والتوفّر في أريحا.");
