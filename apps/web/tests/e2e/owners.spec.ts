@@ -79,7 +79,7 @@ test("R16.1 O01–04 owner opening, three questions, honest method and no proof"
   await expect(page.locator("[data-owner-edge]")).toHaveCount(0);
   expect((await hero.boundingBox())!.height).toBeLessThanOrEqual(900*.78+8);
   const questions=page.locator('[data-owner-scene="O02"] li');
-  await expect(questions).toHaveText(["٠١هل تعكس الصور واقع المكان؟","٠٢هل يجد الضيف المعلومات التي يحتاجها؟","٠٣هل طريقة التعامل مع الاستفسارات واضحة؟"]);
+  await expect(questions.locator("p")).toHaveText(["هل تعكس الصور واقع المكان؟","هل يجد الضيف المعلومات التي يحتاجها؟","هل طريقة التعامل مع الاستفسارات واضحة؟"]);
   await expect(page.locator('[data-owner-scene="O03"] [data-detail-image]')).toHaveCount(1);
   await expect(page.locator('[data-owner-scene="O03"]')).toContainText("نناقش تفاصيل فيلتكم وأهدافكم");
   await expect(page.locator('[data-owner-scene="O04"]')).toHaveCount(0);
