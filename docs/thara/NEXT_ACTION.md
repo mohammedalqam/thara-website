@@ -17,3 +17,7 @@ Inspect scoped CI for `f546fa1b72e4af4a84dc5d540736efdc0fa623e4`, capture and vi
 
 ## Latest next action — R14 only
 Verify run 49878475298 on candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122, inspect protected captures if available and log remaining gates; don't mistake prior R13 run for R14. Stop before R15.B until separate explicit instruction. R14 final assets/rights, VL-A facts and visual acceptance remain open.
+
+
+## Latest next action — R15.B only
+Verify run 49880104507 on candidate 544b16985c70a84b231eb74ce85168c7c8c89396, fix B-only failures if any, inspect protected B captures and log gate. Stop before M26/R15.C until owner approval. Final approved facts/images and side-by-side comparison remain blocked by VL records and later stages. No publication.
