@@ -218,7 +218,7 @@ test("R15 anaqa: C-V01–09 portrait composition and truthful content", async ({
   expect((await story.nth(1).boundingBox())!.width/(await story.nth(1).boundingBox())!.height).toBeCloseTo(4/3,1);
   const gallery=page.locator('[data-villa-scene="C-V04"] [data-gallery-frame]');
   const g=(await gallery.boundingBox())!;
-  expect(g.width/g.height).toBeCloseTo(3/4,1);
+  expect(g.width/g.height).toBeCloseTo(4/3,1);
   for(const width of [390,320]){
     await page.setViewportSize({width,height:667});
     const b=(await image.boundingBox())!;
@@ -226,8 +226,17 @@ test("R15 anaqa: C-V01–09 portrait composition and truthful content", async ({
     expect(b.y).toBeLessThan(h.y);
     expect(b.height).toBeLessThanOrEqual(667*.55+2);
     expect(b.width/b.height).toBeCloseTo(4/5,1);
+    const mobileGallery=(await gallery.boundingBox())!;
+    expect(mobileGallery.width/mobileGallery.height).toBeCloseTo(3/4,1);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
   }
+  await page.setViewportSize({width:320,height:640});
+  await page.reload();
+  const primary=await hero.getByRole("link",{name:"استفسر عن هذه الفيلا"}).boundingBox();
+  expect(primary!.y+primary!.height).toBeLessThanOrEqual(640);
+  await page.setViewportSize({width:1440,height:900});
+  await page.reload();
+  await expect.poll(()=>image.locator("img").evaluate((img:HTMLImageElement)=>img.currentSrc)).toContain("-640.webp");
 });
 
 test("R15 anaqa: secondary 540ms edge and V10 transitions leave LCP image static", async ({page}) => {
