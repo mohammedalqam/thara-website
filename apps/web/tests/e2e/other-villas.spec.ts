@@ -73,3 +73,24 @@ for (const villa of villas) {
     } finally { await context.close(); }
   });
 }
+
+// R15 tablet and short-phone recipe geometry. Not executed in source-only review.
+test("R15 edge portrait remains bounded on a short phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 667 });
+  await page.goto("/villas/preview-anaqa");
+  const image = page.locator('[data-villa-scene="C-V01"] [data-detail-image]');
+  await expect(image).toBeVisible();
+  const box = await image.boundingBox();
+  expect(box).not.toBeNull();
+  expect(box!.height).toBeLessThanOrEqual(667 * 0.55 + 2);
+  expect(box!.width / box!.height).toBeCloseTo(4 / 5, 1);
+});
+
+test("R15 album shows two images at tablet width and one on phone", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  await page.goto("/villas/preview-hudoo");
+  const images = page.locator('[data-villa-scene="D01"] [data-detail-image]:visible');
+  await expect(images).toHaveCount(2);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(images).toHaveCount(1);
+});
