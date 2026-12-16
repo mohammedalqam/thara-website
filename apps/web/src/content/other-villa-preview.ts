@@ -58,9 +58,10 @@ function detailPhoto(key: PhotoKey, desktopRatio: readonly [number, number], mob
   };
 }
 
-function galleryPhoto(key: PhotoKey): GalleryImage {
+function galleryPhoto(key: PhotoKey, horizon = false): GalleryImage {
   const item = historicalSources[key];
-  const prefix = `/preview-media/r15-gallery-${key}`;
+  const originalPrefix = `/preview-media/r15-gallery-${key}`;
+  const prefix = horizon ? `/preview-media/r15-b-gallery-${key}` : originalPrefix;
   return {
     id: `r15-${key}`, title: item.title, source: item.file,
     alt: `${item.description}؛ ${note}`,
@@ -70,7 +71,7 @@ function galleryPhoto(key: PhotoKey): GalleryImage {
     rights: "owner-authorized-preview-only",
     desktop: `${prefix}-1440.webp`, desktopSmall: `${prefix}-960.webp`,
     mobile: `${prefix}-800.webp`, mobileSmall: `${prefix}-480.webp`,
-    thumbnail: `${prefix}-thumb.webp`, expanded: `${prefix}-expanded.webp`,
+    thumbnail: `${originalPrefix}-thumb.webp`, expanded: `${originalPrefix}-expanded.webp`,
   };
 }
 
@@ -84,9 +85,10 @@ export function otherVillaDetail(key: OtherVillaKey) {
     publication: "preview-only" as const,
     fixtureNote: note,
     hero: detailPhoto(art.hero, art.recipe === "horizon" ? [16, 9] : art.recipe === "edge" ? [3, 4] : [4, 3], art.recipe === "edge" ? [4, 5] : [4, 3]),
-    detail: detailPhoto(art.detail, [3, 4], [3, 4]),
+    heroTablet: key === "reef" ? detailPhoto(art.hero, [16, 10], [16, 10]) : undefined,
+    detail: detailPhoto(art.detail, key === "reef" ? [4, 3] : [3, 4], key === "reef" ? [4, 3] : [3, 4]),
     story: detailPhoto(art.story, [4, 3], [4, 3]),
-    gallery: art.gallery.map(galleryPhoto),
+    gallery: art.gallery.map(photo => galleryPhoto(photo, key === "reef")),
   };
 }
 export type OtherVillaDetail = ReturnType<typeof otherVillaDetail>;
