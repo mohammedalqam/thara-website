@@ -72,23 +72,24 @@ export default function OwnersPage() {
             <div className={styles.scopeIntro}>
               <p className="eyebrow">المسؤوليات / ٠٥</p>
               <h2 id="owners-scope">نتفق على التفاصيل<br />قبل أن نبدأ.</h2>
-              <p>نحدد معاً نطاق الخدمة، ومن يتولى كل مسؤولية، والشروط التجارية. هذه محاور للنقاش وليست خدمات تعاقدية معتمدة.</p>
+              <p>هذه محاور لمناقشة نطاق التعاون، وليست قائمة خدمات معتمدة. نتفق على دور كل طرف والشروط قبل البدء.</p>
             </div>
-            <dl className={styles.scopeList}>
+            <dl className={styles.scopeList} data-owner-scope="discussion-only" aria-label="محاور للنقاش وليست خدمات معتمدة">
               {ownerTopics.map((topic, i) => (
                 <div key={topic.title}>
                   <dt><span aria-hidden="true" className={styles.number}>{["٠١", "٠٢", "٠٣", "٠٤"][i]}</span><span>{topic.title}</span></dt><dd>{topic.description}</dd>
                 </div>
               ))}
             </dl>
+            <a href="#partner" className={`text-link ${styles.scopeAction}`}><span>ناقشوا نطاق التعاون</span> <Icon name="arrow" /></a>
           </div>
         </section>
 
         <section data-owner-scene="O06" className={`container ${styles.journey}`} aria-labelledby="owners-journey">
           <p className="eyebrow">رحلة التعاون / ٠٦</p>
-          <h2 id="owners-journey">من أول حديث<br />إلى اتفاق واضح.</h2>
+          <h2 id="owners-journey">من الحديث الأول<br />إلى بدء العمل.</h2>
           <p className={styles.notice}>مسار تعاون مقترح للمناقشة، وليس وعداً بقبول الفيلا.</p>
-          <div className={styles.journeyTrack}>
+          <div className={styles.journeyTrack} data-owner-journey>
             <span aria-hidden="true" className={styles.track} data-owner-motion="line" />
             <ol className={styles.steps}>
               {ownerSteps.map((step) => (
@@ -105,7 +106,7 @@ export default function OwnersPage() {
         <section data-owner-scene="O07" className={`container ${styles.faq}`} aria-labelledby="owners-faq">
           <div>
             <p className="eyebrow">أسئلة الملاك / ٠٧</p>
-            <h2 id="owners-faq">ما تريدون<br />معرفته أولاً.</h2>
+            <h2 id="owners-faq">أسئلة أصحاب الفلل.</h2>
           </div>
           <div className={styles.faqList}>
             {ownerFaq.map(({ question, answer }) => (
