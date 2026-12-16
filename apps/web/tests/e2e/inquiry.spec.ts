@@ -298,6 +298,7 @@ test("R09: the accepted opening action lands on H07 with sufficient header clear
     .locator(".opening-header")
     .evaluate((e) => e.getBoundingClientRect().bottom);
   expect(top).toBeGreaterThanOrEqual(bottom);
+  expect(top).toBeLessThanOrEqual(bottom + 32);
   await expect(page.locator("#booking h2")).toBeInViewport();
 });
 

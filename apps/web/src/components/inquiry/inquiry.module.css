@@ -2,7 +2,9 @@
   background: var(--color-stone);
   color: var(--color-shadow);
   padding-block: clamp(5rem, 9vw, 9rem) clamp(4rem, 7vw, 7rem);
-  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+  /* The document already reserves the accepted header + 24px through
+     scroll-padding. Count that clearance once for the direct H07 action. */
+  scroll-margin-block-start: 0;
 }
 .chapter {
   display: flex;

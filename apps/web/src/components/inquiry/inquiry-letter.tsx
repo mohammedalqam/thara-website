@@ -34,7 +34,10 @@ export function InquiryLetter() {
 
   function choose() {
     copyVersion.current++;
-    setCopyState({ kind: "idle" });
+    // Native radio state already updates the letter; render only to clear feedback.
+    setCopyState((current) =>
+      current.kind === "idle" ? current : { kind: "idle" },
+    );
   }
 
   async function copy() {
