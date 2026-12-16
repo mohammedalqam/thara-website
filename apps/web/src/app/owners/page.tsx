@@ -119,21 +119,34 @@ export default function OwnersPage() {
           <div className={styles.partnerCopy}>
             <p className="eyebrow">باب الشراكة / ٠٨</p>
             <h2 id="owners-partner">حدّثونا<br />عن فيلتكم.</h2>
-            <p>ابدؤوا برسالة قصيرة عن فيلتكم والمنطقة العامة وهدف التعاون. أضيفوا التفاصيل داخل واتساب، دون مستندات أو معلومات حساسة.</p>
+            <p>أرسلوا تعريفاً أولياً بالمكان وطبيعة التعاون الذي ترغبون في مناقشته.</p>
+            <p className={styles.notice}>التواصل عبر واتساب مباشرة، وليس نموذجاً يُرسل من الموقع.</p>
           </div>
-          <div className={styles.letter}>
-            <div className={styles.letterTop}><span>مراسلات ثرا</span><span>استفسار مالك</span></div>
-            <p className={styles.message}>{ownerMessage}</p>
-            <p>اختاروا بدء الحديث، ثم راجعوا الرسالة وأضيفوا ما يناسبكم داخل واتساب.</p>
-            <a className="button" data-owner-inquiry href={ownerInquiryHref} target="_blank" rel="noopener noreferrer"><span>نبدأ عبر واتساب</span> <Icon name="arrow" /></a>
-            <p className={styles.notice}>لا يستقبل الموقع بياناتكم أو يرسل الطلب تلقائياً. التواصل لا ينشئ التزاماً أو قبولاً.</p>
-            <InquiryRecovery className={styles.notice} />
+          <div className={styles.letter} data-owner-handoff="whatsapp" aria-labelledby="owner-letter-title">
+            <div className={styles.letterTop}><h3 id="owner-letter-title">مراسلات ثرا</h3><span>استفسار مالك / ٠٨</span></div>
+            <div className={styles.letterBody}>
+              <p className={styles.notice}>رسالة مقترحة للمراجعة</p>
+              <p className={styles.message} data-owner-message>{ownerMessage}</p>
+              <p>بعد فتح واتساب، أضيفوا ما يناسبكم من هذه التفاصيل:</p>
+              <ul className={styles.ownerDetails}>
+                <li>اسم الفيلا أو وصف مختصر لها.</li>
+                <li>المنطقة العامة، دون عنوان دقيق.</li>
+                <li>هدف التعاون ورابط عام للفيلا إن توفر.</li>
+              </ul>
+            </div>
+            <a className="button" data-owner-inquiry href={ownerInquiryHref} target="_blank" rel="noopener noreferrer" aria-describedby="owner-handoff-note"><span>ابدأ الحديث عبر واتساب</span> <Icon name="arrow" /></a>
+            <p id="owner-handoff-note" className={styles.notice}>يفتح الرابط واتساب لتراجعوا الرسالة وترسلوها بأنفسكم. لا يستقبل الموقع بياناتكم أو يرسل الطلب تلقائياً. لا ترسلوا مستندات أو معلومات حساسة؛ التواصل ليس قبولاً للفيلا أو التزاماً تعاقدياً.</p>
+            <div className={styles.ownerRecovery}>
+              <InquiryRecovery className={styles.notice} />
+              <a href={ownerInquiryHref} data-owner-retry className="text-link" target="_blank" rel="noopener noreferrer"><span>أعد فتح واتساب</span> <Icon name="arrow" /></a>
+            </div>
+            <p className={styles.notice}>بيان الخصوصية النهائي قيد الاعتماد. <Link href="/privacy" className="text-link" prefetch={false}>معاينة بيان الخصوصية</Link></p>
           </div>
         </section>
 
         <section data-owner-scene="O09" data-theme="dark" className={styles.finale} aria-labelledby="owners-end">
           <div className={`container ${styles.finaleInner}`}>
-            <div><p className="eyebrow">ثرا / تعاون</p><h2 id="owners-end">لنبدأ<br />بفهم المكان.</h2></div>
+            <div><p className="eyebrow">ثرا / تعاون</p><h2 id="owners-end">لنبدأ بفهم المكان.</h2></div>
             <div className={styles.finaleActions}>
               <p>تواصلوا معنا لمناقشة شكل التعاون الذي يناسب فيلتكم.</p>
               <a href="#partner" className="button"><span>ابدأ الحديث</span> <Icon name="arrow" /></a>
