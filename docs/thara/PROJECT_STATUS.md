@@ -49,3 +49,7 @@ R16.1 9/9 passed, lab budgets and four-size openings/O02/O03 reviewed. O05–07 
 
 ## R16.3 source checkpoint
 R16.2 retry passed 11/11; O05–07 four-size scenes reviewed, skip-link crop anomaly recorded for follow-up. O08–09 source refined with static owner WhatsApp letter, recovery and pending privacy link, exact shadow finale; no real data or receipt. CI candidate 2340b7166b61aec45953d0ac48c5f27bb7e41f34 / run 49893049359 awaiting verification. R16.close, OW approval, real owner comprehension and final integration remain open.
+
+
+## R16.close integration audit
+R16.3 passed 13/13 and four-size O08/O09 visual review, mocked failure/retry evidence inspected. R16 standalone preview qualified subject to outstanding audit tests. **R16.close blocked**: PR33 H11 at b8984b3598d230b70dfa91b65b51115abddc2d64 uses direct wa.me rather than /owners; PR34 has old R07 homepage stub. No same-candidate H11 journey possible. Audit-only tests b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 verify skip focus/viewport and privacy/back navigation. No owner application or homepage changes. OW/real media/approved policy and device/field tests pending. Need coordinated H11 correction, no R17 yet.
