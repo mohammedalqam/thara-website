@@ -616,3 +616,17 @@
     [data-villa-scene="B04"] .gallery[data-gallery-variant="detail"] .fixtureNote { grid-column: 9/13; grid-row: 2; }
   }
 }
+
+/* C-V04: portrait originals, not the B horizontal folio. */
+[data-villa-scene="C-V04"] .frame { aspect-ratio: 3/4; }
+[data-villa-scene="C-V04"] .visual { inline-size: min(100%, 34rem); margin-inline: auto; }
+[data-villa-scene="C-V04"] .editorial h2 { font-size: var(--type-h2); line-height: var(--leading-h2); }
+@media (min-width: 1200px) {
+  @container gallery (min-width: 56em) {
+    [data-villa-scene="C-V04"] .gallery[data-gallery-variant="detail"] .visual,
+    [data-villa-scene="C-V04"] .gallery[data-gallery-variant="detail"] .galleryFoot { grid-column: 1/8; }
+    [data-villa-scene="C-V04"] .gallery[data-gallery-variant="detail"] .editorial,
+    [data-villa-scene="C-V04"] .gallery[data-gallery-variant="detail"] .navigation,
+    [data-villa-scene="C-V04"] .gallery[data-gallery-variant="detail"] .fixtureNote { grid-column: 9/13; }
+  }
+}
