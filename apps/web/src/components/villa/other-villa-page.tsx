@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { VillaPicture } from "./villa-picture";
 import { VillaGallery } from "./villa-gallery";
 import { OtherVillaMotion } from "./other-villa-motion";
@@ -100,6 +101,7 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
             <p className={shared.letterText}>{message}</p>
             <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer">نكمل عبر واتساب <Icon name="arrow" /></a>
             <p className={shared.notice}>يفتح واتساب لمراجعة الرسالة وإرسالها بأنفسكم. لا تُجمع بيانات اتصال أو يُؤكد حجز على الموقع.</p>
+            <InquiryRecovery className={shared.notice} />
           </div>
         </section>
         <section data-villa-scene={scene(8)} className={`container ${shared.related}`} aria-labelledby="villa-related">
