@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 };
 
 const inquiry = villaInquiryLink(detail.villa);
+const inquiryMessage = new URL(inquiry).searchParams.get("text");
+const [titlePrefix, ...titleRest] = detail.villa.name.split(" ");
 
 export default function FeaturedVillaPage() {
   return (
@@ -32,7 +34,7 @@ export default function FeaturedVillaPage() {
           <div className={`container ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
               <p className={styles.chapter}>٠١ / مجموعة ثرا · أريحا</p>
-              <h1 id="villa-title" tabIndex={-1}>الفيلا<br /><span>المميزة.</span></h1>
+              <h1 id="villa-title" tabIndex={-1}>{titlePrefix}<br /><span>{titleRest.join(" ")}</span></h1>
               <p className={styles.lead}>مساحة لوقتكم الخاص.</p>
               <p className={styles.notice}>معاينة خاصة؛ لا تصف الصور والمواصفات المؤقتة العقار الحقيقي.</p>
               <a href="#inquiry" className="button">استفسر عن الإقامة <Icon name="arrow" /></a>
@@ -108,7 +110,7 @@ export default function FeaturedVillaPage() {
           {/* Temporary native handoff; the final shared R09 component must replace this boundary. */}
           <div className={styles.letter}>
             <p className="eyebrow">مراسلات ثرا / الفيلا المميزة</p>
-            <p className={styles.letterText}>مرحباً ثرا، أود الاستفسار عن الإقامة في الفيلا المميزة في أريحا.</p>
+            <p className={styles.letterText}>{inquiryMessage}</p>
             <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer">
               نكمل عبر واتساب <Icon name="arrow" />
             </a>
@@ -124,9 +126,10 @@ export default function FeaturedVillaPage() {
               <Link key={villa.key} href={`/villas#${art.anchor}`} prefetch={false} className={styles.relatedLink}>
                 <span className={styles.relatedImage}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- local preview variant */}
-                  <img src={media.mobileSmall} width="480" height="600" loading="lazy" decoding="async" alt={art.alt} />
+                  <img src={media.mobileSmall} width={480} height={Math.round(480 * art.mobileRatio[1] / art.mobileRatio[0])} loading="lazy" decoding="async" alt={art.alt} />
                 </span>
                 <span className={styles.relatedLabel}><span>{villa.name}</span><Icon name="arrow" /></span>
+                <span className={styles.notice}>{art.caption}</span>
               </Link>
             ))}
           </div>

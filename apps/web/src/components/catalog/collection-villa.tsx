@@ -43,6 +43,7 @@ export function CollectionVilla({
                 width={1440}
                 height={desktopHeight}
               />
+              {/* eslint-disable-next-line @next/next/no-img-element -- local optimized private preview derivatives */}
               <img
                 src={media.mobileSmall}
                 srcSet={`${media.mobileSmall} 480w, ${media.mobile} 800w`}

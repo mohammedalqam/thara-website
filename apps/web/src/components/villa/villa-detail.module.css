@@ -283,7 +283,8 @@
   gap: var(--space-3) var(--space-6);
   align-items: center;
 }
-.page :is(.button, .text-link) {
+.page :global(.button),
+.page :global(.text-link) {
   max-inline-size: 100%;
   white-space: normal;
 }
@@ -298,9 +299,6 @@
   }
   .facts > div + div {
     border-inline-start: 1px solid var(--color-rule);
-  }
-  .heroGrid {
-    min-block-size: 0;
   }
 }
 @media (min-width: 1024px) {
