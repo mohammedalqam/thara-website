@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { contactOptions } from "@/content/support-preview";
 import { SupportShell } from "@/components/support/support-shell";
 import styles from "@/components/support/support.module.css";
@@ -32,6 +33,7 @@ export default function ContactPage() {
             </article>
           ))}
           <p className={styles.muted}>قناة التواصل الحالية: واتساب. تُعتمد تفاصيل التواصل وساعات الرد قبل الإطلاق.</p>
+            <InquiryRecovery className={styles.muted} />
           <Link href="/privacy" className="text-link" prefetch={false}>مسودة بنود الخصوصية</Link>
         </div>
       </section>
