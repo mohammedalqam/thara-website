@@ -61,10 +61,12 @@ export function PhotoGallery({
   items,
   galleryKey,
   variant = "home",
+  fixtureLabel,
 }: {
   items: readonly GalleryImage[];
   galleryKey: string;
   variant?: "home" | "detail";
+  fixtureLabel?: string;
 }) {
   const ready = useSyncExternalStore(subscribe, enhanced, server);
   const root = useRef<HTMLDivElement>(null);
@@ -308,9 +310,7 @@ export function PhotoGallery({
         </div>
       </div>
       <p className={styles.fixtureNote}>
-        ترتيب بصري تجريبي من عقارات مختلفة؛
-        <br />
-        الصور لا توثّق الفيلا المميزة.
+        {fixtureLabel ?? (<>ترتيب بصري تجريبي من عقارات مختلفة؛<br />الصور لا توثّق الفيلا المميزة.</>)}
       </p>
       <div className={styles.galleryFoot} hidden={!ready}>
         <div
@@ -364,6 +364,7 @@ export function PhotoGallery({
         <Suspense fallback={<p role="status">جارٍ فتح عرض الصورة…</p>}>
           <Lightbox
             item={item}
+            fixtureLabel={fixtureLabel}
             index={current}
             total={items.length}
             onMove={(direction) => gallery.move(direction, true)}

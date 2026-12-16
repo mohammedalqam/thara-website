@@ -8,6 +8,7 @@ import styles from "./gallery.module.css";
 
 export type GalleryLightboxProps = {
   item: GalleryImage;
+  fixtureLabel?: string;
   index: number;
   total: number;
   onMove: (direction: Direction) => void;
@@ -19,6 +20,7 @@ export type GalleryLightboxProps = {
 
 export default function GalleryLightbox({
   item,
+  fixtureLabel,
   index,
   total,
   onMove,
@@ -173,7 +175,7 @@ export default function GalleryLightbox({
         />
         <figcaption>
           {item.title}
-          <span>صورة مؤقتة · لا توثق الفيلا المميزة</span>
+          <span>{fixtureLabel ?? "صورة مؤقتة · لا توثق الفيلا المميزة"}</span>
         </figcaption>
       </figure>
       <div className={styles.lightboxFoot}>
