@@ -21,3 +21,7 @@ R13 numeric lab and 12/12 passed in run 49873059928. R14 owner authorized and ap
 
 ## R15.B latest checkpoint
 R14 automated SUCCESS 13/13, run 49878475298. R15.B only: source candidate 1980eedd0c1b39123c62fc19185529a23c6c739e; CI candidate 544b16985c70a84b231eb74ce85168c7c8c89396, run 49880104507 pending. Scope/traceability in DEVELOPER-02-QUALIFICATION.md. No R15.C/D polish, merge or deployment. VL-B/approved photography and artistic acceptance remain open.
+
+
+## R15.B — corrected candidate verified
+Run 49881102528 SUCCESS, 12/12. Head of application candidate cc4faa367ea76db82e3d78db04fba2156eadafc7. Corrected four-size openings reviewed; full 1280px desktop image, resource budgets pass in lab, encrypted artifact 17037114472. Intermediate page gate only; final assets/facts and three-way comparison pending. Stop at B. Next M26/R15.C after explicit owner instruction.
