@@ -1,6 +1,5 @@
 import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { CollectionMotion } from "@/components/catalog/collection-motion";
 import { CollectionVilla } from "@/components/catalog/collection-villa";
