@@ -80,6 +80,8 @@ export default function CollectionPage() {
           <footer className={`container ${styles.footer}`}>
             <Link href="/opening" prefetch={false} className="wordmark">ثرا</Link>
             <span>أريحا، فلسطين</span>
+            <Link href="/about" prefetch={false} className="text-link">عن ثرا</Link>
+            <Link href="/contact" prefetch={false} className="text-link">تواصل معنا</Link>
             <Link href="/opening" prefetch={false} className="text-link">العودة للرئيسية <Icon name="arrow" /></Link>
           </footer>
         </section>

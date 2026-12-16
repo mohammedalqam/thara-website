@@ -28,9 +28,9 @@ export function SupportShell({ children, paper = false, current }: {
           <p>أريحا، فلسطين</p>
           <nav className={styles.footerNav} aria-label="روابط تعريفية">
             <Link href="/about" prefetch={false} aria-current={current === "about" ? "page" : undefined}>عن ثرا</Link>
-            <Link href="/contact" prefetch={false}>التواصل</Link>
-            <Link href="/privacy" prefetch={false}>الخصوصية (مسودة)</Link>
-            <Link href="/terms" prefetch={false}>الشروط (مسودة)</Link>
+            <Link href="/contact" prefetch={false} aria-current={current === "contact" ? "page" : undefined}>التواصل</Link>
+            <Link href="/privacy" prefetch={false} aria-current={current === "privacy" ? "page" : undefined}>الخصوصية (مسودة)</Link>
+            <Link href="/terms" prefetch={false} aria-current={current === "terms" ? "page" : undefined}>الشروط (مسودة)</Link>
           </nav>
           <Link href="/opening" className="text-link" prefetch={false}>العودة للرئيسية <Icon name="arrow" /></Link>
         </div>

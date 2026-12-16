@@ -6,7 +6,7 @@
 .headerInner { min-block-size: var(--header-height); }
 .nav, .footerNav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); }
 .nav a, .footerNav a { display: inline-flex; align-items: center; min-block-size: var(--target-min); font-size: var(--type-ui); text-decoration: none; }
-.nav a:hover, .footerNav a:hover, a[aria-current="page"] { text-decoration: underline; }
+.nav a:hover, .footerNav a:hover, .nav a[aria-current="page"], .footerNav a[aria-current="page"] { text-decoration: underline; }
 .footer { background: var(--color-shadow); color: var(--text); }
 .footerInner { padding-block: var(--space-8); border-block-start: 1px solid var(--rule); }
 .footerInner p { color: var(--muted); font-size: var(--type-caption); }
@@ -54,7 +54,7 @@
 }
 @media print {
   .header, .footer, .toc, .page > :global(.skip-link) { display: none; }
-  .paper { background: white; color: black; }
+  .paper { background: var(--color-paper); color: var(--color-shadow); }
   .legal { inline-size: 100%; padding: 0; }
   .legalGrid { display: block; }
   .legalBody section { break-inside: avoid; }
