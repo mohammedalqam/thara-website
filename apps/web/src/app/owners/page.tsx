@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { VillaPicture } from "@/components/villa/villa-picture";
 import { OwnersMotion } from "@/components/owners/owners-motion";
 import { ownerFaq, ownerInquiryHref, ownerMedia, ownerMessage, ownerPreview, ownerQuestions, ownerSteps, ownerTopics } from "@/content/owners-preview";
@@ -124,6 +125,7 @@ export default function OwnersPage() {
             <p>يفتح الرابط واتساب برسالة جاهزة لمراجعتها وتعديلها وإرسالها بأنفسكم.</p>
             <a className="button" data-owner-inquiry href={ownerInquiryHref} target="_blank" rel="noopener noreferrer">نبدأ عبر واتساب <Icon name="arrow" /></a>
             <p className={styles.notice}>لا يستقبل الموقع بياناتكم أو يرسل الطلب تلقائياً. التواصل لا ينشئ التزاماً أو قبولاً.</p>
+            <InquiryRecovery className={styles.notice} />
           </div>
         </section>
 
