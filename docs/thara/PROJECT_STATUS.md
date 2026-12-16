@@ -9,3 +9,7 @@ DEC-V1-STATIC-01 ثابت: تسويق واستفسارواتساب للأربع�
 ## Developer 02 — current branch override (2026-12-16)
 
 On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
+
+
+## R13-only refinement gate — 2026-12-16
+Candidate `f546fa1b72e4af4a84dc5d540736efdc0fa623e4` on PR34; source changes made only to collection page/component/CSS/motion/tests and scoped CI. CI results and protected visual review pending. Owner instructed stop at R13; do not start R14 or integrate/publish. See DEVELOPER-02-QUALIFICATION.md for exact changes and open gates.
