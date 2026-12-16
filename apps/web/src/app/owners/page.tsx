@@ -4,7 +4,7 @@ import { Icon } from "@/components/ui/icon";
 import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { VillaPicture } from "@/components/villa/villa-picture";
 import { OwnersMotion } from "@/components/owners/owners-motion";
-import { ownerFaq, ownerInquiryHref, ownerMedia, ownerMessage, ownerPreview, ownerQuestions, ownerSteps, ownerTopics } from "@/content/owners-preview";
+import { ownerFaq, ownerInquiryHref, ownerRefinementMedia, ownerMessage, ownerPreview, ownerQuestions, ownerSteps, ownerTopics } from "@/content/owners-preview";
 import styles from "@/components/owners/owners.module.css";
 
 export const metadata: Metadata = {
@@ -38,7 +38,7 @@ export default function OwnersPage() {
               <p className={styles.notice}>لأصحاب الفلل في أريحا · نطاق الخدمات والشروط التفصيلية قيد الاعتماد.</p>
             </div>
             <div className={styles.heroArt} data-owner-motion="hero">
-              <VillaPicture photo={ownerMedia.hero} caption={ownerPreview.imageNotice} priority compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 600px, 46vw",mobile:"(min-width: 704px) 43vw, (min-width: 600px) calc(100vw - 64px), min(calc(100vw - 40px), 44svh)"}} />
+              <VillaPicture photo={ownerRefinementMedia.hero} caption={ownerPreview.imageNotice} priority compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 600px, 46vw",mobile:"(min-width: 704px) 43vw, (min-width: 600px) calc(100vw - 64px), min(calc(100vw - 40px), 44svh)"}} />
             </div>
           </div>
         </section>
@@ -63,7 +63,7 @@ export default function OwnersPage() {
             <p>نناقش تفاصيل فيلتكم وأهدافكم ونحدد نطاق تعاون مناسب قبل البدء. لا نضع خدمة أو التزاماً ضمن الاتفاق قبل أن يكون واضحاً للطرفين.</p>
             <Link href="/villas" className="text-link" prefetch={false}><span>تعرّفوا إلى مجموعة ثرا</span> <Icon name="arrow" /></Link>
           </div>
-          <VillaPicture photo={ownerMedia.method} caption={ownerPreview.imageNotice} className={styles.methodArt} compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 720px, 55vw",mobile:"(min-width: 704px) 46vw, calc(100vw - 40px)"}} />
+          <VillaPicture photo={ownerRefinementMedia.method} caption={ownerPreview.imageNotice} className={styles.methodArt} compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 720px, 55vw",mobile:"(min-width: 704px) 46vw, calc(100vw - 40px)"}} />
         </section>
 
         {/* O04 deliberately absent: no approved completed-work proof. */}
