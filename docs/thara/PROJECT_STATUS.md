@@ -5,3 +5,7 @@
 H01–H05 محفوظة؛H06 معرض RTL متحكم به، هاتف مستقل،420ms بعد decode،native dialog240/180 وبديل HTML،واختبار ذاكرة يثبت 628 عنصراً/445 مستمعاً بعد 300 اختيار/30 حوار بعد warmup.98e2e+4unit و 18 حالة محركات و 22 هندسة+8 حجب خطوط و 5 تصدير ثابت Pass-lab. كل 12LHR محفوظة؛ست عينات R07 درجتها 100/maxTBT70ms. لا اعتماد فني ذاتي أو ضمان FPS/fieldCWV.
 
 DEC-V1-STATIC-01 ثابت: تسويق واستفسارواتساب للأربع؛لا engine/DB/admin/payment أو mandatoryVercel. R07-REVIEW.md و evidence/r07 المرجع؛/opening?review=r07 ضمن Cloud المصادق؛اللوحات والملفات الأصلية في الصفحة الخاصة «ثرا R07 معرض الصور» والإيصال. الصور والحقائق والفيديو النهائي والأجهزة/AT/ثبات الأداء للقبول النهائي. التالي مراجعة المالك R07 فقط؛لا تفويض لاحق أو دمج أو نشر.
+
+## Developer 02 — current branch override (2026-12-16)
+
+On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
