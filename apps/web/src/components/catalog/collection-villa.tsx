@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- R13 native document navigation preserves fragment history across private detail routes. */
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/ui/icon";
 import { villaInquiryLink, type CollectionEntry } from "@/content/collection-preview";
@@ -51,7 +50,6 @@ export function CollectionVilla({
                   width={1440}
                   height={desktopHeight}
                 />
-                {/* eslint-disable-next-line @next/next/no-img-element -- local optimized private preview derivatives */}
                 <img
                   src={media.mobileSmall}
                   srcSet={`${media.mobileSmall} 480w, ${media.mobile} 800w`}
@@ -68,12 +66,14 @@ export function CollectionVilla({
           </a>
           <figcaption id={`${art.anchor}-photo-note`}>{art.caption}</figcaption>
         </figure>
-        <div className={styles.villaCopy} data-collection-copy={art.scene}>
-          <p className={styles.kicker}>{villa.key === "featured" ? "من مجموعة ثرا · المميزة" : "من مجموعة ثرا"}</p>
-          <h2 id={`${art.anchor}-title`}>{villa.name}</h2>
-          <p className={styles.location}>أريحا · فلسطين</p>
-          {/* No speculative facilities, capacities, prices or availability. */}
-          <div className={styles.actions}>
+        <div className={styles.villaCopy}>
+          <div className={styles.identity}>
+            <p className={styles.kicker}>{villa.key === "featured" ? "من مجموعة ثرا · الفيلا المميزة" : "من مجموعة ثرا"}</p>
+            <h2 id={`${art.anchor}-title`}>{villa.name}</h2>
+            <p className={styles.location}>أريحا · فلسطين</p>
+          </div>
+          {/* Unverified property facts are omitted, not replaced by invented values. The C01 notice and each photo caption preserve preview provenance. */}
+          <div className={styles.actions} data-collection-copy={art.scene}>
             <a className="button" href={villaPreviewPath(villa.key)} aria-label={`اكتشف الفيلا: ${villa.name}`}>
               <span>اكتشف الفيلا</span> <Icon name="arrow" />
             </a>
@@ -88,7 +88,6 @@ export function CollectionVilla({
               <span>استفسر عن هذه الفيلا</span> <Icon name="arrow" />
             </a>
           </div>
-          <p className={styles.detailPending}>المواصفات والصور في صفحة التفاصيل قيد التحقق.</p>
         </div>
       </div>
     </article>
