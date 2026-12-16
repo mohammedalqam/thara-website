@@ -89,3 +89,23 @@ Re-read original R13, Documents 05 C00–C06, 06 §12, 07 §12 and 08 §08 in th
 | Performance and visuals | CI captures planned at 1440/768/390/320, normal/reduced motion and lab transfer; no full Lighthouse/field metrics or visual acceptance yet. |
 
 Observed run 49873059928 / job 153690912711: checkout, pinned Node/npm dependency installation and combined build/typecheck/lint/unit step completed successfully. At inspection transient fixture preparation was in progress, browser and evidence steps not yet completed. This is not a final test result. Prior 64/64 remains baseline only. Local git DNS remains blocked; no runnable local clone. Do not proceed beyond R13 until its current evidence is available and the owner authorizes next page. No changes to other pages or publication.
+
+
+## R13 automated closure evidence (before R14)
+Run 49873059928 / candidate f546fa1: **SUCCESS, 12/12 in 10.6s**. At widths 1440/768/390/320 respectively: total initial transfer 490252/462242/462242/415336 bytes; images 143104/115094/115094/68188; JS 144236 each. Widths matched viewport, first photo top 728/670/600/582, document height 5134/4038/4163/3907. Numeric lab results within 05/14 initial transfer limits; not Lighthouse or field LCP/INP/CLS. Protected artifact 17035537674 was downloaded and decrypted using the matching isolated R13 recipient; 8 screenshots and 2 recordings present. 390px opening inspected: compact index and first image visible, provisional header still occupies three rows (R19 gate). Full visual acceptance and real asset gate remain separate. Owner explicitly authorized R14 in the next message.
+
+## R14 refinement / M24 — source checkpoint
+Owner instruction: R14 only, resume existing work, stop before R15. Base b50acd64e21dc34627bfc704127f342baedce69b; application candidate 2126728be2738f549519bad860e84367fba6db47; scoped CI candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122. PR34 draft; no main, homepage branch, deployment or real WhatsApp request. Re-read original R14/M24 and Documents 05 A01–A09/V10, 06 §13, 07 §13, 08 §09. DEC-V1-STATIC-01 supersedes historic booking, B18/B19 price/inventory and #booking; shared H07/A07 inquiry letter remains. No false property facts or approved image claims.
+
+| Scene | Applied source change / gate |
+|---|---|
+| A01 | Existing independent 16:10 / 4:5 picture and 4:8 grid kept; target min 72svh, 5% sand edge, 24/40 lead. Optional 680ms secondary edge instead of clipping LCP picture, title Y12/360ms delay80, enlarged text and motion policy. Need runtime visual confirmation. |
+| A02 | Exact approved draft title; metric grid and preview notice retained, 5-column intro desktop. VL-A unavailable; fixture numbers remain explicitly not property facts. |
+| A03 | 7-column wide 4:3 and 4-column detail 3:4 maintained; reveal targets a-room at 25% /6%/480ms. Conditional inside-to-outside wording not asserted without evidence. |
+| A04 | Opt-in A04-only V10 incoming fade/12px directional shift 320ms, outgoing opacity 200ms; user-driven, no autoplay, existing decode/controller/recovery/keyboard retained. Exact draft title, 16:10 desktop and 4:3 smaller gallery frame. Shared H06 and B/C/D default transition retained. |
+| A05–06 | Full text before picture on phone, compact local spacing, native details, exact A06 title, no invented map or policy. Actual amenities/rules/location remain owner gates. |
+| A07 | Reuses existing InquiryLetter; no duplicate state/service, no server-side forms or booking. |
+| A08 | Three related images static, link underline 180ms; mobile rows retained. |
+| A09 | Exact title, local #inquiry primary CTA with scoped WhatsApp secondary and group link; fixed shadow, compact mobile spacing. |
+
+R14 existing 11 browser cases plus 2 new targeted tests (exact animation values, static LCP, local final inquiry). Scoped workflow runs featured-detail.spec.ts only; 4 sizes, two video recordings, resource transfer numeric metrics; encrypted with actual newly generated R14 recipient certificate (fingerprint SHA256 19:B2:F8:32:0E:32:E3:C3:B0:97:5C:C0:AC:E2:A1:64:68:13:CF:2B:86:92:6B:66:B5:47:B8:22:44:E9:89:E1); private key remains outside repository. Prior run 49875342728 succeeded but exercised R13 rather than R14: not R14 qualification. Run 49878475298 current R14-specific qualification in progress. No claim of final score, visual acceptance, Lighthouse or static-export validation. Local clone still unavailable (GitHub DNS, Node22/npm10 vs pinned 24/11). Rollback by reverting R14-specific commits; retain R13. Stop at R14; R15.B requires separate owner instruction.
