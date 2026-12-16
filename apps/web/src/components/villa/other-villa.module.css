@@ -172,7 +172,19 @@
   .page[data-villa-detail="reef"] .heroCopy { grid-template-columns: repeat(12,minmax(0,1fr)); }
   .page[data-villa-detail="reef"] .heroCopy h1, .page[data-villa-detail="reef"] .heroCopy .lead { grid-column: 1 / 8; }
   .page[data-villa-detail="reef"] .horizonActions { grid-column: 8 / -1; }
-  .page[data-villa-detail="reef"] .heroImage { padding-block-start: var(--space-4); }
+  .page[data-villa-detail="reef"] .heroImage { padding-block-start: var(--space-3); }
+  /* The inspected 1440px capture exposed an asymmetric 240px void when an
+     auto-width aspect-ratio box hit the 65svh cap. Keep the full 12-column
+     frame and object-fit the 16:9 private derivative; the viewport cap is
+     intentionally prioritized over an uncropped frame on short wide screens. */
+  .page[data-villa-detail="reef"] .heroImage [data-detail-image] { inline-size: 100%; max-block-size: 55svh; }
+  .page[data-villa-detail="reef"] .hero { padding-block: var(--space-4); }
+  .page[data-villa-detail="reef"] .heroInner { row-gap: var(--space-4); }
+  .page[data-villa-detail="reef"] .horizonActions { grid-row: 2; }
+  .page[data-villa-detail="reef"] .heroCopy > :last-child { grid-column: 8 / -1; grid-row: 3; align-self: end; }
+  .page[data-villa-detail="reef"] .factsIntro { padding-block-start: var(--space-8); }
+  .page[data-villa-detail="reef"] header > div { padding-block: 0; }
+  .page[data-villa-detail="reef"] header :global(.wordmark) { padding-block: var(--space-2); }
   .page[data-villa-detail="reef"] .story { grid-template-columns: repeat(12,minmax(0,1fr)); row-gap: var(--space-12); }
   .page[data-villa-detail="reef"] .storyTitle { grid-column: 8 / 13; }
   .page[data-villa-detail="reef"] .storyWide { grid-column: 1 / 8; }
@@ -197,3 +209,6 @@
 @media (prefers-reduced-motion: reduce) {
   .page[data-villa-detail="reef"] .relatedGrid a > span:nth-child(2), .page[data-villa-detail="reef"] :global(.text-link) { transition: none; }
 }
+
+.page[data-villa-detail="reef"] .horizonActions > :global(.button),
+.page[data-villa-detail="reef"] [data-villa-scene="B09"] :global(.button) { text-decoration: none; }
