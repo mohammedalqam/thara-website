@@ -1,0 +1,76 @@
+name: Internal page qualification (isolated)
+on:
+  push:
+    branches: [codex/parallel-r19-navigation]
+permissions:
+  contents: read
+concurrency:
+  group: thara-r19-qualification
+  cancel-in-progress: true
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      THARA_PREVIEW_ONLY: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "24"
+      - name: Install locked application dependencies
+        working-directory: apps/web
+        run: |
+          node --version
+          npm --version
+          npm ci
+      - name: Verify source contracts
+        working-directory: apps/web
+        run: npm test
+      - name: Type checking
+        working-directory: apps/web
+        run: |
+          npx --no-install next typegen
+          npm run typecheck
+      - name: Lint
+        if: ${{ !cancelled() }}
+        working-directory: apps/web
+        run: npm run lint
+      - name: Formatting gate
+        if: ${{ !cancelled() }}
+        working-directory: apps/web
+        run: npm run format:check
+      - name: Prepare local preview fixtures
+        if: ${{ !cancelled() }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-pil ffmpeg
+          export THARA_MEDIA_OUT="$PWD/apps/web/public/preview-media"
+          /usr/bin/python3 apps/web/scripts/prepare-place-media.py
+          /usr/bin/python3 apps/web/scripts/prepare-featured-media.py
+          /usr/bin/python3 apps/web/scripts/prepare-gallery-fixtures.py
+          /usr/bin/python3 apps/web/scripts/prepare-collection-fixtures.py
+          /usr/bin/python3 apps/web/scripts/prepare-featured-detail-fixtures.py
+          /usr/bin/python3 apps/web/scripts/prepare-other-villa-fixtures.py
+          /usr/bin/python3 apps/web/scripts/prepare-owner-fixtures.py
+      - name: Build and test private internal routes
+        if: ${{ !cancelled() }}
+        working-directory: apps/web
+        run: |
+          npm run build
+          npx --no-install playwright install --with-deps chromium
+          export CHROMIUM_PATH="$(node -e 'console.log(require("playwright").chromium.executablePath())')"
+          npm run start > /tmp/thara-qualification-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 40); do
+            if curl -fsS http://127.0.0.1:3000/villas -o /dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3000/villas -o /dev/null
+          npm run test:e2e -- tests/e2e/collection.spec.ts tests/e2e/featured-detail.spec.ts tests/e2e/other-villas.spec.ts tests/e2e/owners.spec.ts tests/e2e/support.spec.ts tests/e2e/route-navigation.spec.ts
+# This workflow never deploys, uploads preview media, or uses secrets.
