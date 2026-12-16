@@ -271,3 +271,13 @@
 @media (prefers-reduced-motion: reduce) {
   .page[data-villa-detail="anaqa"] .relatedGrid a > span:nth-child(2) { transition: none; }
 }
+
+/* C only: corrected short-phone fold. Keep a real 4:5 photograph, not a stretched crop. */
+@media (max-width: 599px) and (max-height: 740px) {
+  .page[data-villa-detail="anaqa"] .heroImage figure { max-inline-size: min(100%, 38svh); }
+  .page[data-villa-detail="anaqa"] .heroInner { gap: var(--space-2); }
+  .page[data-villa-detail="anaqa"] .heroCopy { gap: var(--space-1); }
+}
+@media (max-width: 359px) and (max-height: 740px) {
+  .page[data-villa-detail="anaqa"] .heroImage figure { max-inline-size: min(100%, 34svh); }
+}
