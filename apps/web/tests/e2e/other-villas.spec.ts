@@ -128,7 +128,11 @@ test("R15 reef: B01–B09 editorial contract and truthful facts", async ({page})
   const image=(await hero.locator("[data-detail-image]").boundingBox())!;
   expect(image.y).toBeGreaterThan(title.y+title.height);
   expect(image.height).toBeLessThanOrEqual(900*.65+2);
+  const figure=(await hero.locator("figure").boundingBox())!;
   expect(image.width).toBeGreaterThan(1000);
+  expect(Math.abs(image.width-figure.width)).toBeLessThanOrEqual(1);
+  expect(image.height).toBeLessThanOrEqual(900*.55+2);
+  await expect(hero.getByRole("link",{name:"استفسر عن هذه الفيلا"})).toHaveCSS("text-decoration-line","none");
   const facts=page.locator('[data-reef-facts="pending"]');
   await expect(facts.locator("dt")).toHaveCount(4);
   await expect(facts.locator("dd")).toHaveText(Array(4).fill("قيد الاعتماد"));
