@@ -38,12 +38,14 @@ def save(image, target, budget, compact=False):
     target.unlink(missing_ok=True)
     raise SystemExit(f"Budget unmet: {target.name}")
 
-def variants(key, prefix, desktop, mobile, compact=False):
+def variants(key, prefix, desktop, mobile, compact=False, album=False):
     image, y = original(key)
     targets = (
         [(1440, desktop, 210000), (960, desktop, 125000), (640, desktop, 80000), (800, mobile, 100000), (480, mobile, 65000)]
         if compact else [(1440, desktop, 250000), (960, desktop, 250000), (800, mobile, 150000), (480, mobile, 150000)]
     )
+    if album:
+        targets = [(1440, desktop, 185000), (960, desktop, 95000), (640, desktop, 65000), (800, mobile, 80000), (480, mobile, 50000)]
     for width, ratio, budget in targets:
         size = (width, round(width * ratio[1] / ratio[0]))
         crop = ImageOps.fit(image, size, Image.Resampling.LANCZOS, centering=(.5, y))
@@ -68,3 +70,10 @@ for key in ("gathering", "room", "kitchen"):
 # C-V04: V10 horizontal desktop frame; preserve native portrait on small screens.
 for key in ("arches", "threshold", "water"):
     variants(key, f"r15-c-gallery-{key}", (4, 3), (3, 4), compact=True)
+
+# D-only derivatives: preserve existing B/C assets even for unverified shared originals.
+for key, desktop, mobile in (("courtyard", (4,3), (4,3)), ("room", (3,4), (3,4)), ("kitchen", (4,3), (4,3))):
+    prefix = f"detail-r15-d-{key}-{desktop[0]}x{desktop[1]}-{mobile[0]}x{mobile[1]}"
+    variants(key, prefix, desktop, mobile, compact=True, album=True)
+for key in ("courtyard", "kitchen", "room"):
+    variants(key, f"r15-d-gallery-{key}", (4,3), (4,3), compact=True, album=True)
