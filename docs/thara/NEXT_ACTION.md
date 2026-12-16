@@ -37,3 +37,7 @@ Verify 49883556559 against a89656da8e8b70796b298aacf241c7cd180aed35. Corrected r
 
 ## Latest next action — D and R15 comparison only
 Verify 49886805521 on ef0c924cdb07c5289cd945aba63b3844f960b74b. Fix D-specific failures if any, inspect D four-size/motion captures and B/C/D same-commit comparative captures, log R15 intermediate gate. Final VL and approved imagery remain blocked. Stop before M28/R16; no merge or deployment.
+
+
+## Latest next action — R16.1 / M28
+Check run 49890077085 on 8e853778843c35809fe28c9e1cc09c5166247167. Inspect nine tests, four-size opening and O02/O03 overview, 540/320ms evidence, budgets. Correct failures before M29. O04 absent until OW-10/11. Do not redesign O05–09 or R17 until applicable gate/authorization; no public deploy. V1 WhatsApp handoff replaces backend receipt; no invented service evidence.
