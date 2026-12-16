@@ -50,7 +50,10 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
               <p className={shared.notice}>{horizon || edge ? "معاينة خاصة؛ المواصفات قيد الاعتماد." : `معاينة خاصة. ${fixtureNote}`}</p>
             </div>
             <div className={styles.heroImage} data-recipe-motion={art.recipe === "album" ? undefined : art.recipe}>
-              <VillaPicture photo={detail.hero} caption={fixtureNote} priority tabletPhoto={horizon ? detail.heroTablet : undefined} fullWidth={horizon} />
+              <VillaPicture photo={detail.hero} caption={edge ? "صورة للمعاينة؛ الهوية والحقوق قيد التحقق." : fixtureNote} priority tabletPhoto={horizon ? detail.heroTablet : undefined} fullWidth={horizon} compactDesktop={edge} responsiveSizes={edge ? {
+                desktop: "min(46svh, 55vw)",
+                mobile: "(min-width: 704px) 46vw, (min-width: 600px) calc(100vw - 64px), (max-width: 359px) and (max-height: 740px) min(calc(100vw - 32px), 34svh), (max-height: 740px) min(calc(100vw - 40px), 38svh), calc(100vw - 40px)",
+              } : undefined} />
             </div>
             {art.recipe === "album" && (
               <div className={styles.heroDetail} data-recipe-motion="album">
@@ -93,8 +96,8 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
           </div>
           {edge ? (
             <>
-              <VillaPicture photo={detail.detail} caption={fixtureNote} className={styles.storyDetail} />
-              <VillaPicture photo={detail.story} caption={fixtureNote} className={styles.storyWide} />
+              <VillaPicture photo={detail.detail} caption={fixtureNote} className={styles.storyDetail} compactDesktop responsiveSizes={{desktop: "(min-width: 1440px) 302px, 23vw", mobile: "(min-width: 704px) 35vw, 70vw"}} />
+              <VillaPicture photo={detail.story} caption={fixtureNote} className={styles.storyWide} compactDesktop responsiveSizes={{desktop: "(min-width: 1440px) 737px, 55vw", mobile: "(min-width: 704px) 57vw, calc(100vw - 40px)"}} />
             </>
           ) : (
             <>
