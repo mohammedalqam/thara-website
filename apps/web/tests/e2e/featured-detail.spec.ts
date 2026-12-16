@@ -127,3 +127,50 @@ test("R14 copy selection works and failure leaves a manual read-only recovery", 
     await expect(manual).toHaveValue(/تفاصيل الفيلا المميزة/);
   } finally { await ctx.close(); }
 });
+
+
+test("R14 A04 implements the specified 320ms incoming and 200ms outgoing animation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (keyframes, options) {
+      if (this.closest('[data-gallery-motion="detail-fade"]')) {
+        const duration = typeof options === "number" ? options : options?.duration;
+        const log = JSON.parse(document.documentElement.dataset.r14Motion ?? "[]");
+        log.push({ duration, keyframes });
+        document.documentElement.dataset.r14Motion = JSON.stringify(log);
+      }
+      return animate.call(this, keyframes, options);
+    };
+  });
+  await page.goto(route + "#gallery");
+  const gallery = page.locator('[data-gallery-motion="detail-fade"]');
+  await expect(gallery).toHaveAttribute("data-gallery-enhanced", "true");
+  await gallery.getByRole("button", { name: "الصورة التالية" }).click();
+  await expect(gallery).toHaveAttribute("data-gallery-index", "1");
+  const entries = await page.evaluate(() => JSON.parse(document.documentElement.dataset.r14Motion ?? "[]"));
+  expect(entries).toContainEqual({duration:320,keyframes:[{opacity:0,transform:"translateX(12px)"},{opacity:1,transform:"translateX(0)"}]});
+  expect(entries).toContainEqual({duration:200,keyframes:[{opacity:1},{opacity:0}]});
+  await gallery.getByRole("button", { name: "الصورة السابقة" }).click();
+  await expect(gallery).toHaveAttribute("data-gallery-index", "0");
+  const reverse = await page.evaluate(() => JSON.parse(document.documentElement.dataset.r14Motion ?? "[]"));
+  expect(reverse).toContainEqual({duration:320,keyframes:[{opacity:0,transform:"translateX(-12px)"},{opacity:1,transform:"translateX(0)"}]});
+});
+
+test("R14 static picture, editorial titles and final local inquiry follow A01–A09", async ({ page }) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto(route);
+  await expect(page.getByRole("heading", {name:"الإقامة في تفاصيلها."})).toBeVisible();
+  await expect(page.getByRole("heading", {name:"اكتشفوا المكان بالصور."})).toBeVisible();
+  const hero = page.locator('[data-villa-scene="A01"]');
+  expect((await hero.boundingBox())!.height).toBeGreaterThanOrEqual(648);
+  await expect(hero.locator('[data-detail-image="a-hero"]')).toHaveCSS("clip-path","none");
+  await expect(page.locator('[data-featured-edge]')).toHaveCount(0);
+  const img = page.locator('[data-villa-scene="A08"] img').first();
+  await img.hover();
+  await expect(img).toHaveCSS("transform","none");
+  await page.locator('[data-villa-scene="A09"] a[href="#inquiry"]').click();
+  await expect(page).toHaveURL(/#inquiry$/);
+  await expect(page.locator("[data-inquiry]")).toBeVisible();
+});
