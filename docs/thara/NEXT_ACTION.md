@@ -21,3 +21,7 @@ Verify run 49878475298 on candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122, in
 
 ## Latest next action — R15.B only
 Verify run 49880104507 on candidate 544b16985c70a84b231eb74ce85168c7c8c89396, fix B-only failures if any, inspect protected B captures and log gate. Stop before M26/R15.C until owner approval. Final approved facts/images and side-by-side comparison remain blocked by VL records and later stages. No publication.
+
+
+## Latest stop gate — B verified
+R15.B corrected candidate cc4faa367ea76db82e3d78db04fba2156eadafc7 / run 49881102528 SUCCESS, 12/12, four-size opening review complete. Do not rework R13/R14/B. On explicit next-page authorization implement R15.C/M26 only; no D, R16, integration or deployment. Maintain missing VL/approved assets as separate gates.
