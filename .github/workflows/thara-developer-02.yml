@@ -1,4 +1,4 @@
-name: THARA Developer 02 - R16A refinement
+name: THARA Developer 02 - R16B refinement
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
         run: |
           npx --no-install playwright install --with-deps chromium
           echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: R16A checks and protected evidence
+      - name: R16B checks and protected evidence
         working-directory: apps/web
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
@@ -77,7 +77,7 @@ jobs:
           node --input-type=module <<'THARA_CAPTURE'
           import { chromium } from '@playwright/test';
           import { mkdir } from 'node:fs/promises';
-          const dest=process.env.RUNNER_TEMP+'/thara-r16a-refinement-raw';
+          const dest=process.env.RUNNER_TEMP+'/thara-r16b-refinement-raw';
           await mkdir(dest,{recursive:true});
           const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
           async function context(options){
@@ -98,10 +98,15 @@ jobs:
               await page.evaluate(()=>window.scrollTo(0,0));
               await page.screenshot({path:dest+'/'+width+'-opening.png',animations:'disabled'});
               await page.screenshot({path:dest+'/'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
+              for(const id of ['O05','O06','O07']){
+                const scene=page.locator('[data-owner-scene="'+id+'"]');
+                await scene.screenshot({path:dest+'/'+width+'-'+id+'.png',animations:'disabled'});
+              }
+              await page.evaluate(()=>window.scrollTo(0,0));
               const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-owner-scene="O01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
-              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R16A visual geometry failure');
-              console.log('R16A lab '+JSON.stringify({...metrics,...initial}));
-              if(initial.initialImages>300000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R16A initial transfer budget exceeded at '+width);
+              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R16B visual geometry failure');
+              console.log('R16B lab '+JSON.stringify({...metrics,...initial}));
+              if(initial.initialImages>300000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R16B initial transfer budget exceeded at '+width);
               await ctx.close();
             }
             for(const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]){
@@ -119,7 +124,7 @@ jobs:
             }
           } finally {await browser.close();}
           THARA_CAPTURE
-          cat > "$RUNNER_TEMP/thara-r16a-recipient.pem" <<'R16A_CERT'
+          cat > "$RUNNER_TEMP/thara-r16b-recipient.pem" <<'R16B_CERT'
           -----BEGIN CERTIFICATE-----
           MIIEMTCCApmgAwIBAgIUS03PQC8RbxJ5Doo8bWBEkSYQQTQwDQYJKoZIhvcNAQEL
           BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjE2QSBlcGhlbWVyYWwgZXZpZGVuY2UwHhcN
@@ -145,21 +150,21 @@ jobs:
           5M+t/5/eqlEJfQ6a6AsPwX9sotsWdGkfaIEg5QIKuD9kvNef0+/ydCgO416C9Nlw
           zhuP4O9WFFCIkx37YnYI5AjcdBbu
           -----END CERTIFICATE-----
-          R16A_CERT
-          tar -C "$RUNNER_TEMP/thara-r16a-refinement-raw" -czf "$RUNNER_TEMP/thara-r16a-refinement.tar.gz" .
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r16a-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r16a-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r16a-recipient.pem"
-          rm -rf "$RUNNER_TEMP/thara-r16a-refinement-raw" "$RUNNER_TEMP/thara-r16a-refinement.tar.gz"
-      - name: Retain encrypted R16A evidence only
+          R16B_CERT
+          tar -C "$RUNNER_TEMP/thara-r16b-refinement-raw" -czf "$RUNNER_TEMP/thara-r16b-refinement.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r16b-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r16b-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r16b-recipient.pem"
+          rm -rf "$RUNNER_TEMP/thara-r16b-refinement-raw" "$RUNNER_TEMP/thara-r16b-refinement.tar.gz"
+      - name: Retain encrypted R16B evidence only
         uses: actions/upload-artifact@v4
         with:
-          name: r16a-refinement-encrypted-evidence
-          path: ${{ runner.temp }}/thara-r16a-refinement.cms
+          name: r16b-refinement-encrypted-evidence
+          path: ${{ runner.temp }}/thara-r16b-refinement.cms
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
       - name: Remove private generated evidence
         if: always()
         run: |
-          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r16a-refinement-raw"
-          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r16a-refinement.tar.gz" "$RUNNER_TEMP/thara-r16a-refinement.cms" "$RUNNER_TEMP/thara-r16a-recipient.pem"
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r16b-refinement-raw"
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r16b-refinement.tar.gz" "$RUNNER_TEMP/thara-r16b-refinement.cms" "$RUNNER_TEMP/thara-r16b-recipient.pem"
 # Public repository: encrypted evidence only; private key remains outside GitHub.
