@@ -10,10 +10,12 @@ export function OwnersMotion() {
     const scope = new MotionScope("R16-owners");
     let policy: MotionPolicy | undefined;
     const actors = document.querySelectorAll<HTMLElement>(
-      '[data-owner-motion="hero"] [data-detail-image], [data-owner-motion="line"]',
+      '[data-owner-motion="hero"] [data-detail-image], [data-owner-motion="title"], [data-owner-motion="line"]',
     );
     const seen = new Set<HTMLElement>();
     const visible = new Set<HTMLElement>();
+    let heroEdge: HTMLElement | undefined;
+    const settle = () => { scope.settle(); heroEdge?.remove(); heroEdge = undefined; };
     const allowed = () => innerWidth >= 1024 &&
       (window.visualViewport?.scale ?? 1) <= 1.01 &&
       parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20 &&
@@ -25,11 +27,19 @@ export function OwnersMotion() {
       const photo = target.hasAttribute("data-detail-image");
       try { await target.querySelector("img")?.decode(); } catch { return; }
       if (scope.disposed || !visible.has(target) || !allowed()) return;
-      scope.animate(target,
-        photo
-          ? [{ clipPath: "inset(0 0 0 7%)" }, { clipPath: "inset(0)" }]
-          : [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
-        { duration: photo ? 540 : 420, easing: easing() });
+      if (photo) {
+        // O01: animate a secondary edge only; never conceal the LCP image.
+        const edge = document.createElement("span");
+        edge.setAttribute("data-owner-edge", "");
+        edge.setAttribute("aria-hidden", "true");
+        target.append(edge);
+        heroEdge = edge;
+        scope.animate(edge, [{clipPath:"inset(0 93% 0 0)"},{clipPath:"inset(0 100% 0 0)"}], {duration:540,easing:easing()}, () => { edge.remove(); heroEdge = undefined; });
+      } else if (target.dataset.ownerMotion === "title") {
+        scope.animate(target,[{transform:"translateY(12px)"},{transform:"translateY(0)"}],{duration:320,easing:easing()});
+      } else {
+        scope.animate(target,[{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],{duration:420,easing:easing()});
+      }
     }
 
     const observer = new IntersectionObserver((entries) => {
@@ -40,6 +50,7 @@ export function OwnersMotion() {
           void reveal(target);
         } else {
           visible.delete(target);
+          if(target.hasAttribute("data-detail-image")) { heroEdge?.remove(); heroEdge = undefined; }
           for (const animation of scope.animations) {
             if ((animation.effect as KeyframeEffect | null)?.target === target) animation.cancel();
           }
@@ -47,9 +58,9 @@ export function OwnersMotion() {
       }
     }, { threshold: [0, .2] });
     scope.observe(observer);
-    watchPolicy(scope, (state) => { policy = state; if (!allowed()) scope.settle(); });
+    watchPolicy(scope, (state) => { policy = state; if (!allowed()) settle(); });
     actors.forEach((actor) => observer.observe(actor));
-    return () => scope.dispose();
+    return () => { settle(); scope.dispose(); };
   }, []);
   return null;
 }
