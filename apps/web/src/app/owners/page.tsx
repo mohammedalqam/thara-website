@@ -32,13 +32,13 @@ export default function OwnersPage() {
           <div className={`container ${styles.heroInner}`}>
             <div className={styles.heroCopy}>
               <p className={styles.chapter}>ثرا / لأصحاب الفلل</p>
-              <h1 id="owners-title" tabIndex={-1}>تعاون يبدأ<br /><span>بفهم فيلتكم.</span></h1>
-              <p className={styles.lead}>لكل فيلا طابعها. نناقش معكم كيف تُقدَّم للضيوف، وكيف يتضح نطاق التعاون في التسويق والإدارة، قبل أي اتفاق.</p>
+              <h1 id="owners-title" data-owner-motion="title" tabIndex={-1}>تعاون يبدأ<br /><span>بفهم فيلتكم.</span></h1>
+              <p className={styles.lead}>لكل فيلا طابعها. نناقش معكم طريقة تقديم المكان للضيوف ونطاق التعاون الذي يناسب احتياجاتكم، قبل أي اتفاق.</p>
               <a href="#partner" className="button"><span>ابدأ الحديث معنا</span> <Icon name="arrow" /></a>
               <p className={styles.notice}>لأصحاب الفلل في أريحا · نطاق الخدمات والشروط التفصيلية قيد الاعتماد.</p>
             </div>
             <div className={styles.heroArt} data-owner-motion="hero">
-              <VillaPicture photo={ownerMedia.hero} caption={ownerPreview.imageNotice} priority />
+              <VillaPicture photo={ownerMedia.hero} caption={ownerPreview.imageNotice} priority compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 600px, 46vw",mobile:"(min-width: 704px) 43vw, (min-width: 600px) calc(100vw - 64px), min(calc(100vw - 40px), 44svh)"}} />
             </div>
           </div>
         </section>
@@ -63,7 +63,7 @@ export default function OwnersPage() {
             <p>نناقش تفاصيل فيلتكم وأهدافكم ونحدد نطاق تعاون مناسب قبل البدء. لا نضع خدمة أو التزاماً ضمن الاتفاق قبل أن يكون واضحاً للطرفين.</p>
             <Link href="/villas" className="text-link" prefetch={false}><span>تعرّفوا إلى مجموعة ثرا</span> <Icon name="arrow" /></Link>
           </div>
-          <VillaPicture photo={ownerMedia.method} caption={ownerPreview.imageNotice} className={styles.methodArt} />
+          <VillaPicture photo={ownerMedia.method} caption={ownerPreview.imageNotice} className={styles.methodArt} compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 720px, 55vw",mobile:"(min-width: 704px) 46vw, calc(100vw - 40px)"}} />
         </section>
 
         {/* O04 deliberately absent: no approved completed-work proof. */}
