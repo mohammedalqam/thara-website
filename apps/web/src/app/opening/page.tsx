@@ -10,9 +10,11 @@ import { HomeGallery } from "@/components/home/home-gallery";
 import { HomeInquiry } from "@/components/home/home-inquiry";
 import { HomeStory } from "@/components/home/home-story";
 import { Icon } from "@/components/ui/icon";
+import { VillaIndex } from "@/components/home-complete/villa-index";
+import { HomeEnding } from "@/components/home-complete/home-ending";
 import "./opening.css";
 export const metadata: Metadata = {
-  title: "ثرا — بداية الحديث | معاينة R09",
+  title: "ثرا — بين الضوء والظل | الرئيسية",
   description:
     "معاينة خاصة متصلة من الافتتاحية إلى الاستفسار عبر واتساب. الأصول مؤقتة.",
 };
@@ -97,13 +99,15 @@ export default function OpeningPreview() {
         <VillaFacts />
         <HomeGallery />
         <HomeInquiry />
+        <VillaIndex />
+        <HomeEnding />
         <aside
           id="preview-scope"
           className="container opening-scope"
           aria-label="حدود المعاينة الخاصة"
         >
           <p className="eyebrow">
-            <bdi>R09 / H01–H07</bdi> · حدود المعاينة
+            <bdi>R10–R12 / H01–H14</bdi> · حدود المعاينة
           </p>
           <p id="opening-media-note">
             معاينة خاصة بمواد مؤقتة. الفيلم مونتاج متحرك من صور أصلية، ريثما يصل
@@ -111,19 +115,6 @@ export default function OpeningPreview() {
             استبدال الأصول المؤقتة مطلوب للقبول النهائي. صور المميزة وحقائقها في
             هذه المعاينة تجريبية ولا توثق العقار.
           </p>
-          <div className="opening-scope-grid">
-            <div id="preview-collection">
-              <h3>مجموعة ثرا</h3>
-              <p>
-                المميزة والريف والأناقة والهدوء؛ الاستفسارات عبر واتساب. عرض
-                المجموعة في مرحلته اللاحقة.
-              </p>
-            </div>
-            <div id="preview-owners">
-              <h3>خدمات الملاك</h3>
-              <p>صفحة مستقلة في مرحلتها المخصّصة؛ لا إرسال أو إشعار فعلي هنا.</p>
-            </div>
-          </div>
           <nav aria-label="أدوات مراجعة المعاينة">
             <Link href="/design-system" prefetch={false} className="text-link">
               نظام التصميم <Icon name="arrow" />

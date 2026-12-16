@@ -1,0 +1,18 @@
+[
+  {
+    "width": 320,
+    "links": 22,
+    "overflow": false,
+    "text200": true,
+    "errors": [],
+    "result": "Pass"
+  },
+  {
+    "interaction": "20rapid choices + keyboard + failed image retains committed name/source",
+    "result": "Pass"
+  },
+  {
+    "noJS": "three visible photos, inquiry links and FAQ",
+    "result": "Pass"
+  }
+]
