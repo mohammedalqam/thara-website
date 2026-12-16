@@ -70,10 +70,10 @@ export function CollectionVilla({
           <div className={styles.identity}>
             <p className={styles.kicker}>{villa.key === "featured" ? "من مجموعة ثرا · الفيلا المميزة" : "من مجموعة ثرا"}</p>
             <h2 id={`${art.anchor}-title`}>{villa.name}</h2>
-            <p className={styles.location}>أريحا · فلسطين</p>
+            <p className={styles.location} data-collection-copy={art.scene}>أريحا · فلسطين</p>
           </div>
           {/* Unverified property facts are omitted, not replaced by invented values. The C01 notice and each photo caption preserve preview provenance. */}
-          <div className={styles.actions} data-collection-copy={art.scene}>
+          <div className={styles.actions}>
             <a className="button" href={villaPreviewPath(villa.key)} aria-label={`اكتشف الفيلا: ${villa.name}`}>
               <span>اكتشف الفيلا</span> <Icon name="arrow" />
             </a>
