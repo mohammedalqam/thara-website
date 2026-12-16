@@ -1,0 +1,145 @@
+[
+  {
+    "asset": "home-index-reef-640.webp",
+    "source": "IMG_4596.webp",
+    "size": [
+      640,
+      480
+    ],
+    "bytes": 40070,
+    "sha256": "a501090ff4c56f47076083142c4fe6fe3cb8b95b16068e7ac0a6a549d76592f0",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-index-reef-1200.webp",
+    "source": "IMG_4596.webp",
+    "size": [
+      1200,
+      900
+    ],
+    "bytes": 104208,
+    "sha256": "001a60990f68a9afb8f8e0c942e9bf6952d6ffd98130378e8d8f31c0e34a8fbe",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-index-anaqa-640.webp",
+    "source": "IMG_6874.webp",
+    "size": [
+      640,
+      480
+    ],
+    "bytes": 27634,
+    "sha256": "f99322452c1db27a737d6e7c40c7377cae4011510863f660178517f884831a81",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-index-anaqa-1200.webp",
+    "source": "IMG_6874.webp",
+    "size": [
+      1200,
+      900
+    ],
+    "bytes": 58524,
+    "sha256": "bd110e4ceb201812068ffcb68117c95c401c2bd861b7eaf98fcdd8216e362a32",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-index-hudoo-640.webp",
+    "source": "IMG_4610.webp",
+    "size": [
+      640,
+      480
+    ],
+    "bytes": 18894,
+    "sha256": "d483bbc0f605878f57dd926af56e6a2a186d63afe85323f68456c3197c20b289",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-index-hudoo-1200.webp",
+    "source": "IMG_4610.webp",
+    "size": [
+      1200,
+      900
+    ],
+    "bytes": 47554,
+    "sha256": "3f36650f0e02bd913ad2c7268e09217812b83594fbab3cdc292cbdb258bd8eca",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-stay-720.webp",
+    "source": "IMG_4622.webp",
+    "size": [
+      720,
+      480
+    ],
+    "bytes": 35476,
+    "sha256": "ccf20e84b13baf48703ba61f6bd74495d81f33e68f710d0898a88cbfbce0f675",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-stay-1400.webp",
+    "source": "IMG_4622.webp",
+    "size": [
+      1400,
+      933
+    ],
+    "bytes": 98390,
+    "sha256": "bf86749593e50659ac9d80227ba13d8d7202c8c6b9dff1a4b9e3f317f9879120",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-stay-detail-400.webp",
+    "source": "IMG_6862.webp",
+    "size": [
+      400,
+      533
+    ],
+    "bytes": 18414,
+    "sha256": "a7fb924ea99ea8940aef62707a1ac46a320f2553645f77e21f69baefc84e0f0c",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-owners-640.webp",
+    "source": "IMG_6888.webp",
+    "size": [
+      640,
+      800
+    ],
+    "bytes": 21112,
+    "sha256": "ff59c1b74aaf567f39093c2db3fea4e3367c64c40f2fea681d29f6a0c69842da",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-owners-1000.webp",
+    "source": "IMG_6888.webp",
+    "size": [
+      1000,
+      1250
+    ],
+    "bytes": 39538,
+    "sha256": "71375f43162c9520c9b451e03078d576f9c0e8c66c697ff890cba555c84e4ae5",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-closing-1440.webp",
+    "source": "IMG_4602.webp",
+    "size": [
+      1440,
+      720
+    ],
+    "bytes": 118516,
+    "sha256": "18b249ea599c9058dff5bddf6b20fcfc0e7457a920a3e693378e0835691dd69a",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  },
+  {
+    "asset": "home-closing-mobile-720.webp",
+    "source": "IMG_4602.webp",
+    "size": [
+      720,
+      900
+    ],
+    "bytes": 81326,
+    "sha256": "cd65eda972b20dedf72b940dd211538a2da047710eec05893cca3419ad51017e",
+    "rights": "temporary-owner-authorized-preview;villa-identity-not-verified"
+  }
+]
