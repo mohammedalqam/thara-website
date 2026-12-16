@@ -16,6 +16,7 @@ export function IndexMotion() {
     const buttons = [
       ...root.querySelectorAll<HTMLButtonElement>("[data-villa-select]"),
     ];
+    const number = root.querySelector<HTMLElement>("[data-villa-number]");
     const scope = new MotionScope("S03-home");
     let policy: MotionPolicy,
       epoch = 0,
@@ -61,6 +62,7 @@ export function IndexMotion() {
         current.removeAttribute("srcset");
         current.src = item.image;
         name.textContent = item.name;
+        if (number) number.textContent = item.number;
         active = item.key;
         for (const b of buttons)
           b.setAttribute(

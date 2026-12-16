@@ -9,7 +9,7 @@ export function InquiryLetter() {
   return (
     <div data-inquiry className={styles.composition}>
       <div className={styles.invitation}>
-        <p className={styles.kicker}>بداية الإقامة</p>
+        <p className={styles.kicker}>من المكان، إلى الحديث.</p>
         <h2 id="inquiry-title">
           إقامتكم،
           <br />
@@ -70,7 +70,7 @@ export function InquiryLetter() {
               </span>
             ))}
           </p>
-          <p className={styles.signature}>ومن هنا، نكمل الحديث.</p>
+          <p className={styles.signature}>التفاصيل تبدأ بسؤالكم.</p>
           <div className={styles.handoff}>
             {inquiryTopics.map((item) => (
               <a

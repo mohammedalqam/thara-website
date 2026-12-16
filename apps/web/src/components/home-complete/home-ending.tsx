@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- pre-optimized private original-photo derivatives */
+import { integratedHomeHref } from "@/content/home-link-contract";
 import { Icon } from "@/components/ui/icon";
 import { homeQuestions, ownerInquiry } from "@/content/home-completion";
 import { inquiryHref, whatsappContact } from "@/content/release";
@@ -91,7 +92,14 @@ export function HomeEnding() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                لنتحدث عن فيلتكم <Icon name="arrow" />
+                <span>لنتحدث عن فيلتكم</span> <Icon name="arrow" />
+              </a>
+              <a
+                className={styles.ownerExplore}
+                href={integratedHomeHref("owners") ?? "#owner-services"}
+                data-home-destination="owners"
+              >
+                اكتشف خدمات الملاك <Icon name="arrow" />
               </a>
               <p className={styles.ownerSmall}>
                 ناقشوا الخدمات وآلية التعاون مباشرةً مع ثرا.
@@ -113,10 +121,18 @@ export function HomeEnding() {
               <figcaption>من تفاصيل المكان، يبدأ الحديث.</figcaption>
             </figure>
           </div>
-          <div className={styles.ownerServices}>
-            <span>التسويق</span>
-            <span>الإدارة</span>
-            <span>التواصل حول التعاون</span>
+          <div className={styles.ownerServices} id="owner-services">
+            <div>
+              <span>٠١ / التسويق</span>
+              <p>للمكان حضور.</p>
+            </div>
+            <div>
+              <span>٠٢ / الإدارة</span>
+              <p>وللتعاون تفاصيل.</p>
+            </div>
+            <a href={ownerInquiry} target="_blank" rel="noopener noreferrer">
+              ناقشوا آلية التعاون <Icon name="arrow" />
+            </a>
           </div>
         </div>
       </section>
@@ -131,8 +147,7 @@ export function HomeEnding() {
             <p className={styles.eyebrow}>قبل أن تختاروا</p>
             <h2 id="questions-title">
               صورة أوضح.
-              <br />
-              وحديثٌ مباشر.
+              <br /> وحديثٌ مباشر.
             </h2>
             <p className={styles.questionIntro}>
               ما تحتاجون معرفته قبل الخطوة التالية.
@@ -185,7 +200,7 @@ export function HomeEnding() {
           </div>
         </div>
         <div className={`container ${styles.closingCopy}`}>
-          <p className={styles.eyebrow}>ثرا · أريحا</p>
+          <p className={styles.eyebrow}>ثرا · أريحا · آخر الضوء</p>
           <h2 id="closing-title">
             للمكان
             <br />
@@ -227,6 +242,10 @@ export function HomeEnding() {
               </a>
               <bdi dir="ltr">{whatsappContact.display}</bdi>
             </nav>
+          </div>
+          <div className={styles.footerSignature} aria-hidden="true">
+            <span>بين الضوء</span>
+            <span>والظل.</span>
           </div>
           <div className={styles.footerBottom}>
             <span>ثرا · THARA</span>
