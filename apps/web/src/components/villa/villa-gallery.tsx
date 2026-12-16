@@ -5,15 +5,19 @@ import styles from "@/components/gallery/gallery.module.css";
 export function VillaGallery({
   items,
   galleryKey,
+  scene = "A04",
+  fixtureLabel,
 }: {
   items: readonly GalleryImage[];
   galleryKey: string;
+  scene?: "A04" | "B04" | "C-V04" | "D04";
+  fixtureLabel?: string;
 }) {
   return (
-    <section id="gallery" data-villa-scene="A04" data-theme="dark" className={styles.section} aria-labelledby="gallery-title">
+    <section id="gallery" data-villa-scene={scene} data-theme="dark" className={styles.section} aria-labelledby="gallery-title">
       <div className={styles.inner}>
         <p className={styles.chapter}>ثرا / دفتر الصور · معاينة خاصة</p>
-        <PhotoGallery items={items} galleryKey={galleryKey} variant="detail" />
+        <PhotoGallery items={items} galleryKey={galleryKey} variant="detail" fixtureLabel={fixtureLabel} />
         <div className={styles.fallbackRegion}>
           <p>اختاروا صورة لعرضها كاملة.</p>
           <ul className={styles.fallback}>

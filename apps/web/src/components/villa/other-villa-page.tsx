@@ -1,0 +1,139 @@
+import Link from "next/link";
+import { Icon } from "@/components/ui/icon";
+import { VillaPicture } from "./villa-picture";
+import { VillaGallery } from "./villa-gallery";
+import { OtherVillaMotion } from "./other-villa-motion";
+import type { OtherVillaDetail } from "@/content/other-villa-preview";
+import { collectionPreview, villaInquiryLink } from "@/content/collection-preview";
+import { villaPreviewPath } from "@/content/villa-preview-routes";
+import shared from "./villa-detail.module.css";
+import styles from "./other-villa.module.css";
+
+export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
+  const { villa, art, fixtureNote } = detail;
+  const inquiry = villaInquiryLink(villa);
+  const message = new URL(inquiry).searchParams.get("text");
+  const scene = (n: number) => art.scenePrefix + String(n).padStart(2, "0");
+  const anchor = collectionPreview.find(({ villa: entry }) => entry.key === villa.key)!.art.anchor;
+  const chapter = (number: string, label: string) => <p className="eyebrow">{label} / {number}</p>;
+  return (
+    <div className={`${shared.page} ${styles.page}`} data-villa-detail={villa.key} data-recipe={art.recipe}>
+      <a className="skip-link" href="#villa-title">تجاوز إلى المحتوى</a>
+      <header className={shared.header}>
+        <div className={`container ${shared.headerInner}`}>
+          <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
+          <Link href="/villas" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
+          <a href="#inquiry" className="text-link">استفسر عن الفيلا <Icon name="arrow" /></a>
+        </div>
+      </header>
+      <main>
+        <section data-villa-scene={scene(1)} data-theme={art.recipe === "edge" ? "dark" : undefined} className={styles.hero} aria-labelledby="villa-title">
+          <div className={`container ${styles.heroInner}`}>
+            <div className={styles.heroCopy}>
+              <p className="eyebrow">{art.index} / مجموعة ثرا · أريحا</p>
+              <h1 id="villa-title" tabIndex={-1}>{villa.name}</h1>
+              <p className={styles.lead}>{art.headline}</p>
+              <a href="#inquiry" className="button">استفسر عن الفيلا <Icon name="arrow" /></a>
+              <p className={shared.notice}>معاينة خاصة. {fixtureNote}</p>
+            </div>
+            <div className={styles.heroImage} data-recipe-motion={art.recipe === "album" ? undefined : art.recipe}>
+              <VillaPicture photo={detail.hero} caption={fixtureNote} priority />
+            </div>
+            {art.recipe === "album" && (
+              <div className={styles.heroDetail} data-recipe-motion="album">
+                <VillaPicture photo={detail.detail} caption={fixtureNote} />
+              </div>
+            )}
+          </div>
+        </section>
+        <section data-villa-scene={scene(2)} className={`container ${styles.factsIntro}`} aria-labelledby="villa-facts">
+          <div>
+            {chapter("٠٢", "عن الإقامة")}
+            <h2 id="villa-facts">قبل أن تختاروا المكان.</h2>
+          </div>
+          <div className={styles.context}>
+            <p>{villa.name}، من مجموعة ثرا في أريحا.</p>
+            <p>اسألوا عن سعة الإقامة، عدد الغرف والمرافق التي تحتاجونها.</p>
+            <p className={shared.notice}>المواصفات غير المعتمدة لا تُعرض هنا كحقائق.</p>
+            <a href="#inquiry" className="text-link">استوضحوا المواصفات <Icon name="arrow" /></a>
+          </div>
+        </section>
+        <section data-villa-scene={scene(3)} className={`container ${styles.story}`} aria-labelledby="villa-story">
+          <div className={styles.storyTitle}>
+            {chapter("٠٣", "دفتر المكان")}
+            <h2 id="villa-story">{art.storyTitle}</h2>
+            <p className={shared.notice}>جولة في الأصول التاريخية، وليست توثيقاً معتمداً للفيلا.</p>
+          </div>
+          <VillaPicture photo={detail.story} caption={fixtureNote} className={styles.storyWide} />
+          {art.recipe !== "album" && <VillaPicture photo={detail.detail} caption={fixtureNote} className={styles.storyDetail} />}
+        </section>
+        <VillaGallery items={detail.gallery} galleryKey={`${art.scenePrefix}04-${villa.key}-preview-v1`} scene={`${art.scenePrefix}04` as "B04" | "C-V04" | "D04"} fixtureLabel={fixtureNote} />
+        <section data-villa-scene={scene(5)} className={`container ${styles.amenities}`} aria-labelledby="villa-amenities">
+          <div>
+            {chapter("٠٥", "المساحات والمرافق")}
+            <h2 id="villa-amenities">ما الذي يهمكم في الإقامة؟</h2>
+          </div>
+          <div className={styles.context}>
+            <p>تحدثوا معنا عن احتياجاتكم قبل اختيار الفيلا. لن ننسب مرفقاً إليها قبل التحقق منه.</p>
+            <ul className={shared.questions}>
+              <li>ترتيب الغرف ومساحات الجلوس</li>
+              <li>التجهيزات والمرافق المتوفرة</li>
+              <li>الاحتياجات الخاصة بالضيوف</li>
+            </ul>
+            <a href="#inquiry" className="text-link">استفسروا عن التفاصيل <Icon name="arrow" /></a>
+          </div>
+        </section>
+        <section data-villa-scene={scene(6)} className={shared.arrival} aria-labelledby="villa-arrival">
+          <div className={`container ${shared.arrivalInner}`}>
+            <div>{chapter("٠٦", "قبل الوصول")}<h2 id="villa-arrival">إقامة بتفاصيل واضحة.</h2></div>
+            <div className={shared.arrivalList}>
+              <details><summary>مواعيد الدخول والمغادرة</summary><p>ناقشوا المواعيد المناسبة مع ثرا قبل الاتفاق.</p></details>
+              <details><summary>القواعد والتجهيزات</summary><p>تُستكمل المعلومات بعد اعتمادها لكل فيلا. اسألوا عن احتياجاتكم مباشرة.</p></details>
+              <details><summary>الموقع</summary><p>أريحا، فلسطين. اطلبوا تفاصيل الموقع من ثرا.</p></details>
+            </div>
+          </div>
+        </section>
+        <section data-villa-scene={scene(7)} id="inquiry" className={`container ${shared.inquiry}`} aria-labelledby="villa-inquiry">
+          <div>{chapter("٠٧", "بداية الحديث")}<h2 id="villa-inquiry">استفسروا عن<br />{villa.name}.</h2></div>
+          <div className={shared.letter}>
+            <p className="eyebrow">مراسلات ثرا / {villa.name}</p>
+            <p className={shared.letterText}>{message}</p>
+            <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer">نكمل عبر واتساب <Icon name="arrow" /></a>
+            <p className={shared.notice}>يفتح واتساب لمراجعة الرسالة وإرسالها بأنفسكم. لا تُجمع بيانات اتصال أو يُؤكد حجز على الموقع.</p>
+          </div>
+        </section>
+        <section data-villa-scene={scene(8)} className={`container ${shared.related}`} aria-labelledby="villa-related">
+          {chapter("٠٨", "مجموعة ثرا")}<h2 id="villa-related">أماكن أخرى من ثرا.</h2>
+          <div className={shared.relatedGrid}>
+            {collectionPreview.filter((entry) => entry.villa.key !== villa.key).map((entry) => (
+              <Link key={entry.villa.key} href={villaPreviewPath(entry.villa.key)} prefetch={false} className={shared.relatedLink} data-related-villa={entry.villa.key}>
+                <span className={shared.relatedImage}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- local private preview */}
+                  <img src={entry.media.mobileSmall} width={480} height={Math.round(480 * entry.art.mobileRatio[1] / entry.art.mobileRatio[0])} loading="lazy" decoding="async" alt={entry.art.alt} />
+                </span>
+                <span className={shared.relatedLabel}><span>{entry.villa.name}</span><Icon name="arrow" /></span>
+                <span className={shared.notice}>{entry.art.caption}</span>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section data-villa-scene={scene(9)} data-theme="dark" className={shared.finale} aria-labelledby="villa-finale">
+          <div className={`container ${shared.finaleInner}`}>
+            <h2 id="villa-finale">اختيار المكان،<br />بداية الحكاية.</h2>
+            <div>
+              <p>تحدثوا معنا عن {villa.name}.</p>
+              <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer">استفسر عن الفيلا <Icon name="arrow" /></a>
+              <Link href={`/villas#${anchor}`} prefetch={false} className="text-link">العودة إلى المجموعة <Icon name="arrow" /></Link>
+            </div>
+          </div>
+          <footer className={`container ${shared.footer}`}>
+            <Link href="/opening" prefetch={false} className="wordmark">ثرا</Link>
+            <span>أريحا، فلسطين</span>
+            <Link href="/villas" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
+          </footer>
+        </section>
+      </main>
+      <OtherVillaMotion recipe={art.recipe} />
+    </div>
+  );
+}

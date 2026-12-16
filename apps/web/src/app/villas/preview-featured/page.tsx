@@ -6,6 +6,7 @@ import { VillaGallery } from "@/components/villa/villa-gallery";
 import { VillaDetailMotion } from "@/components/villa/villa-detail-motion";
 import { featuredDetailPreview as detail } from "@/content/villa-detail-preview";
 import { collectionPreview, villaInquiryLink } from "@/content/collection-preview";
+import { villaPreviewPath } from "@/content/villa-preview-routes";
 import styles from "@/components/villa/villa-detail.module.css";
 
 export const metadata: Metadata = {
@@ -123,7 +124,7 @@ export default function FeaturedVillaPage() {
           <h2 id="villa-related">أماكن أخرى من ثرا.</h2>
           <div className={styles.relatedGrid}>
             {collectionPreview.filter(({ villa }) => villa.key !== "featured").map(({ villa, art, media }) => (
-              <Link key={villa.key} href={`/villas#${art.anchor}`} prefetch={false} className={styles.relatedLink}>
+              <Link key={villa.key} href={villaPreviewPath(villa.key)} prefetch={false} className={styles.relatedLink}>
                 <span className={styles.relatedImage}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- local preview variant */}
                   <img src={media.mobileSmall} width={480} height={Math.round(480 * art.mobileRatio[1] / art.mobileRatio[0])} loading="lazy" decoding="async" alt={art.alt} />

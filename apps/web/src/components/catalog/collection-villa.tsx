@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Icon } from "@/components/ui/icon";
 import { villaInquiryLink, type CollectionEntry } from "@/content/collection-preview";
+import { villaPreviewPath } from "@/content/villa-preview-routes";
 import styles from "./collection.module.css";
 
 export function CollectionVilla({
@@ -65,11 +66,9 @@ export function CollectionVilla({
           <p className={styles.location}>أريحا · فلسطين</p>
           {/* No speculative facilities, capacities, prices or availability. */}
           <div className={styles.actions}>
-            {villa.key === "featured" && (
-              <Link className="text-link" href="/villas/preview-featured" prefetch={false}>
-                اكتشف الفيلا <Icon name="arrow" />
-              </Link>
-            )}
+            <Link className="text-link" href={villaPreviewPath(villa.key)} prefetch={false}>
+              اكتشف الفيلا <Icon name="arrow" />
+            </Link>
             <a
               className="button"
               data-villa-inquiry={villa.key}
@@ -80,7 +79,7 @@ export function CollectionVilla({
               استفسر عن هذه الفيلا <Icon name="arrow" />
             </a>
           </div>
-          <p className={styles.detailPending}>{villa.key === "featured" ? "المواصفات والصور في صفحة التفاصيل تجريبية." : "صفحة التفاصيل والمواصفات قيد الإعداد."}</p>
+          <p className={styles.detailPending}>المواصفات والصور في صفحة التفاصيل قيد التحقق.</p>
         </div>
       </div>
     </article>
