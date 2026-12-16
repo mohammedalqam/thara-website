@@ -29,3 +29,7 @@ Run 49881102528 SUCCESS, 12/12. Head of application candidate cc4faa367ea76db82e
 
 ## R15.C source checkpoint
 Owner authorized M26. R15.B corrected intermediate candidate verified previously. C application 15e4fc437224df6bdce022883240405761bb7757 / CI 51ac0366ab98c80ab68f952a87e14882b6b20ba9, run 49882493467 pending. See qualification scene table. No D or deployment. Real VL-C/photo rights and visual gate open.
+
+
+## R15.C QA correction checkpoint
+Run 49882493467 passed 13/13, but 1440/768 initial image transfer exceeded 320KB. Four-size visual evidence also exposed 320 primary CTA below fold and desktop gallery ratio conflict. C-only corrective candidate a89656da8e8b70796b298aacf241c7cd180aed35; run 49883556559 pending. See qualification log. D not started. Real photography, VL-C and final art approval remain open.
