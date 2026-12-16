@@ -227,6 +227,7 @@
 }
 .ownerLayout {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 3rem;
   margin-block-start: 3rem;
   min-inline-size: 0;
@@ -248,7 +249,8 @@
 }
 .ownerAction {
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1rem;
+  padding-inline: 0.75rem;
   min-block-size: 3.5rem;
 }
 .ownerSmall {
@@ -573,4 +575,17 @@
   .previewButton {
     transition: none;
   }
+}
+/* Keep the offset architectural frame inside the column at large text sizes. */
+.ownerImage {
+  min-inline-size: 0;
+  inline-size: calc(100% - 1rem);
+}
+
+.ownerCopy {
+  min-inline-size: 0;
+}
+.closingMedia {
+  inline-size: 100%;
+  block-size: 100%;
 }

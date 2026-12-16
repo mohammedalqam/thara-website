@@ -160,28 +160,29 @@ export function HomeEnding() {
       <section
         id="last-light"
         data-home-story="H14"
-        data-home-closing
         data-theme="dark"
         className={styles.closing}
         aria-labelledby="closing-title"
       >
-        <div className={styles.closingImage} data-reveal-media>
-          <picture>
-            <source
-              media="(min-width:900px)"
-              srcSet="/preview-media/home-closing-1440.webp"
-              width="1440"
-              height="720"
-            />
-            <img
-              src="/preview-media/home-closing-mobile-720.webp"
-              width="720"
-              height="900"
-              alt="آخر الضوء فوق سقف معماري ومسبح؛ صورة أصلية مؤقتة من الأصول الحالية."
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
+        <div className={styles.closingImage} data-home-closing>
+          <div className={styles.closingMedia} data-reveal-media>
+            <picture>
+              <source
+                media="(min-width:900px)"
+                srcSet="/preview-media/home-closing-1440.webp"
+                width="1440"
+                height="720"
+              />
+              <img
+                src="/preview-media/home-closing-mobile-720.webp"
+                width="720"
+                height="900"
+                alt="آخر الضوء فوق سقف معماري ومسبح؛ صورة أصلية مؤقتة من الأصول الحالية."
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
         </div>
         <div className={`container ${styles.closingCopy}`}>
           <p className={styles.eyebrow}>ثرا · أريحا</p>
