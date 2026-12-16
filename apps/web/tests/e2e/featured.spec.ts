@@ -366,14 +366,18 @@ test("R06 refinement: v1 inquiry uses the existing WhatsApp number without booki
   });
   await page.goto("/opening");
   await page.locator('.opening-actions a[href="#booking"]').click();
-  const inquiry = page.locator('#booking a[href^="https://wa.me/"]');
+  // R09 replaces the footer stub with native editorial topic controls and a
+  // disclosure fallback. The v1 invariant is no PII collection or booking API.
+  const inquiry = page.locator("#booking [data-inquiry-open]:visible");
   await expect(inquiry).toBeVisible();
   const url = new URL((await inquiry.getAttribute("href"))!);
   expect(url.pathname).toBe("/972584429998");
   expect(url.searchParams.get("text")).toContain("أود الاستفسار");
   await expect(inquiry).toHaveAttribute("target", "_blank");
   await expect(inquiry).toHaveAttribute("rel", "noopener noreferrer");
-  await expect(page.locator("#booking input, #booking form")).toHaveCount(0);
+  await expect(
+    page.locator('#booking input:not([type="radio"]), #booking form'),
+  ).toHaveCount(0);
   expect(operational).toEqual([]);
 });
 

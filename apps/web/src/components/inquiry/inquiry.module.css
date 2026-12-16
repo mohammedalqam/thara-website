@@ -1,0 +1,420 @@
+.section {
+  background: var(--color-stone);
+  color: var(--color-shadow);
+  padding-block: clamp(5rem, 9vw, 9rem) clamp(4rem, 7vw, 7rem);
+  /* The document already reserves the accepted header + 24px through
+     scroll-padding. Count that clearance once for the direct H07 action. */
+  scroll-margin-block-start: 0;
+}
+.chapter {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--color-border);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem;
+  padding-block-start: 2.75rem;
+}
+.invitation {
+  min-inline-size: 0;
+}
+.kicker {
+  color: var(--color-clay-deep);
+  font-size: 0.875rem;
+  margin-block-end: 1.25rem;
+}
+.invitation h2 {
+  font: 400 clamp(2.75rem, 5.4vw, 5rem)/1.35 var(--font-display);
+  margin: 0;
+  padding-block: 0.125em 0.1em;
+}
+.invitation h2 span {
+  color: var(--color-olive);
+}
+.intro {
+  max-inline-size: 25rem;
+  margin-block: 1.25rem 0;
+  font-size: 1rem;
+  line-height: 1.9;
+  color: var(--color-muted);
+}
+.topics {
+  display: none;
+  padding: 0;
+  border: 0;
+  margin: 2.5rem 0 0;
+  min-inline-size: 0;
+}
+.topics legend {
+  padding: 0 0 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 5.25rem;
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--color-border);
+  cursor: pointer;
+}
+.choice:last-child {
+  border-block-end: 1px solid var(--color-border);
+}
+.choice input {
+  position: absolute;
+  opacity: 0;
+  inline-size: 1px;
+  block-size: 1px;
+}
+.choice:has(input:focus-visible) {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 3px;
+}
+.number {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  align-self: flex-start;
+  padding-block-start: 0.3rem;
+}
+.choiceCopy {
+  flex: 1;
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.choiceCopy > span {
+  font-size: 1.125rem;
+}
+.choiceCopy small {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  line-height: 1.8;
+}
+.choiceMark {
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--color-border);
+  display: grid;
+  place-items: center;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  transition:
+    background var(--motion-micro),
+    border-color var(--motion-micro);
+}
+.choiceMark > span {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  background: var(--color-stone);
+  transform: scale(0);
+  transition: transform var(--motion-micro) var(--ease-enter);
+}
+.choice:has(input:checked) .choiceMark {
+  background: var(--color-olive);
+  border-color: var(--color-olive);
+}
+.choice:has(input:checked) .choiceMark > span {
+  transform: scale(1);
+}
+.choice:has(input:checked) .choiceCopy > span {
+  color: var(--color-olive);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  text-decoration-thickness: 1px;
+}
+.fallbackIntro {
+  margin-block-start: 2.5rem;
+  max-inline-size: 24rem;
+  line-height: 1.9;
+}
+.letterColumn {
+  min-inline-size: 0;
+}
+.letter {
+  background: var(--color-paper);
+  border-block-start: 3px solid var(--color-olive);
+  padding: 1.5rem;
+  position: relative;
+}
+.letter::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-end: -0.5rem;
+  inline-size: 1px;
+  block-size: calc(100% - 1.5rem);
+  background: var(--color-border);
+}
+.letterTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block-end: 1.5rem;
+  border-block-end: 1px solid var(--color-sand);
+}
+.letterTop p {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.letterIndex {
+  display: inline-flex;
+  direction: ltr;
+  gap: 0.25rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.letterIndex > span {
+  color: var(--color-muted);
+}
+/* Native radio state owns the letter even without any client script. The
+   default remains a useful handoff in engines without :has() support. */
+.composition [data-inquiry-variant] {
+  display: none;
+}
+.composition [data-inquiry-variant="stay"] {
+  display: block;
+}
+.composition a[data-inquiry-variant="stay"] {
+  display: flex;
+}
+@supports selector(:has(input:checked)) {
+  .topics {
+    display: block;
+  }
+  .fallbackIntro {
+    display: none;
+  }
+  .composition:has(input:checked) [data-inquiry-variant] {
+    display: none;
+  }
+  .composition:has(input[value="stay"]:checked) [data-inquiry-variant="stay"],
+  .composition:has(input[value="place"]:checked) [data-inquiry-variant="place"],
+  .composition:has(input[value="arrangements"]:checked)
+    [data-inquiry-variant="arrangements"] {
+    display: block;
+  }
+  .composition:has(input[value="stay"]:checked) a[data-inquiry-variant="stay"],
+  .composition:has(input[value="place"]:checked)
+    a[data-inquiry-variant="place"],
+  .composition:has(input[value="arrangements"]:checked)
+    a[data-inquiry-variant="arrangements"] {
+    display: flex;
+  }
+}
+.address {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  padding-block-start: 1.75rem;
+}
+.message {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+  line-height: 1.8;
+  margin-block: 1.75rem 1rem;
+  min-block-size: 5.5em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.signature {
+  margin-block: 0 2.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+.handoff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.open {
+  inline-size: 100%;
+  justify-content: space-between;
+  min-block-size: 3.5rem;
+  padding-inline: 1.25rem;
+  text-decoration: none;
+}
+.copy {
+  inline-size: 100%;
+  display: flex;
+  visibility: hidden;
+  justify-content: center;
+  align-items: center;
+  gap: 0.625rem;
+  min-block-size: 2.75rem;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+  font-size: 0.875rem;
+  cursor: pointer;
+  color: var(--color-olive);
+}
+.copy svg {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+.composition[data-inquiry-ready="true"] .copy {
+  visibility: visible;
+}
+.handoffNote {
+  font-size: 0.8125rem;
+  line-height: 1.85;
+  color: var(--color-muted);
+  margin-block: 1.25rem 0;
+}
+.copyStatus {
+  min-block-size: 3.25rem;
+  margin-block-start: 0.75rem;
+  color: var(--color-olive);
+  font-size: 0.8125rem;
+  line-height: 1.75;
+}
+.manual {
+  margin-block: 1rem 2rem;
+}
+.manual label {
+  display: block;
+  margin-block-end: 0.75rem;
+  font-size: 0.875rem;
+}
+.manual textarea {
+  inline-size: 100%;
+  min-block-size: 8rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  padding: 0.875rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: inherit;
+  resize: vertical;
+}
+.letterFoot {
+  border-block-start: 1px solid var(--color-sand);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block-start: 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.6875rem;
+}
+.letterFoot [lang="en"] {
+  font-family: Arial, sans-serif;
+  font-size: 0.625rem;
+}
+.recovery {
+  margin-block-start: 1rem;
+  border-block-end: 1px solid var(--color-border);
+}
+.recovery summary {
+  min-block-size: 2.75rem;
+  padding-block: 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.recovery > div {
+  padding-block: 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+.recovery p {
+  margin-block: 1rem;
+}
+.recovery bdi {
+  display: inline-block;
+  white-space: nowrap;
+}
+.recovery a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  color: var(--color-olive);
+}
+@media (min-width: 600px) {
+  .composition {
+    gap: 4rem;
+  }
+  .invitation h2 {
+    font-size: 4rem;
+  }
+  .letter {
+    padding: 2.5rem;
+  }
+}
+@media (min-width: 1100px) {
+  .composition {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 5.5%;
+    padding-block-start: 4rem;
+    align-items: start;
+  }
+  .invitation {
+    padding-inline-end: 3%;
+  }
+  .invitation h2 {
+    font-size: clamp(3.5rem, 5.4vw, 5rem);
+  }
+  .intro {
+    font-size: 1.0625rem;
+  }
+  .topics {
+    max-inline-size: 30rem;
+    margin-block-start: 3rem;
+  }
+  .letterColumn {
+    padding-block-start: 4.5rem;
+  }
+  .letter {
+    padding: 2rem;
+  }
+}
+@media (min-width: 1440px) {
+  .letter {
+    padding: 2.5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .choiceMark,
+  .choiceMark > span {
+    transition: none;
+  }
+}
+:global(html[data-motion="paused"]) .choiceMark,
+:global(html[data-motion="paused"]) .choiceMark > span {
+  transition: none;
+}
+@media (forced-colors: active) {
+  .choice input {
+    position: static;
+    opacity: 1;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    accent-color: auto;
+  }
+  .choiceMark {
+    display: none;
+  }
+  .letter,
+  .open {
+    border: 1px solid CanvasText;
+  }
+}

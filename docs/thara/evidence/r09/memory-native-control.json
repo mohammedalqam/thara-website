@@ -1,0 +1,70 @@
+[
+  {
+    "kind": "app",
+    "before": {
+      "JSEventListeners": 435,
+      "Nodes": 756,
+      "JSHeapUsedSize": 3744648
+    },
+    "afterNoop": {
+      "JSEventListeners": 448,
+      "Nodes": 760,
+      "JSHeapUsedSize": 4232524
+    },
+    "instrumentationDelta": {
+      "listeners": 13,
+      "nodes": 4
+    },
+    "steady": [
+      {
+        "JSEventListeners": 448,
+        "Nodes": 760,
+        "JSHeapUsedSize": 4291420
+      },
+      {
+        "JSEventListeners": 448,
+        "Nodes": 760,
+        "JSHeapUsedSize": 4322664
+      },
+      {
+        "JSEventListeners": 448,
+        "Nodes": 760,
+        "JSHeapUsedSize": 4380280
+      }
+    ]
+  },
+  {
+    "kind": "native-control",
+    "before": {
+      "JSEventListeners": 13,
+      "Nodes": 7,
+      "JSHeapUsedSize": 1337248
+    },
+    "afterNoop": {
+      "JSEventListeners": 26,
+      "Nodes": 7,
+      "JSHeapUsedSize": 1941128
+    },
+    "instrumentationDelta": {
+      "listeners": 13,
+      "nodes": 0
+    },
+    "steady": [
+      {
+        "JSEventListeners": 26,
+        "Nodes": 7,
+        "JSHeapUsedSize": 1956404
+      },
+      {
+        "JSEventListeners": 26,
+        "Nodes": 7,
+        "JSHeapUsedSize": 1976444
+      },
+      {
+        "JSEventListeners": 26,
+        "Nodes": 7,
+        "JSHeapUsedSize": 1991036
+      }
+    ]
+  }
+]

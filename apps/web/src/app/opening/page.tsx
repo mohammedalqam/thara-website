@@ -7,14 +7,14 @@ import { HeroVideo } from "@/components/home/hero-video";
 import { FeaturedReveal } from "@/components/home/featured-reveal";
 import { VillaFacts } from "@/components/home/villa-facts";
 import { HomeGallery } from "@/components/home/home-gallery";
+import { HomeInquiry } from "@/components/home/home-inquiry";
 import { HomeStory } from "@/components/home/home-story";
-import { inquiryHref } from "@/content/release";
 import { Icon } from "@/components/ui/icon";
 import "./opening.css";
 export const metadata: Metadata = {
-  title: "ثرا — دفتر المكان | معرض R07",
+  title: "ثرا — بداية الحديث | معاينة R09",
   description:
-    "معاينة خاصة متصلة من الافتتاحية إلى المعرض. الصور والحقائق التجريبية مؤقتة.",
+    "معاينة خاصة متصلة من الافتتاحية إلى الاستفسار عبر واتساب. الأصول مؤقتة.",
 };
 export default function OpeningPreview() {
   return (
@@ -96,13 +96,14 @@ export default function OpeningPreview() {
         <FeaturedReveal />
         <VillaFacts />
         <HomeGallery />
+        <HomeInquiry />
         <aside
           id="preview-scope"
           className="container opening-scope"
           aria-label="حدود المعاينة الخاصة"
         >
           <p className="eyebrow">
-            <bdi>R07 / H01–H06</bdi> · حدود المعاينة
+            <bdi>R09 / H01–H07</bdi> · حدود المعاينة
           </p>
           <p id="opening-media-note">
             معاينة خاصة بمواد مؤقتة. الفيلم مونتاج متحرك من صور أصلية، ريثما يصل
@@ -111,21 +112,6 @@ export default function OpeningPreview() {
             هذه المعاينة تجريبية ولا توثق العقار.
           </p>
           <div className="opening-scope-grid">
-            <div id="booking">
-              <h3>استفسر عن الإقامة</h3>
-              <p>
-                للاستفسار عن الإقامة والتوفّر، تواصلوا مع ثرا عبر واتساب. لا يوجد
-                تأكيد آلي أو دفع إلكتروني.
-              </p>
-              <a
-                className="text-link"
-                href={inquiryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                تواصل عبر واتساب <Icon name="arrow" />
-              </a>
-            </div>
             <div id="preview-collection">
               <h3>مجموعة ثرا</h3>
               <p>
