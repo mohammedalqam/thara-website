@@ -589,3 +589,499 @@
   inline-size: 100%;
   block-size: 100%;
 }
+/* R12 FINAL — a connected editorial sequence; approved H01–H06 stay untouched. */
+.activeFlag {
+  display: none;
+}
+.indexPlate {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0 1rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+.indexPlate bdi {
+  color: var(--color-olive);
+  font-size: 1.125rem;
+}
+.indexHeading {
+  padding-block: 2.75rem 2.5rem;
+}
+.indexHeading h2 {
+  font-size: clamp(3rem, 6.4vw, 6rem);
+  line-height: 1.2;
+}
+.indexHeading .eyebrow {
+  max-inline-size: 14rem;
+}
+.indexFrame {
+  border-start-start-radius: 0;
+}
+.indexStage figcaption {
+  padding-block-start: 1rem;
+  border-block-end: 1px solid var(--color-border);
+  padding-block-end: 1rem;
+}
+.villa {
+  position: relative;
+}
+.villaTitle h3 {
+  transition: color var(--motion-micro);
+}
+.indexEnd {
+  align-items: center;
+  padding-block: 1.75rem;
+  margin-block-start: 1rem;
+}
+.indexEnd p {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+.indexEnd small {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.8;
+}
+.stay {
+  padding-block: clamp(4.5rem, 7vw, 7rem);
+}
+.stayLayout {
+  row-gap: 1.5rem;
+}
+.stayWide figcaption {
+  max-inline-size: 28rem;
+}
+.stayCopy {
+  font-size: 1.0625rem;
+}
+.stayDetail {
+  inline-size: 55%;
+}
+.owners {
+  background: var(--color-olive);
+  padding-block: clamp(4rem, 7vw, 7rem);
+}
+.ownerTop {
+  padding-block-start: 1rem;
+}
+.ownerCopy h2 {
+  font-size: clamp(2.75rem, 6.4vw, 6.2rem);
+  line-height: 1.25;
+}
+.ownerCopy h2 span {
+  display: inline-block;
+}
+.ownerIntro {
+  max-inline-size: 26rem;
+  margin-block: 1.5rem 1.75rem;
+}
+.ownerAction {
+  min-block-size: 3.5rem;
+  padding-inline: 1.25rem;
+  gap: 1rem;
+  text-decoration: none;
+}
+.ownerExplore {
+  display: flex;
+  width: fit-content;
+  min-block-size: 44px;
+  align-items: center;
+  gap: 1rem;
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+  text-underline-offset: 0.4em;
+}
+.ownerSmall {
+  max-inline-size: 24rem;
+}
+.ownerImage:before {
+  inset: -1rem 1rem 3rem -1rem;
+}
+.ownerImageInner {
+  aspect-ratio: 4/5;
+}
+.ownerServices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  padding-block-start: 1.75rem;
+}
+.ownerServices span {
+  display: block;
+  color: var(--color-dark-muted);
+  font-size: 0.75rem;
+}
+.ownerServices p {
+  font: 400 1.75rem/1.5 var(--font-display);
+  color: var(--color-stone);
+  padding-block-start: 0.5rem;
+}
+.ownerServices a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-block-size: 44px;
+  font-size: 0.875rem;
+  color: var(--color-stone);
+}
+.questions {
+  background: var(--color-paper);
+  padding-block: clamp(4rem, 6vw, 6rem);
+}
+.questions h2 {
+  font-size: clamp(2.5rem, 4.6vw, 4.4rem);
+  line-height: 1.3;
+}
+.answers summary {
+  padding-block: 1.5rem;
+}
+.answers details[open] {
+  background: var(--color-stone);
+}
+.answers details[open] summary {
+  padding-inline: 0.75rem;
+}
+.answers details p {
+  padding-inline: 2.25rem 1rem;
+}
+.closing {
+  padding-block-start: 0;
+}
+.closingCopy {
+  padding-block: 3rem 2.5rem;
+}
+.closing h2 {
+  font-size: clamp(3.25rem, 10.4vw, 10rem);
+  line-height: 1.3;
+  padding-block-end: 0.25em;
+}
+.closingFoot {
+  border-block-end: 1px solid var(--color-border);
+  padding-block-end: 2.5rem;
+}
+.footer {
+  padding-block-start: 0;
+}
+.footerGrid {
+  border-block-start: 0;
+  padding-block: 2rem;
+}
+.footerSignature {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-block-start: 1px solid var(--color-border);
+  padding-block: 1.25rem;
+  font: 400 clamp(2rem, 6.4vw, 6rem)/1.4 var(--font-display);
+  color: var(--color-dark-muted);
+}
+.footerBottom {
+  border: 0;
+  padding-block-start: 0;
+}
+@media (min-width: 600px) {
+  .ownerServices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ownerServices a {
+    grid-column: 1/-1;
+  }
+  .stayDetail {
+    inline-size: 38%;
+  }
+}
+@media (min-width: 1100px) {
+  .stayLayout {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 2rem;
+    row-gap: 1.5rem;
+  }
+  .stayWide {
+    grid-column: 1/8;
+    grid-row: 1/3;
+  }
+  .stay h2 {
+    grid-column: 8/13;
+    grid-row: 1;
+    font-size: clamp(3.5rem, 4.8vw, 4.75rem);
+    align-self: end;
+  }
+  .stayCopy {
+    grid-column: 8/12;
+    grid-row: 2;
+    align-self: start;
+  }
+  .stayDetail {
+    grid-column: 5/8;
+    grid-row: 3;
+    inline-size: 100%;
+    margin-block-start: -2rem;
+    padding-inline-start: 1.5rem;
+    background: var(--color-paper);
+    position: relative;
+  }
+  .stayDetail img {
+    aspect-ratio: 3/4;
+    object-fit: cover;
+  }
+  .ownerLayout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 8%;
+    align-items: center;
+    margin-block-start: 3.5rem;
+  }
+  .ownerImage {
+    margin-block-start: 4rem;
+    inline-size: calc(100% - 1rem);
+  }
+  .ownerCopy {
+    padding-block: 1rem;
+  }
+  .ownerCopy h2 {
+    font-size: clamp(4rem, 6.3vw, 6rem);
+  }
+  .ownerServices {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 3fr);
+    margin-block-start: 4rem;
+    align-items: center;
+  }
+  .ownerServices a {
+    grid-column: auto;
+    justify-self: end;
+  }
+  .closingImage {
+    inline-size: calc(100% - 2 * var(--page-margin));
+    max-inline-size: var(--container-max);
+    margin-inline: auto;
+    aspect-ratio: 2/1;
+  }
+  .closingCopy {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: 2rem;
+    padding-block: 3rem 0;
+  }
+  .closingCopy > .eyebrow {
+    grid-column: 1/-1;
+  }
+  .closing h2 {
+    font-size: clamp(6rem, 9vw, 9rem);
+  }
+  .closing h2 br {
+    display: block;
+  }
+  .closingFoot {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: end;
+    margin: 0;
+    border: 0;
+    padding-block: 0 1rem;
+    gap: 1.5rem;
+  }
+  .footerGrid {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 2fr) minmax(0, 2fr);
+    padding-block: 3rem;
+  }
+  .footerBrand > a {
+    font-size: 4rem;
+  }
+  .footerBrand p {
+    display: inline-block;
+    margin-inline-start: 2rem;
+    vertical-align: middle;
+  }
+  .footerSignature {
+    font-size: 3rem;
+    padding-block: 1.5rem;
+  }
+}
+@media (min-width: 1200px) {
+  .indexHeading {
+    padding-block: 3.5rem 2.75rem;
+    align-items: center;
+  }
+  .indexLayout[data-index-ready="true"] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 4%;
+  }
+  .indexLayout[data-index-ready="true"] .villa {
+    padding: 1.75rem 1.25rem 1.25rem;
+    border-inline-start: 2px solid transparent;
+    min-block-size: 9.25rem;
+  }
+  .indexLayout[data-index-ready="true"]
+    .villa:has(button[aria-pressed="true"]) {
+    border-inline-start-color: var(--color-olive);
+    background: color-mix(in srgb, var(--color-sand) 12%, transparent);
+  }
+  .indexLayout[data-index-ready="true"]
+    .villa:has(button[aria-pressed="true"])
+    h3 {
+    color: var(--color-olive);
+  }
+  .indexLayout[data-index-ready="true"] .activeFlag {
+    display: block;
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 3.25rem;
+    font-size: 0.6875rem;
+    color: var(--color-muted);
+    visibility: hidden;
+  }
+  .indexLayout[data-index-ready="true"]
+    .villa:has(button[aria-pressed="true"])
+    .activeFlag {
+    visibility: visible;
+  }
+  .indexStage {
+    padding-block-start: 0;
+  }
+  .indexLayout[data-index-ready="true"] .villaActions {
+    padding-inline-start: 2rem;
+  }
+  .indexLayout[data-index-ready="true"] .villaTitle h3 {
+    font-size: clamp(2rem, 2.7vw, 2.75rem);
+  }
+}
+@media (max-width: 599px) {
+  .indexHeading {
+    padding-block: 2.25rem 2rem;
+  }
+  .indexHeading h2 {
+    font-size: clamp(2.75rem, 11vw, 3.5rem);
+  }
+  .indexHeading h2 br {
+    display: none;
+  }
+  .indexHeading .eyebrow {
+    margin-block-end: 0.75rem;
+  }
+  .villa {
+    padding-block: 1.25rem 2rem;
+  }
+  .villaTitle h3 {
+    font-size: 2rem;
+  }
+  .mobileVilla {
+    margin-block: 1.25rem 0.75rem;
+  }
+  .mobileVilla img {
+    aspect-ratio: 4/3;
+  }
+  .villaActions {
+    gap: 0.5rem 1rem;
+  }
+  .indexEnd {
+    gap: 1rem;
+  }
+  .stayLayout {
+    padding-block-start: 2rem;
+    gap: 1.5rem;
+  }
+  .stay h2 {
+    font-size: clamp(2.5rem, 10.2vw, 3.25rem);
+  }
+  .stayDetail {
+    inline-size: 62%;
+    justify-self: end;
+    margin-block-start: 0;
+  }
+  .stayCopy {
+    font-size: 1rem;
+  }
+  .ownerTop {
+    flex-wrap: wrap;
+  }
+  .ownerLayout {
+    margin-block-start: 2.5rem;
+    gap: 2.5rem;
+  }
+  .ownerCopy h2 {
+    font-size: clamp(2.5rem, 11.3vw, 3.5rem);
+  }
+  .ownerImage {
+    inline-size: calc(88% - 1rem);
+    justify-self: end;
+    margin-inline: 0 1rem;
+  }
+  .ownerAction {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+  .ownerServices {
+    margin-block-start: 2.5rem;
+    gap: 1.5rem;
+  }
+  .questionsLayout {
+    gap: 1.5rem;
+  }
+  .questionIntro {
+    margin-block-start: 0.75rem;
+  }
+  .questions h2 br {
+    display: none;
+  }
+  .questions h2 {
+    max-inline-size: 10em;
+  }
+  .answers summary {
+    padding-block: 1.25rem;
+  }
+  .closingCopy {
+    padding-block: 2.5rem 1rem;
+  }
+  .closingFoot {
+    gap: 1.25rem;
+    margin-block-start: 1.25rem;
+  }
+  .closingFoot .button {
+    inline-size: 100%;
+    justify-content: space-between;
+  }
+  .footerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1rem;
+  }
+  .footerBrand {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .footerBrand > a {
+    font-size: 4rem;
+  }
+  .footerSignature {
+    font-size: 2.25rem;
+  }
+}
+@media (max-width: 359px) {
+  .footerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .footerBrand {
+    align-items: start;
+  }
+  .ownerAction {
+    padding-inline: 0.75rem;
+  }
+  .villaActions {
+    flex-direction: row;
+  }
+  .villaActions details {
+    min-inline-size: 6rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .villaTitle h3 {
+    transition: none;
+  }
+}
+.footerSignature,
+.footerBrand {
+  flex-wrap: wrap;
+}

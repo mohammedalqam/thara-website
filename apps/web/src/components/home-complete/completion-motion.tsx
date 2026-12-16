@@ -6,7 +6,24 @@ import { watchPolicy, type MotionPolicy } from "@/components/motion/policy";
 export function CompletionMotion() {
   useEffect(() => {
     const closing = document.querySelector<HTMLElement>("[data-home-closing]");
-    const finishClosing = closing ? mountReveal(closing, "S04") : () => {};
+    let alive = true;
+    let mountedClosing = false;
+    let finishClosing = () => {};
+    const lastImage = closing?.querySelector<HTMLImageElement>("img");
+    const readyClosing = async () => {
+      try {
+        await lastImage?.decode();
+      } catch {
+        return;
+      }
+      if (!alive || !closing || mountedClosing) return;
+      mountedClosing = true;
+      finishClosing = mountReveal(closing, "S04");
+    };
+    // Keep native lazy loading. Decode only a loaded image, never pull the footer
+    // into the initial critical path just to play its reveal.
+    if (lastImage?.complete && lastImage.naturalWidth) void readyClosing();
+    else lastImage?.addEventListener("load", readyClosing, { once: true });
     const scope = new MotionScope("home-quiet");
     let policy: MotionPolicy;
     const seen = new Set<Element>();
@@ -46,6 +63,8 @@ export function CompletionMotion() {
       if (p.reduced || p.paused || !p.visible || p.suspended) scope.settle();
     });
     return () => {
+      alive = false;
+      lastImage?.removeEventListener("load", readyClosing);
       finishClosing();
       scope.dispose();
     };

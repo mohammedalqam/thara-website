@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- private pre-optimized preview photos */
 import { homeVillas } from "@/content/home-completion";
 import { IndexMotion } from "./index-motion";
+import { integratedHomeHref } from "@/content/home-link-contract";
 import { Icon } from "@/components/ui/icon";
 import styles from "./home-complete.module.css";
 export function VillaIndex() {
@@ -20,8 +21,7 @@ export function VillaIndex() {
           <p className={styles.eyebrow}>أسماء مختلفة، واختياركم واحد.</p>
           <h2 id="index-title">
             لكل إقامة،
-            <br />
-            <span>مكانها.</span>
+            <br /> <span>مكانها.</span>
           </h2>
         </div>
         <IndexMotion />
@@ -36,6 +36,9 @@ export function VillaIndex() {
                 <div className={styles.villaTitle}>
                   <span className={styles.number}>{v.number}</span>
                   <h3>{v.name}</h3>
+                  <span className={styles.activeFlag} aria-hidden="true">
+                    المعاينة الحالية
+                  </span>
                   <button
                     type="button"
                     className={styles.previewButton}
@@ -58,13 +61,22 @@ export function VillaIndex() {
                   <figcaption>صورة مؤقتة · مطابقة هوية الفيلا لاحقاً</figcaption>
                 </figure>
                 <div className={styles.villaActions}>
-                  <details>
-                    <summary>اكتشف الفيلا</summary>
-                    <p>
-                      {v.name} إحدى فلل مجموعة ثرا في أريحا. تعرّفوا إلى صورها
-                      ومواصفاتها المتوفرة عبر فريق ثرا قبل اختيار الإقامة.
-                    </p>
-                  </details>
+                  {integratedHomeHref(v.key) ? (
+                    <a
+                      href={integratedHomeHref(v.key)!}
+                      data-home-destination={v.key}
+                    >
+                      اكتشف الفيلا <Icon name="arrow" />
+                    </a>
+                  ) : (
+                    <details data-home-destination={v.key}>
+                      <summary>اكتشف الفيلا</summary>
+                      <p>
+                        {v.name} إحدى فلل مجموعة ثرا في أريحا. تعرّفوا إلى صورها
+                        ومواصفاتها المتوفرة عبر فريق ثرا قبل اختيار الإقامة.
+                      </p>
+                    </details>
+                  )}
                   <a href={v.href} target="_blank" rel="noopener noreferrer">
                     استفسر عن الفيلا <Icon name="arrow" />
                   </a>
@@ -77,6 +89,12 @@ export function VillaIndex() {
             data-index-stage
             aria-labelledby="committed-villa-name"
           >
+            <div className={styles.indexPlate} aria-hidden="true">
+              <span>من فهرس ثرا</span>
+              <span>
+                <bdi data-villa-number>٠١</bdi> / ٠٣
+              </span>
+            </div>
             <div className={styles.indexFrame} data-index-frame>
               <img
                 data-villa-image
@@ -104,10 +122,20 @@ export function VillaIndex() {
           role="status"
           aria-live="polite"
         />
-        <div className={styles.indexEnd}>
-          <span>أربع فلل، ضمن مجموعة واحدة.</span>
-          <a className="text-link" href="#featured">
-            اكتشف الفيلا المميزة <Icon name="arrow" />
+        <div className={styles.indexEnd} id="collection-overview">
+          <div>
+            <p>أربع فلل، ضمن مجموعة واحدة.</p>
+            <small>المميزة · الريف · الأناقة · الهدوء</small>
+          </div>
+          <a
+            className="text-link"
+            href={integratedHomeHref("collection") ?? "#featured"}
+            data-home-destination="collection"
+          >
+            {integratedHomeHref("collection")
+              ? "جميع الفلل"
+              : "اكتشف الفيلا المميزة"}{" "}
+            <Icon name="arrow" />
           </a>
         </div>
       </div>
