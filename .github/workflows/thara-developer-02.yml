@@ -1,0 +1,86 @@
+name: THARA R13-R17 isolated checks
+
+on:
+  push:
+    branches:
+      - codex/developer-02-r13-r17-qualification
+    paths:
+      - 'apps/web/**'
+      - '.github/workflows/thara-developer-02.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thara-developer-02
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/codex/developer-02-r13-r17-qualification'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      THARA_PREVIEW_ONLY: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+      - name: Install locked web dependencies
+        working-directory: apps/web
+        run: |
+          npm install --global npm@11.19.1
+          node --version
+          npm --version
+          npm ci --no-audit --no-fund
+      - name: Build and essential source checks
+        working-directory: apps/web
+        run: |
+          npm run build
+          npm run typecheck
+          npm run lint
+          npm test
+      - name: Prepare transient internal-page fixtures
+        run: |
+          python -m venv "$RUNNER_TEMP/thara-py"
+          "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
+          for script in collection-fixtures featured-detail-fixtures gallery-fixtures other-villa-fixtures owner-fixtures; do
+            "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
+          done
+          echo "Internal-page fixtures prepared on runner only."
+      - name: Install Chromium
+        working-directory: apps/web
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: Run internal-page browser checks on loopback
+        working-directory: apps/web
+        run: |
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..45}; do
+            if curl --fail --silent http://127.0.0.1:3000/villas >/dev/null; then
+              ready=1
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+          npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts tests/e2e/featured-detail.spec.ts tests/e2e/other-villas.spec.ts tests/e2e/owners.spec.ts tests/e2e/support.spec.ts
+      - name: Remove private generated evidence
+        if: always()
+        run: |
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out
+          rm -f "$RUNNER_TEMP/thara-server.log"
+# Public repository: no upload-artifact, no publishing, no deploy credentials.
+# Screenshots/traces stay on the transient runner; private visual review is separate.
