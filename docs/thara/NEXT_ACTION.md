@@ -13,3 +13,7 @@ On the independent branch `codex/developer-02-r13-r17-qualification` only: R13â€
 
 ## Current override: R13 refinement
 Inspect scoped CI for `f546fa1b72e4af4a84dc5d540736efdc0fa623e4`, capture and visual review before acceptance. Await owner review and explicit next-page instruction. No R14/R18/R19 or deployment. Do not use the prior 64/64 result as proof for this candidate.
+
+
+## Latest next action â€” R14 only
+Verify run 49878475298 on candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122, inspect protected captures if available and log remaining gates; don't mistake prior R13 run for R14. Stop before R15.B until separate explicit instruction. R14 final assets/rights, VL-A facts and visual acceptance remain open.
