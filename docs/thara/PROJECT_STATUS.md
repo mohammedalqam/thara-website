@@ -37,3 +37,7 @@ Run 49882493467 passed 13/13, but 1440/768 initial image transfer exceeded 320KB
 
 ## R15.D source checkpoint
 Corrected C passed 13/13 (49883556559) and four-size openings/desktop overview inspected; lab resource budgets pass. Owner authorized M27. D application dab988fac3aa7d26d4a70aecd39fedd73776bc20 / CI ef0c924cdb07c5289cd945aba63b3844f960b74b, run 49886805521 pending. Nine D scenes refined; full R15 regression plus same-commit comparison configured. Final VL/photos/rights and comparative visual gate open. No R16 or publication.
+
+
+## R16.1 source checkpoint
+R15 31/31 and D visual comparison reviewed; qualified for intermediate progression, actual property identities/rights and final metrics still blocked. Explicit owner R16 authorization. M28/O01–04 source refined, O04 omitted for lack of OW proof; source c66a8b9dae2c3da0a0fbd05755b7699add2fee2f, CI 8e853778843c35809fe28c9e1cc09c5166247167, run 49890077085 pending. M29/M30/M31 pending. No R17/merge/publication.
