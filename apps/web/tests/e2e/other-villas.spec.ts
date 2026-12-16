@@ -190,6 +190,77 @@ test("R15 reef: V10 motion and responsive image selection are isolated to B04", 
   for(const key of ["anaqa","hudoo"]){
     await page.goto("/villas/preview-"+key+"#gallery");
     await expect(page.locator("[data-gallery-variant=detail]")).toHaveCount(1);
-    await expect(page.locator('[data-gallery-motion="detail-fade"]')).toHaveCount(0);
+    await expect(page.locator('[data-gallery-motion="detail-fade"]')).toHaveCount(key === "anaqa" ? 1 : 0);
   }
+});
+
+
+test("R15 anaqa: C-V01–09 portrait composition and truthful content", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/villas/preview-anaqa");
+  const hero=page.locator('[data-villa-scene="C-V01"]');
+  const title=(await hero.locator("h1").boundingBox())!;
+  const image=hero.locator("[data-detail-image]");
+  const box=(await image.boundingBox())!;
+  expect(Math.abs(title.x-box.x)).toBeGreaterThan(100);
+  expect(box.width/box.height).toBeCloseTo(3/4,1);
+  expect((await hero.boundingBox())!.height).toBeLessThanOrEqual(900*.76+8);
+  await expect(image).toHaveCSS("clip-path","none");
+  await expect(page.locator("[data-anaqa-edge]")).toHaveCount(0);
+  await expect(hero.getByRole("link",{name:"استفسر عن هذه الفيلا"})).toBeVisible();
+  await expect(page.locator('[data-anaqa-facts="pending"] dd')).toHaveText(Array(4).fill("قيد الاعتماد"));
+  for(const name of ["الإقامة في أرقام","بين المساحة والتفصيل","جولة في المكان","المساحات والمرافق","قبل الوصول","فلل أخرى من ثرا","تعرّفوا إلى المكان"]){
+    await expect(page.getByRole("heading",{name,exact:true})).toBeVisible();
+  }
+  const story=page.locator('[data-villa-scene="C-V03"] [data-detail-image]');
+  expect((await story.nth(0).boundingBox())!.width/(await story.nth(0).boundingBox())!.height).toBeCloseTo(3/4,1);
+  expect((await story.nth(1).boundingBox())!.width/(await story.nth(1).boundingBox())!.height).toBeCloseTo(4/3,1);
+  const gallery=page.locator('[data-villa-scene="C-V04"] [data-gallery-frame]');
+  const g=(await gallery.boundingBox())!;
+  expect(g.width/g.height).toBeCloseTo(3/4,1);
+  for(const width of [390,320]){
+    await page.setViewportSize({width,height:667});
+    const b=(await image.boundingBox())!;
+    const h=(await hero.locator("h1").boundingBox())!;
+    expect(b.y).toBeLessThan(h.y);
+    expect(b.height).toBeLessThanOrEqual(667*.55+2);
+    expect(b.width/b.height).toBeCloseTo(4/5,1);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+});
+
+test("R15 anaqa: secondary 540ms edge and V10 transitions leave LCP image static", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(keyframes,options){
+      const actor=this.hasAttribute("data-anaqa-edge")?"edge":this.closest('[data-villa-scene="C-V04"]')?"gallery":null;
+      if(actor){
+        const duration=typeof options==="number"?options:options?.duration;
+        const log=JSON.parse(document.documentElement.dataset.anaqaMotion??"[]");
+        log.push({actor,duration,keyframes});
+        document.documentElement.dataset.anaqaMotion=JSON.stringify(log);
+      }
+      return animate.call(this,keyframes,options);
+    };
+  });
+  await page.goto("/villas/preview-anaqa");
+  await expect.poll(async()=>page.evaluate(()=>JSON.parse(document.documentElement.dataset.anaqaMotion??"[]").some((x:{actor:string})=>x.actor==="edge"))).toBe(true);
+  await expect(page.locator('[data-villa-scene="C-V01"] [data-detail-image]')).toHaveCSS("clip-path","none");
+  const gallery=page.locator('[data-villa-scene="C-V04"] [data-gallery-motion="detail-fade"]');
+  await expect(gallery).toHaveAttribute("data-gallery-enhanced","true");
+  await gallery.scrollIntoViewIfNeeded();
+  await expect.poll(()=>gallery.locator("[data-gallery-frame] picture img").evaluate((img:HTMLImageElement)=>img.currentSrc)).toContain("r15-c-gallery-");
+  await gallery.getByRole("button",{name:"الصورة التالية"}).click();
+  await expect(gallery).toHaveAttribute("data-gallery-index","1");
+  const log=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.anaqaMotion??"[]"));
+  expect(log).toContainEqual({actor:"edge",duration:540,keyframes:[{clipPath:"inset(0 0 0 94%)"},{clipPath:"inset(0 0 0 100%)"}]});
+  expect(log).toContainEqual({actor:"gallery",duration:320,keyframes:[{opacity:0,transform:"translateX(12px)"},{opacity:1,transform:"translateX(0)"}]});
+  expect(log).toContainEqual({actor:"gallery",duration:200,keyframes:[{opacity:1},{opacity:0}]});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await gallery.getByRole("button",{name:"الصورة السابقة"}).click();
+  await expect(gallery).toHaveAttribute("data-gallery-index","0");
+  await expect(page.locator("[data-anaqa-edge]")).toHaveCount(0);
 });
