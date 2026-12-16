@@ -141,10 +141,10 @@ test("R13 C05 groups identity separately from the secondary motion actor", async
   await page.goto("/villas");
   const row = page.locator('[data-collection-scene="C05"]');
   const actor = row.locator('[data-collection-copy="C05"]');
-  await expect(actor.getByRole("link", { name: /اكتشف الفيلا:/ })).toBeVisible();
-  await expect(actor.getByRole("heading")).toHaveCount(0);
+  await expect(actor).toHaveText("أريحا · فلسطين");
+  await expect(actor.getByRole("link")).toHaveCount(0);
   const title = (await row.getByRole("heading").boundingBox())!;
-  const action = (await actor.boundingBox())!;
+  const action = (await row.getByRole("link", { name: /اكتشف الفيلا:/ }).boundingBox())!;
   expect(Math.abs(title.x - action.x)).toBeGreaterThan(100);
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
 });
