@@ -41,10 +41,10 @@ export default function CollectionPage() {
             <span><bdi>٠٤</bdi> فلل خاصة</span>
           </div>
           <div className={styles.introGrid}>
-            <h1 id="collection-title" tabIndex={-1}>لكل مكان<br /><span>إيقاعه.</span></h1>
+            <h1 id="collection-title" tabIndex={-1}>لكل مكان<br className={styles.titleBreak} />{" "}<span>إيقاعه.</span></h1>
             <div className={styles.introCopy}>
-              <p>أربع فلل خاصة في أريحا، من مجموعة ثرا. اكتشفوا ما يناسب إقامتكم.</p>
-              <p className={styles.previewNotice}>معاينة خاصة؛ الصور والمواصفات النهائية قيد التحقق.</p>
+              <p>أربع فلل خاصة في أريحا، من مجموعة ثرا. اكتشفوا تفاصيل كل فيلا واختاروا ما يناسب إقامتكم.</p>
+              <p className={styles.previewNotice}>معاينة خاصة؛ الصور والمواصفات قيد التحقق.</p>
             </div>
           </div>
           <nav aria-label="انتقل إلى إحدى الفلل" className={styles.index}>
