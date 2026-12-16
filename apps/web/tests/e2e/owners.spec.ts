@@ -182,6 +182,19 @@ test("R16.2 O06 420ms line begins only when journey group is visible; text stati
   const log=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]"));
   expect(log).toEqual([{actor:"line",duration:420,keyframes:[{transform:"scaleX(0)"},{transform:"scaleX(1)"}]}]);
   await page.emulateMedia({reducedMotion:"reduce"});
+  // MediaQueryList change is dispatched asynchronously by the browser. Require
+  // policy-driven cancellation promptly, not the natural 420ms animation end.
+  await expect.poll(() => page.evaluate(() => {
+    const line = document.querySelector('[data-owner-motion="line"]');
+    return {
+      reduced: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      lineAnimations: line?.getAnimations().length ?? -1,
+      ownedAnimations: window.__THARA_MOTION__?.snapshot().animations ?? -1,
+    };
+  }), {timeout: 200, intervals: [10, 20, 30]}).toEqual({reduced:true,lineAnimations:0,ownedAnimations:0});
   await expect(page.locator("[data-owner-journey] li").first()).toBeVisible();
-  expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);
+  await expect(page.locator("[data-owner-motion=line]")).toHaveCSS("transform","none");
+  await page.locator("#owners-title").scrollIntoViewIfNeeded();
+  await page.locator("[data-owner-journey]").scrollIntoViewIfNeeded();
+  expect(await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]").length)).toBe(1);
 });
