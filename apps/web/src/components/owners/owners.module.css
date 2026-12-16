@@ -129,3 +129,43 @@
   .methodArt { padding-inline-start: 0; border-inline-start: 0; }
 }
 @media (max-width: 359px) { .letter { padding-inline: var(--space-3); } }
+
+
+/* R16.1 / M28: owner-first opening, editorial questions and honest method.
+   O04 stays absent without OW-10/11 proof. No changes to O05–O09. */
+.page [data-owner-scene="O01"] { padding-block: clamp(24px,4svh,48px); }
+.page [data-owner-scene="O01"] .heroCopy { gap: var(--space-3); overflow-wrap: anywhere; }
+.page [data-owner-scene="O01"] .heroCopy h1 { color: var(--color-stone); }
+.page [data-owner-scene="O01"] .heroCopy h1 span { color: var(--color-stone); }
+.page [data-owner-scene="O01"] .heroCopy .lead { color: var(--color-stone); }
+.page [data-owner-scene="O01"] .heroCopy .notice, .page [data-owner-scene="O01"] .chapter, .page [data-owner-scene="O01"] figcaption { color: var(--color-dark-muted); }
+.page [data-owner-scene="O01"] .heroCopy :global(.button) { background: var(--color-stone); color: var(--color-olive); text-decoration: none; min-block-size: 44px; }
+.page [data-owner-scene="O01"] .heroArt { border: 0; }
+.page [data-owner-scene="O01"] .heroArt [data-detail-image] { position: relative; padding-inline-start: 5%; background: var(--color-sand); }
+.page [data-owner-scene="O01"] [data-owner-edge] { position: absolute; inset: 0; background: var(--color-sand); pointer-events: none; z-index: 1; }
+.page [data-owner-scene="O02"] .questionList li { padding-block: var(--space-5); }
+.page [data-owner-scene="O03"] .methodArt { border-inline-start: 0; padding-inline-start: 0; }
+@container owners (min-width: 64rem) {
+  .page [data-owner-scene="O01"] .heroInner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--grid-gap); min-block-size: 60svh; }
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: clamp(2.75rem,6.11vw,5.5rem); line-height: 1.2273; }
+  .page [data-owner-scene="O01"] .lead { font-size: 1.5rem; line-height: 1.6667; max-inline-size: 32rem; }
+  .page [data-owner-scene="O03"] { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+}
+@container owners (min-width: 44rem) and (max-width: 63.999rem) {
+  .page [data-owner-scene="O01"] .heroInner { gap: var(--space-6); }
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: clamp(2rem,5vw,3.5rem); line-height: 1.2857; }
+}
+@media (max-width: 599px) {
+  .page [data-owner-scene="O01"] { padding-block: var(--space-5); }
+  .page [data-owner-scene="O01"] .heroInner { gap: var(--space-5); }
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: 2.625rem; line-height: 1.3333; }
+  .page [data-owner-scene="O01"] .heroCopy .lead { font-size: 1.25rem; line-height: 1.7; }
+  .page [data-owner-scene="O01"] .heroArt [data-detail-image] { padding-inline-start: 0; }
+  .page [data-owner-scene="O02"], .page [data-owner-scene="O03"] { padding-block: var(--space-12); gap: var(--space-5); }
+  .page [data-owner-scene="O02"] h2 { font-size: 2.125rem; line-height: 1.3529; }
+  .page [data-owner-scene="O02"] .questionList li { padding-block: var(--space-4); }
+}
+@media (max-width: 359px) {
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: 2.125rem; line-height: 1.3529; }
+  .page [data-owner-scene="O01"] .heroCopy :global(.button) { inline-size: 100%; }
+}
