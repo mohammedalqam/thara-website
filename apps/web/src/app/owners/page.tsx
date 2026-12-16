@@ -76,8 +76,7 @@ export default function OwnersPage() {
             <dl className={styles.scopeList}>
               {ownerTopics.map((topic, i) => (
                 <div key={topic.title}>
-                  <span aria-hidden="true" className={styles.number}>{["٠١", "٠٢", "٠٣", "٠٤"][i]}</span>
-                  <dt>{topic.title}</dt><dd>{topic.description}</dd>
+                  <dt><span aria-hidden="true" className={styles.number}>{["٠١", "٠٢", "٠٣", "٠٤"][i]}</span><span>{topic.title}</span></dt><dd>{topic.description}</dd>
                 </div>
               ))}
             </dl>

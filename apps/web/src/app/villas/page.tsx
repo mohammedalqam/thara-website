@@ -26,6 +26,7 @@ export default function CollectionPage() {
           <nav className={styles.nav} aria-label="تنقل المجموعة">
             <Link href="/opening" prefetch={false}>الرئيسية</Link>
             <a href="#collection-title" aria-current="page">مجموعة الفلل</a>
+            <Link href="/owners" prefetch={false}>خدمات الملاك</Link>
           </nav>
           <a className={styles.headerAction} href={inquiryHref} target="_blank" rel="noopener noreferrer">
             استفسر عن الإقامة <Icon name="arrow" />

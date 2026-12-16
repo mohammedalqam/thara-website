@@ -20,7 +20,7 @@ export function OwnersMotion() {
       policy && !policy.reduced && !policy.paused && !policy.suspended && policy.visible;
 
     async function reveal(target: HTMLElement) {
-      if (seen.has(target) || !allowed()) return;
+      if (seen.has(target) || !allowed() || !target.getClientRects().length) return;
       seen.add(target);
       const photo = target.hasAttribute("data-detail-image");
       try { await target.querySelector("img")?.decode(); } catch { return; }
