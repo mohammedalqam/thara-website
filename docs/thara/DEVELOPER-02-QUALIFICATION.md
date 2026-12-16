@@ -11,3 +11,10 @@ Status: SOURCE ONLY / NOT QUALIFIED. Owner authorized R13–R17 internal-page re
 - Blocker: local git ls-remote fails to resolve github.com; runtime cannot clone the repo or prepare private image fixtures. No build, lint, typecheck, Playwright, static export, visual capture or browser motion test run. Do not mark them passing. Original draft evidence describes the same limitation. Need authenticated development runtime with Node 24/npm 11, existing lockfile and authorized fixtures before visual qualification.
 - Next: run the private environment setup documented in R13–R17-PARALLEL-DRAFT.md, qualify R13 first on 1440/768/390/320, then R14/R15/R16/R17. Preserve all original branches and main. Stop for review at R17.
 - Rollback: revert this checkpoint on the isolated branch or use baseline above. No external system touched.
+
+## Checkpoint 02 — source refinements only
+
+- R15: C edge portrait has a 4:5 frame bounded by 55svh on short phones (without adding a crop). At tablet width C uses 4/4, D uses 5/3 with a second portrait; rem-based container thresholds allow reflow for enlarged text. Two targeted viewport tests were added, NOT run.
+- R14/R15/R16/R17: added a shared static recovery message with the canonical WhatsApp number on all four villa inquiry sections, owners and contact. Number and display are defined once in release.ts, compatible in shape with the independently inspected R09 branch. No merge, external sending, form or collection. The final inquiry component and navigation reconciliation remain integration work; no R19 execution.
+- Source-only progress, no actual browser, image or visual evidence. Local Node 22.16.0/npm 10.9.2 does not satisfy pinned Node 24/npm 11; direct GitHub DNS resolution failed. Private media and actual running preview remain unavailable. Do not treat source changes as accepted.
+- Existing code in PR31 for R13–R17 remains the baseline; PR34 changes only the independent qualification branch. Before design approval, execute the private fixture preparation and targeted build/browser checks described in draft notes. Do not publish or combine with homepage.
