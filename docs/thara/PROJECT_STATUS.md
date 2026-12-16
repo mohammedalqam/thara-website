@@ -45,3 +45,7 @@ R15 31/31 and D visual comparison reviewed; qualified for intermediate progressi
 
 ## R16.2 source checkpoint
 R16.1 9/9 passed, lab budgets and four-size openings/O02/O03 reviewed. O05–07 source refined with discussion-only scope, 30%/420ms line, native FAQ. CI candidate ea49d24de843dcdfa7557bcd3829846f55eccd78 / run 49890957402 pending verification. O08–09/M30 and R16.close/M31 not started. OW approvals remain blocked.
+
+
+## R16.3 source checkpoint
+R16.2 retry passed 11/11; O05–07 four-size scenes reviewed, skip-link crop anomaly recorded for follow-up. O08–09 source refined with static owner WhatsApp letter, recovery and pending privacy link, exact shadow finale; no real data or receipt. CI candidate 2340b7166b61aec45953d0ac48c5f27bb7e41f34 / run 49893049359 awaiting verification. R16.close, OW approval, real owner comprehension and final integration remain open.
