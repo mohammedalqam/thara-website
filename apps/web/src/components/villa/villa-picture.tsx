@@ -9,6 +9,8 @@ export function VillaPicture({
   className,
   tabletPhoto,
   fullWidth = false,
+  compactDesktop = false,
+  responsiveSizes,
 }: {
   photo: DetailPhoto;
   caption: string;
@@ -16,6 +18,8 @@ export function VillaPicture({
   className?: string;
   tabletPhoto?: DetailPhoto;
   fullWidth?: boolean;
+  compactDesktop?: boolean;
+  responsiveSizes?: { desktop: string; mobile: string };
 }) {
   const prefix = `/preview-media/detail-${photo.key}`;
   return (
@@ -31,8 +35,8 @@ export function VillaPicture({
         <picture>
           <source
             media="(min-width: 1024px)"
-            srcSet={`${prefix}-960.webp 960w, ${prefix}-1440.webp 1440w`}
-            sizes={fullWidth ? "(min-width: 1920px) 1600px, (min-width: 1200px) calc(100vw - 160px), calc(100vw - 96px)" : "(min-width: 1440px) 860px, 65vw"}
+            srcSet={`${compactDesktop ? `${prefix}-640.webp 640w, ` : ""}${prefix}-960.webp 960w, ${prefix}-1440.webp 1440w`}
+            sizes={responsiveSizes?.desktop ?? (fullWidth ? "(min-width: 1920px) 1600px, (min-width: 1200px) calc(100vw - 160px), calc(100vw - 96px)" : "(min-width: 1440px) 860px, 65vw")}
             width={1440}
             height={Math.round(1440 * photo.desktopRatio[1] / photo.desktopRatio[0])}
           />
@@ -47,7 +51,7 @@ export function VillaPicture({
           <img
             src={`${prefix}-480.webp`}
             srcSet={`${prefix}-480.webp 480w, ${prefix}-800.webp 800w`}
-            sizes={fullWidth ? "(min-width: 390px) calc(100vw - 40px), calc(100vw - 32px)" : "(min-width: 600px) 85vw, calc(100vw - 40px)"}
+            sizes={responsiveSizes?.mobile ?? (fullWidth ? "(min-width: 390px) calc(100vw - 40px), calc(100vw - 32px)" : "(min-width: 600px) 85vw, calc(100vw - 40px)")}
             width={800}
             height={Math.round(800 * photo.mobileRatio[1] / photo.mobileRatio[0])}
             alt={photo.alt}
