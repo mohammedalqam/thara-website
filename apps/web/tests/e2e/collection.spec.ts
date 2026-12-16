@@ -61,3 +61,22 @@ test("R13 remains navigable without JavaScript", async ({ browser }) => {
     await context.close();
   }
 });
+
+// No external WhatsApp request is made; navigation is entirely local.
+test("R13 photo links have distinct accessible names and preserve the collection route", async ({ page }) => {
+  await page.goto("/villas");
+  for (let i = 0; i < keys.length; i++) {
+    const key = keys[i];
+    const photo = page.locator(`[data-collection-photo-link="${key}"]`);
+    await expect(photo).toHaveAccessibleName(`معاينة صور ${names[i]} — صفحة التفاصيل`);
+    await expect(photo).toHaveAttribute("href", `/villas/preview-${key}`);
+    await expect(photo).toHaveAccessibleDescription(/للمعاينة فقط|قيد التحقق/);
+  }
+  const photo = page.locator('[data-collection-photo-link="featured"]');
+  await photo.focus();
+  await expect(photo).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/villas\/preview-featured$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/villas$/);
+});

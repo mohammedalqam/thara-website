@@ -28,6 +28,14 @@ export function CollectionVilla({
       </div>
       <div className={styles.villaGrid}>
         <figure className={styles.figure}>
+          <Link
+            href={villaPreviewPath(villa.key)}
+            prefetch={false}
+            className={styles.photoLink}
+            data-collection-photo-link={villa.key}
+            aria-label={`معاينة صور ${villa.name} — صفحة التفاصيل`}
+            aria-describedby={`${art.anchor}-photo-note`}
+          >
           <div
             className={styles.frame}
             data-collection-visual={art.scene}
@@ -58,7 +66,8 @@ export function CollectionVilla({
               />
             </picture>
           </div>
-          <figcaption>{art.caption}</figcaption>
+          </Link>
+          <figcaption id={`${art.anchor}-photo-note`}>{art.caption}</figcaption>
         </figure>
         <div className={styles.villaCopy} data-collection-copy={art.scene}>
           <p className={styles.kicker}>{villa.key === "featured" ? "من مجموعة ثرا · المميزة" : "من مجموعة ثرا"}</p>
@@ -66,12 +75,13 @@ export function CollectionVilla({
           <p className={styles.location}>أريحا · فلسطين</p>
           {/* No speculative facilities, capacities, prices or availability. */}
           <div className={styles.actions}>
-            <Link className="text-link" href={villaPreviewPath(villa.key)} prefetch={false}>
+            <Link className="text-link" href={villaPreviewPath(villa.key)} prefetch={false} aria-label={`اكتشف الفيلا: ${villa.name}`}>
               اكتشف الفيلا <Icon name="arrow" />
             </Link>
             <a
               className="button"
               data-villa-inquiry={villa.key}
+              aria-label={`استفسر عن هذه الفيلا: ${villa.name}`}
               href={villaInquiryLink(villa)}
               target="_blank"
               rel="noopener noreferrer"

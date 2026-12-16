@@ -397,3 +397,27 @@
     transition: none;
   }
 }
+
+/* R13 / 06 §12: direct photo navigation; only C02/C03 receive the
+   restrained, reversible hover signature. Native links remain usable on touch. */
+.photoLink {
+  display: block;
+  text-decoration: none;
+}
+
+.photoLink:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .villa[data-collection-scene="C02"] .photoLink img,
+  .villa[data-collection-scene="C03"] .photoLink img {
+    transition: transform 320ms var(--ease-state);
+  }
+
+  .villa[data-collection-scene="C02"] .photoLink:hover img,
+  .villa[data-collection-scene="C03"] .photoLink:hover img {
+    transform: scale(1.025);
+  }
+}

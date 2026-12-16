@@ -1,0 +1,13 @@
+# Developer 02 — qualification checkpoint 01
+
+Status: SOURCE ONLY / NOT QUALIFIED. Owner authorized R13–R17 internal-page refinement; no R18/R19, merge or deployment.
+
+- Baseline: 9823c60dadb75d87d66c0c8ff12d82acf420b28f (PR31, codex/parallel-r17-support).
+- Independent branch: codex/developer-02-r13-r17-qualification.
+- PR26→27→28→29→31 chain verified, all drafts open, unmerged. PR32 navigation read for future integration only; PR33 homepage at b8984b3598d230b70dfa91b65b51115abddc2d64 is separate and not a final visual approval.
+- DEC-V1-STATIC-01 overrides historical booking tasks. No backend, payment, DB, forms, production slug or public preview.
+- R13 checkpoint: direct native photo links to existing private villa routes, accessible labels with fixture captions as descriptions, distinct link names for each villa, reversible 320ms image hover (C02/C03 only, fine pointer, no reduced motion). See 05 C00–C06 and 06 §12. New targeted test covers link semantics, Enter, and return. Existing links preserved.
+- R14–R17: source drafts inherited, not qualified. R09 shared inquiry component is on separate homepage branch; no cross-branch integration at this checkpoint. O04 absent pending verified evidence; privacy/terms are private placeholders pending approval, no publication.
+- Blocker: local git ls-remote fails to resolve github.com; runtime cannot clone the repo or prepare private image fixtures. No build, lint, typecheck, Playwright, static export, visual capture or browser motion test run. Do not mark them passing. Original draft evidence describes the same limitation. Need authenticated development runtime with Node 24/npm 11, existing lockfile and authorized fixtures before visual qualification.
+- Next: run the private environment setup documented in R13–R17-PARALLEL-DRAFT.md, qualify R13 first on 1440/768/390/320, then R14/R15/R16/R17. Preserve all original branches and main. Stop for review at R17.
+- Rollback: revert this checkpoint on the isolated branch or use baseline above. No external system touched.
