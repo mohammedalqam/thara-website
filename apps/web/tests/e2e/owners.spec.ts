@@ -198,3 +198,83 @@ test("R16.2 O06 420ms line begins only when journey group is visible; text stati
   await page.locator("[data-owner-journey]").scrollIntoViewIfNeeded();
   expect(await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]").length)).toBe(1);
 });
+
+
+test("R16.3 O08 owner-specific WhatsApp action, recovery and no fabricated receipt", async ({page,context}) => {
+  const intercepted:string[]=[];
+  await context.route("https://wa.me/**",async route=>{
+    intercepted.push(route.request().url());
+    await route.fulfill({status:503,contentType:"text/plain",body:"Controlled offline handoff fixture; no message sent"});
+  });
+  await page.goto("/owners");
+  const partner=page.locator("#partner");
+  await expect(partner).toHaveAttribute("data-owner-scene","O08");
+  const handoff=partner.locator("[data-owner-handoff=whatsapp]");
+  await expect(handoff).toHaveCount(1);
+  const primary=handoff.locator("[data-owner-inquiry]");
+  const retry=handoff.locator("[data-owner-retry]");
+  await expect(primary).toHaveAttribute("aria-describedby","owner-handoff-note");
+  const url=new URL((await primary.getAttribute("href"))!);
+  expect(url.origin).toBe("https://wa.me");
+  expect(url.pathname).toBe("/972584429998");
+  expect([...url.searchParams.keys()]).toEqual(["text"]);
+  expect(url.searchParams.get("text")).toBe(await handoff.locator("[data-owner-message]").innerText());
+  await expect(retry).toHaveAttribute("href",url.toString());
+  await expect(handoff.locator("[data-inquiry-recovery]")).toContainText("+972 58 442 9998");
+  await expect(handoff.locator('a[href="/privacy"]')).toContainText("معاينة");
+  await expect(handoff).toContainText("لا يستقبل الموقع بياناتكم");
+  await expect(page.locator("form,input,textarea,[data-receipt]")).toHaveCount(0);
+  await expect(page.getByText("وصل طلبكم إلى ثرا",{exact:true})).toHaveCount(0);
+  expect(intercepted).toEqual([]);
+  await primary.focus();
+  const first=context.waitForEvent("page");
+  await page.keyboard.press("Enter");
+  const popup=await first;
+  await popup.waitForLoadState("domcontentloaded");
+  await expect(popup.locator("body")).toContainText("Controlled offline handoff fixture");
+  await popup.close();
+  await expect(page).toHaveURL(/\/owners$/);
+  await expect(primary).toBeVisible();
+  await retry.focus();
+  const second=context.waitForEvent("page");
+  await page.keyboard.press("Enter");
+  const retryPopup=await second;
+  await retryPopup.waitForLoadState("domcontentloaded");
+  await retryPopup.close();
+  expect(intercepted).toEqual([url.toString(),url.toString()]);
+  await expect(handoff.locator("[data-owner-message]")).toBeVisible();
+});
+
+test("R16.3 O08–09 phone reading order, static ending and full-width 320 actions", async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/owners");
+  const partner=page.locator("#partner"), h=partner.locator("h2"), letter=partner.locator("[data-owner-handoff]");
+  const action=letter.locator("[data-owner-inquiry]");
+  const finale=page.locator('[data-owner-scene="O09"]');
+  await expect(finale.getByRole("heading",{name:"لنبدأ بفهم المكان."})).toBeVisible();
+  await expect(finale.getByRole("link",{name:"ابدأ الحديث",exact:true})).toHaveAttribute("href","#partner");
+  await expect(finale.locator("[data-owner-inquiry]")).toHaveAttribute("href",await action.getAttribute("href")??"");
+  await expect(finale.locator("img,video")).toHaveCount(0);
+  for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]){
+    await page.setViewportSize({width,height});
+    const title=(await h.boundingBox())!, panel=(await letter.boundingBox())!, a=(await action.boundingBox())!;
+    expect(a.height).toBeGreaterThanOrEqual(52);
+    if(width===1440){
+      expect(panel.x).toBeLessThan(title.x);
+      expect(Math.abs(panel.y-title.y)).toBeLessThan(200);
+    } else {
+      expect(panel.y).toBeGreaterThan(title.y+title.height);
+    }
+    if(width<=390){
+      expect(a.width).toBeGreaterThan(panel.width-65);
+    }
+    if(width===320){
+      const button=(await finale.getByRole("link",{name:"ابدأ الحديث",exact:true}).boundingBox())!;
+      expect(button.width).toBeGreaterThan(250);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+  await finale.getByRole("link",{name:"ابدأ الحديث",exact:true}).click();
+  await expect(page).toHaveURL(/#partner$/);
+  await expect(partner).toBeVisible();
+});
