@@ -33,3 +33,7 @@ Owner authorized M26. R15.B corrected intermediate candidate verified previously
 
 ## R15.C QA correction checkpoint
 Run 49882493467 passed 13/13, but 1440/768 initial image transfer exceeded 320KB. Four-size visual evidence also exposed 320 primary CTA below fold and desktop gallery ratio conflict. C-only corrective candidate a89656da8e8b70796b298aacf241c7cd180aed35; run 49883556559 pending. See qualification log. D not started. Real photography, VL-C and final art approval remain open.
+
+
+## R15.D source checkpoint
+Corrected C passed 13/13 (49883556559) and four-size openings/desktop overview inspected; lab resource budgets pass. Owner authorized M27. D application dab988fac3aa7d26d4a70aecd39fedd73776bc20 / CI ef0c924cdb07c5289cd945aba63b3844f960b74b, run 49886805521 pending. Nine D scenes refined; full R15 regression plus same-commit comparison configured. Final VL/photos/rights and comparative visual gate open. No R16 or publication.
