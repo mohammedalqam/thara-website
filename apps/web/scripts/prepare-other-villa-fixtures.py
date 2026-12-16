@@ -59,3 +59,7 @@ for key in sources:
 # B04 only: true 4:3 derivatives (not an extra crop of C/D gallery media).
 for key in ("gathering", "room", "kitchen"):
     variants(key, f"r15-b-gallery-{key}", (4, 3), (4, 3))
+
+# C-V04: portrait-native compositions retain the original orientation.
+for key in ("arches", "threshold", "water"):
+    variants(key, f"r15-c-gallery-{key}", (3, 4), (3, 4))
