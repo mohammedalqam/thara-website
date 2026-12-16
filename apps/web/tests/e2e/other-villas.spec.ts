@@ -116,3 +116,76 @@ test("R15 three independent desktop and mobile hero recipes", async ({ page }) =
     await expect(page.locator("[data-inquiry-recovery]")).toContainText("واتساب");
   }
 });
+
+
+test("R15 reef: B01–B09 editorial contract and truthful facts", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/villas/preview-reef");
+  const hero=page.locator('[data-villa-scene="B01"]');
+  await expect(hero.getByRole("link",{name:"استفسر عن هذه الفيلا"})).toBeVisible();
+  const title=(await hero.locator("h1").boundingBox())!;
+  const image=(await hero.locator("[data-detail-image]").boundingBox())!;
+  expect(image.y).toBeGreaterThan(title.y+title.height);
+  expect(image.height).toBeLessThanOrEqual(900*.65+2);
+  expect(image.width).toBeGreaterThan(1000);
+  const facts=page.locator('[data-reef-facts="pending"]');
+  await expect(facts.locator("dt")).toHaveCount(4);
+  await expect(facts.locator("dd")).toHaveText(Array(4).fill("قيد الاعتماد"));
+  await expect(page.getByRole("heading",{name:"الإقامة في أرقام"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"شاهدوا المكان"})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"المساحات والمرافق",exact:true})).toBeVisible();
+  await expect(page.getByRole("heading",{name:"اختاروا مكانكم"})).toBeVisible();
+  const gallery=page.locator('[data-villa-scene="B04"]');
+  const frame=gallery.locator("[data-gallery-frame]");
+  const next=gallery.getByRole("button",{name:"الصورة التالية"});
+  await expect(next).toBeVisible();
+  const frameBox=(await frame.boundingBox())!;
+  expect((await next.boundingBox())!.y).toBeGreaterThan(frameBox.y+frameBox.height);
+  for(const width of [768,390,320]){
+    await page.setViewportSize({width,height:844});
+    const b=(await hero.locator("[data-detail-image]").boundingBox())!;
+    expect(b.width/b.height).toBeCloseTo(width===768?16/10:4/3,1);
+    const h=(await hero.locator("h1").boundingBox())!;
+    expect(b.y).toBeGreaterThan(h.y+h.height);
+    for(const story of await page.locator('[data-villa-scene="B03"] [data-detail-image]').all()){
+      const s=(await story.boundingBox())!;expect(s.width/s.height).toBeCloseTo(4/3,1);
+    }
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+});
+
+test("R15 reef: V10 motion and responsive image selection are isolated to B04", async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(keyframes,options){
+      if(this.closest('[data-gallery-motion="detail-fade"]')){
+        const duration=typeof options==="number"?options:options?.duration;
+        const log=JSON.parse(document.documentElement.dataset.reefMotion??"[]");
+        log.push({duration,keyframes});
+        document.documentElement.dataset.reefMotion=JSON.stringify(log);
+      }
+      return animate.call(this,keyframes,options);
+    };
+  });
+  await page.goto("/villas/preview-reef#gallery");
+  const gallery=page.locator('[data-gallery-motion="detail-fade"]');
+  await expect(gallery).toHaveAttribute("data-gallery-enhanced","true");
+  await expect.poll(()=>gallery.locator("[data-gallery-frame] picture img").evaluate((img:HTMLImageElement)=>img.currentSrc)).toContain("r15-b-gallery-");
+  await gallery.getByRole("button",{name:"الصورة التالية"}).click();
+  await expect(gallery).toHaveAttribute("data-gallery-index","1");
+  const log=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.reefMotion??"[]"));
+  expect(log).toContainEqual({duration:320,keyframes:[{opacity:0,transform:"translateX(12px)"},{opacity:1,transform:"translateX(0)"}]});
+  expect(log).toContainEqual({duration:200,keyframes:[{opacity:1},{opacity:0}]});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await gallery.getByRole("button",{name:"الصورة السابقة"}).click();
+  await expect(gallery).toHaveAttribute("data-gallery-index","0");
+  expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);
+  for(const key of ["anaqa","hudoo"]){
+    await page.goto("/villas/preview-"+key+"#gallery");
+    await expect(page.locator("[data-gallery-variant=detail]")).toHaveCount(1);
+    await expect(page.locator('[data-gallery-motion="detail-fade"]')).toHaveCount(0);
+  }
+});
