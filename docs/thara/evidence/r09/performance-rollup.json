@@ -1,0 +1,253 @@
+{
+  "method": "All24 observations,2 separate12-run paired cohorts. Each fresh browser. No source-defined score/TBT threshold; source14\u00a715 and earlierPERFORMANCE-GATE-REVIEW. INP200ms is field target, not TBT. Current startup stability remains P1 unresolved. No sample discarded or chosen as best.",
+  "groups": [
+    {
+      "cohort": "before",
+      "label": "accepted",
+      "profile": "mobile",
+      "n": 3,
+      "score": {
+        "min": 83,
+        "median": 91,
+        "max": 97
+      },
+      "lcp": {
+        "min": 926.1865,
+        "median": 950.2356,
+        "max": 1042.99795
+      },
+      "tbt": {
+        "min": 203.5,
+        "median": 376.9999999999999,
+        "max": 669.8822
+      },
+      "cls": {
+        "min": 0.0001246799303208217,
+        "median": 0.0001246799303208217,
+        "max": 0.003648315281363913
+      },
+      "benchmark": {
+        "min": 1333,
+        "median": 1497,
+        "max": 1531
+      }
+    },
+    {
+      "cohort": "before",
+      "label": "accepted",
+      "profile": "desktop",
+      "n": 3,
+      "score": {
+        "min": 96,
+        "median": 99,
+        "max": 100
+      },
+      "lcp": {
+        "min": 267.9968,
+        "median": 268.3092,
+        "max": 512.5306
+      },
+      "tbt": {
+        "min": 13,
+        "median": 110.84539999999998,
+        "max": 168.49999999999977
+      },
+      "cls": {
+        "min": 0.02971829081685187,
+        "median": 0.02971829081685187,
+        "max": 0.03134306760942797
+      },
+      "benchmark": {
+        "min": 959.5,
+        "median": 1529.5,
+        "max": 1975.5
+      }
+    },
+    {
+      "cohort": "before",
+      "label": "r09",
+      "profile": "mobile",
+      "n": 3,
+      "score": {
+        "min": 82,
+        "median": 88,
+        "max": 92
+      },
+      "lcp": {
+        "min": 931.2787000000001,
+        "median": 936.9467999999999,
+        "max": 1329.0418
+      },
+      "tbt": {
+        "min": 349.36064999999985,
+        "median": 483.52660000000014,
+        "max": 742.5
+      },
+      "cls": {
+        "min": 0.0001246799303208217,
+        "median": 0.00364946478916692,
+        "max": 0.003770325387110008
+      },
+      "benchmark": {
+        "min": 1093,
+        "median": 1609.5,
+        "max": 1871
+      }
+    },
+    {
+      "cohort": "before",
+      "label": "r09",
+      "profile": "desktop",
+      "n": 3,
+      "score": {
+        "min": 89,
+        "median": 100,
+        "max": 100
+      },
+      "lcp": {
+        "min": 347.71279999999996,
+        "median": 367.1481,
+        "max": 374.07625
+      },
+      "tbt": {
+        "min": 16.500000000000057,
+        "median": 76.99999999999989,
+        "max": 276.50000000000006
+      },
+      "cls": {
+        "min": 0.02971829081685187,
+        "median": 0.03134306760942797,
+        "max": 0.03346598656825636
+      },
+      "benchmark": {
+        "min": 964,
+        "median": 1354.5,
+        "max": 1357
+      }
+    },
+    {
+      "cohort": "static-core",
+      "label": "accepted",
+      "profile": "mobile",
+      "n": 3,
+      "score": {
+        "min": 81,
+        "median": 84,
+        "max": 91
+      },
+      "lcp": {
+        "min": 940.2040999999999,
+        "median": 952.9501,
+        "max": 953.3688
+      },
+      "tbt": {
+        "min": 385.39795000000004,
+        "median": 613.52495,
+        "max": 824.3156000000001
+      },
+      "cls": {
+        "min": 0,
+        "median": 0,
+        "max": 0.0001246799303208217
+      },
+      "benchmark": {
+        "min": 1173,
+        "median": 1305,
+        "max": 1487
+      }
+    },
+    {
+      "cohort": "static-core",
+      "label": "accepted",
+      "profile": "desktop",
+      "n": 3,
+      "score": {
+        "min": 100,
+        "median": 100,
+        "max": 100
+      },
+      "lcp": {
+        "min": 256.6399,
+        "median": 262.0391,
+        "max": 391.9239
+      },
+      "tbt": {
+        "min": 2.5,
+        "median": 29,
+        "max": 56.5
+      },
+      "cls": {
+        "min": 0.02971829081685187,
+        "median": 0.03134306760942797,
+        "max": 0.032715459882863104
+      },
+      "benchmark": {
+        "min": 1567.5,
+        "median": 1578,
+        "max": 1605.5
+      }
+    },
+    {
+      "cohort": "static-core",
+      "label": "r09",
+      "profile": "mobile",
+      "n": 3,
+      "score": {
+        "min": 64,
+        "median": 76,
+        "max": 83
+      },
+      "lcp": {
+        "min": 1155.541,
+        "median": 1279.414,
+        "max": 2247.4788
+      },
+      "tbt": {
+        "min": 654.5,
+        "median": 1270.4999999999995,
+        "max": 4702.499999999999
+      },
+      "cls": {
+        "min": 0,
+        "median": 0,
+        "max": 0
+      },
+      "benchmark": {
+        "min": 431.5,
+        "median": 1035,
+        "max": 1505.5
+      }
+    },
+    {
+      "cohort": "static-core",
+      "label": "r09",
+      "profile": "desktop",
+      "n": 3,
+      "score": {
+        "min": 83,
+        "median": 99,
+        "max": 100
+      },
+      "lcp": {
+        "min": 306.75380000000007,
+        "median": 337.953,
+        "max": 447.87194999999997
+      },
+      "tbt": {
+        "min": 9,
+        "median": 84.52350000000013,
+        "max": 386.62805000000003
+      },
+      "cls": {
+        "min": 0.02971829081685187,
+        "median": 0.03134306760942797,
+        "max": 0.03658669617918452
+      },
+      "benchmark": {
+        "min": 746,
+        "median": 1053.5,
+        "max": 1531
+      }
+    }
+  ]
+}
