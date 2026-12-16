@@ -1,4 +1,4 @@
-name: THARA Developer 02 - R13 refinement
+name: THARA Developer 02 - R14 refinement
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
         run: |
           npx --no-install playwright install --with-deps chromium
           echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: R13 checks and protected evidence
+      - name: R14 checks and protected evidence
         working-directory: apps/web
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
@@ -69,15 +69,15 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           ready=0
           for i in {1..45}; do
-            if curl --fail --silent http://127.0.0.1:3000/villas >/dev/null; then ready=1; break; fi
+            if curl --fail --silent http://127.0.0.1:3000/villas/preview-featured >/dev/null; then ready=1; break; fi
             sleep 1
           done
           test "$ready" -eq 1
-          npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts
+          npm run test:e2e -- --reporter=line tests/e2e/featured-detail.spec.ts
           node --input-type=module <<'THARA_CAPTURE'
           import { chromium } from '@playwright/test';
           import { mkdir } from 'node:fs/promises';
-          const dest=process.env.RUNNER_TEMP+'/thara-r13-refinement-raw';
+          const dest=process.env.RUNNER_TEMP+'/thara-r14-refinement-raw';
           await mkdir(dest,{recursive:true});
           const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
           async function context(options){
@@ -89,35 +89,43 @@ jobs:
             for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]) {
               const ctx=await context({viewport:{width,height},reducedMotion:'reduce',deviceScaleFactor:1});
               const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas');
+              await page.goto('http://127.0.0.1:3000/villas/preview-featured');
               await page.evaluate(()=>document.fonts.ready);
+              await page.locator('[data-gallery-enhanced=true]').waitFor();
               await page.waitForLoadState('networkidle');
               const initial=await page.evaluate(()=>{const r=performance.getEntriesByType('resource');const n=performance.getEntriesByType('navigation')[0];const sum=a=>a.reduce((s,x)=>s+x.transferSize,0);return {initialTransfer:sum(r)+(n?.transferSize??0),initialImages:sum(r.filter(x=>x.initiatorType==='img'||/\.webp($|\?)/.test(x.name))),initialJS:sum(r.filter(x=>x.initiatorType==='script'||/\.js($|\?)/.test(x.name)))}});
               for(const img of await page.locator('main img:visible').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
               await page.evaluate(()=>window.scrollTo(0,0));
               await page.screenshot({path:dest+'/'+width+'-opening.png',animations:'disabled'});
               await page.screenshot({path:dest+'/'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
-              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,firstVillaTop:Math.round(document.querySelector('[data-collection-scene="C02"] figure').getBoundingClientRect().top),visibleImages:[...document.querySelectorAll('main img')].map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
-              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R13 visual geometry failure');
-              console.log('R13 lab '+JSON.stringify({...metrics,...initial}));
+              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-villa-scene="A01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
+              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R14 visual geometry failure');
+              console.log('R14 lab '+JSON.stringify({...metrics,...initial}));
               await ctx.close();
             }
             for(const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]){
               const ctx=await context({viewport:{width,height},reducedMotion,recordVideo:{dir:dest,size:{width,height}}});
               const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas');
+              await page.goto('http://127.0.0.1:3000/villas/preview-featured');
               await page.evaluate(()=>document.fonts.ready);
-              for(const key of ['featured','reef','anaqa','hudoo']){
-                const row=page.locator('[data-villa-key="'+key+'"]');
-                await row.locator('figure').scrollIntoViewIfNeeded();await page.waitForTimeout(650);
-                if(width===1440){await row.locator('[data-collection-photo-link]').hover();await page.waitForTimeout(350);}
+              await page.waitForTimeout(850);
+              for(let i=2;i<=9;i++){
+                const scene=page.locator('[data-villa-scene="A0'+i+'"]');
+                await scene.scrollIntoViewIfNeeded();await page.waitForTimeout(550);
+                if(i===4){
+                  await page.getByRole('button',{name:'الصورة التالية'}).click();
+                  await page.waitForTimeout(500);
+                  await page.getByRole('link',{name:'عرض الصورة بحجم أكبر'}).click();
+                  await page.getByRole('dialog').waitFor();await page.waitForTimeout(400);
+                  await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});
+                }
+                if(i===6){await scene.locator('summary').first().click();await page.waitForTimeout(350);}
               }
-              await page.locator('[data-collection-scene="C06"]').scrollIntoViewIfNeeded();await page.waitForTimeout(500);
               const video=page.video();await ctx.close();await video.saveAs(dest+'/'+width+'-motion.webm');await video.delete();
             }
           } finally {await browser.close();}
           THARA_CAPTURE
-          cat > "$RUNNER_TEMP/thara-r13-recipient.pem" <<'R13_CERT'
+          cat > "$RUNNER_TEMP/thara-r14-recipient.pem" <<'R14_CERT'
           -----BEGIN CERTIFICATE-----
           MIIEMTCCApmgAwIBAgIUG0mV9jVZ+vv5NWiKCu8dEi86dwEwDQYJKoZIhvcNAQEL
           BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjEzIHJlZmluZW1lbnQgZXZpZGVuY2UwHhcN
@@ -143,21 +151,21 @@ jobs:
           MkDrBqIWJZyrCMoTlZz8XHgU/YdFV+9uoXd9ZRoX8JZsLpUWH/d1ovuGPkHY+1dC
           JFCD6OEJsUGUewrauL/pXoI3ZukR
           -----END CERTIFICATE-----
-          R13_CERT
-          tar -C "$RUNNER_TEMP/thara-r13-refinement-raw" -czf "$RUNNER_TEMP/thara-r13-refinement.tar.gz" .
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r13-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r13-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r13-recipient.pem"
-          rm -rf "$RUNNER_TEMP/thara-r13-refinement-raw" "$RUNNER_TEMP/thara-r13-refinement.tar.gz"
-      - name: Retain encrypted R13 evidence only
+          R14_CERT
+          tar -C "$RUNNER_TEMP/thara-r14-refinement-raw" -czf "$RUNNER_TEMP/thara-r14-refinement.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r14-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r14-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r14-recipient.pem"
+          rm -rf "$RUNNER_TEMP/thara-r14-refinement-raw" "$RUNNER_TEMP/thara-r14-refinement.tar.gz"
+      - name: Retain encrypted R14 evidence only
         uses: actions/upload-artifact@v4
         with:
-          name: r13-refinement-encrypted-evidence
-          path: ${{ runner.temp }}/thara-r13-refinement.cms
+          name: r14-refinement-encrypted-evidence
+          path: ${{ runner.temp }}/thara-r14-refinement.cms
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
       - name: Remove private generated evidence
         if: always()
         run: |
-          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r13-refinement-raw"
-          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r13-refinement.tar.gz" "$RUNNER_TEMP/thara-r13-refinement.cms" "$RUNNER_TEMP/thara-r13-recipient.pem"
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r14-refinement-raw"
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r14-refinement.tar.gz" "$RUNNER_TEMP/thara-r14-refinement.cms" "$RUNNER_TEMP/thara-r14-recipient.pem"
 # Public repository: encrypted evidence only; private key remains outside GitHub.
