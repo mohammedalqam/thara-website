@@ -14,7 +14,7 @@ export function OtherVillaMotion({ recipe }: { recipe: "horizon" | "edge" | "alb
     let seen = false;
     let visible = false;
     const allowed = () => innerWidth >= 1024 && (window.visualViewport?.scale ?? 1) <= 1.01 &&
-      (recipe === "album" || parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20) &&
+      parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20 &&
       policy && !policy.reduced && !policy.paused && !policy.suspended && policy.visible;
     let edgeLayer: HTMLElement | undefined;
     const settle = () => { scope.settle(); edgeLayer?.remove(); edgeLayer = undefined; };
