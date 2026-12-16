@@ -65,9 +65,9 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
             <p className={shared.notice}>جولة في الأصول التاريخية، وليست توثيقاً معتمداً للفيلا.</p>
           </div>
           <VillaPicture photo={detail.story} caption={fixtureNote} className={styles.storyWide} />
-          {art.recipe !== "album" && <VillaPicture photo={detail.detail} caption={fixtureNote} className={styles.storyDetail} />}
+          <VillaPicture photo={detail.detail} caption={fixtureNote} className={`${styles.storyDetail} ${art.recipe === "album" ? styles.albumMobileDetail : ""}`} />
         </section>
-        <VillaGallery items={detail.gallery} galleryKey={`${art.scenePrefix}04-${villa.key}-preview-v1`} scene={`${art.scenePrefix}04` as "B04" | "C-V04" | "D04"} fixtureLabel={fixtureNote} />
+        <VillaGallery items={detail.gallery} galleryKey={`${art.scenePrefix}04-${villa.key}-preview-v1`} scene={`${art.scenePrefix}04` as const} fixtureLabel={fixtureNote} />
         <section data-villa-scene={scene(5)} className={`container ${styles.amenities}`} aria-labelledby="villa-amenities">
           <div>
             {chapter("٠٥", "المساحات والمرافق")}

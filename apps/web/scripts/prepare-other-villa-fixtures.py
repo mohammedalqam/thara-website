@@ -50,7 +50,7 @@ for key in sources:
     prefix = f"r15-gallery-{key}"
     variants(key, prefix, (3, 2), (4, 5))
     image, y = original(key)
-    thumb = ImageOps.fit(image, (144, 96), Image.Resampling.LANCZOS, centering=(.5, y))
-    save(thumb, dest / f"{prefix}-thumb.webp", 30000)
+    thumb = ImageOps.fit(image, (96, 72), Image.Resampling.LANCZOS, centering=(.5, y))
+    save(thumb, dest / f"{prefix}-thumb.webp", 20000)
     image.thumbnail((1440, 1920), Image.Resampling.LANCZOS)
     save(image, dest / f"{prefix}-expanded.webp", 600000)

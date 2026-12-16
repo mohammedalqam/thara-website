@@ -64,7 +64,7 @@ for (const villa of villas) {
       const page = await context.newPage();
       await page.goto(route);
       await expect(page.locator("h1")).toHaveText(villa.name);
-      for (const img of await page.locator("[data-detail-image] img").all()) {
+      for (const img of await page.locator("[data-detail-image] img:visible").all()) {
         await img.scrollIntoViewIfNeeded();
         await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
       }
