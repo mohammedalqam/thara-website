@@ -49,3 +49,7 @@ Verify 49890957402, eleven expected browser cases, lab budgets, O05–07 protect
 
 ## Latest next action — R16.3 / M30
 Verify 49893049359, expected 13 R16 browser cases, four-size lab budgets, O08–09 scene captures, normal/reduced scroll and mocked 320 external failure/retry evidence. Correct actual defects and inspect skip-link behavior before final page acceptance. No real WA message, form, API or receipt. Stop at intermediate M30 gate before M31/R16.close; no R17/publication/merge.
+
+
+## Latest next action — R16.close / M31
+Verify audit-only run on b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 (15 owner cases). H11 source mismatch confirmed on PR33 b8984b3598d230b70dfa91b65b51115abddc2d64: direct WA bypasses owner page. Manager/developer-01 must correct H11 primary route to /owners (same tab) under separate authorization and then prove H11→O01→O08→mock WA in one private integrated candidate. Do not claim complete R16.close, begin R17, merge or deploy. Static decision removes receipt/server/spam requirement; actual OW/legal approval outstanding.
