@@ -11,7 +11,7 @@ async function ready(page: Page, width = 390) {
   await page.evaluate(() => document.fonts.ready);
 }
 const message = "[data-inquiry-message]";
-const open = "[data-inquiry-open]";
+const open = "[data-inquiry-open]:visible";
 
 for (const width of [1440, 768, 390, 320]) {
   test(`R09: readable RTL composition, controls and axe at ${width}`, async ({
@@ -211,10 +211,14 @@ for (const blocked of [false, true]) {
     await page.goto("/opening#booking");
     await expect(page.locator("#booking h2")).toBeVisible();
     await expect(page.locator(open)).toBeVisible();
-    await expect(page.locator("#booking fieldset")).toBeHidden();
+    await expect(page.locator("#booking fieldset")).toBeVisible();
     await expect(
       page.getByRole("button", { name: "نسخ الرسالة" }),
     ).toBeHidden();
+    await page.getByText("تفاصيل الفيلا", { exact: true }).click();
+    await expect(
+      page.getByRole("radio", { name: /تفاصيل الفيلا/ }),
+    ).toBeChecked();
     expect(
       new URL(
         (await page.locator(open).getAttribute("href"))!,
@@ -295,4 +299,44 @@ test("R09: the accepted opening action lands on H07 with sufficient header clear
     .evaluate((e) => e.getBoundingClientRect().bottom);
   expect(top).toBeGreaterThanOrEqual(bottom);
   await expect(page.locator("#booking h2")).toBeInViewport();
+});
+
+test("R09: late client scripts cannot move the native letter or block topic choice", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/*", async (route) => {
+    if (route.request().resourceType() === "script")
+      await new Promise((resolve) => setTimeout(resolve, 3500));
+    await route.continue();
+  });
+  await page.goto("/opening#booking", { waitUntil: "commit" });
+  await page.locator("#booking article").waitFor({ state: "attached" });
+  await expect(page.locator("#booking h2")).toHaveCSS("font-family", /Amiri/);
+  await page.evaluate(() => document.fonts.ready);
+  const measure = () =>
+    page.locator("#booking article").evaluate((e) => ({
+      top:
+        e.getBoundingClientRect().top -
+        document.getElementById("booking")!.getBoundingClientRect().top,
+      height: e.getBoundingClientRect().height,
+    }));
+  const before = await measure();
+  await expect(page.locator("[data-inquiry-ready]")).toHaveCount(0);
+  await page.getByText("تفاصيل الفيلا", { exact: true }).click();
+  await expect(
+    page.getByRole("radio", { name: /تفاصيل الفيلا/ }),
+  ).toBeChecked();
+  await expect(page.locator("[data-inquiry-ready=true]")).toHaveCount(1);
+  await expect(
+    page.getByRole("radio", { name: /تفاصيل الفيلا/ }),
+  ).toBeChecked();
+  const after = await measure();
+  expect(Math.abs(after.top - before.top)).toBeLessThan(1);
+  expect(Math.abs(after.height - before.height)).toBeLessThan(1);
+  expect(
+    new URL((await page.locator(open).getAttribute("href"))!).searchParams.get(
+      "text",
+    ),
+  ).toBe(await page.locator(message).innerText());
 });

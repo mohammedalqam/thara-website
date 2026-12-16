@@ -3,25 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { inquiryHref, whatsappContact } from "@/content/release";
-import {
-  inquiryTopics,
-  inquiryMessage,
-  inquiryLink,
-  type InquiryTopic,
-} from "@/content/inquiry";
+import { inquiryTopics, inquiryMessage, inquiryLink } from "@/content/inquiry";
 import styles from "./inquiry.module.css";
 
 /** Stateless external handoff: no API, SDK, storage, PII collection or send claim. */
 export function InquiryLetter() {
-  const [topic, setTopic] = useState<InquiryTopic>("stay");
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "manual">(
-    "idle",
-  );
+  const [copyState, setCopyState] = useState<
+    { kind: "idle" } | { kind: "copied" } | { kind: "manual"; message: string }
+  >({ kind: "idle" });
   const root = useRef<HTMLDivElement>(null);
   const manual = useRef<HTMLTextAreaElement>(null);
   const copyVersion = useRef(0);
-  const message = inquiryMessage(topic);
-  const choice = inquiryTopics.find((item) => item.id === topic)!;
 
   useEffect(() => {
     const node = root.current;
@@ -34,27 +26,33 @@ export function InquiryLetter() {
   }, []);
 
   useEffect(() => {
-    if (copyState === "manual") {
+    if (copyState.kind === "manual") {
       manual.current?.focus();
       manual.current?.select();
     }
   }, [copyState]);
 
-  function choose(next: InquiryTopic) {
+  function choose() {
     copyVersion.current++;
-    setTopic(next);
-    setCopyState("idle");
+    setCopyState({ kind: "idle" });
   }
 
   async function copy() {
     const version = ++copyVersion.current;
+    const selected = root.current?.querySelector<HTMLInputElement>(
+      'input[name="inquiry-topic"]:checked',
+    )?.value;
+    const topic =
+      inquiryTopics.find((item) => item.id === selected)?.id ?? "stay";
+    const message = inquiryMessage(topic);
     try {
       if (!navigator.clipboard?.writeText)
         throw new Error("clipboard-unavailable");
       await navigator.clipboard.writeText(message);
-      if (version === copyVersion.current) setCopyState("copied");
+      if (version === copyVersion.current) setCopyState({ kind: "copied" });
     } catch {
-      if (version === copyVersion.current) setCopyState("manual");
+      if (version === copyVersion.current)
+        setCopyState({ kind: "manual", message });
     }
   }
 
@@ -79,8 +77,8 @@ export function InquiryLetter() {
                 type="radio"
                 name="inquiry-topic"
                 value={item.id}
-                checked={topic === item.id}
-                onChange={() => choose(item.id)}
+                defaultChecked={item.id === "stay"}
+                onChange={choose}
               />
               <bdi className={styles.number} aria-hidden="true">
                 {item.number}
@@ -105,8 +103,11 @@ export function InquiryLetter() {
           <div className={styles.letterTop}>
             <p id="letter-title">مراسلات ثرا</p>
             <span className={styles.letterIndex} aria-hidden="true">
-              <bdi>{choice.number}</bdi>
-              <span> / 03</span>
+              {inquiryTopics.map((item) => (
+                <span key={item.id} data-inquiry-variant={item.id}>
+                  <bdi>{item.number}</bdi> / 03
+                </span>
+              ))}
             </span>
           </div>
           <div className={styles.address}>
@@ -114,20 +115,28 @@ export function InquiryLetter() {
             <span>بخصوص الفيلا المميزة</span>
           </div>
           <p className={styles.message} data-inquiry-message>
-            {message}
+            {inquiryTopics.map((item) => (
+              <span key={item.id} data-inquiry-variant={item.id}>
+                {inquiryMessage(item.id)}
+              </span>
+            ))}
           </p>
           <p className={styles.signature}>ومن هنا، نكمل الحديث.</p>
           <div className={styles.handoff}>
-            <a
-              className={`button ${styles.open}`}
-              data-inquiry-open
-              href={inquiryLink(topic)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-describedby="inquiry-handoff-note"
-            >
-              نكمل عبر واتساب <Icon name="arrow" />
-            </a>
+            {inquiryTopics.map((item) => (
+              <a
+                key={item.id}
+                className={`button ${styles.open}`}
+                data-inquiry-open
+                data-inquiry-variant={item.id}
+                href={inquiryLink(item.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-describedby="inquiry-handoff-note"
+              >
+                نكمل عبر واتساب <Icon name="arrow" />
+              </a>
+            ))}
             <button
               type="button"
               className={styles.copy}
@@ -155,19 +164,19 @@ export function InquiryLetter() {
             aria-live="polite"
             aria-atomic="true"
           >
-            {copyState === "copied" &&
+            {copyState.kind === "copied" &&
               "نُسخت الرسالة. يمكنكم لصقها داخل محادثة ثرا."}
-            {copyState === "manual" &&
+            {copyState.kind === "manual" &&
               "تعذّر النسخ التلقائي. حدّدوا النص التالي وانسخوه يدوياً."}
           </div>
-          {copyState === "manual" && (
+          {copyState.kind === "manual" && (
             <div className={styles.manual}>
               <label htmlFor="inquiry-manual">نص الرسالة للنسخ اليدوي</label>
               <textarea
                 id="inquiry-manual"
                 ref={manual}
                 readOnly
-                value={message}
+                value={copyState.message}
                 rows={4}
               />
             </div>

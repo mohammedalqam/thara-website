@@ -61,11 +61,12 @@ test("R05: H01→H02→H03, direct identity, connected headings, original photos
         .locator("#manifesto-title")
         .evaluate((e) => getComputedStyle(e).letterSpacing),
     ).toBe("normal");
-    // R07 is authorized; preserve the 2D guard and stop before H07.
-    expect(await page.locator('canvas, [data-home-story="H07"]').count()).toBe(
+    // R09 is authorized; preserve the 2D guard and stop before H08/R10.
+    expect(await page.locator('canvas, [data-home-story="H08"]').count()).toBe(
       0,
     );
     expect(await page.locator('[data-home-story="H04"]').count()).toBe(1);
+    expect(await page.locator('[data-home-story="H07"]').count()).toBe(1);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
 });

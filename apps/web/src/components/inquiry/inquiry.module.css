@@ -49,9 +49,6 @@
   margin: 2.5rem 0 0;
   min-inline-size: 0;
 }
-.composition[data-inquiry-ready="true"] .topics {
-  display: block;
-}
 .topics legend {
   padding: 0 0 1.25rem;
   font-size: 0.875rem;
@@ -138,9 +135,6 @@
   max-inline-size: 24rem;
   line-height: 1.9;
 }
-.composition[data-inquiry-ready="true"] .fallbackIntro {
-  display: none;
-}
 .letterColumn {
   min-inline-size: 0;
 }
@@ -181,6 +175,41 @@
 .letterIndex > span {
   color: var(--color-muted);
 }
+/* Native radio state owns the letter even without any client script. The
+   default remains a useful handoff in engines without :has() support. */
+.composition [data-inquiry-variant] {
+  display: none;
+}
+.composition [data-inquiry-variant="stay"] {
+  display: block;
+}
+.composition a[data-inquiry-variant="stay"] {
+  display: flex;
+}
+@supports selector(:has(input:checked)) {
+  .topics {
+    display: block;
+  }
+  .fallbackIntro {
+    display: none;
+  }
+  .composition:has(input:checked) [data-inquiry-variant] {
+    display: none;
+  }
+  .composition:has(input[value="stay"]:checked) [data-inquiry-variant="stay"],
+  .composition:has(input[value="place"]:checked) [data-inquiry-variant="place"],
+  .composition:has(input[value="arrangements"]:checked)
+    [data-inquiry-variant="arrangements"] {
+    display: block;
+  }
+  .composition:has(input[value="stay"]:checked) a[data-inquiry-variant="stay"],
+  .composition:has(input[value="place"]:checked)
+    a[data-inquiry-variant="place"],
+  .composition:has(input[value="arrangements"]:checked)
+    a[data-inquiry-variant="arrangements"] {
+    display: flex;
+  }
+}
 .address {
   display: flex;
   flex-wrap: wrap;
@@ -195,7 +224,7 @@
   font-size: clamp(1.75rem, 2.5vw, 2.375rem);
   line-height: 1.8;
   margin-block: 1.75rem 1rem;
-  min-block-size: 4.8em;
+  min-block-size: 5.5em;
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
@@ -217,7 +246,8 @@
   text-decoration: none;
 }
 .copy {
-  display: none;
+  display: flex;
+  visibility: hidden;
   justify-content: center;
   align-items: center;
   gap: 0.625rem;
@@ -235,7 +265,7 @@
   block-size: 1.125rem;
 }
 .composition[data-inquiry-ready="true"] .copy {
-  display: flex;
+  visibility: visible;
 }
 .handoffNote {
   font-size: 0.8125rem;
@@ -249,9 +279,6 @@
   color: var(--color-olive);
   font-size: 0.8125rem;
   line-height: 1.75;
-}
-.composition:not([data-inquiry-ready="true"]) .copyStatus {
-  min-block-size: 0;
 }
 .manual {
   margin-block: 1rem 2rem;
@@ -328,9 +355,6 @@
   }
   .letter {
     padding: 2.5rem;
-  }
-  .message {
-    min-block-size: 5.2em;
   }
 }
 @media (min-width: 1100px) {
