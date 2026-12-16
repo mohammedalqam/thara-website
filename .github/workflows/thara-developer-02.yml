@@ -1,4 +1,4 @@
-name: THARA Developer 02 - R15C refinement
+name: THARA Developer 02 - R15D refinement
 
 on:
   push:
@@ -61,7 +61,7 @@ jobs:
         run: |
           npx --no-install playwright install --with-deps chromium
           echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: R15C checks and protected evidence
+      - name: R15D checks and protected evidence
         working-directory: apps/web
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
@@ -69,15 +69,15 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           ready=0
           for i in {1..45}; do
-            if curl --fail --silent http://127.0.0.1:3000/villas/preview-anaqa >/dev/null; then ready=1; break; fi
+            if curl --fail --silent http://127.0.0.1:3000/villas/preview-hudoo >/dev/null; then ready=1; break; fi
             sleep 1
           done
           test "$ready" -eq 1
-          npm run test:e2e -- --reporter=line tests/e2e/other-villas.spec.ts tests/e2e/featured-detail.spec.ts --grep 'R15 anaqa:|R15 edge portrait|R15 three independent|R15 reef: V10 motion|R14 A04 implements'
+          npm run test:e2e -- --reporter=line tests/e2e/other-villas.spec.ts tests/e2e/featured-detail.spec.ts --grep 'R15 |R14 A04 implements'
           node --input-type=module <<'THARA_CAPTURE'
           import { chromium } from '@playwright/test';
           import { mkdir } from 'node:fs/promises';
-          const dest=process.env.RUNNER_TEMP+'/thara-r15c-refinement-raw';
+          const dest=process.env.RUNNER_TEMP+'/thara-r15d-refinement-raw';
           await mkdir(dest,{recursive:true});
           const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
           async function context(options){
@@ -89,7 +89,7 @@ jobs:
             for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]) {
               const ctx=await context({viewport:{width,height},reducedMotion:'reduce',deviceScaleFactor:1});
               const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas/preview-anaqa');
+              await page.goto('http://127.0.0.1:3000/villas/preview-hudoo');
               await page.evaluate(()=>document.fonts.ready);
               await page.locator('[data-gallery-enhanced=true]').waitFor();
               await page.waitForLoadState('networkidle');
@@ -98,20 +98,34 @@ jobs:
               await page.evaluate(()=>window.scrollTo(0,0));
               await page.screenshot({path:dest+'/'+width+'-opening.png',animations:'disabled'});
               await page.screenshot({path:dest+'/'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
-              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-villa-scene="C-V01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
-              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R15C visual geometry failure');
-              console.log('R15C lab '+JSON.stringify({...metrics,...initial}));
-              if(initial.initialImages>320000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R15C initial transfer budget exceeded at '+width);
+              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-villa-scene="D01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
+              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R15D visual geometry failure');
+              console.log('R15D lab '+JSON.stringify({...metrics,...initial}));
+              if(initial.initialImages>320000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R15D initial transfer budget exceeded at '+width);
+              await ctx.close();
+            }
+            // Same-commit side-by-side evidence: no real WhatsApp traffic.
+            for(const key of ['reef','anaqa'])for(const [width,height] of [[1440,900],[390,844]]){
+              const ctx=await context({viewport:{width,height},reducedMotion:'reduce',deviceScaleFactor:1});
+              const page=await ctx.newPage();
+              await page.goto('http://127.0.0.1:3000/villas/preview-'+key);
+              await page.evaluate(()=>document.fonts.ready);
+              await page.locator('[data-gallery-enhanced=true]').waitFor();
+              await page.waitForLoadState('networkidle');
+              for(const img of await page.locator('main img:visible').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
+              await page.evaluate(()=>window.scrollTo(0,0));
+              await page.screenshot({path:dest+'/'+key+'-'+width+'-opening.png',animations:'disabled'});
+              await page.screenshot({path:dest+'/'+key+'-'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
               await ctx.close();
             }
             for(const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]){
               const ctx=await context({viewport:{width,height},reducedMotion,recordVideo:{dir:dest,size:{width,height}}});
               const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas/preview-anaqa');
+              await page.goto('http://127.0.0.1:3000/villas/preview-hudoo');
               await page.evaluate(()=>document.fonts.ready);
               await page.waitForTimeout(850);
               for(let i=2;i<=9;i++){
-                const scene=page.locator('[data-villa-scene="C-V0'+i+'"]');
+                const scene=page.locator('[data-villa-scene="D0'+i+'"]');
                 await scene.scrollIntoViewIfNeeded();await page.waitForTimeout(550);
                 if(i===4){
                   await page.getByRole('button',{name:'الصورة التالية'}).click();
@@ -126,47 +140,47 @@ jobs:
             }
           } finally {await browser.close();}
           THARA_CAPTURE
-          cat > "$RUNNER_TEMP/thara-r15c-recipient.pem" <<'R15C_CERT'
+          cat > "$RUNNER_TEMP/thara-r15d-recipient.pem" <<'R15D_CERT'
           -----BEGIN CERTIFICATE-----
-          MIIEMTCCApmgAwIBAgIUMFeyzsoq5htGo+nvK0dz3tMRAZMwDQYJKoZIhvcNAQEL
-          BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjE1QyBlcGhlbWVyYWwgZXZpZGVuY2UwHhcN
-          MjYxMjE2MTkxNTIxWhcNMjYxMjE4MTkxNTIxWjAoMSYwJAYDVQQDDB1USEFSQSBS
-          MTVDIGVwaGVtZXJhbCBldmlkZW5jZTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
-          AYoCggGBAKOrITKH8od8mW2gxOEL3yY8nb3CmbbhTSd2YsY4405JQRU7QexQ0LEA
-          ttAOp1ci0XMXt1khp00w+MEGRWb5MuPmrE1wfTUt45BdaeWLA5v9VG7BrUkisEXK
-          fo5w7qqGLtsSAf9AHJ+m7wtlDlS9l1aLks07cclqsH9uewfvVHJwiocOwOGxBsye
-          I8l4Mt0XIJAUr5phKuu6bJ9I2jD/5vP4gbFp678bJH9mTE3L9eUNITiBYDySUQKu
-          2MQ/e/kOIjGxyGe6ll5rATyowhMJXXwwDCE07D0jh+XJC46LtsTZXgj2rpytXIHR
-          cVK5kcLkuxmJXTdrVBJzB4mbUANmi+P6/JxGgRiiSXImJ7QCmrRzENqIVs/4qYwd
-          JnPYLYUCjGSqTWONIlpHzp8Ruy1KVTN+3shrnBPb2oUyPyQo2gOH6s8fGgo4MOgm
-          DUInQio/O6LOufNgYPI6X7D7wNk65z3gVSbjfWmzUDqqfwf1bfSIejAR6vBcfSCy
-          AG6JvqRRIQIDAQABo1MwUTAdBgNVHQ4EFgQULbwWf1AT9wvGDMje3LHUCgB1iHAw
-          HwYDVR0jBBgwFoAULbwWf1AT9wvGDMje3LHUCgB1iHAwDwYDVR0TAQH/BAUwAwEB
-          /zANBgkqhkiG9w0BAQsFAAOCAYEAIkIIceeOJTsrgcbS0FG5W49or2uVVgf9nG+u
-          8cogtdDDSyS19zI6mqF8aV4yKbGhRZ1YutOa0aEPfDvB8LJTCTE7F6amPMoWH/Nr
-          n9YdFNTUTLaDc9t0P5iN8onE9w59E+Cl7SewdVSZqJHvGpTSoSzbiVG+/0wOH4Ew
-          preNB3UtGPnnMLtH4cViH+Avoy/reKUOcM+Q1DoAVvNIoI8HB6zS4/e3BPURZMam
-          BLDrmtO1YrkQb8Lw2mChG8WPA4TF4PvsTEcx21j4nbDwoBGFZmf2HVYQMQ5MXF+2
-          6xH2gPldsbHSfWR8JDsbDVqWXvYMmDHj3tqmCQv6QZd6kEu5tN80VQ/m0Z+VYXO2
-          wu6cQavwU2gAoZ3GXxa8VPQ1tuSOCrD9umpGaMpb0FC2ouddWNz8N9GADhYJY6+r
-          6oW2QiikHPJWNXy0UKkXFmdCS69yucADSRThoproOJX7pifq22K8KaebAmfUwpVd
-          BO+/cZsykvh4AinbDovqOpE52UkA
+          MIIEMTCCApmgAwIBAgIUNiCjyW0xyqKFLru/3ZwUQVm34VEwDQYJKoZIhvcNAQEL
+          BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjE1RCBlcGhlbWVyYWwgZXZpZGVuY2UwHhcN
+          MjYxMjE2MTkzNTAyWhcNMjYxMjE4MTkzNTAyWjAoMSYwJAYDVQQDDB1USEFSQSBS
+          MTVEIGVwaGVtZXJhbCBldmlkZW5jZTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
+          AYoCggGBANWIWB6pn2Z64Cqi1MoSEOr7An2LnztM+b8BePQkyt5akf6cY6HdQCVQ
+          /6hAJoYAi3P5q7zUav2oaseWc8Z8Ls8uWIls2uFlvDnXNF0BuQ1w+U1UYRtt4nrn
+          w9+eUtpuqVt0sCecPUa0ULOReQ17G7J6an8hSARKlt+s3t2jYzA94ErR5QxVGILW
+          BPkE8yLOXTfOXlwzMAGbh4BA4lrMFmEX3qazEtxXKyt+I8UpVkXKKIfrgtUhP618
+          nBV/6M1ur5JnMICPeEeccQ/+T8va04rkJL43ot8/sdnhRTk1TG3aMjkAidvmqu+/
+          iPhcIl3MjIeNge5upB868DjFYOjxdh+CYGsxeDZMYOvIRA61yBf0BeqHJdMjMQmJ
+          72eUMH9NHZw0hmaOEamylfO/91V1hJWINAXjTKvn+4hwMH7VNuW4zOOeCMvP7ffk
+          H/Jgu8yfG6kAPdfK3fNwPQpzoxOssFkd5y1vXgP2RpN54s2uy1v75BmFLTZYcCYa
+          e0l6UCEHXwIDAQABo1MwUTAdBgNVHQ4EFgQUAaPY/52kRwOV01XNa4mx0SO+M7Ew
+          HwYDVR0jBBgwFoAUAaPY/52kRwOV01XNa4mx0SO+M7EwDwYDVR0TAQH/BAUwAwEB
+          /zANBgkqhkiG9w0BAQsFAAOCAYEAEE6SmlKCiT2hBYZdBm/DKArIj93o9k7qFqHm
+          R9l097aNRhijoCXqNqsGCbja9ec8tVvdyosvzUIlBlP4LYAkru8fq0ce3I9gtvLe
+          5GwuZnO7iPrW+Zoi7OjmeAHEhssgRedl/LJPlW2ZoePp4bRPvZ5fXTxOVdK1WcYu
+          +M4dx7Qugcq1kkazlzXwigzUn/AUTaXFlT960JcTG5AASSFz82/2HLKhzbmMAtQM
+          ZWfdVr3vykliM2gsLhDtK15pL254a/uadL+MWQN2XaSskophn6c/iu19EDH5K9L1
+          xma7TuoKuioPWtd1RJOhHyT/mmntz0SU6BusMy8kz+an902AgiKD1jopkgpjf0NR
+          mi7tT0ylnkuFX0dYe9a8aL9psVn1AARyr2DU5OmoQJ1EzB5qJvCmMPs2scpprDJL
+          dAZb4T07bySUQQErbF7FOGygurMv0ybePO7Hmc3spKHEXziZypHBoH2vgcu2u5On
+          ZWsV/WzuIqiDODFHQwhQhOeIJGHZ
           -----END CERTIFICATE-----
-          R15C_CERT
-          tar -C "$RUNNER_TEMP/thara-r15c-refinement-raw" -czf "$RUNNER_TEMP/thara-r15c-refinement.tar.gz" .
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r15c-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r15c-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r15c-recipient.pem"
-          rm -rf "$RUNNER_TEMP/thara-r15c-refinement-raw" "$RUNNER_TEMP/thara-r15c-refinement.tar.gz"
-      - name: Retain encrypted R15C evidence only
+          R15D_CERT
+          tar -C "$RUNNER_TEMP/thara-r15d-refinement-raw" -czf "$RUNNER_TEMP/thara-r15d-refinement.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r15d-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r15d-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r15d-recipient.pem"
+          rm -rf "$RUNNER_TEMP/thara-r15d-refinement-raw" "$RUNNER_TEMP/thara-r15d-refinement.tar.gz"
+      - name: Retain encrypted R15D evidence only
         uses: actions/upload-artifact@v4
         with:
-          name: r15c-refinement-encrypted-evidence
-          path: ${{ runner.temp }}/thara-r15c-refinement.cms
+          name: r15d-refinement-encrypted-evidence
+          path: ${{ runner.temp }}/thara-r15d-refinement.cms
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
       - name: Remove private generated evidence
         if: always()
         run: |
-          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r15c-refinement-raw"
-          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r15c-refinement.tar.gz" "$RUNNER_TEMP/thara-r15c-refinement.cms" "$RUNNER_TEMP/thara-r15c-recipient.pem"
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r15d-refinement-raw"
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r15d-refinement.tar.gz" "$RUNNER_TEMP/thara-r15d-refinement.cms" "$RUNNER_TEMP/thara-r15d-recipient.pem"
 # Public repository: encrypted evidence only; private key remains outside GitHub.
