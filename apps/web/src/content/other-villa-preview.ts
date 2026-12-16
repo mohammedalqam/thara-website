@@ -41,7 +41,7 @@ type Composition = {
 // old property; their true identity and the final recipe assignments remain open.
 const compositions = {
   reef: { recipe: "horizon", scenePrefix: "B", index: "٠٢", hero: "gathering", detail: "room", story: "kitchen", gallery: ["gathering", "room", "kitchen"], headline: "مساحة لوقتكم.", storyTitle: "من المشهد إلى التفاصيل." },
-  anaqa: { recipe: "edge", scenePrefix: "C-V", index: "٠٣", hero: "arches", detail: "threshold", story: "water", gallery: ["arches", "threshold", "water"], headline: "بين الضوء والظل.", storyTitle: "تفاصيل في إطار واحد." },
+  anaqa: { recipe: "edge", scenePrefix: "C-V", index: "٠٣", hero: "arches", detail: "threshold", story: "water", gallery: ["arches", "threshold", "water"], headline: "من التفاصيل نعرف المكان.", storyTitle: "بين المساحة والتفصيل" },
   hudoo: { recipe: "album", scenePrefix: "D", index: "٠٤", hero: "courtyard", detail: "room", story: "kitchen", gallery: ["courtyard", "kitchen", "room"], headline: "وقتٌ على مهل.", storyTitle: "لحظات، من زاوية إلى أخرى." },
 } as const satisfies Record<OtherVillaKey, Composition>;
 
@@ -58,10 +58,10 @@ function detailPhoto(key: PhotoKey, desktopRatio: readonly [number, number], mob
   };
 }
 
-function galleryPhoto(key: PhotoKey, horizon = false): GalleryImage {
+function galleryPhoto(key: PhotoKey, recipe: Recipe): GalleryImage {
   const item = historicalSources[key];
   const originalPrefix = `/preview-media/r15-gallery-${key}`;
-  const prefix = horizon ? `/preview-media/r15-b-gallery-${key}` : originalPrefix;
+  const prefix = recipe === "horizon" ? `/preview-media/r15-b-gallery-${key}` : recipe === "edge" ? `/preview-media/r15-c-gallery-${key}` : originalPrefix;
   return {
     id: `r15-${key}`, title: item.title, source: item.file,
     alt: `${item.description}؛ ${note}`,
@@ -88,7 +88,7 @@ export function otherVillaDetail(key: OtherVillaKey) {
     heroTablet: key === "reef" ? detailPhoto(art.hero, [16, 10], [16, 10]) : undefined,
     detail: detailPhoto(art.detail, key === "reef" ? [4, 3] : [3, 4], key === "reef" ? [4, 3] : [3, 4]),
     story: detailPhoto(art.story, [4, 3], [4, 3]),
-    gallery: art.gallery.map(photo => galleryPhoto(photo, key === "reef")),
+    gallery: art.gallery.map(photo => galleryPhoto(photo, art.recipe)),
   };
 }
 export type OtherVillaDetail = ReturnType<typeof otherVillaDetail>;
