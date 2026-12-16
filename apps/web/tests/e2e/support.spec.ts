@@ -96,3 +96,61 @@ test("R17 draft status stays visible in print; mobile 404 prioritizes recovery",
   const art = (await page.locator('main [aria-hidden="true"]').first().boundingBox())!;
   expect(h.y).toBeLessThan(art.y);
 });
+
+
+test("R17 P01 editorial layout and conditional story on all widths",async ({page})=>{
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/about");
+  const intro=page.locator('[data-support-scene="P01-intro"]'), title=intro.locator("h1"), image=intro.locator("[data-detail-image]"), status=intro.locator("[data-about-status]");
+  await expect(title).toContainText("ثرا، من المكان");
+  await expect(title).toContainText("تبدأ الحكاية.");
+  await expect(status).toHaveAttribute("data-about-status","awaiting-approval");
+  await expect(status).toContainText("قصة تأسيس ثرا وقيمها");
+  await expect(page.locator('main img')).toHaveCount(1);
+  await expect(page.locator('main video,main form')).toHaveCount(0);
+  for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]){
+    await page.setViewportSize({width,height});
+    const h=(await title.boundingBox())!, im=(await image.boundingBox())!, s=(await status.boundingBox())!;
+    expect(im.width/im.height).toBeCloseTo(width>=1024?3/2:4/5,1);
+    if(width>=768){expect(h.x).toBeGreaterThan(im.x);expect(Math.abs(h.y-im.y)).toBeLessThan(450);}
+    else{expect(im.y).toBeGreaterThan(h.y+h.height);expect(s.y).toBeGreaterThan(im.y+im.height);}
+    await expect.poll(()=>image.locator("img").evaluate((img:HTMLImageElement)=>img.complete&&img.naturalWidth>0)).toBe(true);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+});
+
+test("R17 P01 420ms secondary reveal, no image concealment, reduced fallback",async ({page})=>{
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(keyframes,options){
+      if(this.closest('[data-support-scene="P01-intro"]')){
+        const logs=JSON.parse(document.documentElement.dataset.aboutMotionLog??"[]");
+        logs.push({edge:this.hasAttribute("data-about-edge"),duration:typeof options==="number"?options:options?.duration,keyframes});
+        document.documentElement.dataset.aboutMotionLog=JSON.stringify(logs);
+      }
+      return animate.call(this,keyframes,options);
+    };
+  });
+  await page.goto("/about");
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(document.documentElement.dataset.aboutMotionLog??"[]").length)).toBe(1);
+  const log=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.aboutMotionLog??"[]"));
+  expect(log).toEqual([{edge:true,duration:420,keyframes:[{clipPath:"inset(0 92% 0 0)"},{clipPath:"inset(0 100% 0 0)"}]}]);
+  await expect(page.locator('[data-about-motion] [data-detail-image]')).toHaveCSS("clip-path","none");
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator("[data-about-edge]")).toHaveCount(0);
+  await expect(page.locator("#about-title")).toBeVisible();
+});
+
+test("R17 P01 no-script route has content, photo and two paths",async ({browser})=>{
+  const ctx=await browser.newContext({javaScriptEnabled:false,viewport:{width:390,height:844}});
+  try{
+    const page=await ctx.newPage();
+    await page.goto("/about");
+    await expect(page.locator("#about-title")).toBeVisible();
+    await expect.poll(()=>page.locator("main img").evaluate((i:HTMLImageElement)=>i.complete&&i.naturalWidth>0)).toBe(true);
+    await expect(page.locator('[data-support-scene="P01-purpose"] a[href="/owners"]')).toBeVisible();
+    await expect(page.locator('[data-support-scene="P01-purpose"] a[href="/villas"]')).toBeVisible();
+  }finally{await ctx.close();}
+});
