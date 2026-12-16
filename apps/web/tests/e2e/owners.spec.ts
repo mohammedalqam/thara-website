@@ -278,3 +278,48 @@ test("R16.3 O08–09 phone reading order, static ending and full-width 320 actio
   await expect(page).toHaveURL(/#partner$/);
   await expect(partner).toBeVisible();
 });
+
+
+test("R16.close skip link is outside viewport when unfocused, keyboard accessible when focused", async ({page})=>{
+  for(const [width,height] of [[320,640],[390,844],[1440,900]]){
+    await page.setViewportSize({width,height});
+    await page.emulateMedia({reducedMotion:"reduce"});
+    await page.goto("/owners");
+    const skip=page.locator(".skip-link");
+    const intersects=()=>skip.evaluate(el=>{
+      const r=el.getBoundingClientRect();
+      return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth;
+    });
+    // Normal viewport capture, not element screenshot compositing.
+    expect(await intersects()).toBe(false);
+    for(const id of ["O02","O06","O08","O09"]){
+      await page.locator('[data-owner-scene="'+id+'"]').scrollIntoViewIfNeeded();
+      expect(await intersects(),id+" at "+width).toBe(false);
+    }
+    await page.evaluate(()=>window.scrollTo(0,0));
+    await page.keyboard.press("Tab");
+    await expect(skip).toBeFocused();
+    await expect.poll(intersects).toBe(true);
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(/#owners-title$/);
+    await expect(page.locator("#owners-title")).toBeFocused();
+    expect(await intersects()).toBe(false);
+  }
+});
+
+test("R16.close owner handoff privacy preview and collection entry, no actual external traffic",async ({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.route("https://wa.me/**",route=>route.abort());
+  await page.goto("/villas");
+  await page.getByRole("link",{name:"خدمات الملاك",exact:true}).click();
+  await expect(page).toHaveURL(/\/owners$/);
+  await page.locator('[data-owner-scene="O01"] a[href="#partner"]').click();
+  await expect(page).toHaveURL(/#partner$/);
+  await page.locator('#partner a[href="/privacy"]').click();
+  await expect(page).toHaveURL(/\/privacy$/);
+  await expect(page).toHaveTitle(/مسودة غير معتمدة/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/owners#partner$/);
+  await expect(page.locator('#partner [data-owner-inquiry]')).toBeVisible();
+});
