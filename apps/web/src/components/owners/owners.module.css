@@ -169,3 +169,43 @@
   .page [data-owner-scene="O01"] .heroCopy h1 { font-size: 2.125rem; line-height: 1.3529; }
   .page [data-owner-scene="O01"] .heroCopy :global(.button) { inline-size: 100%; }
 }
+
+
+/* R16.2 / M29: approved scope is absent. Render questions, never a pretend
+   responsibility matrix. O05 remains fully readable with no interaction. */
+.page [data-owner-scene="O05"] .scopeInner { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--space-6); }
+.page [data-owner-scene="O05"] .scopeList { margin: 0; }
+.page [data-owner-scene="O05"] .scopeList > div { gap: var(--space-3); padding-block: var(--space-5); }
+.page [data-owner-scene="O05"] .scopeList dd { padding: 0; margin: 0; line-height: 1.75; }
+.page [data-owner-scene="O05"] .scopeIntro > p:last-child { max-inline-size: 34rem; }
+.scopeAction { justify-self: start; min-block-size: 44px; }
+.page [data-owner-scene="O06"] .stepDetails dt { color: var(--muted); }
+.page [data-owner-scene="O06"] .stepDetails dd { font-size: 1rem; line-height: 1.6; }
+.page [data-owner-scene="O06"] .steps li { overflow-wrap: anywhere; }
+.page [data-owner-scene="O06"] .steps h3 { font-size: var(--type-h3); line-height: var(--leading-h3); }
+.page [data-owner-scene="O07"] summary { min-block-size: 56px; font-size: 1rem; line-height: 1.5; }
+.page [data-owner-scene="O07"] summary svg { transition: transform 180ms var(--ease-state, ease-out); }
+.page [data-owner-scene="O07"] details > p { font-size: 1rem; line-height: 1.75; }
+@container owners (min-width: 64rem) {
+  .page [data-owner-scene="O05"] .scopeInner { grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: var(--grid-gap); row-gap: var(--space-8); }
+  .page [data-owner-scene="O05"] .scopeIntro { grid-column: 1/6; max-inline-size: none; }
+  .page [data-owner-scene="O05"] .scopeList { grid-column: 1/-1; }
+  .page [data-owner-scene="O05"] .scopeList > div { grid-template-columns: minmax(0,4fr) minmax(0,8fr); align-items: baseline; gap: var(--space-8); }
+  .page [data-owner-scene="O05"] .scopeList dd { grid-column: 2; }
+  .page [data-owner-scene="O05"] .scopeAction { grid-column: 1/-1; }
+  .page [data-owner-scene="O06"] .steps { gap: var(--grid-gap); }
+  .page [data-owner-scene="O06"] .stepDetails { margin-block-start: var(--space-4); }
+}
+@media (max-width: 599px) {
+  .page [data-owner-scene="O05"], .page [data-owner-scene="O06"], .page [data-owner-scene="O07"] { padding-block: var(--space-12); }
+  .page [data-owner-scene="O05"] .scopeList > div { padding-block: var(--space-4); }
+  .page [data-owner-scene="O05"] .scopeList dt { font-size: var(--type-h3); gap: var(--space-2); }
+  .page [data-owner-scene="O06"] .journeyTrack { margin-block-start: var(--space-5); }
+  .page [data-owner-scene="O06"] .steps { gap: var(--space-6); padding-inline-start: var(--space-4); }
+  .page [data-owner-scene="O06"] .steps li { position: relative; }
+  .page [data-owner-scene="O06"] .steps li::before { content: ""; position: absolute; inset-inline-start: calc(-1 * var(--space-4) - 4px); inset-block-start: .5rem; inline-size: 7px; block-size: 7px; background: var(--color-olive); }
+  .page [data-owner-scene="O07"] { gap: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page [data-owner-scene="O07"] summary svg { transition: none; }
+}
