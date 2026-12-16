@@ -38,3 +38,41 @@
   .page[data-recipe="album"] .storyTitle { grid-column: 2 / 6; }
   .page[data-recipe="album"] .storyWide { grid-column: 6 / 13; grid-row: 1; }
 }
+
+/* R15 / Document 05: separate tablet compositions; use rem thresholds so
+   enlarged text can return to a single-column layout. */
+@container other-villa (min-width: 44rem) and (max-width: 63.999rem) {
+  .page[data-recipe="edge"] .heroInner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+  }
+  .page[data-recipe="edge"] .heroImage {
+    order: 0;
+  }
+  .page[data-recipe="album"] .heroInner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+  }
+  .page[data-recipe="album"] .heroCopy {
+    grid-column: 1 / -1;
+  }
+  .page[data-recipe="album"] .heroImage {
+    grid-column: 1;
+  }
+  .page[data-recipe="album"] .heroDetail {
+    display: block;
+    grid-column: 2;
+    inline-size: 100%;
+    align-self: end;
+  }
+  .page[data-recipe="album"] .albumMobileDetail {
+    display: none;
+  }
+}
+
+/* Preserve the 4:5 mobile crop and cap its height at 55svh without clipping. */
+@media (max-width: 599px) {
+  .page[data-recipe="edge"] .heroImage figure {
+    max-inline-size: min(100%, 44svh);
+    margin-inline: auto;
+  }
+}
