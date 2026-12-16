@@ -3,7 +3,7 @@ name: THARA Developer 02 - R14 qualification
 on:
   push:
     branches:
-      - codex/developer-02-r14-r17-qualification
+      - codex/developer-02-r13-r17-qualification
     paths:
       - 'apps/web/**'
       - '.github/workflows/thara-developer-02.yml'
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   qualify:
-    if: github.ref == 'refs/heads/codex/developer-02-r14-r17-qualification'
+    if: github.ref == 'refs/heads/codex/developer-02-r13-r17-qualification'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
