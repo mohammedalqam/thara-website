@@ -248,6 +248,7 @@
   text-decoration: none;
 }
 .copy {
+  inline-size: 100%;
   display: flex;
   visibility: hidden;
   justify-content: center;

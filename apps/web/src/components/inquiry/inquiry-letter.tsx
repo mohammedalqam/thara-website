@@ -1,66 +1,13 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { inquiryHref, whatsappContact } from "@/content/release";
 import { inquiryTopics, inquiryMessage, inquiryLink } from "@/content/inquiry";
+import { InquiryClipboard } from "./inquiry-clipboard";
 import styles from "./inquiry.module.css";
 
 /** Stateless external handoff: no API, SDK, storage, PII collection or send claim. */
 export function InquiryLetter() {
-  const [copyState, setCopyState] = useState<
-    { kind: "idle" } | { kind: "copied" } | { kind: "manual"; message: string }
-  >({ kind: "idle" });
-  const root = useRef<HTMLDivElement>(null);
-  const manual = useRef<HTMLTextAreaElement>(null);
-  const copyVersion = useRef(0);
-
-  useEffect(() => {
-    const node = root.current;
-    const token = copyVersion;
-    if (node) node.dataset.inquiryReady = "true";
-    return () => {
-      token.current++;
-      node?.removeAttribute("data-inquiry-ready");
-    };
-  }, []);
-
-  useEffect(() => {
-    if (copyState.kind === "manual") {
-      manual.current?.focus();
-      manual.current?.select();
-    }
-  }, [copyState]);
-
-  function choose() {
-    copyVersion.current++;
-    // Native radio state already updates the letter; render only to clear feedback.
-    setCopyState((current) =>
-      current.kind === "idle" ? current : { kind: "idle" },
-    );
-  }
-
-  async function copy() {
-    const version = ++copyVersion.current;
-    const selected = root.current?.querySelector<HTMLInputElement>(
-      'input[name="inquiry-topic"]:checked',
-    )?.value;
-    const topic =
-      inquiryTopics.find((item) => item.id === selected)?.id ?? "stay";
-    const message = inquiryMessage(topic);
-    try {
-      if (!navigator.clipboard?.writeText)
-        throw new Error("clipboard-unavailable");
-      await navigator.clipboard.writeText(message);
-      if (version === copyVersion.current) setCopyState({ kind: "copied" });
-    } catch {
-      if (version === copyVersion.current)
-        setCopyState({ kind: "manual", message });
-    }
-  }
-
   return (
-    <div ref={root} className={styles.composition}>
+    <div data-inquiry className={styles.composition}>
       <div className={styles.invitation}>
         <p className={styles.kicker}>بداية الإقامة</p>
         <h2 id="inquiry-title">
@@ -81,7 +28,6 @@ export function InquiryLetter() {
                 name="inquiry-topic"
                 value={item.id}
                 defaultChecked={item.id === "stay"}
-                onChange={choose}
               />
               <bdi className={styles.number} aria-hidden="true">
                 {item.number}
@@ -140,50 +86,8 @@ export function InquiryLetter() {
                 نكمل عبر واتساب <Icon name="arrow" />
               </a>
             ))}
-            <button
-              type="button"
-              className={styles.copy}
-              onClick={() => void copy()}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-              >
-                <path d="M8 4H4v14h12v-4M8 3h12v11H8z" />
-              </svg>
-              نسخ الرسالة
-            </button>
+            <InquiryClipboard />
           </div>
-          <p className={styles.handoffNote} id="inquiry-handoff-note">
-            يفتح واتساب في نافذة جديدة أو التطبيق. راجعوا الرسالة وأرسلوها هناك؛
-            فتحه لا يعني إرسالها أو تأكيد حجز.
-          </p>
-          <div
-            className={styles.copyStatus}
-            role="status"
-            aria-live="polite"
-            aria-atomic="true"
-          >
-            {copyState.kind === "copied" &&
-              "نُسخت الرسالة. يمكنكم لصقها داخل محادثة ثرا."}
-            {copyState.kind === "manual" &&
-              "تعذّر النسخ التلقائي. حدّدوا النص التالي وانسخوه يدوياً."}
-          </div>
-          {copyState.kind === "manual" && (
-            <div className={styles.manual}>
-              <label htmlFor="inquiry-manual">نص الرسالة للنسخ اليدوي</label>
-              <textarea
-                id="inquiry-manual"
-                ref={manual}
-                readOnly
-                value={copyState.message}
-                rows={4}
-              />
-            </div>
-          )}
           <div className={styles.letterFoot} aria-hidden="true">
             <span>ثرا · أريحا</span>
             <span lang="en" dir="ltr">
