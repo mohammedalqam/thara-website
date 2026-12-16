@@ -120,3 +120,68 @@ test("R16.1 O01 secondary edge and title timing, motion-reduced fallback", async
   await expect(page.locator("#owners-title")).toBeVisible();
   await expect(page.locator('[data-owner-scene="O01"] [data-detail-image]')).toHaveCSS("clip-path","none");
 });
+
+
+test("R16.2 O05 discussion-only scope, four steps with actor/outcome and native FAQ", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await page.goto("/owners");
+  const scope=page.locator('[data-owner-scene="O05"]');
+  await expect(scope.locator("[data-owner-scope]")).toHaveAttribute("data-owner-scope","discussion-only");
+  await expect(scope.locator("dt")).toHaveCount(4);
+  await expect(scope).toContainText("ليست قائمة خدمات معتمدة");
+  await expect(scope.getByRole("link",{name:"ناقشوا نطاق التعاون"})).toHaveAttribute("href","#partner");
+  const head=(await scope.locator("h2").boundingBox())!, rows=(await scope.locator("dl").boundingBox())!;
+  expect(rows.y).toBeGreaterThan(head.y+head.height);
+  const journey=page.locator('[data-owner-scene="O06"]');
+  await expect(journey.locator("li")).toHaveCount(4);
+  await expect(journey.locator("dt")).toHaveText(Array.from({length:4},()=>["المسؤول","النتيجة المقترحة"]).flat());
+  await expect(journey).toContainText("ليس وعداً بقبول الفيلا");
+  const first=(await journey.locator("li").first().boundingBox())!, last=(await journey.locator("li").last().boundingBox())!;
+  expect(Math.abs(first.y-last.y)).toBeLessThan(2);
+  expect(first.x).toBeGreaterThan(last.x);
+  const faq=page.locator('[data-owner-scene="O07"]');
+  await expect(faq.locator("details")).toHaveCount(4);
+  const button=faq.locator("summary").first();
+  expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(button.locator("..")).toHaveAttribute("open","");
+  await expect(button).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(button.locator("..")).not.toHaveAttribute("open","");
+  for(const width of [768,390,320]){
+    await page.setViewportSize({width,height:844});
+    const first=(await journey.locator("li").first().boundingBox())!, last=(await journey.locator("li").last().boundingBox())!;
+    expect(last.y).toBeGreaterThan(first.y+first.height);
+    await expect(journey.locator("[data-owner-motion=line]")).toBeHidden();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  }
+});
+
+test("R16.2 O06 420ms line begins only when journey group is visible; text static", async ({page}) => {
+  await page.setViewportSize({width:1440,height:900});
+  await page.emulateMedia({reducedMotion:"no-preference"});
+  await page.addInitScript(()=>{
+    const animate=Element.prototype.animate;
+    Element.prototype.animate=function(keyframes,options){
+      if(this.closest('[data-owner-scene="O06"]')){
+        const duration=typeof options==="number"?options:options?.duration;
+        const log=JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]");
+        log.push({actor:this.getAttribute("data-owner-motion"),duration,keyframes});
+        document.documentElement.dataset.ownerJourneyLog=JSON.stringify(log);
+      }
+      return animate.call(this,keyframes,options);
+    };
+  });
+  await page.goto("/owners");
+  await expect(page.locator('[data-owner-journey] li')).toHaveCount(4);
+  expect(await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]"))).toEqual([]);
+  await page.locator("[data-owner-journey]").scrollIntoViewIfNeeded();
+  await expect.poll(()=>page.evaluate(()=>JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]").length)).toBe(1);
+  const log=await page.evaluate(()=>JSON.parse(document.documentElement.dataset.ownerJourneyLog??"[]"));
+  expect(log).toEqual([{actor:"line",duration:420,keyframes:[{transform:"scaleX(0)"},{transform:"scaleX(1)"}]}]);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await expect(page.locator("[data-owner-journey] li").first()).toBeVisible();
+  expect(await page.evaluate(()=>document.getAnimations().length)).toBe(0);
+});
