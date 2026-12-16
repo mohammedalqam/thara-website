@@ -5,3 +5,7 @@
 الأصول الحالية مأذونة للمعاينة؛صور A/حقوقها وترتيبها الحقيقي والفيديو والحقائق النهائية مطلوبة في بوابة القبول النهائي. الأجهزة الفعلية و AT و fieldCWV وملاحظات CPU4 مفتوحة. لا تجعل كل مواد الإطلاق شرطاً لمراجعة R07 الحالية. لا main merge أو إنتاج/DNS/استضافة أو بيانات أو إشعارات حقيقية دون تفويض منفصل.
 
 اقرأ R07-REVIEW.md و PROJECT_STATE.json و DEC-V1-STATIC-01.md وإيصال التسليم قبل أي استئناف؛أحدث كود 4c7521f والسجلات اللاحقة في PR25،والقبول السابق c8c78a8.
+
+## Developer 02 — current branch override (2026-12-16)
+
+On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
