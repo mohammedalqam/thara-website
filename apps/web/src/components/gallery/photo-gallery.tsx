@@ -63,12 +63,14 @@ export function PhotoGallery({
   variant = "home",
   fixtureLabel,
   detailTransition = false,
+  editorialTitle,
 }: {
   items: readonly GalleryImage[];
   galleryKey: string;
   variant?: "home" | "detail";
   fixtureLabel?: string;
   detailTransition?: boolean;
+  editorialTitle?: string;
 }) {
   const ready = useSyncExternalStore(subscribe, enhanced, server);
   const root = useRef<HTMLDivElement>(null);
@@ -195,7 +197,7 @@ export function PhotoGallery({
           جولة بصرية <span aria-hidden="true">/</span> باختياركم
         </p>
         <h2 id="gallery-title">
-          {detailTransition ? "اكتشفوا المكان بالصور." : <><span>من زاوية</span> <span>إلى أخرى.</span></>}
+          {editorialTitle ?? (detailTransition ? "اكتشفوا المكان بالصور." : <><span>من زاوية</span> <span>إلى أخرى.</span></>)}
         </h2>
         <p className={styles.lead}>لكل صورة مساحة. ولِكل مساحة، إيقاعها.</p>
       </div>
