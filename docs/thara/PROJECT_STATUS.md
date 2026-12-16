@@ -17,3 +17,7 @@ Candidate `f546fa1b72e4af4a84dc5d540736efdc0fa623e4` on PR34; source changes mad
 
 ## R14 checkpoint — latest scope
 R13 numeric lab and 12/12 passed in run 49873059928. R14 owner authorized and application candidate 2126728be2738f549519bad860e84367fba6db47 saved, scoped CI candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122. Run 49878475298 pending final results. See DEVELOPER-02-QUALIFICATION.md scene table. No R15, R19, merge or publication.
+
+
+## R15.B latest checkpoint
+R14 automated SUCCESS 13/13, run 49878475298. R15.B only: source candidate 1980eedd0c1b39123c62fc19185529a23c6c739e; CI candidate 544b16985c70a84b231eb74ce85168c7c8c89396, run 49880104507 pending. Scope/traceability in DEVELOPER-02-QUALIFICATION.md. No R15.C/D polish, merge or deployment. VL-B/approved photography and artistic acceptance remain open.
