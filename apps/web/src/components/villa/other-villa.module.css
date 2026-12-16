@@ -212,3 +212,62 @@
 
 .page[data-villa-detail="reef"] .horizonActions > :global(.button),
 .page[data-villa-detail="reef"] [data-villa-scene="B09"] :global(.button) { text-decoration: none; }
+
+/* M26 / C-V01–09 only: a portrait folio, architectural edge and quieter rhythm. */
+.page[data-villa-detail="anaqa"] .hero { padding-block: var(--space-4); }
+.page[data-villa-detail="anaqa"] .heroCopy { padding: 0; gap: var(--space-3); overflow-wrap: anywhere; }
+.page[data-villa-detail="anaqa"] .heroCopy h1 { color: var(--color-stone); }
+.page[data-villa-detail="anaqa"] .heroCopy .lead { color: var(--color-dark-muted); }
+.page[data-villa-detail="anaqa"] .heroCopy :global(.button) { text-decoration: none; }
+.page[data-villa-detail="anaqa"] .heroImage figure { border: 0; }
+.page[data-villa-detail="anaqa"] .heroImage [data-detail-image] { position: relative; border-inline-end: clamp(4px,.6vw,8px) solid var(--color-sand); }
+.page[data-villa-detail="anaqa"] [data-anaqa-edge] { position: absolute; inset: 0; z-index: 1; background: var(--color-sand); pointer-events: none; }
+.edgeFacts { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); margin: 0; border-block-start: var(--line-hair) solid var(--color-border); }
+.edgeFacts > div { min-inline-size: 0; padding: var(--space-4) var(--space-2); border-block-end: var(--line-hair) solid var(--color-border); }
+.edgeFacts dt { font-size: var(--type-caption); color: var(--muted); }
+.edgeFacts dd { margin: var(--space-1) 0 0; font-family: var(--font-display); font-size: var(--type-h3); line-height: var(--leading-h3); overflow-wrap: anywhere; }
+.edgeAmenities { margin: 0; }
+.edgeAmenities > div { border-block-start: var(--line-hair) solid var(--color-border); padding-block: var(--space-4); }
+.edgeAmenities dt { color: var(--color-olive); font-size: var(--type-h3); font-family: var(--font-display); }
+.edgeAmenities dd { margin: var(--space-1) 0 0; color: var(--muted); }
+.page[data-villa-detail="anaqa"] .letter { border-block-start: 0; border-inline-start: var(--space-2) solid var(--color-olive); background: var(--color-paper); }
+.page[data-villa-detail="anaqa"] .letter :global(.button) { background: var(--color-olive); color: var(--color-stone); }
+.page[data-villa-detail="anaqa"] .relatedGrid img, .page[data-villa-detail="anaqa"] .relatedGrid a:hover img { transform: none; transition: none; }
+.page[data-villa-detail="anaqa"] .relatedGrid a > span:nth-child(2) { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color 180ms var(--ease-state); }
+.page[data-villa-detail="anaqa"] .relatedGrid a:is(:hover,:focus-visible) > span:nth-child(2) { text-decoration-color: currentColor; }
+.page[data-villa-detail="anaqa"] [data-villa-scene="C-V04"] { margin-block-start: 0; }
+@container other-villa (min-width: 44rem) {
+  .page[data-villa-detail="anaqa"] .edgeFacts { grid-column: 1/-1; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .edgeFacts > div + div { border-inline-start: var(--line-hair) solid var(--color-rule); }
+  .page[data-villa-detail="anaqa"] .story { grid-template-columns: repeat(8,minmax(0,1fr)); align-items: start; }
+  .page[data-villa-detail="anaqa"] .storyTitle { grid-column: 1/4; grid-row: 1; }
+  .page[data-villa-detail="anaqa"] .storyDetail { grid-column: 1/4; grid-row: 2; inline-size: 100%; }
+  .page[data-villa-detail="anaqa"] .storyWide { grid-column: 4/9; grid-row: 1/3; align-self: center; }
+  .page[data-villa-detail="anaqa"] .inquiry { grid-template-columns: minmax(0,5fr) minmax(0,7fr); gap: var(--space-8); }
+}
+@container other-villa (min-width: 64rem) {
+  .page[data-villa-detail="anaqa"] .heroImage figure { max-inline-size: min(100%, 46svh); margin-inline: auto; }
+  .page[data-villa-detail="anaqa"] .heroInner { min-block-size: min(65svh, 40rem); }
+  .page[data-villa-detail="anaqa"] .heroCopy .lead { font-size: 1.5rem; line-height: 1.6667; }
+  .page[data-villa-detail="anaqa"] .story { grid-template-columns: repeat(12,minmax(0,1fr)); }
+  .page[data-villa-detail="anaqa"] .storyTitle { grid-column: 1/6; }
+  .page[data-villa-detail="anaqa"] .storyDetail { grid-column: 2/5; }
+  .page[data-villa-detail="anaqa"] .storyWide { grid-column: 6/13; }
+  .page[data-villa-detail="anaqa"] .amenities { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+  .page[data-villa-detail="anaqa"] [data-villa-scene="C-V09"] > div:first-child { padding-block: var(--section-quiet); }
+}
+@media (max-width: 599px) {
+  .page[data-villa-detail="anaqa"] header > div { gap: var(--space-1) var(--space-3); padding-block: var(--space-1); }
+  .page[data-villa-detail="anaqa"] .hero { padding-block: var(--space-3) var(--space-8); }
+  .page[data-villa-detail="anaqa"] .heroInner { gap: var(--space-3); }
+  .page[data-villa-detail="anaqa"] .heroImage figure { max-inline-size: min(100%, 44svh); }
+  .page[data-villa-detail="anaqa"] .heroImage [data-detail-image] { border-inline-end: 0; }
+  .page[data-villa-detail="anaqa"] .heroCopy { gap: var(--space-2); }
+  .page[data-villa-detail="anaqa"] .storyDetail { inline-size: min(70%, 20rem); margin-inline: 0 auto; }
+  .page[data-villa-detail="anaqa"] .factsIntro, .page[data-villa-detail="anaqa"] .story, .page[data-villa-detail="anaqa"] .amenities, .page[data-villa-detail="anaqa"] .inquiry, .page[data-villa-detail="anaqa"] .related, .page[data-villa-detail="anaqa"] [data-villa-scene="C-V06"] { padding-block: var(--space-8); gap: var(--space-4); }
+  .page[data-villa-detail="anaqa"] .letter :global(.button) { inline-size: 100%; }
+  .page[data-villa-detail="anaqa"] [data-villa-scene="C-V09"] > div:first-child { padding-block: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page[data-villa-detail="anaqa"] .relatedGrid a > span:nth-child(2) { transition: none; }
+}
