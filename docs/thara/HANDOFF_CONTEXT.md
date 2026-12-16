@@ -11,3 +11,7 @@ R07 — 2026-12-15. اعتمد المالك R06-REFINEMENT عند c8c78a8c9e8229
 - الصور الأصلية الحالية مختلطة ومأذونة للمعاينة،30 مشتقاً جديداً و21 سابقاً في الحزمة الخاصة. سجل الفلل الحقيقي بقيnull وapprovedSlugnull. لا URL لصفحةA مختلق؛ ربطها ينتظر مرحلتها. صورA وحقوقها وترتيبها والفيديو والحقائق النهائية مطلوبة في بوابتها.
 - المعاينة المصادقة/opening?review=r07 والصفحة الخاصة «ثرا R07 معرض الصور» تضمان PNG وMP4 وstoryboard وحزم الأدلة والسجلات. الروابط وSHA التسليم في الإيصال الخاص؛ لا URL خاص جديد فيGit. Cloud مرتبط بعمر البيئة.
 - R07-REVIEW.md وR07-FILES.md وevidence/r07 تشرح النطاق والقيم والاختبارات والقيود والتراجع. البديل فوري عند غيابWAAPI وشبكةHTML عند فشلJS. يمكن إعادة المعاينة إلىc8 دونmain أوDB. القرار التالي للمالك: قبولR07 أو طلب صقلها فقط.
+
+## Developer 02 — current branch override (2026-12-16)
+
+On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
