@@ -10,7 +10,7 @@ export function OwnersMotion() {
     const scope = new MotionScope("R16-owners");
     let policy: MotionPolicy | undefined;
     const actors = document.querySelectorAll<HTMLElement>(
-      '[data-owner-motion="hero"] [data-detail-image], [data-owner-motion="title"], [data-owner-motion="line"]',
+      '[data-owner-motion="hero"] [data-detail-image], [data-owner-motion="title"], [data-owner-journey]',
     );
     const seen = new Set<HTMLElement>();
     const visible = new Set<HTMLElement>();
@@ -38,25 +38,28 @@ export function OwnersMotion() {
       } else if (target.dataset.ownerMotion === "title") {
         scope.animate(target,[{transform:"translateY(12px)"},{transform:"translateY(0)"}],{duration:320,easing:easing()});
       } else {
-        scope.animate(target,[{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],{duration:420,easing:easing()});
+        const line = target.querySelector<HTMLElement>('[data-owner-motion="line"]');
+        if(line?.getClientRects().length) scope.animate(line,[{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],{duration:420,easing:easing()});
       }
     }
 
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const target = entry.target as HTMLElement;
-        if (entry.isIntersecting && entry.intersectionRatio >= .2) {
+        const threshold = target.hasAttribute("data-owner-journey") ? .3 : .2;
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
           visible.add(target);
           void reveal(target);
         } else {
           visible.delete(target);
           if(target.hasAttribute("data-detail-image")) { heroEdge?.remove(); heroEdge = undefined; }
           for (const animation of scope.animations) {
-            if ((animation.effect as KeyframeEffect | null)?.target === target) animation.cancel();
+            const actor = (animation.effect as KeyframeEffect | null)?.target;
+            if (actor === target || (actor instanceof Element && target.contains(actor))) animation.cancel();
           }
         }
       }
-    }, { threshold: [0, .2] });
+    }, { threshold: [0, .2, .3] });
     scope.observe(observer);
     watchPolicy(scope, (state) => { policy = state; if (!allowed()) settle(); });
     actors.forEach((actor) => observer.observe(actor));
