@@ -1,0 +1,4 @@
+{
+  "reason": "Owned review helper awaited decode of an offscreen native-lazy image before scrolling to its preparation zone. Helper corrected to approach first and bound decode10s. S01 and320 passed before interruption. No application mutation or app failure attributed.",
+  "stoppedProcessGroup": 47003
+}
