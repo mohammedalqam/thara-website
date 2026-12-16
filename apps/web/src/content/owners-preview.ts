@@ -36,13 +36,13 @@ export const ownerFaq = [
 
 export const ownerMedia = {
   hero: {
-    key: "owners-r16-architecture",
+    key: "owners-architecture",
     source: "IMG_4596.webp",
     alt: "أقواس معمارية فوق مساحة ماء وجلسات؛ أصل تاريخي للمعاينة وليس إثباتاً لعمل ثرا.",
     desktopRatio: [3, 2], mobileRatio: [4, 5], focalY: 0.48,
   },
   method: {
-    key: "owners-r16-method",
+    key: "owners-method",
     source: "IMG_6884.webp",
     alt: "مظلة من القش ومقاعد بجوار جدار فاتح؛ صورة توضيحية من الأصول التاريخية.",
     desktopRatio: [3, 2], mobileRatio: [4, 5], focalY: 0.52,
@@ -57,3 +57,9 @@ export const ownerPreview = {
   processApproved: false,
   imageNotice: "صورة توضيحية للمعاينة فقط؛ لا تمثل دليلاً على خدمة نفذتها ثرا.",
 } as const;
+
+// R16-only derivatives; R17 About retains its original media contract.
+export const ownerRefinementMedia = {
+  hero: {...ownerMedia.hero, key:"owners-r16-architecture"},
+  method: {...ownerMedia.method, key:"owners-r16-method"},
+} as const satisfies Record<string, DetailPhoto>;
