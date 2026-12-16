@@ -9,3 +9,7 @@
 ## Developer 02 — current branch override (2026-12-16)
 
 On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
+
+
+## Current override: R13 refinement
+Inspect scoped CI for `f546fa1b72e4af4a84dc5d540736efdc0fa623e4`, capture and visual review before acceptance. Await owner review and explicit next-page instruction. No R14/R18/R19 or deployment. Do not use the prior 64/64 result as proof for this candidate.
