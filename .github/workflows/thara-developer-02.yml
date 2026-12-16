@@ -75,10 +75,97 @@ jobs:
           done
           test "$ready" -eq 1
           npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts
+          node --input-type=module <<'R13_CAPTURE'
+          import { chromium } from '@playwright/test';
+          import { mkdir } from 'node:fs/promises';
+          const out = process.env.RUNNER_TEMP + '/thara-r13-raw';
+          await mkdir(out, {recursive: true});
+          const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox']});
+          const blockExternal = async ctx => ctx.route('**/*', route => {
+            const url = route.request().url();
+            return url.startsWith('http://127.0.0.1:3000/') || url.startsWith('data:') ? route.continue() : route.abort();
+          });
+          try {
+            for (const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]) {
+              const ctx = await browser.newContext({viewport:{width,height}, reducedMotion:'reduce', deviceScaleFactor:1});
+              await blockExternal(ctx);
+              const page = await ctx.newPage();
+              await page.goto('http://127.0.0.1:3000/villas');
+              await page.evaluate(() => document.fonts.ready);
+              for (const img of await page.locator('main img').all()) {
+                await img.scrollIntoViewIfNeeded();
+                await img.evaluate(el => el.decode());
+              }
+              await page.evaluate(() => window.scrollTo(0,0));
+              await page.screenshot({path:out+'/'+width+'-opening.png', animations:'disabled'});
+              await page.screenshot({path:out+'/'+width+'-full.png',fullPage:true,animations:'disabled'});
+              const metrics = await page.evaluate(() => ({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,images:[...document.querySelectorAll('main img')].map(i=>({width:i.naturalWidth,height:i.naturalHeight,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
+              console.log('R13 visual capture metrics '+JSON.stringify(metrics));
+              await ctx.close();
+            }
+            for (const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]) {
+              const ctx = await browser.newContext({viewport:{width,height},reducedMotion,recordVideo:{dir:out, size:{width,height}}});
+              await blockExternal(ctx);
+              const page = await ctx.newPage();
+              await page.goto('http://127.0.0.1:3000/villas');
+              await page.evaluate(() => document.fonts.ready);
+              for(const scene of ['C02','C03','C04','C05','C06']) {
+                await page.locator('[data-collection-scene="'+scene+'"]').scrollIntoViewIfNeeded();
+                await page.waitForTimeout(650);
+                if(width===1440 && (scene==='C02'||scene==='C03')) {
+                  await page.locator('[data-collection-scene="'+scene+'"] [data-collection-photo-link]').hover();
+                  await page.waitForTimeout(360);
+                  await page.mouse.move(0,0);
+                  await page.waitForTimeout(360);
+                }
+              }
+              await ctx.close();
+            }
+          } finally { await browser.close(); }
+          R13_CAPTURE
+          cat > "$RUNNER_TEMP/thara-r13-recipient.pem" <<'R13_CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIELzCCApegAwIBAgIUUhj+j8W4Q1vLl21m3H2aah1J4hwwDQYJKoZIhvcNAQEL
+          BQAwJzElMCMGA1UEAwwcVEhBUkEgUjEzIGVwaGVtZXJhbCBldmlkZW5jZTAeFw0y
+          NjEyMTYxNTAxNTRaFw0yNjEyMTgxNTAxNTRaMCcxJTAjBgNVBAMMHFRIQVJBIFIx
+          MyBlcGhlbWVyYWwgZXZpZGVuY2UwggGiMA0GCSqGSIb3DQEBAQUAA4IBjwAwggGK
+          AoIBgQDw7z7fh6btSGGA3+o3DDG5/RSbONytZYsoswbr7elxgvp8WP4w0V4k6ZrE
+          pLkXooXu4q9kNqJVW8otzWbFqeE1fIEX+XyKKz8GlwW1ZeY+vz7hj1pDoaT40z0c
+          CwH8b6EfUb9P4pTTSCK168yPvKvcCytunWQWrEht/up3QeHcccbzeL8qrNIL+8cb
+          wSdTBC5rx74knjedJOr6sLLezOtKmNYmxLJ77K8GO+mNmui87zooirmj2MkQUESm
+          Vj1R3IwljLgjVpFYBg5F18GwS6tmFcoaOloGdGr1WIoeMTtfdcyJuyiASTWhZht1
+          3U23ptPUgSLxeh4q7OdjMI+C3gktA9AT+8vc+dc3vkBLA+NqKiRAw5EPOxJcM1YG
+          KQy8TGcAsJ3FfM+EbTUH+q2KPYv3rwW4x2AhnSqFmgGdqdPdLtkq63bxMfp/DnZ+
+          unAvySZ6peuPgNPNy/gZTodR6BkM/Y8Yk0UozUKRWIH7+XrYmb1z59KUYpT4rsLt
+          lcidc78CAwEAAaNTMFEwHQYDVR0OBBYEFIML9vRmeya/itcNT7VGnht6MiIrMB8G
+          A1UdIwQYMBaAFIML9vRmeya/itcNT7VGnht6MiIrMA8GA1UdEwEB/wQFMAMBAf8w
+          DQYJKoZIhvcNAQELBQADggGBAGDLETOyYW4/lVrtaSfELSUvApADsIwAYgGrIzma
+          XL6g+Rg/NiZDbd6ZA0j7GODWNnUBey6cKr+pNZn+hYkrHzmJYKElHk665ltWU3oa
+          HR+Qsyc7Ilx20/ASewfGI3nLPWHYP6XB6J7r6lKQSLx3B2Dw0UnEoAmvRMkNHWF9
+          biiRRY28/GuOCBoCTh3wB6t4npZjAu/D1QF7Qig9ivV9RramO0Y17fkIunw8ekTV
+          pF7hArLqxhrZ21annGR7H1d62TvkYJzOYh0jzA3ZrCG/RfIPDhgaQgg3MzsPUQBQ
+          pzecbeSziqDIX1d+6yg1Qwb5vgGHiAZpvins2FDa437D3nIB/eVzGeDHOQ8wD3Ni
+          O/fP/IFRM/v3NuPAVqxFJbnRTk3VkJK25L+t8Ag3l0o701M02SLGuxHwfOq7uTiN
+          1t/iBrrHQaJktxZVOAVyagkFknY4hmnXc4syrzA3Sp6ZvAYZ285Tec+pyV3YsLtX
+          uqAbb3AEfcWnFmnf+4mI9YINHw==
+          -----END CERTIFICATE-----
+          R13_CERT
+          tar -C "$RUNNER_TEMP/thara-r13-raw" -czf "$RUNNER_TEMP/thara-r13-raw.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r13-raw.tar.gz" -out "$RUNNER_TEMP/thara-r13-evidence.cms" -outform DER "$RUNNER_TEMP/thara-r13-recipient.pem"
+          rm -rf "$RUNNER_TEMP/thara-r13-raw" "$RUNNER_TEMP/thara-r13-raw.tar.gz"
+      - name: Retain encrypted evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: r13-encrypted-evidence
+          path: ${{ runner.temp }}/thara-r13-evidence.cms
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
       - name: Remove private generated evidence
         if: always()
         run: |
           rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out
-          rm -f "$RUNNER_TEMP/thara-server.log"
-# Public repository: no upload-artifact, no publishing, no deploy credentials.
-# Screenshots/traces stay on the transient runner; private visual review is separate.
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r13-evidence.cms" "$RUNNER_TEMP/thara-r13-raw.tar.gz" "$RUNNER_TEMP/thara-r13-recipient.pem"
+          rm -rf "$RUNNER_TEMP/thara-r13-raw"
+# Public repository: only AES-256-GCM ciphertext is retained for one day.
+# Recipient private key is outside GitHub. No plaintext media, traces, or deployment.
