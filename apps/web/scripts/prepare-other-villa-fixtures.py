@@ -28,8 +28,9 @@ def original(key):
     with Image.open(repo / "assets" / name) as opened:
         return ImageOps.exif_transpose(opened).convert("RGB"), y
 
-def save(image, target, budget):
-    for quality in (85, 82, 79, 76, 73, 70):
+def save(image, target, budget, compact=False):
+    qualities = (85, 82, 79, 76, 73, 70, 67, 64, 61, 58) if compact else (85, 82, 79, 76, 73, 70)
+    for quality in qualities:
         image.save(target, "WEBP", quality=quality, method=6)
         if target.stat().st_size <= budget:
             print(f"{target.name}: {image.size}, {target.stat().st_size} bytes")
@@ -37,16 +38,20 @@ def save(image, target, budget):
     target.unlink(missing_ok=True)
     raise SystemExit(f"Budget unmet: {target.name}")
 
-def variants(key, prefix, desktop, mobile):
+def variants(key, prefix, desktop, mobile, compact=False):
     image, y = original(key)
-    for width, ratio, budget in [(1440, desktop, 250000), (960, desktop, 250000), (800, mobile, 150000), (480, mobile, 150000)]:
+    targets = (
+        [(1440, desktop, 210000), (960, desktop, 125000), (640, desktop, 80000), (800, mobile, 100000), (480, mobile, 65000)]
+        if compact else [(1440, desktop, 250000), (960, desktop, 250000), (800, mobile, 150000), (480, mobile, 150000)]
+    )
+    for width, ratio, budget in targets:
         size = (width, round(width * ratio[1] / ratio[0]))
         crop = ImageOps.fit(image, size, Image.Resampling.LANCZOS, centering=(.5, y))
-        save(crop, dest / f"{prefix}-{width}.webp", budget)
+        save(crop, dest / f"{prefix}-{width}.webp", budget, compact=compact)
 
 for key, desktop, mobile in recipes:
     prefix = f"detail-r15-{key}-{desktop[0]}x{desktop[1]}-{mobile[0]}x{mobile[1]}"
-    variants(key, prefix, desktop, mobile)
+    variants(key, prefix, desktop, mobile, compact=key in ("arches", "threshold", "water"))
 for key in sources:
     prefix = f"r15-gallery-{key}"
     variants(key, prefix, (3, 2), (4, 5))
@@ -60,6 +65,6 @@ for key in sources:
 for key in ("gathering", "room", "kitchen"):
     variants(key, f"r15-b-gallery-{key}", (4, 3), (4, 3))
 
-# C-V04: portrait-native compositions retain the original orientation.
+# C-V04: V10 horizontal desktop frame; preserve native portrait on small screens.
 for key in ("arches", "threshold", "water"):
-    variants(key, f"r15-c-gallery-{key}", (3, 4), (3, 4))
+    variants(key, f"r15-c-gallery-{key}", (4, 3), (3, 4), compact=True)
