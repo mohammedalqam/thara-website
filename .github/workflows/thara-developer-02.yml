@@ -101,6 +101,7 @@ jobs:
               const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-villa-scene="C-V01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
               if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R15C visual geometry failure');
               console.log('R15C lab '+JSON.stringify({...metrics,...initial}));
+              if(initial.initialImages>320000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R15C initial transfer budget exceeded at '+width);
               await ctx.close();
             }
             for(const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]){
