@@ -139,6 +139,8 @@ export default function OwnersPage() {
           <footer className={`container ${styles.footer}`}>
             <Link href="/opening" className="wordmark" prefetch={false}>ثرا</Link>
             <span>أريحا، فلسطين</span>
+            <Link href="/about" prefetch={false} className="text-link">عن ثرا</Link>
+            <Link href="/contact" prefetch={false} className="text-link">تواصل معنا</Link>
             <Link href="/villas" className="text-link" prefetch={false}>مجموعة الفلل <Icon name="arrow" /></Link>
           </footer>
         </section>
