@@ -1,4 +1,4 @@
-name: THARA Developer 02 - R15D refinement
+name: THARA Developer 02 - R16A refinement
 
 on:
   push:
@@ -52,7 +52,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/thara-py"
           "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
-          for script in collection-fixtures featured-detail-fixtures gallery-fixtures other-villa-fixtures; do
+          for script in owner-refinement-fixtures; do
             "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
           done
           echo "Internal-page fixtures prepared on runner only."
@@ -61,7 +61,7 @@ jobs:
         run: |
           npx --no-install playwright install --with-deps chromium
           echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: R15D checks and protected evidence
+      - name: R16A checks and protected evidence
         working-directory: apps/web
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
@@ -69,15 +69,15 @@ jobs:
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           ready=0
           for i in {1..45}; do
-            if curl --fail --silent http://127.0.0.1:3000/villas/preview-hudoo >/dev/null; then ready=1; break; fi
+            if curl --fail --silent http://127.0.0.1:3000/owners >/dev/null; then ready=1; break; fi
             sleep 1
           done
           test "$ready" -eq 1
-          npm run test:e2e -- --reporter=line tests/e2e/other-villas.spec.ts tests/e2e/featured-detail.spec.ts --grep 'R15 |R14 A04 implements'
+          npm run test:e2e -- --reporter=line tests/e2e/owners.spec.ts --grep 'R16'
           node --input-type=module <<'THARA_CAPTURE'
           import { chromium } from '@playwright/test';
           import { mkdir } from 'node:fs/promises';
-          const dest=process.env.RUNNER_TEMP+'/thara-r15d-refinement-raw';
+          const dest=process.env.RUNNER_TEMP+'/thara-r16a-refinement-raw';
           await mkdir(dest,{recursive:true});
           const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
           async function context(options){
@@ -89,98 +89,77 @@ jobs:
             for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]) {
               const ctx=await context({viewport:{width,height},reducedMotion:'reduce',deviceScaleFactor:1});
               const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas/preview-hudoo');
+              await page.goto('http://127.0.0.1:3000/owners');
               await page.evaluate(()=>document.fonts.ready);
-              await page.locator('[data-gallery-enhanced=true]').waitFor();
+              await page.locator('[data-owner-scene="O01"]').waitFor();
               await page.waitForLoadState('networkidle');
               const initial=await page.evaluate(()=>{const r=performance.getEntriesByType('resource');const n=performance.getEntriesByType('navigation')[0];const sum=a=>a.reduce((s,x)=>s+x.transferSize,0);return {initialTransfer:sum(r)+(n?.transferSize??0),initialImages:sum(r.filter(x=>x.initiatorType==='img'||/\.webp($|\?)/.test(x.name))),initialJS:sum(r.filter(x=>x.initiatorType==='script'||/\.js($|\?)/.test(x.name)))}});
               for(const img of await page.locator('main img:visible').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
               await page.evaluate(()=>window.scrollTo(0,0));
               await page.screenshot({path:dest+'/'+width+'-opening.png',animations:'disabled'});
               await page.screenshot({path:dest+'/'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
-              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-villa-scene="D01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
-              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R15D visual geometry failure');
-              console.log('R15D lab '+JSON.stringify({...metrics,...initial}));
-              if(initial.initialImages>320000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R15D initial transfer budget exceeded at '+width);
-              await ctx.close();
-            }
-            // Same-commit side-by-side evidence: no real WhatsApp traffic.
-            for(const key of ['reef','anaqa'])for(const [width,height] of [[1440,900],[390,844]]){
-              const ctx=await context({viewport:{width,height},reducedMotion:'reduce',deviceScaleFactor:1});
-              const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas/preview-'+key);
-              await page.evaluate(()=>document.fonts.ready);
-              await page.locator('[data-gallery-enhanced=true]').waitFor();
-              await page.waitForLoadState('networkidle');
-              for(const img of await page.locator('main img:visible').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
-              await page.evaluate(()=>window.scrollTo(0,0));
-              await page.screenshot({path:dest+'/'+key+'-'+width+'-opening.png',animations:'disabled'});
-              await page.screenshot({path:dest+'/'+key+'-'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
+              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-owner-scene="O01"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
+              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R16A visual geometry failure');
+              console.log('R16A lab '+JSON.stringify({...metrics,...initial}));
+              if(initial.initialImages>300000||initial.initialJS>200000||initial.initialTransfer>850000)throw Error('R16A initial transfer budget exceeded at '+width);
               await ctx.close();
             }
             for(const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]){
               const ctx=await context({viewport:{width,height},reducedMotion,recordVideo:{dir:dest,size:{width,height}}});
               const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/villas/preview-hudoo');
+              await page.goto('http://127.0.0.1:3000/owners');
               await page.evaluate(()=>document.fonts.ready);
               await page.waitForTimeout(850);
-              for(let i=2;i<=9;i++){
-                const scene=page.locator('[data-villa-scene="D0'+i+'"]');
-                await scene.scrollIntoViewIfNeeded();await page.waitForTimeout(550);
-                if(i===4){
-                  await page.getByRole('button',{name:'الصورة التالية'}).click();
-                  await page.waitForTimeout(500);
-                  await page.getByRole('link',{name:'عرض الصورة بحجم أكبر'}).click();
-                  await page.getByRole('dialog').waitFor();await page.waitForTimeout(400);
-                  await page.keyboard.press('Escape');await page.getByRole('dialog').waitFor({state:'hidden'});
-                }
-                if(i===6){await scene.locator('summary').first().click();await page.waitForTimeout(350);}
+              for(const id of ['O02','O03','O05','O06','O07','O08','O09']){
+                const scene=page.locator('[data-owner-scene="'+id+'"]');
+                await scene.scrollIntoViewIfNeeded();await page.waitForTimeout(500);
+                if(id==='O07'){await scene.locator('summary').first().click();await page.waitForTimeout(400);}
               }
               const video=page.video();await ctx.close();await video.saveAs(dest+'/'+width+'-motion.webm');await video.delete();
             }
           } finally {await browser.close();}
           THARA_CAPTURE
-          cat > "$RUNNER_TEMP/thara-r15d-recipient.pem" <<'R15D_CERT'
+          cat > "$RUNNER_TEMP/thara-r16a-recipient.pem" <<'R16A_CERT'
           -----BEGIN CERTIFICATE-----
-          MIIEMTCCApmgAwIBAgIUNiCjyW0xyqKFLru/3ZwUQVm34VEwDQYJKoZIhvcNAQEL
-          BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjE1RCBlcGhlbWVyYWwgZXZpZGVuY2UwHhcN
-          MjYxMjE2MTkzNTAyWhcNMjYxMjE4MTkzNTAyWjAoMSYwJAYDVQQDDB1USEFSQSBS
-          MTVEIGVwaGVtZXJhbCBldmlkZW5jZTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
-          AYoCggGBANWIWB6pn2Z64Cqi1MoSEOr7An2LnztM+b8BePQkyt5akf6cY6HdQCVQ
-          /6hAJoYAi3P5q7zUav2oaseWc8Z8Ls8uWIls2uFlvDnXNF0BuQ1w+U1UYRtt4nrn
-          w9+eUtpuqVt0sCecPUa0ULOReQ17G7J6an8hSARKlt+s3t2jYzA94ErR5QxVGILW
-          BPkE8yLOXTfOXlwzMAGbh4BA4lrMFmEX3qazEtxXKyt+I8UpVkXKKIfrgtUhP618
-          nBV/6M1ur5JnMICPeEeccQ/+T8va04rkJL43ot8/sdnhRTk1TG3aMjkAidvmqu+/
-          iPhcIl3MjIeNge5upB868DjFYOjxdh+CYGsxeDZMYOvIRA61yBf0BeqHJdMjMQmJ
-          72eUMH9NHZw0hmaOEamylfO/91V1hJWINAXjTKvn+4hwMH7VNuW4zOOeCMvP7ffk
-          H/Jgu8yfG6kAPdfK3fNwPQpzoxOssFkd5y1vXgP2RpN54s2uy1v75BmFLTZYcCYa
-          e0l6UCEHXwIDAQABo1MwUTAdBgNVHQ4EFgQUAaPY/52kRwOV01XNa4mx0SO+M7Ew
-          HwYDVR0jBBgwFoAUAaPY/52kRwOV01XNa4mx0SO+M7EwDwYDVR0TAQH/BAUwAwEB
-          /zANBgkqhkiG9w0BAQsFAAOCAYEAEE6SmlKCiT2hBYZdBm/DKArIj93o9k7qFqHm
-          R9l097aNRhijoCXqNqsGCbja9ec8tVvdyosvzUIlBlP4LYAkru8fq0ce3I9gtvLe
-          5GwuZnO7iPrW+Zoi7OjmeAHEhssgRedl/LJPlW2ZoePp4bRPvZ5fXTxOVdK1WcYu
-          +M4dx7Qugcq1kkazlzXwigzUn/AUTaXFlT960JcTG5AASSFz82/2HLKhzbmMAtQM
-          ZWfdVr3vykliM2gsLhDtK15pL254a/uadL+MWQN2XaSskophn6c/iu19EDH5K9L1
-          xma7TuoKuioPWtd1RJOhHyT/mmntz0SU6BusMy8kz+an902AgiKD1jopkgpjf0NR
-          mi7tT0ylnkuFX0dYe9a8aL9psVn1AARyr2DU5OmoQJ1EzB5qJvCmMPs2scpprDJL
-          dAZb4T07bySUQQErbF7FOGygurMv0ybePO7Hmc3spKHEXziZypHBoH2vgcu2u5On
-          ZWsV/WzuIqiDODFHQwhQhOeIJGHZ
+          MIIEMTCCApmgAwIBAgIUS03PQC8RbxJ5Doo8bWBEkSYQQTQwDQYJKoZIhvcNAQEL
+          BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjE2QSBlcGhlbWVyYWwgZXZpZGVuY2UwHhcN
+          MjYxMjE2MTk1MTM3WhcNMjYxMjE4MTk1MTM3WjAoMSYwJAYDVQQDDB1USEFSQSBS
+          MTZBIGVwaGVtZXJhbCBldmlkZW5jZTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
+          AYoCggGBAOUxnRZZa2IaZ1JCH9OU8yTUlmh/BjeIXCnZP2b0MjBFXAXgBc4JrtvY
+          7BHhgcaXCIeQhBYVMwwH/BSDn1LIl+eY3hwpln290fAydGUjR7cqIkHmoPqgNUaG
+          Eg1zmK4nT0rwuayxSolNpq7oZJUBAhjkiqNRjySj7bKxM6WJd4FIu+gydqWfgS9y
+          aN+abED3x8uc7zErgtHX4KbYoM8KJFhJLBGoMAw61mDsLr/EJ7y70bxiocCNETIM
+          frttuMgU9RWYpjd+a4sBhe3lhNwjFVnxP7kE1NXgDgQ3YAzNp765tnnA9TiVEzFb
+          PxAQLTk0Q2+VqZfyCTYWHUvoQjP9XKNKy2j6if/S0QXBsKeWFuDOn2kZ01bsPsy/
+          BNSgF3chIf1FSi5K5gdabzaUyLmGw3h7Mr2V0YgQ7NF/+06BOJsx+D9CdJIyoFAI
+          wX+CJANxTzn/vhZfcb6vLLbKrhIFj33YiB7EntWHcI6vPU4/xdATxMG1NeZxz8DP
+          tAO/cHGciQIDAQABo1MwUTAdBgNVHQ4EFgQUahXjtbc8BNZCutL+JhgnbPKK5J0w
+          HwYDVR0jBBgwFoAUahXjtbc8BNZCutL+JhgnbPKK5J0wDwYDVR0TAQH/BAUwAwEB
+          /zANBgkqhkiG9w0BAQsFAAOCAYEAFXxofuwmuzIPm0RqPQfF1VLEvkKJPzVwSRYk
+          Ya6284rx1f7OOCm2RRcTYqi2lvzJpITDEcS/t4EUFPUUKJJ568fHVvCYO2Lf7OPB
+          MOZ6X3N+3dO8GjLN1Pt5oCwyV1oHRKtAJWie91c0VXCg3xfN9fk5cNubPZqZwv4P
+          W++f3imHXE11BcIF012jtCfA9ayf8aX+co2OLgoNZD2e7GG6K/AAM6sVJ3Bpi2MP
+          7UdXPI0FbXeLbvjdiE5ceY/GMsb4Ki/ox5/DYUxOL86wa7beQthW6MZgWkYS+5Mp
+          8+X56Acg93Sjea3cqcy+5Jflextj2TKqUoTXTcPz4xVBejPO2WJ2vkhOfQCCXaYj
+          O3X1srBIlzWLrFBqBbFrEGKASjtgjobQpSH2tK7hSjJN2MBY/P8R8955Rq3C0Tcu
+          5M+t/5/eqlEJfQ6a6AsPwX9sotsWdGkfaIEg5QIKuD9kvNef0+/ydCgO416C9Nlw
+          zhuP4O9WFFCIkx37YnYI5AjcdBbu
           -----END CERTIFICATE-----
-          R15D_CERT
-          tar -C "$RUNNER_TEMP/thara-r15d-refinement-raw" -czf "$RUNNER_TEMP/thara-r15d-refinement.tar.gz" .
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r15d-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r15d-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r15d-recipient.pem"
-          rm -rf "$RUNNER_TEMP/thara-r15d-refinement-raw" "$RUNNER_TEMP/thara-r15d-refinement.tar.gz"
-      - name: Retain encrypted R15D evidence only
+          R16A_CERT
+          tar -C "$RUNNER_TEMP/thara-r16a-refinement-raw" -czf "$RUNNER_TEMP/thara-r16a-refinement.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r16a-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r16a-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r16a-recipient.pem"
+          rm -rf "$RUNNER_TEMP/thara-r16a-refinement-raw" "$RUNNER_TEMP/thara-r16a-refinement.tar.gz"
+      - name: Retain encrypted R16A evidence only
         uses: actions/upload-artifact@v4
         with:
-          name: r15d-refinement-encrypted-evidence
-          path: ${{ runner.temp }}/thara-r15d-refinement.cms
+          name: r16a-refinement-encrypted-evidence
+          path: ${{ runner.temp }}/thara-r16a-refinement.cms
           if-no-files-found: error
           retention-days: 1
           compression-level: 0
       - name: Remove private generated evidence
         if: always()
         run: |
-          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r15d-refinement-raw"
-          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r15d-refinement.tar.gz" "$RUNNER_TEMP/thara-r15d-refinement.cms" "$RUNNER_TEMP/thara-r15d-recipient.pem"
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r16a-refinement-raw"
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r16a-refinement.tar.gz" "$RUNNER_TEMP/thara-r16a-refinement.cms" "$RUNNER_TEMP/thara-r16a-recipient.pem"
 # Public repository: encrypted evidence only; private key remains outside GitHub.
