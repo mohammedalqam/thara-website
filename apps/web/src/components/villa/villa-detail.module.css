@@ -465,3 +465,36 @@
 @media (prefers-reduced-motion: reduce) {
   .featured .relatedLink:hover img { transform: none; }
 }
+
+/* R14 refinement — A01–A09 only, no changes to R15 or H06. */
+.featured .heroPicture .photo { position: relative; border-inline-end: 0; }
+.featured [data-featured-edge] { position: absolute; inset: 0; background: var(--color-sand); pointer-events: none; z-index: 1; }
+.featured .relatedImage img, .featured .relatedLink:hover img { transform: none; transition: none; }
+.featured .relatedLabel { text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: .25em; transition: text-decoration-color var(--motion-micro) var(--ease-state); }
+.featured .relatedLink:is(:hover,:focus-visible) .relatedLabel { text-decoration-color: currentColor; }
+.featured [data-villa-scene="A04"] { margin-block-start: 0; }
+.featured [data-villa-scene="A04"] [data-gallery-frame] { aspect-ratio: 4 / 3; }
+.featured [data-villa-scene="A04"] h2 { font-size: var(--type-h2); line-height: var(--leading-h2); }
+@media (min-width: 1024px) {
+  .featured .hero { display: grid; align-items: center; min-block-size: 72svh; padding-block: var(--space-8); }
+  .featured .heroGrid { min-block-size: 0; }
+  .featured .heroPicture .photo { padding-inline-start: 5%; }
+  .featured .heroCopy h1 { font-size: var(--type-h1); }
+  .featured .heroCopy .lead { font-size: 1.5rem; line-height: 1.666667; }
+  .featured .chapterSection .sectionIntro { max-inline-size: calc((100% - 11 * var(--grid-gap)) * 5 / 12 + 4 * var(--grid-gap)); }
+  .featured [data-villa-scene="A04"] [data-gallery-frame] { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 599px) {
+  .featured .headerInner { gap: var(--space-1) var(--space-3); padding-block: var(--space-1); }
+  .featured .hero { padding-block: var(--space-3) var(--space-8); }
+  .featured .heroGrid { gap: var(--space-4); }
+  .featured .heroCopy { gap: var(--space-2); }
+  .featured .heroCopy h1 { line-height: var(--leading-h1); }
+  .featured .chapterSection, .featured .story, .featured .amenities, .featured .related, .featured .arrival { padding-block: var(--space-8); }
+  .featured .facts { margin-block: var(--space-5) var(--space-3); }
+  .featured .facts > div { padding: var(--space-3); }
+  .featured .story, .featured .amenities, .featured .arrivalInner { gap: var(--space-4); }
+  .featured .featuredInquiry { padding-block: var(--space-12); }
+  .featured .finaleInner { padding-block: var(--space-16); }
+}
+@media (prefers-reduced-motion: reduce) { .featured .relatedLabel { transition: none; } }
