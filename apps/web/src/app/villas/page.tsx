@@ -1,5 +1,5 @@
+import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { CollectionMotion } from "@/components/catalog/collection-motion";
 import { CollectionVilla } from "@/components/catalog/collection-villa";
@@ -16,24 +16,8 @@ export const metadata: Metadata = {
 export default function CollectionPage() {
   return (
     <div className={styles.page}>
-      <a className="skip-link" href="#collection-title">تجاوز إلى المحتوى</a>
-      {/* Provisional internal-page header; integration with R12/R19 comes later. */}
-      <header className={styles.header}>
-        <div className={`container ${styles.headerInner}`}>
-          <Link className="wordmark" href="/opening" prefetch={false} aria-label="ثرا، الصفحة الرئيسية">
-            ثرا<span lang="en" dir="ltr">THARA</span>
-          </Link>
-          <nav className={styles.nav} aria-label="تنقل المجموعة">
-            <Link href="/opening" prefetch={false}>الرئيسية</Link>
-            <a href="#collection-title" aria-current="page">مجموعة الفلل</a>
-            <Link href="/owners" prefetch={false}>خدمات الملاك</Link>
-          </nav>
-          <a className={styles.headerAction} href={inquiryHref} target="_blank" rel="noopener noreferrer">
-            استفسر عن الإقامة <Icon name="arrow" />
-          </a>
-        </div>
-      </header>
-      <main id="collection-main">
+      <SiteHeader current="collection" action={{ href: inquiryHref, label: "استفسر عن الإقامة", external: true }} skipTo="collection-main" />
+      <main id="collection-main" tabIndex={-1}>
         <section data-collection-scene="C01" className={`container ${styles.intro}`} aria-labelledby="collection-title">
           <div className={styles.folio}>
             <span>مجموعة ثرا · أريحا</span>
@@ -77,15 +61,10 @@ export default function CollectionPage() {
               </a>
             </div>
           </div>
-          <footer className={`container ${styles.footer}`}>
-            <Link href="/opening" prefetch={false} className="wordmark">ثرا</Link>
-            <span>أريحا، فلسطين</span>
-            <Link href="/about" prefetch={false} className="text-link">عن ثرا</Link>
-            <Link href="/contact" prefetch={false} className="text-link">تواصل معنا</Link>
-            <Link href="/opening" prefetch={false} className="text-link">العودة للرئيسية <Icon name="arrow" /></Link>
-          </footer>
+          
         </section>
       </main>
+      <SiteFooter current="collection" />
       <CollectionMotion />
     </div>
   );

@@ -1,3 +1,4 @@
+import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
@@ -22,15 +23,8 @@ const [titlePrefix, ...titleRest] = detail.villa.name.split(" ");
 export default function FeaturedVillaPage() {
   return (
     <div className={styles.page}>
-      <a className="skip-link" href="#villa-title">تجاوز إلى المحتوى</a>
-      <header className={styles.header}>
-        <div className={`container ${styles.headerInner}`}>
-          <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
-          <Link href="/villas" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
-          <a className="text-link" href="#inquiry">استفسر عن الإقامة <Icon name="arrow" /></a>
-        </div>
-      </header>
-      <main>
+      <SiteHeader action={{ href: "#inquiry", label: "استفسر عن الإقامة" }} />
+      <main id="main-content" tabIndex={-1}>
         <section data-villa-scene="A01" data-theme="dark" className={styles.hero} aria-labelledby="villa-title">
           <div className={`container ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
@@ -145,13 +139,10 @@ export default function FeaturedVillaPage() {
               <Link href="/villas" prefetch={false} className="text-link">اكتشفوا المجموعة <Icon name="arrow" /></Link>
             </div>
           </div>
-          <footer className={`container ${styles.footer}`}>
-            <Link className="wordmark" href="/opening" prefetch={false}>ثرا</Link>
-            <span>أريحا، فلسطين</span>
-            <Link className="text-link" href="/villas#collection-featured" prefetch={false}>العودة إلى الفلل <Icon name="arrow" /></Link>
-          </footer>
+          
         </section>
       </main>
+      <SiteFooter />
       <VillaDetailMotion />
     </div>
   );
