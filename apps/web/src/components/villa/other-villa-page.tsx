@@ -1,3 +1,4 @@
+import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { VillaPicture } from "./villa-picture";
@@ -18,15 +19,8 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
   const chapter = (number: string, label: string) => <p className="eyebrow">{label} / {number}</p>;
   return (
     <div className={`${shared.page} ${styles.page}`} data-villa-detail={villa.key} data-recipe={art.recipe}>
-      <a className="skip-link" href="#villa-title">تجاوز إلى المحتوى</a>
-      <header className={shared.header}>
-        <div className={`container ${shared.headerInner}`}>
-          <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
-          <Link href="/villas" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
-          <a href="#inquiry" className="text-link">استفسر عن الفيلا <Icon name="arrow" /></a>
-        </div>
-      </header>
-      <main>
+      <SiteHeader action={{ href: "#inquiry", label: "استفسر عن الفيلا" }} />
+      <main id="main-content" tabIndex={-1}>
         <section data-villa-scene={scene(1)} data-theme={art.recipe === "edge" ? "dark" : undefined} className={styles.hero} aria-labelledby="villa-title">
           <div className={`container ${styles.heroInner}`}>
             <div className={styles.heroCopy}>
@@ -126,13 +120,10 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
               <Link href={`/villas#${anchor}`} prefetch={false} className="text-link">العودة إلى المجموعة <Icon name="arrow" /></Link>
             </div>
           </div>
-          <footer className={`container ${shared.footer}`}>
-            <Link href="/opening" prefetch={false} className="wordmark">ثرا</Link>
-            <span>أريحا، فلسطين</span>
-            <Link href="/villas" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
-          </footer>
+          
         </section>
       </main>
+      <SiteFooter />
       <OtherVillaMotion recipe={art.recipe} />
     </div>
   );
