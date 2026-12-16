@@ -209,3 +209,39 @@
 @media (prefers-reduced-motion: reduce) {
   .page [data-owner-scene="O07"] summary svg { transition: none; }
 }
+
+
+/* R16.3 / M30: static owner handoff per DEC-V1-STATIC-01.
+   A real, explicit external action, not a simulated submission or receipt. */
+.page [data-owner-scene="O08"] { align-items: start; scroll-margin-block-start: var(--space-5); }
+.page [data-owner-scene="O08"] .partnerCopy { gap: var(--space-3); }
+.page [data-owner-scene="O08"] .partnerCopy h2 { margin-block: var(--space-2); }
+.page [data-owner-scene="O08"] .letter { border: 1px solid var(--color-border); border-block-start: 3px solid var(--color-olive); gap: var(--space-4); }
+.page [data-owner-scene="O08"] .letterTop { align-items: baseline; }
+.page [data-owner-scene="O08"] .letterTop h3 { color: var(--color-olive); font-family: var(--font-display); font-size: var(--type-h3); line-height: var(--leading-h3); margin: 0; }
+.letterBody { display: grid; gap: var(--space-3); min-inline-size: 0; }
+.page [data-owner-scene="O08"] .message { margin: 0; font-size: clamp(1.25rem,2.4vw,1.75rem); line-height: 1.6; padding-block-end: var(--space-4); }
+.ownerDetails { margin: 0; padding-inline-start: 1.25em; display: grid; gap: var(--space-2); }
+.page [data-owner-scene="O08"] .letter > :global(.button) { min-block-size: 52px; text-decoration: none; justify-self: start; }
+.ownerRecovery { border-block-start: var(--line-hair) solid var(--color-rule); padding-block-start: var(--space-4); display: grid; gap: var(--space-2); }
+.ownerRecovery :global(.text-link) { justify-self: start; min-block-size: 44px; }
+.page [data-owner-scene="O08"] .notice :global(.text-link) { min-block-size: 44px; }
+.page [data-owner-scene="O09"] h2 { font-family: var(--font-display); font-size: clamp(2.125rem,4.45vw,4rem); line-height: 1.25; max-inline-size: 13ch; }
+.page [data-owner-scene="O09"] .finaleActions { gap: var(--space-3); }
+.page [data-owner-scene="O09"] .finaleActions :global(.button) { min-block-size: 44px; text-decoration: none; }
+@container owners (min-width: 64rem) {
+  .page [data-owner-scene="O08"] { grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: var(--grid-gap); }
+  .page [data-owner-scene="O08"] .partnerCopy { grid-column: 1/5; }
+  .page [data-owner-scene="O08"] .letter { grid-column: 5/13; padding: clamp(24px,3vw,48px); }
+  .page [data-owner-scene="O09"] .finaleInner { grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
+}
+@media (max-width: 767px) {
+  .page [data-owner-scene="O08"], .page [data-owner-scene="O09"] .finaleInner { gap: var(--space-5); padding-block: var(--space-12); }
+  .page [data-owner-scene="O08"] .letter { padding: var(--space-4); }
+  .page [data-owner-scene="O08"] .letter > :global(.button) { justify-self: stretch; inline-size: 100%; }
+  .page [data-owner-scene="O09"] h2 { font-size: 2.125rem; line-height: 1.3529; max-inline-size: 100%; }
+}
+@media (max-width: 359px) {
+  .page [data-owner-scene="O08"] .letter { padding-inline: var(--space-3); }
+  .page [data-owner-scene="O09"] .finaleActions :global(.button) { justify-self: stretch; inline-size: 100%; }
+}
