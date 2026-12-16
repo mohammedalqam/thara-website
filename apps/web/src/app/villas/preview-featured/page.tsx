@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { VillaPicture } from "@/components/villa/villa-picture";
 import { VillaGallery } from "@/components/villa/villa-gallery";
 import { VillaDetailMotion } from "@/components/villa/villa-detail-motion";
@@ -116,6 +117,7 @@ export default function FeaturedVillaPage() {
               نكمل عبر واتساب <Icon name="arrow" />
             </a>
             <p className={styles.notice}>يفتح واتساب لتراجعوا رسالتكم وترسلوها بأنفسكم. لا إرسال تلقائي أو تأكيد حجز أو سعر مباشر.</p>
+            <InquiryRecovery className={styles.notice} />
           </div>
         </section>
 
