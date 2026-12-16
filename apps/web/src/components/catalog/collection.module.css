@@ -100,7 +100,7 @@
 
 .index {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   border-block-start: 1px solid var(--color-border);
 }
 
@@ -287,6 +287,12 @@
   font-size: var(--type-caption);
 }
 
+@container (min-width: 20rem) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @container (min-width: 34rem) {
   .index {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -311,9 +317,6 @@
   .villaGrid {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: var(--grid-gap);
-  }
-  .frame {
-    aspect-ratio: var(--collection-ratio);
   }
   .villa[data-collection-scene="C02"] .figure {
     grid-column: span 8;
@@ -357,6 +360,12 @@
   .villa[data-collection-scene="C05"] .detailPending {
     grid-column: 2;
     grid-row: 3;
+  }
+}
+
+@media (min-width: 1024px) {
+  .frame {
+    aspect-ratio: var(--collection-ratio);
   }
 }
 

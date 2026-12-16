@@ -37,7 +37,7 @@ export function CollectionVilla({
           >
             <picture>
               <source
-                media="(min-width: 900px)"
+                media="(min-width: 1024px)"
                 srcSet={`${media.desktopSmall} 960w, ${media.desktop} 1440w`}
                 sizes={art.scene === "C05" ? "(min-width: 1440px) 1064px, 80vw" : "(min-width: 1440px) 845px, 65vw"}
                 width={1440}
