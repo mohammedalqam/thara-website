@@ -635,3 +635,18 @@
   [data-villa-scene="C-V04"] .frame { aspect-ratio: 4/3; }
   [data-villa-scene="C-V04"] .visual { inline-size: 100%; }
 }
+
+/* D04: album image and caption with one consistent 4:3 crop at every size. */
+[data-villa-scene="D04"] .frame { aspect-ratio: 4/3; }
+[data-villa-scene="D04"] .editorial h2 { font-size: var(--type-h2); line-height: var(--leading-h2); }
+[data-villa-scene="D04"] .photoFoot { border-block-end: var(--line-hair) solid var(--color-border); }
+@media (min-width: 1200px) {
+  @container gallery (min-width: 56em) {
+    [data-villa-scene="D04"] .gallery[data-gallery-variant="detail"] { grid-template-rows: auto auto auto; }
+    [data-villa-scene="D04"] .gallery[data-gallery-variant="detail"] .editorial { grid-column: 1/5; grid-row: 1; padding: 0; }
+    [data-villa-scene="D04"] .gallery[data-gallery-variant="detail"] .visual { grid-column: 6/13; grid-row: 1; }
+    [data-villa-scene="D04"] .gallery[data-gallery-variant="detail"] .navigation { grid-column: 1/5; grid-row: 2; margin: 0; }
+    [data-villa-scene="D04"] .gallery[data-gallery-variant="detail"] .galleryFoot { grid-column: 6/13; grid-row: 2; }
+    [data-villa-scene="D04"] .gallery[data-gallery-variant="detail"] .fixtureNote { grid-column: 1/5; grid-row: 3; margin-inline-start: 0; }
+  }
+}
