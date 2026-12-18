@@ -140,7 +140,7 @@ export default function OwnersPage() {
               <InquiryRecovery className={styles.notice} />
               <a href={ownerInquiryHref} data-owner-retry className="text-link" target="_blank" rel="noopener noreferrer"><span>أعد فتح واتساب</span> <Icon name="arrow" /></a>
             </div>
-            <p className={styles.notice}>بيان الخصوصية النهائي قيد الاعتماد. <Link href="/privacy" className="text-link" prefetch={false}>معاينة بيان الخصوصية</Link></p>
+            <p className={styles.notice}>بيان الخصوصية النهائي قيد الاعتماد. <a href="/privacy" className="text-link">معاينة بيان الخصوصية</a></p>
           </div>
         </section>
 

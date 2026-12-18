@@ -154,3 +154,114 @@ test("R17 P01 no-script route has content, photo and two paths",async ({browser}
     await expect(page.locator('[data-support-scene="P01-purpose"] a[href="/villas"]')).toBeVisible();
   }finally{await ctx.close();}
 });
+
+
+test("R17 P02 stacks distinct handoffs; keyboard opens intercepted destination only", async ({page,context})=>{
+  const hits:string[]=[];
+  await context.route("https://wa.me/**",async route=>{
+    hits.push(route.request().url());
+    await route.fulfill({status:503,contentType:"text/plain",body:"Controlled handoff only"});
+  });
+  await page.goto("/contact");
+  const scene=page.locator('[data-support-scene="P02"]');
+  const links=scene.locator("[data-contact-kind]");
+  expect(hits).toEqual([]);
+  await expect(scene.locator('a[href="/privacy"]')).toBeVisible();
+  await expect(scene.locator('a[href="/terms"]')).toBeVisible();
+  await expect(scene.locator("[data-inquiry-recovery]")).toContainText("+972 58 442 9998");
+  await expect(scene.locator("[data-contact-status]")).toHaveAttribute("data-contact-status","awaiting-approval");
+  for (const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]) {
+    await page.setViewportSize({width,height});
+    const title=(await scene.locator("h1").boundingBox())!, first=(await scene.locator("[data-contact-lane]").first().boundingBox())!;
+    if(width===1440) expect(title.x).toBeGreaterThan(first.x);
+    else expect(first.y).toBeGreaterThan(title.y+title.height);
+    for(const link of await links.all()) expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
+  for(const link of await links.all()){
+    const href=(await link.getAttribute("href"))!;
+    await expect(link).toHaveAttribute("aria-describedby","contact-handoff-note");
+    await link.focus();
+    const popupPromise=context.waitForEvent("page");
+    await page.keyboard.press("Enter");
+    const popup=await popupPromise;
+    await popup.waitForLoadState("domcontentloaded");
+    await expect(popup.locator("body")).toHaveText("Controlled handoff only");
+    await popup.close();
+    expect(hits.at(-1)).toBe(href);
+    await expect(page).toHaveURL(/\/contact$/);
+  }
+  expect(hits).toHaveLength(3);
+  await expect(scene.locator("form,input,textarea,[data-receipt]")).toHaveCount(0);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  expect(await scene.locator("[data-contact-lane]").first().evaluate(el=>getComputedStyle(el,"::before").transitionDuration)).toBe("0s");
+});
+
+for(const kind of ["privacy","terms"]){
+  test(`R17 ${kind}: keyboard contents, back restoration and draft print`,async ({page})=>{
+    await page.setViewportSize({width:320,height:640});
+    await page.goto("/"+kind);
+    await expect(page.locator("h1")).toHaveText(kind==="privacy"?"سياسة الخصوصية":"الشروط والأحكام");
+    await expect(page.locator("[data-legal-status]")).toContainText("الإصدار وتاريخ السريان: غير معتمدين");
+    const toc=page.getByRole("navigation",{name:"فهرس بنود المراجعة"});
+    const links=toc.getByRole("link");
+    for(const link of await links.all()){
+      const hash=(await link.getAttribute("href"))!;
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await expect(page).toHaveURL(new RegExp(hash+"$"));
+      await expect(page.locator(hash)).toBeFocused();
+      const box=(await page.locator(hash).boundingBox())!;
+      expect(box.y).toBeLessThan(640);
+    }
+    await page.goBack();
+    const currentHash=new URL(page.url()).hash;
+    expect(currentHash).not.toBe("");
+    await expect(page.locator(currentHash)).toBeVisible();
+    await page.emulateMedia({media:"print"});
+    await expect(page.getByText("مسودة هيكلية غير معتمدة، وليست سياسة نافذة.")).toBeVisible();
+    await expect(toc).toBeHidden();
+    await expect(page.locator("main article section")).toHaveCount(kind==="privacy"?7:6);
+    await expect(page.locator("main form,main iframe,main img,main video")).toHaveCount(0);
+  });
+}
+
+test("R17 P08 real 404 for unknown paths and both native recovery links",async ({page,request})=>{
+  await page.setViewportSize({width:320,height:640});
+  for(const path of ["/missing-r17-test","/villas/nonexistent-r17","/faq","/policies/booking","/booking/status","/checkout","/admin"]){
+    const r=await request.get(path,{maxRedirects:0});
+    expect(r.status(),path).toBe(404);
+    expect(r.headers()["x-robots-tag"]).toContain("noindex");
+  }
+  for(const [name,target] of [["استكشف الفلل","/villas"],["العودة إلى الرئيسية","/opening"]]){
+    const response=await page.goto("/missing-r17-test");
+    expect(response?.status()).toBe(404);
+    const scene=page.locator('[data-support-scene="P08"]');
+    const action=scene.getByRole("link",{name,exact:true});
+    await expect(action).toHaveAttribute("href",target);
+    const heading=(await scene.locator("h1").boundingBox())!, art=(await scene.locator('div[aria-hidden="true"]').boundingBox())!;
+    expect(heading.y).toBeLessThan(art.y);
+    await action.focus();
+    await page.keyboard.press("Enter");
+    await expect(page).toHaveURL(new RegExp(target+"$"));
+    await expect(page.locator("main")).toBeVisible();
+  }
+});
+
+test("R17 private links resolve; no public indexing or new data collection",async ({page,request})=>{
+  const routes=["/opening","/villas","/villas/preview-featured","/villas/preview-reef","/villas/preview-anaqa","/villas/preview-hudoo","/owners","/about","/contact","/privacy","/terms"];
+  for(const route of routes){
+    const r=await request.get(route);
+    expect(r.status(),route).toBe(200);
+    expect(r.headers()["x-robots-tag"],route).toContain("noindex");
+  }
+  for(const route of ["/about","/contact","/privacy","/terms","/missing-r17-test"]){
+    await page.goto(route);
+    for(const link of await page.locator("a[href]").all()){
+      const href=(await link.getAttribute("href"))!;
+      if(href.startsWith("#")) await expect(page.locator(href)).toHaveCount(1);
+      else if(href.startsWith("/")) expect(routes,route+" "+href).toContain(href);
+      else expect(href).toMatch(/^https:\/\/wa\.me\/972584429998\?text=/);
+    }
+    await expect(page.locator("main form, main input, main textarea, main [data-receipt]")).toHaveCount(0);
+  }
+});

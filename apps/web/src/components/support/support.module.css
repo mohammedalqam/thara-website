@@ -126,3 +126,58 @@
 @media (max-width: 359px) {
   .aboutTitle h1 { font-size: 2.125rem; line-height: 1.3529; }
 }
+
+/* P02, P05, P06, P08: scoped refinements; P01 unchanged. */
+.contact { gap: var(--space-6); }
+.contact .copy { gap: var(--space-3); }
+.contactPolicies, .legalActions { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); align-items: center; }
+.contactPolicies a, .legalActions a { font-size: var(--type-ui); min-block-size: var(--target-min); }
+.contactRow { padding-block: var(--space-5); gap: var(--space-2); }
+.contactRow::before { inset-block: var(--space-5); transition: background-color 180ms ease; }
+.contactRow:hover::before, .contactRow:focus-within::before { background: var(--color-shadow); }
+.contactRow a { min-block-size: var(--target-min); text-decoration: underline; text-underline-offset: .25em; }
+.contactRecovery { display: grid; gap: var(--space-2); padding-block-start: var(--space-5); min-inline-size: 0; }
+.contactRecovery bdi { white-space: normal; overflow-wrap: anywhere; }
+.legalIntro { max-inline-size: 47.5rem; }
+.legalIntro h1 { font-size: clamp(2.125rem,4.45vw,4rem); line-height: 1.25; }
+.legalIntro > a { justify-self: start; }
+.legalGrid { gap: var(--space-6); }
+.legalBody { max-inline-size: 47.5rem; gap: var(--space-5); min-inline-size: 0; }
+.legalBody h2 { line-height: 1.4; margin-block-end: var(--space-2); }
+.legalBody p { font-size: 1rem; line-height: 1.75; color: var(--color-shadow); }
+.legalBody section { min-inline-size: 0; overflow-wrap: anywhere; }
+.legalBody section:target { border-inline-start: none; padding-inline-start: 0; outline: 2px solid var(--color-olive); outline-offset: 4px; }
+.toc ol { margin-block-start: var(--space-2); }
+.toc a, .legalActions a { text-decoration: underline; text-underline-offset: .24em; }
+.legalActions { border-block-start: 1px solid var(--color-rule); padding-block-start: var(--space-3); }
+.notFound .copy { order: 0; }
+.notFound .missingArt { order: 1; }
+.missingArt { aspect-ratio: 4/3; min-block-size: 0; width: 100%; }
+.missingArt span { font-size: clamp(4rem,15vw,9rem); }
+.missingActions a { min-block-size: var(--target-min); }
+@container support (min-width: 64rem) {
+  .contact { grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--grid-gap); }
+  .contact > .copy, .contactRows { grid-column: span 6; }
+  .legalGrid { grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--grid-gap); }
+  .toc { grid-column: 1/4; }
+  .legalBody { grid-column: 5/13; }
+  .notFound { grid-template-columns: repeat(12,minmax(0,1fr)); gap: var(--grid-gap); }
+  .notFound .missingArt { order: 0; grid-column: 1/6; aspect-ratio: 3/4; max-block-size: 32rem; }
+  .notFound .copy { order: 1; grid-column: 6/13; }
+}
+@media (max-width: 599px) {
+  .contact, .legal, .notFound { padding-block: clamp(3rem,8vw,4.5rem); }
+  .missingActions { display: grid; gap: var(--space-2); }
+  .missingActions .button { justify-content: center; }
+  .missingActions .text-link { justify-self: start; }
+  .missingArt { aspect-ratio: 2/1; }
+}
+@media (prefers-reduced-motion: reduce) { .contactRow::before { transition: none; } }
+@media print {
+  .legalIntro h1 { font-size: 24pt; }
+  .legalBody { display: block; }
+  .legalBody section { margin-block: 12pt; }
+  .legalBody section:target { outline: none; }
+  .legalActions, .legalIntro > a { display: none; }
+  .noticeBox { border: 1px solid #555; }
+}

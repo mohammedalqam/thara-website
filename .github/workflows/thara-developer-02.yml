@@ -1,4 +1,4 @@
-name: THARA Developer 02 - R17P01 refinement
+name: THARA Developer 02 - R17 final private qualification
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
   qualify:
     if: github.ref == 'refs/heads/codex/developer-02-r13-r17-qualification'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       THARA_PREVIEW_ONLY: '1'
       NEXT_TELEMETRY_DISABLED: '1'
@@ -52,7 +52,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/thara-py"
           "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
-          for script in owner-refinement-fixtures; do
+          for script in collection-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
             "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
           done
           echo "Internal-page fixtures prepared on runner only."
@@ -61,7 +61,7 @@ jobs:
         run: |
           npx --no-install playwright install --with-deps chromium
           echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
-      - name: R17P01 checks and protected evidence
+      - name: Combined R13-R17 checks on one production-mode candidate
         working-directory: apps/web
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
@@ -73,97 +73,96 @@ jobs:
             sleep 1
           done
           test "$ready" -eq 1
-          npm run test:e2e -- --reporter=line tests/e2e/support.spec.ts --grep 'R17'
-          node --input-type=module <<'THARA_CAPTURE'
-          import { chromium } from '@playwright/test';
-          import { mkdir } from 'node:fs/promises';
-          const dest=process.env.RUNNER_TEMP+'/thara-r17p01-refinement-raw';
-          await mkdir(dest,{recursive:true});
-          const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--no-sandbox']});
-          async function context(options){
-            const ctx=await browser.newContext(options);
-            await ctx.route('**/*',r=>{const u=r.request().url();return u.startsWith('http://127.0.0.1:3000/')||u.startsWith('data:')?r.continue():r.abort()});
-            return ctx;
-          }
-          try {
-            for(const [width,height] of [[1440,900],[768,1024],[390,844],[320,640]]) {
-              const ctx=await context({viewport:{width,height},reducedMotion:'reduce',deviceScaleFactor:1});
-              const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/about');
-              await page.evaluate(()=>document.fonts.ready);
-              await page.locator('[data-support-scene="P01-intro"]').waitFor();
-              await page.waitForLoadState('networkidle');
-              const initial=await page.evaluate(()=>{const r=performance.getEntriesByType('resource');const n=performance.getEntriesByType('navigation')[0];const sum=a=>a.reduce((s,x)=>s+x.transferSize,0);return {initialTransfer:sum(r)+(n?.transferSize??0),initialImages:sum(r.filter(x=>x.initiatorType==='img'||/\.webp($|\?)/.test(x.name))),initialJS:sum(r.filter(x=>x.initiatorType==='script'||/\.js($|\?)/.test(x.name)))}});
-              for(const img of await page.locator('main img:visible').all()){await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());}
-              await page.evaluate(()=>window.scrollTo(0,0));
-              await page.screenshot({path:dest+'/'+width+'-opening.png',animations:'disabled'});
-              await page.screenshot({path:dest+'/'+width+'-full.jpg',type:'jpeg',quality:86,fullPage:true,animations:'disabled'});
-              for(const id of ['P01-intro','P01-purpose','P01-close']){
-                const scene=page.locator('[data-support-scene="'+id+'"]');
-                await scene.screenshot({path:dest+'/'+width+'-'+id+'.png',animations:'disabled'});
-              }
-              await page.evaluate(()=>window.scrollTo(0,0));
-              const metrics=await page.evaluate(()=>({width:innerWidth,documentWidth:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,heroHeight:Math.round(document.querySelector('[data-support-scene="P01-intro"]').getBoundingClientRect().height),visibleImages:[...document.querySelectorAll('main img')].filter(i=>i.getClientRects().length>0).map(i=>({width:i.naturalWidth,displayWidth:Math.round(i.getBoundingClientRect().width)}))}));
-              if(metrics.documentWidth>width+1||metrics.visibleImages.some(i=>i.width===0))throw Error('R17P01 visual geometry failure');
-              console.log('R17P01 lab '+JSON.stringify({...metrics,...initial}));
-              if(initial.initialImages>120000||initial.initialJS>150000||initial.initialTransfer>550000)throw Error('R17P01 initial transfer budget exceeded at '+width);
-              await ctx.close();
-            }
-            for(const [width,height,reducedMotion] of [[1440,900,'no-preference'],[390,844,'reduce']]){
-              const ctx=await context({viewport:{width,height},reducedMotion,recordVideo:{dir:dest,size:{width,height}}});
-              const page=await ctx.newPage();
-              await page.goto('http://127.0.0.1:3000/about');
-              await page.evaluate(()=>document.fonts.ready);
-              await page.waitForTimeout(850);
-              for(const id of ['P01-intro','P01-purpose','P01-close']){
-                const scene=page.locator('[data-support-scene="'+id+'"]');
-                await scene.scrollIntoViewIfNeeded();await page.waitForTimeout(500);
-              }
-              const video=page.video();await ctx.close();await video.saveAs(dest+'/'+width+'-motion.webm');await video.delete();
-            }
-          } finally {await browser.close();}
-          THARA_CAPTURE
-          cat > "$RUNNER_TEMP/thara-r17p01-recipient.pem" <<'R17P01_CERT'
+          npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts tests/e2e/featured-detail.spec.ts tests/e2e/other-villas.spec.ts tests/e2e/owners.spec.ts tests/e2e/support.spec.ts
+          node tests/lab/r17-delivery.mjs
+      - name: Verify private static export and real 404 on loopback fixture host
+        working-directory: apps/web
+        run: |
+          THARA_STATIC_EXPORT=1 npm run build
+          test -s out/404.html
+          for name in about contact privacy terms; do
+            test -s "out/$name.html"
+            grep -q 'noindex' "out/$name.html"
+          done
+          python - <<'PY'
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from threading import Thread
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          import json, os
+          root=Path('out').resolve()
+          class Handler(SimpleHTTPRequestHandler):
+              def __init__(self,*a,**kw): super().__init__(*a,directory=str(root),**kw)
+              def do_GET(self):
+                  path=self.path.split('?')[0]
+                  if path != '/' and not (root/path.lstrip('/')).is_file():
+                      if (root/(path.lstrip('/')+'.html')).is_file():
+                          self.path=path+'.html'
+                      else:
+                          self.send_response(404)
+                          self.send_header('Content-Type','text/html; charset=utf-8')
+                          self.end_headers()
+                          self.wfile.write((root/'404.html').read_bytes())
+                          return
+                  super().do_GET()
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          result={}
+          for route,status in [('/about',200),('/contact',200),('/privacy',200),('/terms',200),('/unknown-r17',404),('/faq',404),('/policies/booking',404),('/booking/status',404)]:
+              try: response=urlopen('http://127.0.0.1:'+str(server.server_port)+route)
+              except HTTPError as e: response=e
+              body=response.read().decode()
+              assert response.status==status,(route,response.status)
+              assert 'noindex' in body,route
+              if status==404: assert 'لم نجد هذا الطريق' in body,route
+              result[route]=response.status
+          server.shutdown()
+          print('R17 static loopback route status',json.dumps(result))
+          (Path(os.environ['RUNNER_TEMP'])/'thara-r17-evidence'/'static-routes.json').write_text(json.dumps(result,indent=2))
+          PY
+      - name: Encrypt private review evidence
+        run: |
+          cat > "$RUNNER_TEMP/thara-r17-cert.pem" <<'R17_CERT'
           -----BEGIN CERTIFICATE-----
-          MIIEMTCCApmgAwIBAgIUS03PQC8RbxJ5Doo8bWBEkSYQQTQwDQYJKoZIhvcNAQEL
-          BQAwKDEmMCQGA1UEAwwdVEhBUkEgUjE2QSBlcGhlbWVyYWwgZXZpZGVuY2UwHhcN
-          MjYxMjE2MTk1MTM3WhcNMjYxMjE4MTk1MTM3WjAoMSYwJAYDVQQDDB1USEFSQSBS
-          MTZBIGVwaGVtZXJhbCBldmlkZW5jZTCCAaIwDQYJKoZIhvcNAQEBBQADggGPADCC
-          AYoCggGBAOUxnRZZa2IaZ1JCH9OU8yTUlmh/BjeIXCnZP2b0MjBFXAXgBc4JrtvY
-          7BHhgcaXCIeQhBYVMwwH/BSDn1LIl+eY3hwpln290fAydGUjR7cqIkHmoPqgNUaG
-          Eg1zmK4nT0rwuayxSolNpq7oZJUBAhjkiqNRjySj7bKxM6WJd4FIu+gydqWfgS9y
-          aN+abED3x8uc7zErgtHX4KbYoM8KJFhJLBGoMAw61mDsLr/EJ7y70bxiocCNETIM
-          frttuMgU9RWYpjd+a4sBhe3lhNwjFVnxP7kE1NXgDgQ3YAzNp765tnnA9TiVEzFb
-          PxAQLTk0Q2+VqZfyCTYWHUvoQjP9XKNKy2j6if/S0QXBsKeWFuDOn2kZ01bsPsy/
-          BNSgF3chIf1FSi5K5gdabzaUyLmGw3h7Mr2V0YgQ7NF/+06BOJsx+D9CdJIyoFAI
-          wX+CJANxTzn/vhZfcb6vLLbKrhIFj33YiB7EntWHcI6vPU4/xdATxMG1NeZxz8DP
-          tAO/cHGciQIDAQABo1MwUTAdBgNVHQ4EFgQUahXjtbc8BNZCutL+JhgnbPKK5J0w
-          HwYDVR0jBBgwFoAUahXjtbc8BNZCutL+JhgnbPKK5J0wDwYDVR0TAQH/BAUwAwEB
-          /zANBgkqhkiG9w0BAQsFAAOCAYEAFXxofuwmuzIPm0RqPQfF1VLEvkKJPzVwSRYk
-          Ya6284rx1f7OOCm2RRcTYqi2lvzJpITDEcS/t4EUFPUUKJJ568fHVvCYO2Lf7OPB
-          MOZ6X3N+3dO8GjLN1Pt5oCwyV1oHRKtAJWie91c0VXCg3xfN9fk5cNubPZqZwv4P
-          W++f3imHXE11BcIF012jtCfA9ayf8aX+co2OLgoNZD2e7GG6K/AAM6sVJ3Bpi2MP
-          7UdXPI0FbXeLbvjdiE5ceY/GMsb4Ki/ox5/DYUxOL86wa7beQthW6MZgWkYS+5Mp
-          8+X56Acg93Sjea3cqcy+5Jflextj2TKqUoTXTcPz4xVBejPO2WJ2vkhOfQCCXaYj
-          O3X1srBIlzWLrFBqBbFrEGKASjtgjobQpSH2tK7hSjJN2MBY/P8R8955Rq3C0Tcu
-          5M+t/5/eqlEJfQ6a6AsPwX9sotsWdGkfaIEg5QIKuD9kvNef0+/ydCgO416C9Nlw
-          zhuP4O9WFFCIkx37YnYI5AjcdBbu
+          MIIEJzCCAo+gAwIBAgIUTOAuxvRxiRuta++36xuSWHAthxswDQYJKoZIhvcNAQEL
+          BQAwIzEhMB8GA1UEAwwYVEhBUkEgUjE3IHByaXZhdGUgcmV2aWV3MB4XDTI2MTIx
+          ODE1Mjg1M1oXDTI2MTIyNTE1Mjg1M1owIzEhMB8GA1UEAwwYVEhBUkEgUjE3IHBy
+          aXZhdGUgcmV2aWV3MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtqTx
+          Atc2CMGdNeVmKYFr7AQBwm7le1ghop2bq8heQqUfdMiicB4Xb+gjQwZbCFU6eXhp
+          MK29vZw/ZHYwGW8PIJyGBSa/khf1GqYVjNt+3FzuIZkt3tsT4GgOifZ4LJsUBd1Y
+          fnqxTG95HxOX68jmanu0eo+bBeKgblpk41LFedPyY+9Q6vzsvqNPu6EUCU2uLIpf
+          trpSlOifd21spZw51WnWXoTcIhMvk+td7472/3Y5VX/HfrvNy9sQ6im1134LXix1
+          VjO6x1XqqMFCCOt/+x0E8N/Cn8Y2CMXFcDZcnPx7M2i1hGNKuNIufJfrrtmCz8Zg
+          objqr79Bx1kNFy6j1qfezXlbK+hOdMUpJIGP8r7mEkXVo8fKXcQXzQLbyaO1tKUF
+          4cBf8Ee2uJCkLhLLTqLjIz8yyUFTCRmfRpBe10LZQguKcZRswYcORwVLscsYEFJG
+          blUmsGx3sojL1BwGhDgvvUNObdzTwHT8PWpkLseeI/ROoxbF5e8nApbBHaHpAgMB
+          AAGjUzBRMB0GA1UdDgQWBBTQc7uu4OFyFUrXB42Nvi9rGcLPMDAfBgNVHSMEGDAW
+          gBTQc7uu4OFyFUrXB42Nvi9rGcLPMDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+          DQEBCwUAA4IBgQCJtMz+yqJcPqgFrGdw0huTKLJAYPExQsm9fe7bbtqXldmqrDbY
+          DAPKN9TOpz2zj/IUeEe694YjRoAate2iFbrEhf4T7d8pr3KMQV8sP6MDR2265yXn
+          KdaUkbiH3k7C1NugeRxMu7LG0iggBRTiLenS4YFLi5VqnDT7uTK2zQZgozAaQt6c
+          0fnzjvh/UkuQjMaXzhfhqpSsjJCDCi5QOHgYkngnFg826Fe2EXK2/egTM27XabuZ
+          6fONNRIDVn9wuS3JXsSZtGUPxCv4chkt8WxRhsQWDYdaj0LwVYERuSfh1TZ6qJiE
+          lCHkn8/93DDdfJAv3kW8L+RPbZxDoZbgvLNEwwUYD8kj1IU/N6d0JdK4ozr+xu4x
+          P10Gj6Cz2A/MiG1FyFb/xjiea4yZzAjklFixeP+mid38ENRacw54V9NPadvouf2B
+          smG8wTQ4twO5azvixEe2ffyeufw/APDb7kC4F/LqFHiGGBHHIbYa4aWAIuoE3SvE
+          ++OMTlKZNgw5piQ=
           -----END CERTIFICATE-----
-          R17P01_CERT
-          tar -C "$RUNNER_TEMP/thara-r17p01-refinement-raw" -czf "$RUNNER_TEMP/thara-r17p01-refinement.tar.gz" .
-          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r17p01-refinement.tar.gz" -out "$RUNNER_TEMP/thara-r17p01-refinement.cms" -outform DER "$RUNNER_TEMP/thara-r17p01-recipient.pem"
-          rm -rf "$RUNNER_TEMP/thara-r17p01-refinement-raw" "$RUNNER_TEMP/thara-r17p01-refinement.tar.gz"
-      - name: Retain encrypted R17P01 evidence only
+          R17_CERT
+          tar -C "$RUNNER_TEMP/thara-r17-evidence" -czf "$RUNNER_TEMP/thara-r17.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r17.tar.gz" -out "$RUNNER_TEMP/thara-r17.cms" -outform DER "$RUNNER_TEMP/thara-r17-cert.pem"
+      - name: Retain encrypted R17 evidence only
         uses: actions/upload-artifact@v4
         with:
-          name: r17p01-refinement-encrypted-evidence
-          path: ${{ runner.temp }}/thara-r17p01-refinement.cms
+          name: r17-final-private-review-encrypted
+          path: ${{ runner.temp }}/thara-r17.cms
           if-no-files-found: error
-          retention-days: 1
+          retention-days: 3
           compression-level: 0
       - name: Remove private generated evidence
         if: always()
         run: |
-          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r17p01-refinement-raw"
-          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r17p01-refinement.tar.gz" "$RUNNER_TEMP/thara-r17p01-refinement.cms" "$RUNNER_TEMP/thara-r17p01-recipient.pem"
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r17-evidence"
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r17.tar.gz" "$RUNNER_TEMP/thara-r17.cms" "$RUNNER_TEMP/thara-r17-cert.pem"
 # Public repository: encrypted evidence only; private key remains outside GitHub.

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { contactOptions } from "@/content/support-preview";
@@ -15,13 +14,16 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <SupportShell current="contact">
-      <section className={`container ${styles.contact}`} aria-labelledby="contact-title">
+      <section data-support-scene="P02" className={`container ${styles.contact}`} aria-labelledby="contact-title">
         <div className={styles.copy}>
           <p className="eyebrow">ثرا / مراسلات</p>
           <h1 id="contact-title">كيف نساعدكم؟</h1>
           <p className={styles.lead}>من الاستفسار عن الإقامة إلى الحديث عن تعاون جديد.</p>
-          <p>اختاروا وجهة التواصل. يفتح واتساب برسالة يمكنكم مراجعتها وإرسالها بأنفسكم.</p>
-          <p className={styles.muted}>لا يتم إرسال البيانات تلقائياً من الموقع، ولا يُؤكد حجز أو اتفاق بمجرد فتح الرابط.</p>
+          <p id="contact-handoff-note">اختاروا وجهة التواصل. يفتح واتساب برسالة يمكنكم مراجعتها وإرسالها بأنفسكم؛ فتح الرابط لا يؤكد حجزاً أو اتفاقاً.</p>
+          <div className={styles.contactPolicies} aria-label="وثائق قيد المراجعة">
+            <a href="/privacy" className="text-link">مسودة الخصوصية</a>
+            <a href="/terms" className="text-link">مسودة الشروط</a>
+          </div>
         </div>
         <div className={styles.contactRows}>
           {contactOptions.map((option) => (
@@ -29,12 +31,14 @@ export default function ContactPage() {
               <p className="eyebrow">{option.kind === "owner" ? "لأصحاب الفلل" : "للضيوف"}</p>
               <h2>{option.title}</h2>
               <p>{option.description}</p>
-              <a data-contact-kind={option.kind} href={option.href} target="_blank" rel="noopener noreferrer" className="text-link"><span>{option.action}</span> <Icon name="arrow" /></a>
+              <a data-contact-kind={option.kind} href={option.href} target="_blank" rel="noopener noreferrer" aria-describedby="contact-handoff-note" className="text-link"><span>{option.action}</span> <Icon name="arrow" /></a>
             </article>
           ))}
-          <p className={styles.muted}>قناة التواصل الحالية: واتساب. تُعتمد تفاصيل التواصل وساعات الرد قبل الإطلاق.</p>
+          <div className={styles.contactRecovery}>
+            <p>قناة التواصل الحالية: واتساب.</p>
             <InquiryRecovery className={styles.muted} />
-          <Link href="/privacy" className="text-link" prefetch={false}>مسودة بنود الخصوصية</Link>
+            <p className={styles.muted} data-contact-status="awaiting-approval">تأكيد الرقم وساعات الرد مطلوب قبل الإطلاق.</p>
+          </div>
         </div>
       </section>
     </SupportShell>
