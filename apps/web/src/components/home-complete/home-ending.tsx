@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 import Link from "next/link";
 /* eslint-disable @next/next/no-img-element -- pre-optimized private original-photo derivatives */
 import { integratedHomeHref } from "@/content/home-link-contract";

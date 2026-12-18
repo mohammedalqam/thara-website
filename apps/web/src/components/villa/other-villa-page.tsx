@@ -185,9 +185,10 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
               <a href={`/villas#${anchor}`} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></a>
             </div>
           </div>
-          <SiteFooter current={villa.key} backTo={`/villas#${anchor}`} />
+          
         </section>
       </main>
+      <SiteFooter current={villa.key} backTo={`/villas#${anchor}`} />
       <OtherVillaMotion recipe={art.recipe} />
     </div>
   );

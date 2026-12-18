@@ -1,6 +1,8 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 import type { ReactNode } from "react";
 import { OpeningHeader } from "@/components/home/opening-header";
 import { primaryLinks, villaLinks, legalLinks, siteLinks, type SiteKey } from "@/content/site-navigation";
+import { NativeMenu } from "./native-menu";
 import styles from "./site-chrome.module.css";
 
 type RouteLink = (typeof siteLinks)[number];
@@ -16,12 +18,7 @@ export function SiteHeader({ current, skipTo, action }: { current?: SiteKey; ski
         <a href="/" className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></a>
         <nav className={styles.desktop} aria-label="القائمة الرئيسية"><SiteLinks links={primaryLinks} current={current} /></nav>
         <a className={`text-link ${styles.action}`} href={action?.href ?? "/contact"}>{action?.label ?? "تواصل معنا"}</a>
-        <details className={styles.menu}>
-          <summary aria-label="قائمة ثرا">القائمة <span aria-hidden="true">≡</span></summary>
-          <nav aria-label="جميع صفحات ثرا">
-            <SiteLinks links={siteLinks} current={current} />
-          </nav>
-        </details>
+        <NativeMenu><SiteLinks links={siteLinks} current={current} /></NativeMenu>
       </div>
     </header>
   </>;

@@ -132,9 +132,10 @@ export default function FeaturedVillaPage() {
               <a href="/villas" className="text-link">اكتشفوا المجموعة <Icon name="arrow" /></a>
             </div>
           </div>
-          <SiteFooter current={"featured"} backTo={"/villas#collection-featured"} />
+          
         </section>
       </main>
+      <SiteFooter current={"featured"} backTo={"/villas#collection-featured"} />
       <VillaDetailMotion />
     </div>
   );

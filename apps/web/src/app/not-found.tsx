@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 import { Icon } from "@/components/ui/icon";
 import { SupportShell } from "@/components/support/support-shell";
 import styles from "@/components/support/support.module.css";

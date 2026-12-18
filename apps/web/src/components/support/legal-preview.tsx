@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 import { legalDrafts, type LegalDraftKey } from "@/content/support-preview";
 import { SupportShell } from "./support-shell";
 import styles from "./support.module.css";

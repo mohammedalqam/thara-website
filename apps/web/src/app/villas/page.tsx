@@ -63,9 +63,10 @@ export default function CollectionPage() {
               <InquiryRecovery className={styles.finaleRecovery} />
             </div>
           </div>
-          <SiteFooter current={"collection"} />
+          
         </section>
       </main>
+      <SiteFooter current={"collection"} />
       <CollectionMotion />
     </div>
   );

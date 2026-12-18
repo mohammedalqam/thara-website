@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";

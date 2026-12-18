@@ -143,9 +143,10 @@ export default function OwnersPage() {
               <a href={ownerInquiryHref} data-owner-inquiry className="text-link" target="_blank" rel="noopener noreferrer"><span>واتساب الملاك</span> <Icon name="arrow" /></a>
             </div>
           </div>
-          <SiteFooter current={"owners"} />
+          
         </section>
       </main>
+      <SiteFooter current={"owners"} />
       <OwnersMotion />
     </div>
   );
