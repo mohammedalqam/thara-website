@@ -50,6 +50,8 @@ jobs:
           npm test
       - name: Prepare all transient fixtures
         run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          ffmpeg -version
           python -m venv "$RUNNER_TEMP/thara-py"
           "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
           export THARA_MEDIA_OUT="$PWD/apps/web/public/preview-media"
@@ -126,6 +128,8 @@ jobs:
           print('R19 static routes',json.dumps(result))
           (Path(os.environ['RUNNER_TEMP'])/'thara-r19-evidence'/'static-routes.json').write_text(json.dumps(result,indent=2))
           PY
+          # Save exact static candidate for offline authenticated review, not deployment.
+          tar -C out -czf "$RUNNER_TEMP/thara-r19-evidence/private-static-site.tar.gz" .
       - name: Encrypt private review evidence
         if: always()
         run: |
