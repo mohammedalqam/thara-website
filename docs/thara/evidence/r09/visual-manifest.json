@@ -1,0 +1,181 @@
+{
+  "source": "d85b6581180650490a74a8ec1435bba87b4fa5fe",
+  "method": "Native browser screenshots; H07 lossless pixel crops of full2x canvases. Videos actual automated input, normal/reduced; no external message sent.",
+  "files": [
+    {
+      "file": "H01-H07-1440.png",
+      "bytes": 4563372,
+      "sha256": "9ed326295e9f195c3954b329f316c843467636e730afa81a3c467f409737bf89",
+      "pixels": [
+        1440,
+        7950
+      ]
+    },
+    {
+      "file": "H01-H07-390.png",
+      "bytes": 1528376,
+      "sha256": "27f965ed32151abea8ba0619fa78c8148c47f4f02abf185e753515eec4212bf8",
+      "pixels": [
+        390,
+        8540
+      ]
+    },
+    {
+      "file": "H06-H07-1440-normal.mp4",
+      "bytes": 631742,
+      "sha256": "6648e680c643653103d2e2d291797bb83abe7d1c11b0520f6fd2d19288cbc596"
+    },
+    {
+      "file": "H06-H07-1440-normal.webm",
+      "bytes": 1488793,
+      "sha256": "56a88c52c5f642a406238a374b0e850a3dcf457d32001e00167f3cfd26eaa1f3"
+    },
+    {
+      "file": "H06-H07-1440-reduced.mp4",
+      "bytes": 657243,
+      "sha256": "89944d54f5b048ccb15ab2b8d664165aca1ee89405675d5bcf64989592eae6c8"
+    },
+    {
+      "file": "H06-H07-1440-reduced.webm",
+      "bytes": 1518159,
+      "sha256": "a9cb95842b92537a6a2eaa74b494c0e57ed58944c0b31d75bb64f10e9c528ca8"
+    },
+    {
+      "file": "H06-H07-390-normal.mp4",
+      "bytes": 334233,
+      "sha256": "527adebb4a8adec90d13774bb6f51d6c234cb6be8ebb73dbd68b2cd6972af112"
+    },
+    {
+      "file": "H06-H07-390-normal.webm",
+      "bytes": 684481,
+      "sha256": "06eda0844e54e7899ba1035e23ec262a0c5167bd178aaac4575a382d5dad14b0"
+    },
+    {
+      "file": "H06-H07-390-reduced.mp4",
+      "bytes": 334608,
+      "sha256": "b1e388d358e4b6ad2958e74a13700a2a962ab4c743311be8df9e6ceb9617142a"
+    },
+    {
+      "file": "H06-H07-390-reduced.webm",
+      "bytes": 771456,
+      "sha256": "85da069ac00367068f1244d0aaf88aa582b3067fd51632a38c07b2615e7d91d0"
+    },
+    {
+      "file": "H07-1440-arrangements.png",
+      "bytes": 238311,
+      "sha256": "d0986e0c78e3cdb8398fbcb92a194346c008b6d8d7900ae8223bf5bf44a7c8c1",
+      "pixels": [
+        2880,
+        2491
+      ]
+    },
+    {
+      "file": "H07-1440-default.png",
+      "bytes": 238363,
+      "sha256": "26d2188d2d9b9aef62e7c50568621de62a764bab953a8be660575e56ba0df605",
+      "pixels": [
+        2880,
+        2491
+      ]
+    },
+    {
+      "file": "H07-1440-details.png",
+      "bytes": 230501,
+      "sha256": "cb5a3cc195019fb51f9c7bf94b1c84f4318b3753129a86c06685d40c9f8d9041",
+      "pixels": [
+        2880,
+        2491
+      ]
+    },
+    {
+      "file": "H07-320-default.png",
+      "bytes": 186313,
+      "sha256": "3dedf542bb2fbc959f9c8ba9780b70b7a50b9142c950dabbc24ec3f0a4c2a2d4",
+      "pixels": [
+        640,
+        3353
+      ]
+    },
+    {
+      "file": "H07-390-arrangements.png",
+      "bytes": 189122,
+      "sha256": "e532b3990b56e3d61aedb96fc6c1dc93a84ab536b431420a68ba239fa2264566",
+      "pixels": [
+        780,
+        3304
+      ]
+    },
+    {
+      "file": "H07-390-default.png",
+      "bytes": 188773,
+      "sha256": "0cfc5b58a9eeaf96516c23dd3ec62e08e878867533af79fcb428285c12a44aa3",
+      "pixels": [
+        780,
+        3304
+      ]
+    },
+    {
+      "file": "H07-390-details.png",
+      "bytes": 183601,
+      "sha256": "11ebbf0ee875619825ef65dc68215a0985ebf98d0f5c015ca065ec5e9532749a",
+      "pixels": [
+        780,
+        3304
+      ]
+    },
+    {
+      "file": "H07-390-recovery.png",
+      "bytes": 213782,
+      "sha256": "64c5d97bb8f858fc29816398442602a066f10c59f2b5a52ee1d5f0c160f0f7db",
+      "pixels": [
+        780,
+        3775
+      ]
+    },
+    {
+      "file": "H07-768-default.png",
+      "bytes": 211537,
+      "sha256": "2200991cf48d7d4d0e51780c0d5681dc8c975680ca0e60f153bc14c259ebe9b3",
+      "pixels": [
+        1536,
+        3474
+      ]
+    },
+    {
+      "file": "H07-viewport-1440.png",
+      "bytes": 176747,
+      "sha256": "6db599a5774d9a2cdc934969512857767f6906140f39d328ac52f78a1bb2b7dd",
+      "pixels": [
+        2880,
+        1800
+      ]
+    },
+    {
+      "file": "H07-viewport-320.png",
+      "bytes": 70205,
+      "sha256": "09122e98058f17caad2e69a0884f32af3df89ed9ec1368d13db303a906453744",
+      "pixels": [
+        640,
+        1400
+      ]
+    },
+    {
+      "file": "H07-viewport-390.png",
+      "bytes": 92640,
+      "sha256": "0a2b9b94f7ba18ee56f8d3062cedc9c2a0fe2ae8e3682cddecbb0ebe47e1c76f",
+      "pixels": [
+        780,
+        1688
+      ]
+    },
+    {
+      "file": "H07-viewport-768.png",
+      "bytes": 122904,
+      "sha256": "2e16f1ca683fa5abcd28e2bea9c840918279f4661df62b2c92f1d75ca63cb083",
+      "pixels": [
+        1536,
+        2048
+      ]
+    }
+  ]
+}

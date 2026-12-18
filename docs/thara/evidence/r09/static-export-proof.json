@@ -1,0 +1,51 @@
+{
+  "source": "d85b6581180650490a74a8ec1435bba87b4fa5fe",
+  "mode": "Actual exported HTML served by Python file server3004 on127.0.0.1. No Next/Node runtime, API or publication.",
+  "rows": [
+    {
+      "width": 1440,
+      "font": 16,
+      "javaScript": true,
+      "result": "Pass-lab",
+      "errors": [],
+      "badResponses": [],
+      "onlySameOriginStaticFiles": true
+    },
+    {
+      "width": 390,
+      "font": 16,
+      "javaScript": true,
+      "result": "Pass-lab",
+      "errors": [],
+      "badResponses": [],
+      "onlySameOriginStaticFiles": true
+    },
+    {
+      "width": 320,
+      "font": 32,
+      "javaScript": true,
+      "result": "Pass-lab",
+      "errors": [],
+      "badResponses": [],
+      "onlySameOriginStaticFiles": true
+    },
+    {
+      "width": 1200,
+      "font": 32,
+      "javaScript": true,
+      "result": "Pass-lab",
+      "errors": [],
+      "badResponses": [],
+      "onlySameOriginStaticFiles": true
+    },
+    {
+      "width": 390,
+      "font": 16,
+      "javaScript": false,
+      "result": "Pass-lab",
+      "errors": [],
+      "badResponses": [],
+      "onlySameOriginStaticFiles": true
+    }
+  ]
+}

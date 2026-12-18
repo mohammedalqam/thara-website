@@ -1,0 +1,333 @@
+{
+  "base": "e9727758196d5baf4c7067d2e361ce63a73c7506",
+  "source": "d85b6581180650490a74a8ec1435bba87b4fa5fe",
+  "compared": 64,
+  "changedAllowed": [
+    "apps/web/src/app/opening/page.tsx: insert H07/remove old footer stub; H01 JSX unchanged",
+    "apps/web/src/content/release.ts: add contact metadata; existing href unchanged"
+  ],
+  "files": [
+    {
+      "path": "CNAME",
+      "sha256": "0eb4e0f9ba7a87389a6f44f02acf5d119407921ea5343f73b8d61673cf1db5b4",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/next.config.ts",
+      "sha256": "0eb8b4a94aa3da19502d2c80d898d6884fb80a3f939235aba087e4c6010ed63e",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/package-lock.json",
+      "sha256": "8ecd77658fa957184636d62e3bb46f3b05f6156bbd17dee98eefae9dbcde36be",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/package.json",
+      "sha256": "cf8a1630f2c9ba5b5957791ac713d62d4fe5a7a5b3e44204f8e99d5f634042f3",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/public/fonts/LICENSE-Amiri.txt",
+      "sha256": "72de68e5954f4fdd24702292ef5a32f003ca960ec9330dc86e5eefb5dffb9b22",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/public/fonts/LICENSE-IBM-Plex.txt",
+      "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/public/fonts/amiri-regular.woff2",
+      "sha256": "ebee7e47028f5cb4f0dc7579687ffb4f780744fb785a744e3501249010f66cd0",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/public/fonts/thara-ui-medium.woff2",
+      "sha256": "e49ca32885d9eff9cf1435aee06019139d85324041ce18ddd9a03d903c9d6950",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/public/fonts/thara-ui-regular.woff2",
+      "sha256": "f37c75f3e1a8763775d8cb5874b60fab2c63f6b9118ab37404422baa26457120",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/design-system/page.tsx",
+      "sha256": "359422a514460d0f389784ddcff8b1bb22903b481a5cca7a6935abb8ef450b65",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/layout.tsx",
+      "sha256": "5bc96a822d6fa5098a3fa82ea2ac6f447f148838ae38d70ab46f7fb1c5bad520",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/motion-lab/motion-lab.css",
+      "sha256": "d70b61d13c9db096df8234aea363d7790f90203376cf4671c68d6c5ce7e68ad9",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/motion-lab/page.tsx",
+      "sha256": "40aaec32893b4ffb695807d8fef1e8f97fbf715e521d23f9f694bc7c9a5044e8",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/not-found.tsx",
+      "sha256": "844cba0b3455c7823193f4ff0a4c7bb7c41d99e53ce032296f74672b8cd714e0",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/opening/opening.css",
+      "sha256": "60409cdfa35e80e1130b0336cda9647b683b3011fde81cf64898a42b2b671c0e",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/page.tsx",
+      "sha256": "cc9ba1be0494b388835d57a584835adeb33c4a40f0f51a3434b870159e23931f",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/app/robots.ts",
+      "sha256": "deab4219de354f4b5ba5ff2b54572364a3169f9d73cf63d3033ae72856d83a4b",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/gallery/gallery-lightbox.tsx",
+      "sha256": "013b957a25dc28305adc6f67d23215145d24eae93fd338c5601b341388488418",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/gallery/gallery-media.ts",
+      "sha256": "336273dc0c388cdc2135373db8de1a0d7001d4d6017fa3330fb88b70a373552a",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/gallery/gallery-picture.tsx",
+      "sha256": "8f50237b9ea4a828266beba1b061f7d5f01144a99dfb29871a5bfa61e363ce67",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/gallery/gallery.module.css",
+      "sha256": "12777b48281c7a57debd9e090ce8f11f7fdae86994d0d20ef3f61a9980fd9bea",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/gallery/photo-gallery.tsx",
+      "sha256": "6347ce7230ea881721d47f094d4be69352e20890fc9849b03e2c4c713f5a1d17",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/gallery/use-gallery.ts",
+      "sha256": "5ca0721b106dc566b44aecb8e17d83fb1f1e75077cd41e3d3a64355cd1cd4932",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/featured-motion.tsx",
+      "sha256": "0ffa067511c93638c0765e88dc7c599d6a9e7068b6fcd3cb8c2e59e6326f993a",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/featured-pin.ts",
+      "sha256": "81d6a2abbb4238d8304d0ca6168a23e7e6493693a251a81c9684773b84cd8d7b",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/featured-reveal.tsx",
+      "sha256": "dda3521d2a7cafe674057931f2b6eab874cc9a12495cc8887361731812ac9491",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/featured.module.css",
+      "sha256": "79af375845ff62a6c1052b0df6a2b9cf2fe6512a3bbbbedb41549d1b669a156f",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/hero-video.tsx",
+      "sha256": "f8077aff8b704425086ca987955b0722f48fa2d2d1e713f9235bf7572e07eb7c",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/home-gallery.tsx",
+      "sha256": "62b829d5860c2a06c8bbe9c7019fb7db30031938c75e681bf11ad6c174fc4e1b",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/home-story.module.css",
+      "sha256": "513c93fd0dab67567c751d1317c607c6c4dac32d69869f57ca39521e2e8aee32",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/home-story.tsx",
+      "sha256": "3fe35f94915a507c564e0075916105a7765bfcac6f4693fcd9eeb87fdd92ef06",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/manifesto.tsx",
+      "sha256": "c66edac811a248ceb433f9a4dee1c5bf7f16677efb643d08aed31c705f136727",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/opening-header.tsx",
+      "sha256": "6a9df58db24a6be3788ace30fe5fd89ad7974fe416fcb3289f9628a9770c4143",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/place.tsx",
+      "sha256": "042e873c1963617c9c25e595421d355409aa7425eaccf4e494582b3375831ca1",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/story-motion.tsx",
+      "sha256": "cb0351e6fdef908d4e7b67e50229b770b15e5128c64a0c0e21843a14d86ff5d0",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/home/villa-facts.tsx",
+      "sha256": "fb489bb50eda98095aa2d58f972c7d64d20c7f4b4a4e769fa089a18392419a01",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/motion/index-preview.ts",
+      "sha256": "1e1b8b0ed820b31dda1abff24732ad2f9d9da5cdcc25d78b28d1f91297470b29",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/motion/lab-controls.tsx",
+      "sha256": "07d596fd62e51221fa567f75104679e692c55da53974b1e3484c53032efd7cb9",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/motion/pin.ts",
+      "sha256": "1c96026d709d74d10f35d6aa98993432b618ea711cbd8086692094fca8be415b",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/motion/policy.ts",
+      "sha256": "996e6f7583a26ba1084e343eff3ad1a22c3b899ecf6dfc57161dd891d984f0fc",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/motion/reveal.ts",
+      "sha256": "087d4b07406df261db5bd0105b47f9c6973c8904a38e53b2d7526396cc320c17",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/motion/scope.ts",
+      "sha256": "bd1fccfec6147ec0348ee32bf25f9152ebf66b305afc212b7aaf084b899ce6bf",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/navigation/preview-header.tsx",
+      "sha256": "3e4799ab2f04454c67d44af6a7fc446ff1ba03092842c31a635490016358f5a5",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/specimen/interactive-specimens.tsx",
+      "sha256": "6b9b3b10b0efcfdf2702ab5c879c12fef9b220cdf870ea56b772142661f8e737",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/ui/accordion.tsx",
+      "sha256": "de7c2d7d083468c458b527a089e204d2e45fa47d7dbc23c861d289e85dbc924d",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/ui/button.tsx",
+      "sha256": "80722e853c2323b9296f08b2cea11a7883efa8d4fd5b496c7a0c7dbc48e48920",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/ui/dialog.tsx",
+      "sha256": "37dabc51a8ee742bfe2de2e937629d22c5122ab4b3ba4b40c33b7d67bb31e269",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/ui/field.tsx",
+      "sha256": "b53c3213a71cad961b24235f81351e92811520cd2154fe8627bb188b4a4998da",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/ui/icon.tsx",
+      "sha256": "128c1abd12360b53b52fe8d6a87a784350bf1679e64d9e8032da2fe6a234e2e5",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/components/ui/notice.tsx",
+      "sha256": "967acc8d5b1b10429e9bafb20cc2dde03b566be2abc79a1d155a609ac72f0703",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/content/featured-preview.ts",
+      "sha256": "38027e0c45c9f812d0a7a2959c88208b76120dde6ff82ec15593bd7455113ced",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/content/gallery-preview.ts",
+      "sha256": "2b9a51fcda960577d2ea90e702ec962e198de550091fe767e0acf1900495278c",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/content/hero-media.ts",
+      "sha256": "836641f7511a5b90726fa4a8352b0e0b756f9508706af9683a5242e7b1615e75",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/content/home-ar.ts",
+      "sha256": "a201cc5a36cd25bebbb87bf7f3479cdcacc6f61223f6aff15a359afcf0426ee8",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/content/navigation.ts",
+      "sha256": "80ba50294edc99c401bde60bb1ddc7e7e29ae4499c0d706ea9a349136d3f7104",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/content/villas.ts",
+      "sha256": "277831cf43e850c702f2feebcb8fb07909cb175e24705d9a2f03eaff99075639",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/contracts/booking.ts",
+      "sha256": "babdd284e4130d9858a4d2b46699677b5c3dac141b0a15c6bbd2d55aed4018c8",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/styles/fonts.css",
+      "sha256": "6095df878dbea6498670838bb197c6c6813dc193bf085b9a23b74cad8420a7d2",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/styles/globals.css",
+      "sha256": "762f2d6f7a0deadc4f904dabd7f2c3391679c947bb55eecf6127944397a110b1",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/styles/read-token.ts",
+      "sha256": "aa42812943624ec1d459ce4122f3057159e847a283bf8ca252c5353de0987822",
+      "unchanged": true
+    },
+    {
+      "path": "apps/web/src/styles/tokens.css",
+      "sha256": "bbd93af93923221a4694774e082512fafa9444e342a691a0bb387699bf69f1a5",
+      "unchanged": true
+    },
+    {
+      "path": "index.html",
+      "sha256": "a94c97ff103c774f54a15e5e67b641f92c0d23cee9d6af5bbafe0d1f25cfe9d8",
+      "unchanged": true
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "bc4d89cebd1d2e282bb704a268a651fc98833849ba18df9eeacfd3357bd16170",
+      "unchanged": true
+    },
+    {
+      "path": "package.json",
+      "sha256": "b055501d6a74f2770d33e48453eff1842d2c683a5d58bbbdffa47a645f51d71f",
+      "unchanged": true
+    }
+  ],
+  "H01JsxIdentical": true,
+  "H01InlineJSX": "byte-identical"
+}

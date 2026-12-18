@@ -1,0 +1,44 @@
+[
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "top": 104.40625,
+    "headerBottom": 80,
+    "result": "Pass-lab"
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "top": 88.359375,
+    "headerBottom": 64,
+    "result": "Pass-lab"
+  },
+  {
+    "engine": "firefox",
+    "width": 1440,
+    "top": 104,
+    "headerBottom": 80,
+    "result": "Pass-lab"
+  },
+  {
+    "engine": "firefox",
+    "width": 390,
+    "top": 88,
+    "headerBottom": 64,
+    "result": "Pass-lab"
+  },
+  {
+    "engine": "webkit-linux",
+    "width": 1440,
+    "top": 104.375,
+    "headerBottom": 80,
+    "result": "Pass-lab"
+  },
+  {
+    "engine": "webkit-linux",
+    "width": 390,
+    "top": 88.375,
+    "headerBottom": 64,
+    "result": "Pass-lab"
+  }
+]
