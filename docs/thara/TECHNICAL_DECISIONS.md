@@ -87,3 +87,7 @@ ADR-R06-RF-PHONE: أظهر الفحص قراءة هندسة S02 عند كل scro
 ADR-R12-LAST-IMAGE: ربطS04 بعدload/decode لصورة محملة فقط دون سحبlazy إلى البداية؛تنظيفloadlistener وحالةalive عندالمغادرة. ADR-R12-LINKS: عقد مسارات مطابق لفرعR19معallowlistفارغة وبدائل محلية عاملة؛لا دمج.
 
 Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad3f491b78aca6918؛codex/r12-final-refinement. لا انتقال أو دمج أو نشر.
+
+
+## R19 — 2026-12-18
+ADR-R19-ROOT: / renders homepage; /opening continuity alias, no public redirects. Shared site route manifest and native same-origin links; no forced router or transition. H11 receives /owners same tab and #partner secondary. Encrypted private evidence only, no public hosting. See R19-ROUTES-AND-NAVIGATION.md.

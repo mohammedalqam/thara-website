@@ -57,3 +57,7 @@ Verify audit-only run on b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 (15 owner case
 ## Current stop gate — R17 delivered for owner review (2026-12-18)
 R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
 Await explicit owner review/acceptance. Only after a separate authorization may the next developer use R19-HANDOFF-FROM-R17.md. R18/R19/R21 not started. Do not merge, publish, or redesign accepted-scope pages unnecessarily.
+
+
+## Current R19 instruction — supersedes historical stops
+Finish qualification on integration branch PR36. Repair failures and rerun on exact runtime candidate, capture privately, review and document. Stop before R20/R21 or any merge/public release. See R19-DELIVERY.md.

@@ -48,3 +48,19 @@
 مصفوفة الفجوة/التعديل/المرجع فيR12-FINAL-REFINEMENT.md.04H07–14/06S03S04/07§10–11/08/14Q01–Q12وبرومبتاتR10–R12. الأدلةقبل/بعدوالتسجيلاتوالفحصالمحدود؛المراجعشاهدةحدودالمشاهدةفقط؛الفنللعميل.
 
 Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad3f491b78aca6918؛codex/r12-final-refinement. لا انتقال أو دمج أو نشر.
+
+
+## R19 integration — current gate
+| Required scope | Implementation | State |
+|---|---|---|
+| Unified source/history | real merge of PR35+PR34, PR32 reviewed | source merged; conflict log |
+| Shared chrome, active links, keyboard, focus, history | components/navigation, OpeningHeader variant, route manifest, native links and disclosure | browser pending |
+| H11 → O01 → O08 / WhatsApp; R16 privacy Back | same-tab owner route, #partner, existing safe links | browser pending |
+| H08 links A–D and collection | route allowlist and featured discovery | browser pending |
+| 320 header/contact | compact CSS and P02 spacing | visual/browser pending |
+| N01 06 §18 | DEC-R19-01 fail-closed native fallback; eligibility contract | visual deferred R21; not achieved |
+| H10/H12 specifications | DEC-R19-02/03 conditional omission | retained plan; revisit R21 |
+| R17 legal/conditional/excluded | draft labels; P01/P02 retained; P03 contextual; P04/P07 absent | preview only |
+| Static routes and 404 | / primary; /opening compat; no redirects/DNS | prior integrated static run passed; exact new run pending |
+| 4 artboards, motion, e2e and recordings | branch-scoped private qualification workflow | pending |
+| Deployment and content | DEC-V1-STATIC-01; no public release | prohibited until separate authority |

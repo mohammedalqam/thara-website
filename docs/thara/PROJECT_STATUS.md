@@ -57,3 +57,7 @@ R16.3 passed 13/13 and four-size O08/O09 visual review, mocked failure/retry evi
 ## R17 — final private qualification
 R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
 R17-DELIVERY.md supersedes prior incomplete checkpoints.
+
+
+## R19 — current integration gate (2026-12-18)
+Manager accepted R17 Qualified Preview and authorized R19 only. PR36 draft; two-parent merge, route integration candidate a7bde11adf6202c3593eb28a737a2210df74177d. Full integrated qualification in progress, not completed; see R19-DELIVERY.md. No production, R20/R21, main or developer ref changes.

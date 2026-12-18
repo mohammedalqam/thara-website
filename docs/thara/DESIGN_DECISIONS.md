@@ -75,3 +75,7 @@ DEC-H06: طُبق التصحيح الأصلي للمعاينة: next inset(0 0 0
 DEC-R12-FINAL: مكتب مراسلات أخف،فهرس نشط وعدّاد وصورة حقيقية التبديل،تكوينH09 متدرج،H11أقوى طباعياً وتجارياً،وخاتمة متصلة بالتذييل. الأصول نفسها في قبل/بعد؛H01–H06 دون تعديل.
 
 Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad3f491b78aca6918؛codex/r12-final-refinement. لا انتقال أو دمج أو نشر.
+
+
+## R19 manager decisions — 2026-12-18
+DEC-R19-02: H10 proof omitted conditionally (no approved proof); DEC-R19-03: H12 story omitted conditionally (not provided). Preserve original specifications, reconsider R21. R19 does not redesign accepted scenes; shared chrome preserves the home opening variant and editorial footer. P05/P06 remain marked drafts.

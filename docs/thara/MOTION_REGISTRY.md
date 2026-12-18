@@ -79,3 +79,7 @@ S02 قيمه وهندسته الأصلية محفوظة:58/28/0% و1.06/1.035/1�
 S01/S02 محفوظان مصدراً وشوهدا فعلياً850ms وp.450. S03قناع420ms بعدdecode مع تزامن الاسم/العداد؛S04بعدجاهزيةlazyعند25% و8%→0،850/420/0. H09/H11إزاحات16/12pxمرة؛لاpinجديد. التسجيلاتD/Mعادية/مخفضة؛لاضمانFPS.
 
 Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad3f491b78aca6918؛codex/r12-final-refinement. لا انتقال أو دمج أو نشر.
+
+
+## R19 — DEC-R19-01
+N01 only for verified asset identity/compatible crop; optional enhancement remains globally disabled. Same source filenames in B/C/D are not approved identity or derivative equivalence. R21 visual gate explicit; no alternative movement counts as N01. Keep S01–S04, H06 and internal movements; regression pending. R19-N01-CONTRACT.md.
