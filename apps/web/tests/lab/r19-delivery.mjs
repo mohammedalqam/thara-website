@@ -36,7 +36,7 @@ for(const [width,height,kind] of [[1440,900,"desktop"],[390,844,"mobile"]]){
  if(kind==="mobile"){await page.locator(".opening-menu-trigger").click();await page.locator('.opening-menu-links a[href="/villas"]').click();}
  else await page.locator('header a[href="/villas"]').click();
  await page.waitForTimeout(1000);
- await page.locator('a[href="/villas/preview-featured"]').first().click();
+ await page.locator('#collection-featured a[href="/villas/preview-featured"]').first().click();
  await page.waitForTimeout(1100);
  await page.goBack();
  await page.waitForTimeout(600);

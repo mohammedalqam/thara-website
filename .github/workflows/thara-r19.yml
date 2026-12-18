@@ -65,7 +65,8 @@ jobs:
         working-directory: apps/web
         run: |
           npx --no-install playwright install --with-deps chromium
-          echo "CHROMIUM_PATH=$(node -e \"console.log(require('@playwright/test').chromium.executablePath())\")" >> "$GITHUB_ENV"
+          CHROMIUM_PATH="$(node -p 'require("@playwright/test").chromium.executablePath()')"
+          printf 'CHROMIUM_PATH=%s\n' "$CHROMIUM_PATH" >> "$GITHUB_ENV"
       - name: Full combined regression and visual capture
         working-directory: apps/web
         run: |
@@ -76,9 +77,8 @@ jobs:
           for i in {1..45}; do curl --fail --silent http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           curl --fail --silent http://127.0.0.1:3000/ >/dev/null
           set +e
-          npm run test:e2e -- --reporter=line,json > "$RUNNER_TEMP/thara-r19-tests.log" 2>&1
+          npm run test:e2e -- --reporter=line 2>&1 | tee "$RUNNER_TEMP/thara-r19-tests.log"
           test_status=$?
-          tail -n 80 "$RUNNER_TEMP/thara-r19-tests.log"
           node tests/lab/r19-delivery.mjs
           visual_status=$?
           cp "$RUNNER_TEMP/thara-r19-tests.log" "$RUNNER_TEMP/thara-r19-evidence/"
