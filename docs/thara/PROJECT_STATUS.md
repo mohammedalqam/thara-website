@@ -53,3 +53,7 @@ R16.2 retry passed 11/11; O05–07 four-size scenes reviewed, skip-link crop ano
 
 ## R16.close integration audit
 R16.3 passed 13/13 and four-size O08/O09 visual review, mocked failure/retry evidence inspected. R16 standalone preview qualified subject to outstanding audit tests. **R16.close blocked**: PR33 H11 at b8984b3598d230b70dfa91b65b51115abddc2d64 uses direct wa.me rather than /owners; PR34 has old R07 homepage stub. No same-candidate H11 journey possible. Audit-only tests b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 verify skip focus/viewport and privacy/back navigation. No owner application or homepage changes. OW/real media/approved policy and device/field tests pending. Need coordinated H11 correction, no R17 yet.
+
+## R17 — final private qualification
+R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
+R17-DELIVERY.md supersedes prior incomplete checkpoints.

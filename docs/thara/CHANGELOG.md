@@ -61,3 +61,7 @@ Base 3d2dd62f105482507b4f541c3e2fa1ea7150482f؛runtime 1e1758820ec3da50bd22d6110
 اعتمد المالك R06-REFINEMENT عندc8 وفوّض R07.base/A. فرع codex/r07-gallery من c8c78a8، وكود4c7521f أضاف H06 ومصادره والتحكم وكشف420ms والبديلHTML وحوار240/180 وحفظBack، وصحح إعادة تدفق الخط وملكية صورdecode. بقيت H01–H05 والاعتمادات والأصول القديمة والدومين محفوظة.
 
 التسليم:98e2e و4unit و18 حالة محركات و22geometry و8حجبخطوط و5تصدير ثابت، وكل12LHR والمرجع الحركي واللوحات والتسجيلات والـdiff والسجلات. PR25 مسودة والفن ينتظر المالك؛ لا تفويض لاحق أو دمج أو نشر. التراجع إلى c8 يخص المعاينة ويترك قرار v1 والبيانات محفوظين.
+
+## R17 — 2026-12-18
+R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
+Source refinements P02/P05/P06/P08 and one native privacy link fix; P01 remains unchanged. No R13–15 page source changes.

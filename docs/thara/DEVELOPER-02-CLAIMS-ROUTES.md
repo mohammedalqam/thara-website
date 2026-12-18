@@ -41,3 +41,6 @@ Historical source tree inspected at main `7b690b8e7577d980b74d9dd6e1636449949f81
 P01/P02 implemented in private preview; P03 FAQ contextual; P04/P07 not applicable to static launch; P05/P06 require legal approval; P08 actual 404. Preview noindex is mandatory, not a substitute for access control. Final canonical/sitemap/legacy redirects require approved routes and chosen host in later integration. No live-host changes.
 
 Rollback: revert only the corresponding candidate files on the isolated developer branch; no main, DNS, deployment or production data changes.
+
+## Actual R17 private route evidence, 2026-12-18
+Final candidate a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508: all routes marked expected 200 in this table returned actual HTTP200 with noindex header. Unknown/nested unknown, /faq, /policies/booking, /booking/status, /checkout, /admin returned actual 404/noindex. Static export loopback proved /about /contact /privacy /terms 200 and unknown/FAQ/policy/status 404. No historical production alias redirects activated or tested on production; the proposed legacy mapping remains input for R19. P01/P02 conditional retained private, P03 excluded standalone; P04/P07 N/A by DEC-V1-STATIC-01; P05/P06 structural drafts only, P08 qualified. H11 mismatch assigned to R19; current PR33 untouched.

@@ -138,3 +138,12 @@ R02-03 physical devices/AT and fieldCWV remain open; local WebKit is not Safari.
 | R07-FINAL-06 |P0 عند الإطلاق: هوية وحقوق صورA | صور حقيقية4–8 وموافقةcrop/alt/الحقوق في البوابة النهائية | Open-final |
 | P1-PERF-FOLLOWUP |P1 نهائي: أجهزة وfield وCPU4 | كل12LHR و5مرجعحركة محفوظة؛16.6sالتاريخي غير محسوم | Open-final |
 | R07-ROUTE-A |P1 ربط صفحات: approvedSlug=null | لاURL مخترع؛ الربط عند بناء صفحة الفيلا | مؤجل لمرحلة الصفحة |
+
+## R17 — 2026-12-18
+| ID | Issue | Result |
+|---|---|---|
+| R16.close-privacy-back | Previous 14/15; SPA return missed O08 DOM | Fixed-lab, native privacy link; test 70/90 passes on a9d0dfe5371ed9bacd08e572cdddbea8886e44c1. |
+| R17-CI-fixtures | First combined 87/90; omitted inherited A gallery derivatives | Fixed CI-only using existing gallery-fixtures script; 90/90. No R14 change. |
+| R16-H11-INTEGRATION | PR33 direct WA bypasses /owners | OPEN – transferred to R19 per owner; no PR33 change. |
+| R17-shared-nav | Header/footer wraps, P02 first action below 320×640 fold | R19 shared shell review, no overflow/loss. |
+| R17-content-final | P01/P02 approvals, P05/P06 policy, assets, rights, actual hosting | OPEN final; not a preview blocker. |

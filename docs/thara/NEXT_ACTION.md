@@ -53,3 +53,7 @@ Verify 49893049359, expected 13 R16 browser cases, four-size lab budgets, O08–
 
 ## Latest next action — R16.close / M31
 Verify audit-only run on b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 (15 owner cases). H11 source mismatch confirmed on PR33 b8984b3598d230b70dfa91b65b51115abddc2d64: direct WA bypasses owner page. Manager/developer-01 must correct H11 primary route to /owners (same tab) under separate authorization and then prove H11→O01→O08→mock WA in one private integrated candidate. Do not claim complete R16.close, begin R17, merge or deploy. Static decision removes receipt/server/spam requirement; actual OW/legal approval outstanding.
+
+## Current stop gate — R17 delivered for owner review (2026-12-18)
+R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
+Await explicit owner review/acceptance. Only after a separate authorization may the next developer use R19-HANDOFF-FROM-R17.md. R18/R19/R21 not started. Do not merge, publish, or redesign accepted-scope pages unnecessarily.
