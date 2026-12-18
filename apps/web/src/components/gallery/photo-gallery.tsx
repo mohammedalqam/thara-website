@@ -62,15 +62,20 @@ export function PhotoGallery({
   galleryKey,
   variant = "home",
   fixtureLabel,
+  detailTransition = false,
+  editorialTitle,
 }: {
   items: readonly GalleryImage[];
   galleryKey: string;
   variant?: "home" | "detail";
   fixtureLabel?: string;
+  detailTransition?: boolean;
+  editorialTitle?: string;
 }) {
   const ready = useSyncExternalStore(subscribe, enhanced, server);
   const root = useRef<HTMLDivElement>(null);
   const layer = useRef<HTMLImageElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLAnchorElement>(null);
   const rail = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
@@ -100,7 +105,9 @@ export function PhotoGallery({
     if (!pending || !layer.current) return;
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let animation: Animation | undefined;
-    const finish = () => complete(pending.token, pending.index);
+    let outgoing: Animation | undefined;
+    let active = true;
+    const finish = () => { if (active) complete(pending.token, pending.index); };
     const onReduced = () => {
       if (
         media.matches ||
@@ -109,11 +116,23 @@ export function PhotoGallery({
       )
         finish();
     };
-    if (media.matches || !layer.current.animate) {
+    if (media.matches || document.hidden || document.documentElement.dataset.motion === "paused" || !layer.current.animate) {
       finish();
       return;
     }
     try {
+      if (detailTransition) {
+        const shift = pending.direction === "next" ? 12 : -12;
+        animation = layer.current.animate(
+          [{ opacity: 0, transform: `translateX(${shift}px)` }, { opacity: 1, transform: "translateX(0)" }],
+          { duration: 320, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" },
+        );
+        const previous = frame.current?.querySelector(":scope > picture");
+        outgoing = previous?.animate([{ opacity: 1 }, { opacity: 0 }], {
+          duration: 200, easing: "cubic-bezier(.22,1,.36,1)", fill: "both",
+        });
+        void outgoing?.finished.catch(() => {});
+      } else {
       animation = layer.current.animate(
         [
           {
@@ -126,6 +145,7 @@ export function PhotoGallery({
         ],
         { duration: variant === "detail" ? 320 : 420, easing: "cubic-bezier(.22,1,.36,1)", fill: "both" },
       );
+      }
       animation.finished.then(finish, finish);
     } catch {
       finish();
@@ -134,12 +154,14 @@ export function PhotoGallery({
     document.addEventListener("thara:motion-policy", onReduced);
     document.addEventListener("visibilitychange", onReduced);
     return () => {
+      active = false;
       animation?.cancel();
+      outgoing?.cancel();
       media.removeEventListener("change", onReduced);
       document.removeEventListener("thara:motion-policy", onReduced);
       document.removeEventListener("visibilitychange", onReduced);
     };
-  }, [pending, complete, variant]);
+  }, [pending, complete, variant, detailTransition]);
   useEffect(() => {
     rail.current?.scrollTo({
       left: -104 * Math.max(0, current - 2),
@@ -153,6 +175,7 @@ export function PhotoGallery({
       ref={root}
       className={styles.gallery}
       data-gallery-variant={variant}
+      data-gallery-motion={detailTransition ? "detail-fade" : undefined}
       data-gallery-index={current}
       data-gallery-enhanced={ready}
       data-gallery-status={status}
@@ -174,13 +197,14 @@ export function PhotoGallery({
           جولة بصرية <span aria-hidden="true">/</span> باختياركم
         </p>
         <h2 id="gallery-title">
-          <span>من زاوية</span> <span>إلى أخرى.</span>
+          {editorialTitle ?? (detailTransition ? "اكتشفوا المكان بالصور." : <><span>من زاوية</span> <span>إلى أخرى.</span></>)}
         </h2>
         <p className={styles.lead}>لكل صورة مساحة. ولِكل مساحة، إيقاعها.</p>
       </div>
       <div className={styles.visual}>
         <div className={styles.mount}>
           <div
+            ref={frame}
             className={styles.frame}
             data-gallery-frame
             onPointerDown={(event) => {
@@ -236,11 +260,8 @@ export function PhotoGallery({
                 height="960"
                 alt=""
                 aria-hidden="true"
-                style={{
-                  clipPath:
-                    pending.direction === "next"
-                      ? "inset(0 0 0 100%)"
-                      : "inset(0 100% 0 0)",
+                style={detailTransition ? { opacity: 0, transform: `translateX(${pending.direction === "next" ? 12 : -12}px)` } : {
+                  clipPath: pending.direction === "next" ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)",
                 }}
               />
             )}

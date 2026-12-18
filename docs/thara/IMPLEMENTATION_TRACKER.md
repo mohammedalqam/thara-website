@@ -84,3 +84,14 @@ R02 مقبولة تأسيسياً بالـSHA380d35a، وفجواتها محفو
 | R07.perf | ميزانيات المصادر والموارد والحركة | كل12 LHR، و5 مرجع حركة، وقياسات الذاكرة والتحميل | Pass-lab؛ CPU4 والأجهزة والميدان مفتوحة |
 | R07.delivery |11§03 والاستمرارية | الفرع وPR25 واللوحات والتسجيلات والسجلات | توقف للمراجعة؛ لا مرحلة لاحقة |
 | R07.A-page-link |05 V10 ومسار معتمد | approvedSlug ما زال null؛ الموسع وروابط الصور والاستفسار تعمل | ربط الصفحة مؤجل إلى مرحلتها |
+
+## R17 final — 2026-12-18
+| ID | Result | Remaining gate |
+|---|---|---|
+| P01 | Qualified preview; preserved, actual P01 prior 15/15, final 20/20 R17 | Owner story/image/duplication |
+| P02 | Qualified preview; three WhatsApp lanes, recovery, draft links | Confirm channel/hours |
+| P03 | Excluded standalone | Contextual FAQ only |
+| P04/P07 | N/A DEC-V1-STATIC-01 | Not fixed/implemented; future separate authorization |
+| P05/P06 | Qualified structural drafts; anchored/keyboard/print | Legal approved content/version/date before public release |
+| P08 | True 404, recovery and private static host pass | Final host check |
+| R17 delivery | a9d0dfe5371ed9bacd08e572cdddbea8886e44c1; 90/90 + 4/4; private 40 captures + 2 videos + 2 print PDFs | Await owner review; R19 handoff only |

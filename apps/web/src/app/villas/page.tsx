@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
+import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { CollectionMotion } from "@/components/catalog/collection-motion";
 import { CollectionVilla } from "@/components/catalog/collection-villa";
 import { collectionPreview, villaInquiryLink } from "@/content/collection-preview";
@@ -40,10 +41,10 @@ export default function CollectionPage() {
             <span><bdi>٠٤</bdi> فلل خاصة</span>
           </div>
           <div className={styles.introGrid}>
-            <h1 id="collection-title" tabIndex={-1}>لكل مكان<br /><span>إيقاعه.</span></h1>
+            <h1 id="collection-title" tabIndex={-1}>لكل مكان<br className={styles.titleBreak} />{" "}<span>إيقاعه.</span></h1>
             <div className={styles.introCopy}>
-              <p>أربع فلل خاصة في أريحا، من مجموعة ثرا. اكتشفوا ما يناسب إقامتكم.</p>
-              <p className={styles.previewNotice}>معاينة خاصة؛ الصور والمواصفات النهائية قيد التحقق.</p>
+              <p>أربع فلل خاصة في أريحا، من مجموعة ثرا. اكتشفوا تفاصيل كل فيلا واختاروا ما يناسب إقامتكم.</p>
+              <p className={styles.previewNotice}>معاينة خاصة؛ الصور والمواصفات قيد التحقق.</p>
             </div>
           </div>
           <nav aria-label="انتقل إلى إحدى الفلل" className={styles.index}>
@@ -70,11 +71,12 @@ export default function CollectionPage() {
             <div className={styles.finaleCopy}>
               <p>تواصلوا معنا لنناقش تفاصيل الإقامة والفيلا التي تناسبكم.</p>
               <a className="button" href={villaInquiryLink(collectionPreview[0].villa)} target="_blank" rel="noopener noreferrer">
-                استفسر عن الفيلا المميزة <Icon name="arrow" />
+                <span>استفسر عن الفيلا المميزة</span> <Icon name="arrow" />
               </a>
               <a className="text-link" href={inquiryHref} target="_blank" rel="noopener noreferrer">
-                استفسار عام عن المجموعة <Icon name="arrow" />
+                <span>استفسار عام عن المجموعة</span> <Icon name="arrow" />
               </a>
+              <InquiryRecovery className={styles.finaleRecovery} />
             </div>
           </div>
           <footer className={`container ${styles.footer}`}>

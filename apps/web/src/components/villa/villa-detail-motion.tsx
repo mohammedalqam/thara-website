@@ -12,12 +12,19 @@ export function VillaDetailMotion() {
     const allowed = () =>
       innerWidth >= 1024 && policy && !policy.paused && !policy.reduced &&
       !policy.suspended && policy.visible &&
-      (window.visualViewport?.scale ?? 1) <= 1.01;
+      (window.visualViewport?.scale ?? 1) <= 1.01 &&
+      parseFloat(getComputedStyle(document.documentElement).fontSize) <= 20;
     const seen = new Set<HTMLElement>();
     const visible = new Set<HTMLElement>();
+    const overlays = new Set<HTMLElement>();
     const targets = document.querySelectorAll<HTMLElement>(
-      '[data-detail-image="a-hero"], [data-detail-image="a-living"]',
+      '[data-detail-image="a-hero"], [data-detail-image="a-room"]',
     );
+    const clear = () => {
+      scope.settle();
+      for (const layer of overlays) layer.remove();
+      overlays.clear();
+    };
     async function reveal(target: HTMLElement) {
       if (seen.has(target) || !allowed()) return;
       seen.add(target);
@@ -28,33 +35,57 @@ export function VillaDetailMotion() {
       }
       if (scope.disposed || !visible.has(target) || !allowed()) return;
       const hero = target.dataset.detailImage === "a-hero";
-      scope.animate(target, [
-        { clipPath: hero ? "inset(0 0 0 8%)" : "inset(0 0 0 6%)" },
-        { clipPath: "inset(0)" },
-      ], { duration: hero ? 680 : 480, easing: easing() });
+      if (hero) {
+        // A01: the LCP picture remains fully painted. Only an ephemeral 8% sand edge retracts.
+        const edge = document.createElement("span");
+        edge.setAttribute("aria-hidden", "true");
+        edge.setAttribute("data-featured-edge", "");
+        target.append(edge);
+        overlays.add(edge);
+        scope.animate(edge, [
+          { clipPath: "inset(0 0 0 92%)" },
+          { clipPath: "inset(0 0 0 100%)" },
+        ], { duration: 680, easing: easing() }, () => { edge.remove(); overlays.delete(edge); });
+        const title = document.querySelector<HTMLElement>("[data-featured-title]");
+        if (title) scope.animate(title, [
+          { transform: "translateY(12px)" },
+          { transform: "translateY(0)" },
+        ], { duration: 360, delay: 80, easing: easing() });
+      } else {
+        // A03: the actual portrait/detail, not the wide living-room image.
+        scope.animate(target, [
+          { clipPath: "inset(0 0 0 6%)" },
+          { clipPath: "inset(0)" },
+        ], { duration: 480, easing: easing() });
+      }
     }
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         const target = entry.target as HTMLElement;
-        if (entry.isIntersecting && entry.intersectionRatio >= 0.2) {
+        const threshold = target.dataset.detailImage === "a-hero" ? .2 : .25;
+        if (entry.isIntersecting && entry.intersectionRatio >= threshold) {
           visible.add(target);
           void reveal(target);
         } else {
           visible.delete(target);
           for (const animation of scope.animations) {
-            if ((animation.effect as KeyframeEffect | null)?.target === target)
-              animation.cancel();
+            const actor = (animation.effect as KeyframeEffect | null)?.target;
+            if (actor === target || (actor instanceof Node && target.contains(actor))) animation.cancel();
+          }
+          if (target.dataset.detailImage === "a-hero") {
+            for (const edge of overlays) edge.remove();
+            overlays.clear();
           }
         }
       }
-    }, { threshold: [0, 0.2] });
+    }, { threshold: [0, .2, .25] });
     scope.observe(observer);
     watchPolicy(scope, (state) => {
       policy = state;
-      if (!allowed()) scope.settle();
+      if (!allowed()) clear();
     });
     targets.forEach((target) => observer.observe(target));
-    return () => scope.dispose();
+    return () => { clear(); scope.dispose(); };
   }, []);
   return null;
 }

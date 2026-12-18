@@ -50,7 +50,7 @@
 }
 
 .intro {
-  padding-block: var(--section-quiet) var(--space-12);
+  padding-block: var(--section-quiet) var(--space-8);
   container-type: inline-size;
 }
 
@@ -69,18 +69,18 @@
   display: grid;
   gap: var(--space-5);
   align-items: end;
-  padding-block: var(--space-10) var(--space-12);
+  padding-block: var(--space-6) var(--space-8);
 }
 
 .intro h1 {
-  font-size: var(--type-display);
-  line-height: var(--leading-display);
+  font-size: var(--type-h1);
+  line-height: var(--leading-h1);
 }
 
 .intro h1 span {
   display: block;
   color: var(--color-olive);
-  margin-inline-start: clamp(0rem, 6vw, 5rem);
+  margin-inline-start: clamp(0rem, 4vw, 3rem);
 }
 
 .introCopy {
@@ -91,8 +91,7 @@
   line-height: var(--leading-lead);
 }
 
-.previewNotice,
-.detailPending {
+.previewNotice {
   font-size: var(--type-caption);
   line-height: var(--leading-caption);
   color: var(--color-muted);
@@ -109,7 +108,7 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-2);
-  min-block-size: max(3.5rem, var(--target-min));
+  min-block-size: var(--target-min);
   border-block-end: 1px solid var(--color-border);
   padding: var(--space-3);
   text-decoration: none;
@@ -347,20 +346,8 @@
     align-items: start;
     column-gap: var(--grid-gap);
   }
-  .villa[data-collection-scene="C05"] .kicker,
-  .villa[data-collection-scene="C05"] h2,
-  .villa[data-collection-scene="C05"] .location {
-    grid-column: 1;
-  }
-  .villa[data-collection-scene="C05"] .actions {
-    grid-column: 2;
-    grid-row: 2;
-    align-self: center;
-  }
-  .villa[data-collection-scene="C05"] .detailPending {
-    grid-column: 2;
-    grid-row: 3;
-  }
+  .villa[data-collection-scene="C05"] .identity { grid-column: 1; }
+  .villa[data-collection-scene="C05"] .actions { grid-column: 2; grid-row: 1; align-self: center; }
 }
 
 @media (min-width: 1024px) {
@@ -397,3 +384,113 @@
     transition: none;
   }
 }
+
+/* R13 / 06 §12: direct photo navigation; only C02/C03 receive the
+   restrained, reversible hover signature. Native links remain usable on touch. */
+.photoLink {
+  display: block;
+  text-decoration: none;
+}
+
+.photoLink:focus-visible {
+  outline: 2px solid var(--color-olive);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .villa[data-collection-scene="C02"] .photoLink img,
+  .villa[data-collection-scene="C03"] .photoLink img {
+    transition: transform 320ms var(--ease-state);
+  }
+
+  .villa[data-collection-scene="C02"] .photoLink:hover img,
+  .villa[data-collection-scene="C03"] .photoLink:hover img {
+    transform: scale(1.025);
+  }
+}
+
+/* R13: compact C01 on phones, three paired compositions on tablets. */
+.introCopy > p:first-child { max-inline-size: 27rem; }
+.villa[data-collection-scene="C02"] .kicker {
+  color: var(--color-olive);
+  font-weight: var(--weight-medium);
+}
+.villa[data-collection-scene="C02"] .villaCopy {
+  border-block-start: var(--line-hair) solid var(--color-border);
+}
+.actions > :global(.button) { text-decoration: none; }
+.actions > a > span,
+.finaleCopy > a > span { min-inline-size: 0; overflow-wrap: anywhere; }
+.finaleRecovery {
+  color: var(--muted);
+  font-size: var(--type-caption);
+  line-height: var(--leading-caption);
+  overflow-wrap: anywhere;
+}
+@container (min-width: 40rem) and (max-width: 55.99rem) {
+  .villaGrid { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--grid-gap); }
+  .villa[data-collection-scene="C02"] .figure,
+  .villa[data-collection-scene="C02"] .villaCopy,
+  .villa[data-collection-scene="C03"] .figure,
+  .villa[data-collection-scene="C03"] .villaCopy,
+  .villa[data-collection-scene="C04"] .figure,
+  .villa[data-collection-scene="C04"] .villaCopy { grid-column: span 4; }
+  .villa[data-collection-scene="C05"] .figure,
+  .villa[data-collection-scene="C05"] .villaCopy { grid-column: 1 / -1; }
+}
+@container (min-width: 56rem) {
+  .intro h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+  .introGrid { padding-block: var(--space-8) var(--space-8); }
+}
+@media (max-width: 599px) {
+  .intro { padding-block-start: var(--space-8); }
+  .intro h1 span { margin-inline-start: 0; }
+  .villa[data-collection-scene="C04"] .villaCopy { padding-inline-start: 0; border-inline-start: 0; }
+  .actions { flex-direction: column; }
+}
+
+/* R13 refinement / C01–C06: no changes to shared design tokens or other routes. */
+.identity { display: grid; gap: var(--space-3); min-inline-size: 0; }
+.identity h2 { overflow-wrap: anywhere; }
+.index a > span { min-inline-size: 0; overflow-wrap: anywhere; }
+.villa[data-collection-scene="C02"] .identity h2 { color: var(--color-olive); }
+@media (min-width: 900px) {
+  .intro { padding-block: var(--space-24); }
+  .villa:first-child { padding-block-start: 0; }
+}
+@container (min-width: 40rem) and (max-width: 55.99rem) {
+  .introGrid { grid-template-columns: repeat(8,minmax(0,1fr)); gap: var(--grid-gap); align-items: start; }
+  .introGrid h1 { grid-column: span 6; }
+  .introCopy { grid-column: 1 / -1; max-inline-size: 44rem; }
+}
+@media (max-width: 599px) {
+  .headerInner { gap: var(--space-1) var(--space-3); padding-block: var(--space-2); }
+  .nav { flex: 1 1 100%; gap: var(--space-2) var(--space-4); }
+  .headerAction { inline-size: auto; }
+  .intro { padding-block: var(--space-5) var(--space-4); }
+  .folio { gap: var(--space-2); padding-block-end: var(--space-2); }
+  .introGrid { gap: var(--space-3); padding-block: var(--space-4); }
+  .introCopy { gap: var(--space-2); }
+  .intro h1 span { display: inline; }
+  .titleBreak { display: none; }
+  .index a { padding: var(--space-2); gap: var(--space-1); }
+  .villa { padding-block: var(--space-8); }
+  .villa:first-child { padding-block-start: var(--space-3); }
+  .rowRule { margin-block-end: var(--space-3); }
+  .villaGrid { gap: var(--space-4); }
+  .villaCopy { gap: var(--space-3); }
+  .identity { gap: var(--space-2); }
+  .location { padding-block-end: var(--space-3); }
+  .actions { gap: var(--space-1); }
+  .villa[data-collection-scene="C02"] .villaCopy { padding-block: var(--space-3) 0; }
+  .finaleInner { padding-block: var(--space-16); }
+  .finaleInner h2 { font-size: 2.125rem; line-height: 1.352942; }
+  .finaleCopy { gap: var(--space-3); }
+}
+@container (min-width: 17rem) and (max-width: 21rem) {
+  .index { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .index a { grid-template-columns: auto minmax(0,1fr); }
+  .index svg { display: none; }
+}
+/* The earlier desktop-only reveals remain optional; CSS hover also respects the explicit pause. */
+:global(html[data-motion="paused"]) .photoLink img { transition: none; transform: none !important; }

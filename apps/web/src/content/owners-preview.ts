@@ -14,17 +14,17 @@ export const ownerQuestions = [
 ] as const;
 
 export const ownerTopics = [
-  { title: "تقديم الفيلا", description: "نناقش طريقة عرض المكان وصوره والمعلومات التي يحتاجها الضيف." },
-  { title: "التسويق والاستفسارات", description: "نحدد قنوات التسويق وكيفية التعامل مع الاستفسارات ضمن الاتفاق." },
-  { title: "الإدارة والمسؤوليات", description: "نوضح ما يمكن أن يشمله التعاون وما يبقى من مسؤوليات المالك." },
-  { title: "الشروط التجارية", description: "تُناقش آلية الاتفاق والرسوم والمسؤوليات قبل البدء." },
+  { title: "التسويق وعرض الفيلا", description: "ما الأصول والمعلومات والموافقات المتاحة؟ وما طريقة العرض والقنوات التي يمكن الاتفاق عليها؟" },
+  { title: "الاستفسارات والتنسيق", description: "من يتلقى الاستفسارات ويتابع التواصل؟ ومن يؤكد التفاصيل للضيف؟" },
+  { title: "التشغيل والمرافق", description: "ما المسؤوليات التي تبقى لدى المالك، وما الذي يمكن أن يشمله التعاون إن اتفق الطرفان؟" },
+  { title: "الشروط التجارية", description: "كيف تُحدد الأسعار والتوفر والرسوم، وما حدود الاتفاق؟ تُناقش الشروط ولا تُفترض مسبقاً." },
 ] as const;
 
 export const ownerSteps = [
-  { number: "٠١", title: "عرّفونا بالمكان", description: "ابدؤوا باسم الفيلا والمنطقة وفكرة أولية عن احتياجاتكم." },
-  { number: "٠٢", title: "نتحدث معاً", description: "نناقش طبيعة المكان وأهدافكم من التعاون." },
-  { number: "٠٣", title: "نتفق على النطاق", description: "تُحدد المسؤوليات والشروط قبل الالتزام." },
-  { number: "٠٤", title: "نبدأ باتفاق", description: "لا يبدأ التعاون إلا بعد موافقة الطرفين." },
+  { number: "٠١", title: "عرّفونا بالمكان", description: "ابدؤوا باسم الفيلا والمنطقة وفكرة أولية عن احتياجاتكم.", actor: "المالك", outcome: "تعريف أولي بالمكان" },
+  { number: "٠٢", title: "نتحدث معاً", description: "نناقش طبيعة المكان وأهدافكم من التعاون.", actor: "المالك وثرا", outcome: "فهم الاحتياجات والأولويات" },
+  { number: "٠٣", title: "نتفق على النطاق", description: "تُحدد المسؤوليات والشروط قبل الالتزام.", actor: "المالك وثرا", outcome: "نطاق وشروط قابلة للمراجعة" },
+  { number: "٠٤", title: "نبدأ باتفاق", description: "لا يبدأ التعاون إلا بعد موافقة الطرفين.", actor: "الطرفان", outcome: "اتفاق واضح إذا تم اعتماده" },
 ] as const;
 
 export const ownerFaq = [
@@ -57,3 +57,9 @@ export const ownerPreview = {
   processApproved: false,
   imageNotice: "صورة توضيحية للمعاينة فقط؛ لا تمثل دليلاً على خدمة نفذتها ثرا.",
 } as const;
+
+// R16-only derivatives; R17 About retains its original media contract.
+export const ownerRefinementMedia = {
+  hero: {...ownerMedia.hero, key:"owners-r16-architecture"},
+  method: {...ownerMedia.method, key:"owners-r16-method"},
+} as const satisfies Record<string, DetailPhoto>;

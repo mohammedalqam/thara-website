@@ -1,0 +1,168 @@
+name: THARA Developer 02 - R17 final private qualification
+
+on:
+  push:
+    branches:
+      - codex/developer-02-r13-r17-qualification
+    paths:
+      - 'apps/web/**'
+      - '.github/workflows/thara-developer-02.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thara-developer-02
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/codex/developer-02-r13-r17-qualification'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      THARA_PREVIEW_ONLY: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+      - name: Install locked web dependencies
+        working-directory: apps/web
+        run: |
+          npm install --global npm@11.19.1
+          node --version
+          npm --version
+          npm ci --no-audit --no-fund
+      - name: Build and essential source checks
+        working-directory: apps/web
+        run: |
+          npm run build
+          npm run typecheck
+          npm run lint
+          npm test
+      - name: Prepare transient internal-page fixtures
+        run: |
+          python -m venv "$RUNNER_TEMP/thara-py"
+          "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
+          for script in collection-fixtures gallery-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
+            "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
+          done
+          echo "Internal-page fixtures prepared on runner only."
+      - name: Install Chromium
+        working-directory: apps/web
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          echo "CHROMIUM_PATH=$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: Combined R13-R17 checks on one production-mode candidate
+        working-directory: apps/web
+        run: |
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          ready=0
+          for i in {1..45}; do
+            if curl --fail --silent http://127.0.0.1:3000/about >/dev/null; then ready=1; break; fi
+            sleep 1
+          done
+          test "$ready" -eq 1
+          npm run test:e2e -- --reporter=line tests/e2e/collection.spec.ts tests/e2e/featured-detail.spec.ts tests/e2e/other-villas.spec.ts tests/e2e/owners.spec.ts tests/e2e/support.spec.ts
+          node tests/lab/r17-delivery.mjs
+      - name: Verify private static export and real 404 on loopback fixture host
+        working-directory: apps/web
+        run: |
+          THARA_STATIC_EXPORT=1 npm run build
+          test -s out/404.html
+          for name in about contact privacy terms; do
+            test -s "out/$name.html"
+            grep -q 'noindex' "out/$name.html"
+          done
+          python - <<'PY'
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from threading import Thread
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          import json, os
+          root=Path('out').resolve()
+          class Handler(SimpleHTTPRequestHandler):
+              def __init__(self,*a,**kw): super().__init__(*a,directory=str(root),**kw)
+              def do_GET(self):
+                  path=self.path.split('?')[0]
+                  if path != '/' and not (root/path.lstrip('/')).is_file():
+                      if (root/(path.lstrip('/')+'.html')).is_file():
+                          self.path=path+'.html'
+                      else:
+                          self.send_response(404)
+                          self.send_header('Content-Type','text/html; charset=utf-8')
+                          self.end_headers()
+                          self.wfile.write((root/'404.html').read_bytes())
+                          return
+                  super().do_GET()
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          result={}
+          for route,status in [('/about',200),('/contact',200),('/privacy',200),('/terms',200),('/unknown-r17',404),('/faq',404),('/policies/booking',404),('/booking/status',404)]:
+              try: response=urlopen('http://127.0.0.1:'+str(server.server_port)+route)
+              except HTTPError as e: response=e
+              body=response.read().decode()
+              assert response.status==status,(route,response.status)
+              assert 'noindex' in body,route
+              if status==404: assert 'لم نجد هذا الطريق' in body,route
+              result[route]=response.status
+          server.shutdown()
+          print('R17 static loopback route status',json.dumps(result))
+          (Path(os.environ['RUNNER_TEMP'])/'thara-r17-evidence'/'static-routes.json').write_text(json.dumps(result,indent=2))
+          PY
+      - name: Encrypt private review evidence
+        run: |
+          cat > "$RUNNER_TEMP/thara-r17-cert.pem" <<'R17_CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEJzCCAo+gAwIBAgIUTOAuxvRxiRuta++36xuSWHAthxswDQYJKoZIhvcNAQEL
+          BQAwIzEhMB8GA1UEAwwYVEhBUkEgUjE3IHByaXZhdGUgcmV2aWV3MB4XDTI2MTIx
+          ODE1Mjg1M1oXDTI2MTIyNTE1Mjg1M1owIzEhMB8GA1UEAwwYVEhBUkEgUjE3IHBy
+          aXZhdGUgcmV2aWV3MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtqTx
+          Atc2CMGdNeVmKYFr7AQBwm7le1ghop2bq8heQqUfdMiicB4Xb+gjQwZbCFU6eXhp
+          MK29vZw/ZHYwGW8PIJyGBSa/khf1GqYVjNt+3FzuIZkt3tsT4GgOifZ4LJsUBd1Y
+          fnqxTG95HxOX68jmanu0eo+bBeKgblpk41LFedPyY+9Q6vzsvqNPu6EUCU2uLIpf
+          trpSlOifd21spZw51WnWXoTcIhMvk+td7472/3Y5VX/HfrvNy9sQ6im1134LXix1
+          VjO6x1XqqMFCCOt/+x0E8N/Cn8Y2CMXFcDZcnPx7M2i1hGNKuNIufJfrrtmCz8Zg
+          objqr79Bx1kNFy6j1qfezXlbK+hOdMUpJIGP8r7mEkXVo8fKXcQXzQLbyaO1tKUF
+          4cBf8Ee2uJCkLhLLTqLjIz8yyUFTCRmfRpBe10LZQguKcZRswYcORwVLscsYEFJG
+          blUmsGx3sojL1BwGhDgvvUNObdzTwHT8PWpkLseeI/ROoxbF5e8nApbBHaHpAgMB
+          AAGjUzBRMB0GA1UdDgQWBBTQc7uu4OFyFUrXB42Nvi9rGcLPMDAfBgNVHSMEGDAW
+          gBTQc7uu4OFyFUrXB42Nvi9rGcLPMDAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+          DQEBCwUAA4IBgQCJtMz+yqJcPqgFrGdw0huTKLJAYPExQsm9fe7bbtqXldmqrDbY
+          DAPKN9TOpz2zj/IUeEe694YjRoAate2iFbrEhf4T7d8pr3KMQV8sP6MDR2265yXn
+          KdaUkbiH3k7C1NugeRxMu7LG0iggBRTiLenS4YFLi5VqnDT7uTK2zQZgozAaQt6c
+          0fnzjvh/UkuQjMaXzhfhqpSsjJCDCi5QOHgYkngnFg826Fe2EXK2/egTM27XabuZ
+          6fONNRIDVn9wuS3JXsSZtGUPxCv4chkt8WxRhsQWDYdaj0LwVYERuSfh1TZ6qJiE
+          lCHkn8/93DDdfJAv3kW8L+RPbZxDoZbgvLNEwwUYD8kj1IU/N6d0JdK4ozr+xu4x
+          P10Gj6Cz2A/MiG1FyFb/xjiea4yZzAjklFixeP+mid38ENRacw54V9NPadvouf2B
+          smG8wTQ4twO5azvixEe2ffyeufw/APDb7kC4F/LqFHiGGBHHIbYa4aWAIuoE3SvE
+          ++OMTlKZNgw5piQ=
+          -----END CERTIFICATE-----
+          R17_CERT
+          tar -C "$RUNNER_TEMP/thara-r17-evidence" -czf "$RUNNER_TEMP/thara-r17.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r17.tar.gz" -out "$RUNNER_TEMP/thara-r17.cms" -outform DER "$RUNNER_TEMP/thara-r17-cert.pem"
+      - name: Retain encrypted R17 evidence only
+        uses: actions/upload-artifact@v4
+        with:
+          name: r17-final-private-review-encrypted
+          path: ${{ runner.temp }}/thara-r17.cms
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - name: Remove private generated evidence
+        if: always()
+        run: |
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r17-evidence"
+          rm -f "$RUNNER_TEMP/thara-server.log" "$RUNNER_TEMP/thara-r17.tar.gz" "$RUNNER_TEMP/thara-r17.cms" "$RUNNER_TEMP/thara-r17-cert.pem"
+# Public repository: encrypted evidence only; private key remains outside GitHub.

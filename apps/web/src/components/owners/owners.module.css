@@ -94,3 +94,154 @@
   .letter { padding: var(--space-4); }
 }
 @media (prefers-reduced-motion: reduce) { .faqList summary svg { transition: none; } }
+
+/* R16: independent owner-facing layout and a readable responsibility journey. */
+.heroCopy h1 { font-size: var(--type-display); line-height: var(--leading-display); }
+.heroArt { border-block-start: 0; border-inline-end: clamp(var(--space-2),2vw,var(--space-5)) solid var(--color-sand); }
+.questionList li p, .scopeList dd, .steps p { overflow-wrap: anywhere; }
+.methodArt { border-inline-start: var(--line-hair) solid var(--color-border); padding-inline-start: var(--space-4); }
+.scopeList > div { padding-block: var(--space-6); }
+.stepDetails { margin: var(--space-4) 0 0; display: grid; gap: var(--space-2); border-block-start: var(--line-hair) solid var(--color-rule); padding-block-start: var(--space-3); }
+.stepDetails div { display: grid; gap: var(--space-1); }
+.stepDetails dt { font-size: var(--type-caption); color: var(--color-muted); }
+.stepDetails dd { margin: 0; font-size: var(--type-ui); color: var(--color-olive); overflow-wrap: anywhere; }
+.letter { border-inline-start: 0; border-block-start: var(--space-1) solid var(--color-olive); }
+.letter .message { border-block-end: var(--line-hair) solid var(--color-rule); padding-block-end: var(--space-5); }
+.letter :global(.button) { text-decoration: none; }
+.page :global(.button) > span, .page :global(.text-link) > span { min-inline-size: 0; overflow-wrap: anywhere; }
+@container owners (min-width: 44rem) and (max-width: 63.999rem) {
+  .heroInner { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+  .heroCopy h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+  .method { grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; }
+}
+@container owners (min-width: 64rem) {
+  .heroInner { grid-template-columns: minmax(0,5fr) minmax(0,7fr); min-block-size: 70svh; gap: var(--grid-gap); }
+  .heroCopy h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+  .scopeInner { display: grid; grid-template-columns: minmax(0,4fr) minmax(0,8fr); gap: var(--space-12); align-items: start; }
+  .scopeList { margin-block: 0; }
+  .scopeList > div { grid-template-columns: minmax(0,1fr); gap: var(--space-2); }
+  .scopeList dd { padding-inline-start: var(--space-12); }
+}
+@media (max-width: 599px) {
+  .hero { padding-block: var(--space-8); }
+  .heroCopy h1 { font-size: var(--type-h1); line-height: var(--leading-h1); }
+  .heroArt { max-inline-size: min(100%, 44svh); margin-inline: auto; }
+  .methodArt { padding-inline-start: 0; border-inline-start: 0; }
+}
+@media (max-width: 359px) { .letter { padding-inline: var(--space-3); } }
+
+
+/* R16.1 / M28: owner-first opening, editorial questions and honest method.
+   O04 stays absent without OW-10/11 proof. No changes to O05–O09. */
+.page [data-owner-scene="O01"] { padding-block: clamp(24px,4svh,48px); }
+.page [data-owner-scene="O01"] .heroCopy { gap: var(--space-3); overflow-wrap: anywhere; }
+.page [data-owner-scene="O01"] .heroCopy h1 { color: var(--color-stone); }
+.page [data-owner-scene="O01"] .heroCopy h1 span { color: var(--color-stone); }
+.page [data-owner-scene="O01"] .heroCopy .lead { color: var(--color-stone); }
+.page [data-owner-scene="O01"] .heroCopy .notice, .page [data-owner-scene="O01"] .chapter, .page [data-owner-scene="O01"] figcaption { color: var(--color-dark-muted); }
+.page [data-owner-scene="O01"] .heroCopy :global(.button) { background: var(--color-stone); color: var(--color-olive); text-decoration: none; min-block-size: 44px; }
+.page [data-owner-scene="O01"] .heroArt { border: 0; }
+.page [data-owner-scene="O01"] .heroArt [data-detail-image] { position: relative; padding-inline-start: 5%; background: var(--color-sand); }
+.page [data-owner-scene="O01"] [data-owner-edge] { position: absolute; inset: 0; background: var(--color-sand); pointer-events: none; z-index: 1; }
+.page [data-owner-scene="O02"] .questionList li { padding-block: var(--space-5); }
+.page [data-owner-scene="O03"] .methodArt { border-inline-start: 0; padding-inline-start: 0; }
+@container owners (min-width: 64rem) {
+  .page [data-owner-scene="O01"] .heroInner { grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--grid-gap); min-block-size: 60svh; }
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: clamp(2.75rem,6.11vw,5.5rem); line-height: 1.2273; }
+  .page [data-owner-scene="O01"] .lead { font-size: 1.5rem; line-height: 1.6667; max-inline-size: 32rem; }
+  .page [data-owner-scene="O03"] { grid-template-columns: minmax(0,5fr) minmax(0,7fr); }
+}
+@container owners (min-width: 44rem) and (max-width: 63.999rem) {
+  .page [data-owner-scene="O01"] .heroInner { gap: var(--space-6); }
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: clamp(2rem,5vw,3.5rem); line-height: 1.2857; }
+}
+@media (max-width: 599px) {
+  .page [data-owner-scene="O01"] { padding-block: var(--space-5); }
+  .page [data-owner-scene="O01"] .heroInner { gap: var(--space-5); }
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: 2.625rem; line-height: 1.3333; }
+  .page [data-owner-scene="O01"] .heroCopy .lead { font-size: 1.25rem; line-height: 1.7; }
+  .page [data-owner-scene="O01"] .heroArt [data-detail-image] { padding-inline-start: 0; }
+  .page [data-owner-scene="O02"], .page [data-owner-scene="O03"] { padding-block: var(--space-12); gap: var(--space-5); }
+  .page [data-owner-scene="O02"] h2 { font-size: 2.125rem; line-height: 1.3529; }
+  .page [data-owner-scene="O02"] .questionList li { padding-block: var(--space-4); }
+}
+@media (max-width: 359px) {
+  .page [data-owner-scene="O01"] .heroCopy h1 { font-size: 2.125rem; line-height: 1.3529; }
+  .page [data-owner-scene="O01"] .heroCopy :global(.button) { inline-size: 100%; }
+}
+
+
+/* R16.2 / M29: approved scope is absent. Render questions, never a pretend
+   responsibility matrix. O05 remains fully readable with no interaction. */
+.page [data-owner-scene="O05"] .scopeInner { display: grid; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--space-6); }
+.page [data-owner-scene="O05"] .scopeList { margin: 0; }
+.page [data-owner-scene="O05"] .scopeList > div { gap: var(--space-3); padding-block: var(--space-5); }
+.page [data-owner-scene="O05"] .scopeList dd { padding: 0; margin: 0; line-height: 1.75; }
+.page [data-owner-scene="O05"] .scopeIntro > p:last-child { max-inline-size: 34rem; }
+.scopeAction { justify-self: start; min-block-size: 44px; }
+.page [data-owner-scene="O06"] .stepDetails dt { color: var(--muted); }
+.page [data-owner-scene="O06"] .stepDetails dd { font-size: 1rem; line-height: 1.6; }
+.page [data-owner-scene="O06"] .steps li { overflow-wrap: anywhere; }
+.page [data-owner-scene="O06"] .steps h3 { font-size: var(--type-h3); line-height: var(--leading-h3); }
+.page [data-owner-scene="O07"] summary { min-block-size: 56px; font-size: 1rem; line-height: 1.5; }
+.page [data-owner-scene="O07"] summary svg { transition: transform 180ms var(--ease-state, ease-out); }
+.page [data-owner-scene="O07"] details > p { font-size: 1rem; line-height: 1.75; }
+@container owners (min-width: 64rem) {
+  .page [data-owner-scene="O05"] .scopeInner { grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: var(--grid-gap); row-gap: var(--space-8); }
+  .page [data-owner-scene="O05"] .scopeIntro { grid-column: 1/6; max-inline-size: none; }
+  .page [data-owner-scene="O05"] .scopeList { grid-column: 1/-1; }
+  .page [data-owner-scene="O05"] .scopeList > div { grid-template-columns: minmax(0,4fr) minmax(0,8fr); align-items: baseline; gap: var(--space-8); }
+  .page [data-owner-scene="O05"] .scopeList dd { grid-column: 2; }
+  .page [data-owner-scene="O05"] .scopeAction { grid-column: 1/-1; }
+  .page [data-owner-scene="O06"] .steps { gap: var(--grid-gap); }
+  .page [data-owner-scene="O06"] .stepDetails { margin-block-start: var(--space-4); }
+}
+@media (max-width: 599px) {
+  .page [data-owner-scene="O05"], .page [data-owner-scene="O06"], .page [data-owner-scene="O07"] { padding-block: var(--space-12); }
+  .page [data-owner-scene="O05"] .scopeList > div { padding-block: var(--space-4); }
+  .page [data-owner-scene="O05"] .scopeList dt { font-size: var(--type-h3); gap: var(--space-2); }
+  .page [data-owner-scene="O06"] .journeyTrack { margin-block-start: var(--space-5); }
+  .page [data-owner-scene="O06"] .steps { gap: var(--space-6); padding-inline-start: var(--space-4); }
+  .page [data-owner-scene="O06"] .steps li { position: relative; }
+  .page [data-owner-scene="O06"] .steps li::before { content: ""; position: absolute; inset-inline-start: calc(-1 * var(--space-4) - 4px); inset-block-start: .5rem; inline-size: 7px; block-size: 7px; background: var(--color-olive); }
+  .page [data-owner-scene="O07"] { gap: var(--space-5); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page [data-owner-scene="O07"] summary svg { transition: none; }
+}
+
+
+/* R16.3 / M30: static owner handoff per DEC-V1-STATIC-01.
+   A real, explicit external action, not a simulated submission or receipt. */
+.page [data-owner-scene="O08"] { align-items: start; scroll-margin-block-start: var(--space-5); }
+.page [data-owner-scene="O08"] .partnerCopy { gap: var(--space-3); }
+.page [data-owner-scene="O08"] .partnerCopy h2 { margin-block: var(--space-2); }
+.page [data-owner-scene="O08"] .letter { border: 1px solid var(--color-border); border-block-start: 3px solid var(--color-olive); gap: var(--space-4); }
+.page [data-owner-scene="O08"] .letterTop { align-items: baseline; }
+.page [data-owner-scene="O08"] .letterTop h3 { color: var(--color-olive); font-family: var(--font-display); font-size: var(--type-h3); line-height: var(--leading-h3); margin: 0; }
+.letterBody { display: grid; gap: var(--space-3); min-inline-size: 0; }
+.page [data-owner-scene="O08"] .message { margin: 0; font-size: clamp(1.25rem,2.4vw,1.75rem); line-height: 1.6; padding-block-end: var(--space-4); }
+.ownerDetails { margin: 0; padding-inline-start: 1.25em; display: grid; gap: var(--space-2); }
+.page [data-owner-scene="O08"] .letter > :global(.button) { min-block-size: 52px; text-decoration: none; justify-self: start; }
+.ownerRecovery { border-block-start: var(--line-hair) solid var(--color-rule); padding-block-start: var(--space-4); display: grid; gap: var(--space-2); }
+.ownerRecovery :global(.text-link) { justify-self: start; min-block-size: 44px; }
+.page [data-owner-scene="O08"] .notice :global(.text-link) { min-block-size: 44px; }
+.page [data-owner-scene="O09"] h2 { font-family: var(--font-display); font-size: clamp(2.125rem,4.45vw,4rem); line-height: 1.25; max-inline-size: 13ch; }
+.page [data-owner-scene="O09"] .finaleActions { gap: var(--space-3); }
+.page [data-owner-scene="O09"] .finaleActions :global(.button) { min-block-size: 44px; text-decoration: none; }
+@container owners (min-width: 64rem) {
+  .page [data-owner-scene="O08"] { grid-template-columns: repeat(12,minmax(0,1fr)); column-gap: var(--grid-gap); }
+  .page [data-owner-scene="O08"] .partnerCopy { grid-column: 1/5; }
+  .page [data-owner-scene="O08"] .letter { grid-column: 5/13; padding: clamp(24px,3vw,48px); }
+  .page [data-owner-scene="O09"] .finaleInner { grid-template-columns: minmax(0,7fr) minmax(0,5fr); }
+}
+@media (max-width: 767px) {
+  .page [data-owner-scene="O08"], .page [data-owner-scene="O09"] .finaleInner { gap: var(--space-5); padding-block: var(--space-12); }
+  .page [data-owner-scene="O08"] .letter { padding: var(--space-4); }
+  .page [data-owner-scene="O08"] .letter > :global(.button) { justify-self: stretch; inline-size: 100%; }
+  .page [data-owner-scene="O09"] h2 { font-size: 2.125rem; line-height: 1.3529; max-inline-size: 100%; }
+}
+@media (max-width: 359px) {
+  .page [data-owner-scene="O08"] .letter { padding-inline: var(--space-3); }
+  .page [data-owner-scene="O09"] .finaleActions :global(.button) { justify-self: stretch; inline-size: 100%; }
+}

@@ -5,3 +5,55 @@
 H01–H05 محفوظة؛H06 معرض RTL متحكم به، هاتف مستقل،420ms بعد decode،native dialog240/180 وبديل HTML،واختبار ذاكرة يثبت 628 عنصراً/445 مستمعاً بعد 300 اختيار/30 حوار بعد warmup.98e2e+4unit و 18 حالة محركات و 22 هندسة+8 حجب خطوط و 5 تصدير ثابت Pass-lab. كل 12LHR محفوظة؛ست عينات R07 درجتها 100/maxTBT70ms. لا اعتماد فني ذاتي أو ضمان FPS/fieldCWV.
 
 DEC-V1-STATIC-01 ثابت: تسويق واستفسارواتساب للأربع؛لا engine/DB/admin/payment أو mandatoryVercel. R07-REVIEW.md و evidence/r07 المرجع؛/opening?review=r07 ضمن Cloud المصادق؛اللوحات والملفات الأصلية في الصفحة الخاصة «ثرا R07 معرض الصور» والإيصال. الصور والحقائق والفيديو النهائي والأجهزة/AT/ثبات الأداء للقبول النهائي. التالي مراجعة المالك R07 فقط؛لا تفويض لاحق أو دمج أو نشر.
+
+## Developer 02 — current branch override (2026-12-16)
+
+On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
+
+
+## R13-only refinement gate — 2026-12-16
+Candidate `f546fa1b72e4af4a84dc5d540736efdc0fa623e4` on PR34; source changes made only to collection page/component/CSS/motion/tests and scoped CI. CI results and protected visual review pending. Owner instructed stop at R13; do not start R14 or integrate/publish. See DEVELOPER-02-QUALIFICATION.md for exact changes and open gates.
+
+
+## R14 checkpoint — latest scope
+R13 numeric lab and 12/12 passed in run 49873059928. R14 owner authorized and application candidate 2126728be2738f549519bad860e84367fba6db47 saved, scoped CI candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122. Run 49878475298 pending final results. See DEVELOPER-02-QUALIFICATION.md scene table. No R15, R19, merge or publication.
+
+
+## R15.B latest checkpoint
+R14 automated SUCCESS 13/13, run 49878475298. R15.B only: source candidate 1980eedd0c1b39123c62fc19185529a23c6c739e; CI candidate 544b16985c70a84b231eb74ce85168c7c8c89396, run 49880104507 pending. Scope/traceability in DEVELOPER-02-QUALIFICATION.md. No R15.C/D polish, merge or deployment. VL-B/approved photography and artistic acceptance remain open.
+
+
+## R15.B — corrected candidate verified
+Run 49881102528 SUCCESS, 12/12. Head of application candidate cc4faa367ea76db82e3d78db04fba2156eadafc7. Corrected four-size openings reviewed; full 1280px desktop image, resource budgets pass in lab, encrypted artifact 17037114472. Intermediate page gate only; final assets/facts and three-way comparison pending. Stop at B. Next M26/R15.C after explicit owner instruction.
+
+
+## R15.C source checkpoint
+Owner authorized M26. R15.B corrected intermediate candidate verified previously. C application 15e4fc437224df6bdce022883240405761bb7757 / CI 51ac0366ab98c80ab68f952a87e14882b6b20ba9, run 49882493467 pending. See qualification scene table. No D or deployment. Real VL-C/photo rights and visual gate open.
+
+
+## R15.C QA correction checkpoint
+Run 49882493467 passed 13/13, but 1440/768 initial image transfer exceeded 320KB. Four-size visual evidence also exposed 320 primary CTA below fold and desktop gallery ratio conflict. C-only corrective candidate a89656da8e8b70796b298aacf241c7cd180aed35; run 49883556559 pending. See qualification log. D not started. Real photography, VL-C and final art approval remain open.
+
+
+## R15.D source checkpoint
+Corrected C passed 13/13 (49883556559) and four-size openings/desktop overview inspected; lab resource budgets pass. Owner authorized M27. D application dab988fac3aa7d26d4a70aecd39fedd73776bc20 / CI ef0c924cdb07c5289cd945aba63b3844f960b74b, run 49886805521 pending. Nine D scenes refined; full R15 regression plus same-commit comparison configured. Final VL/photos/rights and comparative visual gate open. No R16 or publication.
+
+
+## R16.1 source checkpoint
+R15 31/31 and D visual comparison reviewed; qualified for intermediate progression, actual property identities/rights and final metrics still blocked. Explicit owner R16 authorization. M28/O01–04 source refined, O04 omitted for lack of OW proof; source c66a8b9dae2c3da0a0fbd05755b7699add2fee2f, CI 8e853778843c35809fe28c9e1cc09c5166247167, run 49890077085 pending. M29/M30/M31 pending. No R17/merge/publication.
+
+
+## R16.2 source checkpoint
+R16.1 9/9 passed, lab budgets and four-size openings/O02/O03 reviewed. O05–07 source refined with discussion-only scope, 30%/420ms line, native FAQ. CI candidate ea49d24de843dcdfa7557bcd3829846f55eccd78 / run 49890957402 pending verification. O08–09/M30 and R16.close/M31 not started. OW approvals remain blocked.
+
+
+## R16.3 source checkpoint
+R16.2 retry passed 11/11; O05–07 four-size scenes reviewed, skip-link crop anomaly recorded for follow-up. O08–09 source refined with static owner WhatsApp letter, recovery and pending privacy link, exact shadow finale; no real data or receipt. CI candidate 2340b7166b61aec45953d0ac48c5f27bb7e41f34 / run 49893049359 awaiting verification. R16.close, OW approval, real owner comprehension and final integration remain open.
+
+
+## R16.close integration audit
+R16.3 passed 13/13 and four-size O08/O09 visual review, mocked failure/retry evidence inspected. R16 standalone preview qualified subject to outstanding audit tests. **R16.close blocked**: PR33 H11 at b8984b3598d230b70dfa91b65b51115abddc2d64 uses direct wa.me rather than /owners; PR34 has old R07 homepage stub. No same-candidate H11 journey possible. Audit-only tests b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 verify skip focus/viewport and privacy/back navigation. No owner application or homepage changes. OW/real media/approved policy and device/field tests pending. Need coordinated H11 correction, no R17 yet.
+
+## R17 — final private qualification
+R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
+R17-DELIVERY.md supersedes prior incomplete checkpoints.

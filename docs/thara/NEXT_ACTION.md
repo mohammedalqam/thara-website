@@ -5,3 +5,55 @@
 الأصول الحالية مأذونة للمعاينة؛صور A/حقوقها وترتيبها الحقيقي والفيديو والحقائق النهائية مطلوبة في بوابة القبول النهائي. الأجهزة الفعلية و AT و fieldCWV وملاحظات CPU4 مفتوحة. لا تجعل كل مواد الإطلاق شرطاً لمراجعة R07 الحالية. لا main merge أو إنتاج/DNS/استضافة أو بيانات أو إشعارات حقيقية دون تفويض منفصل.
 
 اقرأ R07-REVIEW.md و PROJECT_STATE.json و DEC-V1-STATIC-01.md وإيصال التسليم قبل أي استئناف؛أحدث كود 4c7521f والسجلات اللاحقة في PR25،والقبول السابق c8c78a8.
+
+## Developer 02 — current branch override (2026-12-16)
+
+On the independent branch `codex/developer-02-r13-r17-qualification` only: R13–R17 internal-page refinement is authorized by the latest owner instruction. PR34 is draft against PR31. Current progress is SOURCE ONLY, not qualified. The preceding R07 status is historical. See `DEVELOPER-02-QUALIFICATION.md` for the current source changes, runtime blockers and next action. Next: authenticate development runtime, prepare authorized private media, and qualify R13–R17 on actual browser viewports before any acceptance. No R18/R19, homepage integration, main merge or public release.
+
+
+## Current override: R13 refinement
+Inspect scoped CI for `f546fa1b72e4af4a84dc5d540736efdc0fa623e4`, capture and visual review before acceptance. Await owner review and explicit next-page instruction. No R14/R18/R19 or deployment. Do not use the prior 64/64 result as proof for this candidate.
+
+
+## Latest next action — R14 only
+Verify run 49878475298 on candidate 9f278ec47e995eea75d74c2e543ac28ac0e99122, inspect protected captures if available and log remaining gates; don't mistake prior R13 run for R14. Stop before R15.B until separate explicit instruction. R14 final assets/rights, VL-A facts and visual acceptance remain open.
+
+
+## Latest next action — R15.B only
+Verify run 49880104507 on candidate 544b16985c70a84b231eb74ce85168c7c8c89396, fix B-only failures if any, inspect protected B captures and log gate. Stop before M26/R15.C until owner approval. Final approved facts/images and side-by-side comparison remain blocked by VL records and later stages. No publication.
+
+
+## Latest stop gate — B verified
+R15.B corrected candidate cc4faa367ea76db82e3d78db04fba2156eadafc7 / run 49881102528 SUCCESS, 12/12, four-size opening review complete. Do not rework R13/R14/B. On explicit next-page authorization implement R15.C/M26 only; no D, R16, integration or deployment. Maintain missing VL/approved assets as separate gates.
+
+
+## Latest next action — R15.C only
+Check run 49882493467 on 51ac0366ab98c80ab68f952a87e14882b6b20ba9, fix any C-specific failures, inspect encrypted four-size and motion captures, compare B/C, record evidence. Stop before M27/D until explicit owner authorization. Keep all final assets/rights/slug and launch gates separate.
+
+
+## R15.C latest verification gate
+Verify 49883556559 against a89656da8e8b70796b298aacf241c7cd180aed35. Corrected resource budgets, 320 CTA and V10 ratio are mandatory, then inspect new private evidence. Earlier 13/13 not final. Stop before R15.D; no merge/deploy. Actual property photographs and rights remain blockers.
+
+
+## Latest next action — D and R15 comparison only
+Verify 49886805521 on ef0c924cdb07c5289cd945aba63b3844f960b74b. Fix D-specific failures if any, inspect D four-size/motion captures and B/C/D same-commit comparative captures, log R15 intermediate gate. Final VL and approved imagery remain blocked. Stop before M28/R16; no merge or deployment.
+
+
+## Latest next action — R16.1 / M28
+Check run 49890077085 on 8e853778843c35809fe28c9e1cc09c5166247167. Inspect nine tests, four-size opening and O02/O03 overview, 540/320ms evidence, budgets. Correct failures before M29. O04 absent until OW-10/11. Do not redesign O05–09 or R17 until applicable gate/authorization; no public deploy. V1 WhatsApp handoff replaces backend receipt; no invented service evidence.
+
+
+## Latest next action — M29 / R16.2
+Verify 49890957402, eleven expected browser cases, lab budgets, O05–07 protected screenshots and motion. Correct actual defects. Stop at M29 gate before M30/O08–09; final OW remains open. No R17, merge or publication.
+
+
+## Latest next action — R16.3 / M30
+Verify 49893049359, expected 13 R16 browser cases, four-size lab budgets, O08–09 scene captures, normal/reduced scroll and mocked 320 external failure/retry evidence. Correct actual defects and inspect skip-link behavior before final page acceptance. No real WA message, form, API or receipt. Stop at intermediate M30 gate before M31/R16.close; no R17/publication/merge.
+
+
+## Latest next action — R16.close / M31
+Verify audit-only run on b9c22c8e0e490a254e831a0ed4d69d3ee7501fb7 (15 owner cases). H11 source mismatch confirmed on PR33 b8984b3598d230b70dfa91b65b51115abddc2d64: direct WA bypasses owner page. Manager/developer-01 must correct H11 primary route to /owners (same tab) under separate authorization and then prove H11→O01→O08→mock WA in one private integrated candidate. Do not claim complete R16.close, begin R17, merge or deploy. Static decision removes receipt/server/spam requirement; actual OW/legal approval outstanding.
+
+## Current stop gate — R17 delivered for owner review (2026-12-18)
+R17 (M32) private preview qualification complete; ready for owner review, not owner-accepted or production-ready. Runtime a9d0dfe5371ed9bacd08e572cdddbea8886e44c1, run 50328111508 SUCCESS: 90/90 Chromium (12 R13, 13 R14, 30 R15, 15 R16, 20 R17), 4/4 unit, build/typecheck/lint 0 errors/2 inherited warnings, static export and fixture-host HTTP404 pass. Four-width visuals and draft prints reviewed. Actual policy/content approval, final assets/rights, physical devices/AT, full performance and final host remain open. H11/PR33 integration explicitly carried to R19 only; R19 not started. No main merge or public deployment.
+Await explicit owner review/acceptance. Only after a separate authorization may the next developer use R19-HANDOFF-FROM-R17.md. R18/R19/R21 not started. Do not merge, publish, or redesign accepted-scope pages unnecessarily.
