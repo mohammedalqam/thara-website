@@ -1,0 +1,141 @@
+name: THARA R19 focused navigation and cross-engine fallback
+
+on:
+  push:
+    branches:
+      - codex/r19-unified-integration
+    paths:
+      - '.github/workflows/thara-r19-focused.yml'
+      - 'docs/thara/qa/r19-navigation-fallback.mjs'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thara-r19-focused
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/codex/r19-unified-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      THARA_PREVIEW_ONLY: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+      - name: Install locked web dependencies
+        working-directory: apps/web
+        run: |
+          npm install --global npm@11.19.1
+          node --version
+          npm --version
+          npm ci --no-audit --no-fund
+      - name: Build and essential source checks
+        working-directory: apps/web
+        run: |
+          npm run build
+          npm run typecheck
+          npm run lint
+          npm test
+      - name: Prepare all transient fixtures
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          ffmpeg -version
+          python -m venv "$RUNNER_TEMP/thara-py"
+          "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
+          export THARA_MEDIA_OUT="$PWD/apps/web/public/preview-media"
+          for script in preview-media place-media featured-media gallery-fixtures home-complete-fixtures collection-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
+            "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
+          done
+          # Intermediate film frames and contact sheets are not site assets.
+          rm -rf "$THARA_MEDIA_OUT/desktop" "$THARA_MEDIA_OUT/mobile"
+          rm -f "$THARA_MEDIA_OUT"/first-*.png "$THARA_MEDIA_OUT"/R04-A-*.png
+      - name: Install Chromium
+        working-directory: apps/web
+        run: |
+          npx --no-install playwright install --with-deps chromium
+          CHROMIUM_PATH="$(node -p 'require("@playwright/test").chromium.executablePath()')"
+          printf 'CHROMIUM_PATH=%s\n' "$CHROMIUM_PATH" >> "$GITHUB_ENV"
+      - name: Focused navigation, visual and fallback checks
+        working-directory: apps/web
+        run: |
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for i in {1..45}; do curl --fail --silent http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          curl --fail --silent http://127.0.0.1:3000/ >/dev/null
+          set +e
+          npm run test:e2e -- --reporter=line tests/e2e/r19-integration.spec.ts 2>&1 | tee "$RUNNER_TEMP/thara-r19-evidence/focused-tests.log"
+          focused_status=$?
+          node ../../docs/thara/qa/r19-navigation-fallback.mjs chromium 2>&1 | tee "$RUNNER_TEMP/thara-r19-evidence/chromium-navigation.log"
+          fallback_status=$?
+          node tests/lab/r19-delivery.mjs
+          visual_status=$?
+          npx --no-install playwright install --with-deps webkit
+          webkit_install_status=$?
+          webkit_status=1
+          if test "$webkit_install_status" -eq 0; then
+            node ../../docs/thara/qa/r19-navigation-fallback.mjs webkit 2>&1 | tee "$RUNNER_TEMP/thara-r19-evidence/webkit-navigation.log"
+            webkit_status=$?
+          fi
+          echo "Focused=$focused_status chromium fallback=$fallback_status visual=$visual_status webkit=$webkit_status"
+          test "$focused_status" -eq 0 && test "$fallback_status" -eq 0 && test "$visual_status" -eq 0 && test "$webkit_status" -eq 0
+      - name: Encrypt private review evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
+          cat > "$RUNNER_TEMP/thara-r19-cert.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEJzCCAo+gAwIBAgIUbqJZbduXKXE/zsO3nJh3FNKRG3swDQYJKoZIhvcNAQEL
+          BQAwIzEhMB8GA1UEAwwYVEhBUkEgUjE5IHByaXZhdGUgcmV2aWV3MB4XDTI2MTIx
+          ODE2MDAzNVoXDTI2MTIyNTE2MDAzNVowIzEhMB8GA1UEAwwYVEhBUkEgUjE5IHBy
+          aXZhdGUgcmV2aWV3MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA72lT
+          TBr3WoGeSOXX3xt5KM7MPikdJgi3+/e/YwkGs9JPlNKaZfBANWFedYL30C5AVHBu
+          2YdTlzqR3Pf9LpkQB3sGMmK36i8syoiMutBeZamwoRhCey3gC2g9baUB54tLFG1O
+          7GvHnQnVeuXu5piJ2AYziuA1K2qtJjuvFUlwphCfGmuJZi5+auPsr4YpsR5EGa66
+          wxtWWAEvkik3dUlhAgoJipWsscELabMaJH/blmpqnYvfSEBosYzrrqKjwD2eMibj
+          WBzs3MxHbKaDH/rIxZ2gYifPmLTNGzMn+LaryE5OTlcjI3SGnj6EFk0cYjaqqhfH
+          wPIMXiNxfRPBk6aPDP8qpTkowwhxs0KQyqD1xXmGX8fusMwdfZKXckqZmGnHYPBS
+          9dQpVaFL7BmrkjDnKmkIihCNWHJTv7OLKQbMx+mQfq/UAzpxCtgIodl6gN24NmpV
+          DOwZe+ZP5nwolMMqOpySf/XKYhWs5+eL3BPLpgLROThPNDcrvU1gksvuAXi/AgMB
+          AAGjUzBRMB0GA1UdDgQWBBT0hhtO9w0u1NgdzDhHV/yiJcOR4TAfBgNVHSMEGDAW
+          gBT0hhtO9w0u1NgdzDhHV/yiJcOR4TAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+          DQEBCwUAA4IBgQDgDUnJCDx3nBR4zLj0OgrskmdZPrWRuqivNkPGodFBBgrr4fiT
+          cIS1i7fyaSB5Qy+a+My8OfvnkHs/pXiFQnbk6kkbua6ecCsg8rFN8u3fn4/mHwNA
+          daB8tdk2f881RsHi2mai8uivC3pyX7IfGLKRymOyywtPChw++PnPj9YF0jWMJjVD
+          p2kWfrtZdYvdujVMmF06yjD37UIJeLMd6CutUS+F4+KL0JWA2tNHk1mgwF9xIswy
+          AQZLM7ARCor/w7NKfEoOVYHM4JdDrVLdSICa14jgW5DNSH3bKwdDnUwFX2Q6PwgA
+          er490MmAedXfuzVScojZkKMNc7Wq0Srnn0KtfDKgaeNMIEkXmQL4l8HFxWpFs11c
+          sPoMEoFrQ2/Y9GVkHa9XmhRz7VW3r11kjDr6EhxCe11gSPfeCPvs46l4DAQ+Vilo
+          X/L9qBM6E9haXiguRRRHF6bqd/DOf3PakCQ7ZBrrvflTCcVdQ5xtzmw2qroLe33R
+          cNVYvADFrDUasI8=
+          -----END CERTIFICATE-----
+          CERT
+          tar -C "$RUNNER_TEMP/thara-r19-evidence" -czf "$RUNNER_TEMP/thara-r19.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r19.tar.gz" -out "$RUNNER_TEMP/thara-r19.cms" -outform DER "$RUNNER_TEMP/thara-r19-cert.pem"
+      - name: Retain encrypted evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r19-focused-private-review-encrypted
+          path: ${{ runner.temp }}/thara-r19.cms
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+      - name: Remove generated private data
+        if: always()
+        run: |
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r19-evidence"
+          rm -f "$RUNNER_TEMP/thara-r19.tar.gz" "$RUNNER_TEMP/thara-r19.cms" "$RUNNER_TEMP/thara-r19-cert.pem" "$RUNNER_TEMP/thara-r19-tests.log" "$RUNNER_TEMP/thara-server.log"
