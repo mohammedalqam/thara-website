@@ -52,7 +52,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/thara-py"
           "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
-          for script in collection-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
+          for script in collection-fixtures gallery-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
             "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
           done
           echo "Internal-page fixtures prepared on runner only."
