@@ -1,5 +1,5 @@
+import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { VillaPicture } from "@/components/villa/villa-picture";
@@ -16,17 +16,7 @@ export const metadata: Metadata = {
 export default function OwnersPage() {
   return (
     <div className={styles.page}>
-      <a className="skip-link" href="#owners-title">تجاوز إلى المحتوى</a>
-      <header className={styles.header}>
-        <div className={`container ${styles.headerInner}`}>
-          <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
-          <nav aria-label="تنقل الملاك" className={styles.nav}>
-            <Link href="/villas" prefetch={false}>مجموعة الفلل</Link>
-            <a href="#owners-title" aria-current="page">خدمات الملاك</a>
-          </nav>
-          <a href="#partner" className="text-link"><span>ابدأ الحديث معنا</span> <Icon name="arrow" /></a>
-        </div>
-      </header>
+      <SiteHeader current={"owners"} skipTo="owners-title" action={{ href: "#partner", label: "ابدأ الحديث معنا" }} />
       <main>
         <section data-owner-scene="O01" data-theme="dark" className={styles.hero} aria-labelledby="owners-title">
           <div className={`container ${styles.heroInner}`}>
@@ -61,7 +51,7 @@ export default function OwnersPage() {
             <h2 id="owners-method">المكان أولاً.<br />ثم طريقة تقديمه.</h2>
             <p className={styles.lead}>لكل فيلا تفاصيلها، ولكل مالك أولوياته.</p>
             <p>نناقش تفاصيل فيلتكم وأهدافكم ونحدد نطاق تعاون مناسب قبل البدء. لا نضع خدمة أو التزاماً ضمن الاتفاق قبل أن يكون واضحاً للطرفين.</p>
-            <Link href="/villas" className="text-link" prefetch={false}><span>تعرّفوا إلى مجموعة ثرا</span> <Icon name="arrow" /></Link>
+            <a href="/villas" className="text-link"><span>تعرّفوا إلى مجموعة ثرا</span> <Icon name="arrow" /></a>
           </div>
           <VillaPicture photo={ownerRefinementMedia.method} caption={ownerPreview.imageNotice} className={styles.methodArt} compactDesktop responsiveSizes={{desktop:"(min-width: 1440px) 720px, 55vw",mobile:"(min-width: 704px) 46vw, calc(100vw - 40px)"}} />
         </section>
@@ -153,13 +143,7 @@ export default function OwnersPage() {
               <a href={ownerInquiryHref} data-owner-inquiry className="text-link" target="_blank" rel="noopener noreferrer"><span>واتساب الملاك</span> <Icon name="arrow" /></a>
             </div>
           </div>
-          <footer className={`container ${styles.footer}`}>
-            <Link href="/opening" className="wordmark" prefetch={false}>ثرا</Link>
-            <span>أريحا، فلسطين</span>
-            <Link href="/about" prefetch={false} className="text-link">عن ثرا</Link>
-            <Link href="/contact" prefetch={false} className="text-link">تواصل معنا</Link>
-            <Link href="/villas" className="text-link" prefetch={false}><span>مجموعة الفلل</span> <Icon name="arrow" /></Link>
-          </footer>
+          <SiteFooter current={"owners"} />
         </section>
       </main>
       <OwnersMotion />

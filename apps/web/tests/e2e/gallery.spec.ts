@@ -584,8 +584,8 @@ test("R07: client-side route Back restores the committed photo; a fresh reload s
   await ready(page);
   await choice(page, 3).click();
   await index(page, 3);
-  await page.locator('#preview-scope a[href="/design-system"]').click();
-  await page.waitForURL("**/design-system");
+  await page.locator('footer a[href="/contact"]').click();
+  await page.waitForURL("**/contact");
   await page.goBack();
   await index(page, 3);
   await expect(

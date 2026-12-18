@@ -11,7 +11,7 @@ export default function NotFound() {
           <p>لم نجد الصفحة التي تبحثون عنها. يمكنكم العودة إلى الرئيسية أو استكشاف الفلل.</p>
           <div className={styles.missingActions}>
             <a href="/villas" className="button">استكشف الفلل <Icon name="arrow" /></a>
-            <a href="/opening" className="text-link">العودة إلى الرئيسية <Icon name="arrow" /></a>
+            <a href="/" className="text-link">العودة إلى الرئيسية <Icon name="arrow" /></a>
           </div>
         </div>
         <div className={styles.missingArt} aria-hidden="true">

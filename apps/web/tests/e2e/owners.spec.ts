@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("R16 has eight preview scenes, without fabricated proof or submission", async ({ page }) => {
   await page.goto("/villas");
-  await page.getByRole("link", { name: "خدمات الملاك", exact: true }).click();
+  await page.locator("header").getByRole("link", { name: "خدمات الملاك", exact: true }).first().click();
   await expect(page).toHaveURL(/\/owners$/);
   await expect(page.locator("[data-owner-scene]")).toHaveCount(8);
   await expect(page.locator('[data-owner-scene="O04"]')).toHaveCount(0);

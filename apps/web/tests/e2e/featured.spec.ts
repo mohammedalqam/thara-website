@@ -265,10 +265,9 @@ test("R06-A cleanup is local across repeated route returns", async ({
     await readyFeatured(page);
     await atProgress(page, 0.45);
     await page
-      .locator("#preview-scope")
-      .getByRole("link", { name: /نظام التصميم/ })
+      .locator('footer a[href="/contact"]')
       .click();
-    await expect(page).toHaveURL(/design-system/);
+    await expect(page).toHaveURL(/contact/);
     expect(
       await page.evaluate(
         () =>

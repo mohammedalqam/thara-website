@@ -126,6 +126,7 @@ export function VillaIndex() {
           <div>
             <p>أربع فلل، ضمن مجموعة واحدة.</p>
             <small>المميزة · الريف · الأناقة · الهدوء</small>
+            <a className="text-link" data-home-destination="featured" href="/villas/preview-featured">اكتشف الفيلا المميزة <Icon name="arrow" /></a>
           </div>
           <a
             className="text-link"

@@ -1,7 +1,10 @@
+import Link from "next/link";
 /* eslint-disable @next/next/no-img-element -- pre-optimized private original-photo derivatives */
 import { integratedHomeHref } from "@/content/home-link-contract";
 import { Icon } from "@/components/ui/icon";
-import { homeQuestions, ownerInquiry } from "@/content/home-completion";
+import { homeQuestions } from "@/content/home-completion";
+import { SiteFooter, SiteLinks } from "@/components/navigation/site-chrome";
+import { villaLinks, legalLinks } from "@/content/site-navigation";
 import { inquiryHref, whatsappContact } from "@/content/release";
 import { CompletionMotion } from "./completion-motion";
 import styles from "./home-complete.module.css";
@@ -88,9 +91,7 @@ export function HomeEnding() {
               </p>
               <a
                 className={`button ${styles.ownerAction}`}
-                href={ownerInquiry}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/owners" data-home-owner-entry
               >
                 <span>لنتحدث عن فيلتكم</span> <Icon name="arrow" />
               </a>
@@ -130,7 +131,7 @@ export function HomeEnding() {
               <span>٠٢ / الإدارة</span>
               <p>وللتعاون تفاصيل.</p>
             </div>
-            <a href={ownerInquiry} target="_blank" rel="noopener noreferrer">
+            <a href="/owners#partner">
               ناقشوا آلية التعاون <Icon name="arrow" />
             </a>
           </div>
@@ -214,11 +215,11 @@ export function HomeEnding() {
           </div>
         </div>
       </section>
-      <footer className={styles.footer} data-theme="dark">
+      <SiteFooter current="home" className={styles.footer}>
         <div className="container">
           <div className={styles.footerGrid}>
             <div className={styles.footerBrand}>
-              <a href="#opening" aria-label="ثرا، العودة إلى البداية">
+              <a href="/" aria-label="ثرا، العودة إلى البداية">
                 ثرا
               </a>
               <p>
@@ -229,14 +230,17 @@ export function HomeEnding() {
             </div>
             <nav aria-label="روابط الإقامة">
               <p>إقامتكم</p>
-              <a href="#featured">الفيلا المميزة</a>
-              <a href="#preview-collection">مجموعة الفلل</a>
+              <a href="/villas/preview-featured">الفيلا المميزة</a>
+              <a href="/villas">مجموعة الفلل</a>
               <a href="#booking">الاستفسار عن الإقامة</a>
+              <SiteLinks links={villaLinks.slice(1)} current="home" />
             </nav>
             <nav aria-label="روابط الملاك والمعلومات">
               <p>نتواصل</p>
-              <a href="#preview-owners">لأصحاب الفلل</a>
+              <a href="/owners">لأصحاب الفلل</a>
               <a href="#before-stay">قبل الإقامة</a>
+              <a href="/about">عن ثرا</a><Link href="/contact" prefetch={false}>تواصل معنا</Link>
+              <SiteLinks links={legalLinks} current="home" />
               <a href={inquiryHref} target="_blank" rel="noopener noreferrer">
                 واتساب ثرا
               </a>
@@ -253,7 +257,7 @@ export function HomeEnding() {
             <a href="#opening">إلى البداية ↑</a>
           </div>
         </div>
-      </footer>
+      </SiteFooter>
     </>
   );
 }

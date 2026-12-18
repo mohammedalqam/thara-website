@@ -1,7 +1,4 @@
-/** Read-only coordination with parallel-r19-navigation ea06acc and its route manifest.
- * No draft branch is merged. Enable a route only in the future integration commit
- * that actually includes and qualifies its page; an empty allowlist keeps this preview valid.
- */
+/** R19 integrated private-preview routes. No approved production slug implied. */
 export const homeRouteCandidates = {
   collection: "/villas",
   featured: "/villas/preview-featured",
@@ -11,7 +8,7 @@ export const homeRouteCandidates = {
   owners: "/owners",
 } as const;
 export type HomeRouteKey = keyof typeof homeRouteCandidates;
-const integratedHomepageRoutes: readonly HomeRouteKey[] = [];
+const integratedHomepageRoutes: readonly HomeRouteKey[] = ["collection", "featured", "reef", "anaqa", "hudoo", "owners"];
 export function integratedHomeHref(key: HomeRouteKey): string | null {
   return integratedHomepageRoutes.includes(key)
     ? homeRouteCandidates[key]

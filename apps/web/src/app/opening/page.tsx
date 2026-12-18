@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { heroMedia } from "@/content/hero-media";
-import { OpeningHeader } from "@/components/home/opening-header";
+import { SiteHeader } from "@/components/navigation/site-chrome";
 import { HeroVideo } from "@/components/home/hero-video";
 import { FeaturedReveal } from "@/components/home/featured-reveal";
 import { VillaFacts } from "@/components/home/villa-facts";
@@ -22,7 +22,7 @@ export default function OpeningPreview() {
   return (
     <>
       <Suspense>
-        <OpeningHeader />
+        <SiteHeader current="home" skipTo="opening-title" />
       </Suspense>
       <main>
         <section
@@ -101,29 +101,7 @@ export default function OpeningPreview() {
         <HomeInquiry />
         <VillaIndex />
         <HomeEnding />
-        <aside
-          id="preview-scope"
-          className="container opening-scope"
-          aria-label="حدود المعاينة الخاصة"
-        >
-          <p className="eyebrow">
-            <bdi>R10–R12 / H01–H14</bdi> · حدود المعاينة
-          </p>
-          <p id="opening-media-note">
-            معاينة خاصة بمواد مؤقتة. الفيلم مونتاج متحرك من صور أصلية، ريثما يصل
-            الفيديو الحقيقي وحقوقه. صور أريحا وإذن استخدامها مؤكّدان من المالك؛
-            استبدال الأصول المؤقتة مطلوب للقبول النهائي. صور المميزة وحقائقها في
-            هذه المعاينة تجريبية ولا توثق العقار.
-          </p>
-          <nav aria-label="أدوات مراجعة المعاينة">
-            <Link href="/design-system" prefetch={false} className="text-link">
-              نظام التصميم <Icon name="arrow" />
-            </Link>
-            <Link href="/motion-lab" prefetch={false} className="text-link">
-              مختبر الحركة <Icon name="arrow" />
-            </Link>
-          </nav>
-        </aside>
+        <p id="opening-media-note" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)" }}>معاينة خاصة بمواد مؤقتة؛ الصور لا تثبت هوية العقار، والفيلم مونتاج من صور وليس الفيديو النهائي.</p>
       </main>
     </>
   );

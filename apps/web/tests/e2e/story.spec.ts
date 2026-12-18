@@ -322,8 +322,8 @@ test("R05: keyboard has a genuine place anchor; route interruption cleans all st
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#place$/);
   await expect(page.locator("#place")).toBeInViewport();
-  await page.locator('a[href="/design-system"]').click();
-  await expect(page).toHaveURL(/design-system/);
+  await page.locator('footer a[href="/contact"]').click();
+  await expect(page).toHaveURL(/contact/);
   await expect
     .poll(() =>
       page.evaluate(() => window.__THARA_MOTION__?.snapshot().scopes ?? 0),
@@ -341,7 +341,7 @@ test("R05: history restores the actual page after story, hero and header fragmen
   for (const selector of [
     "#about a",
     '.opening-actions a[href="#booking"]',
-    'header a[href="#preview-collection"]',
+    '.opening-actions a[href="#preview-collection"]',
   ]) {
     await page.setViewportSize({ width: 1440, height: 900 });
     await ready(page);
@@ -349,8 +349,8 @@ test("R05: history restores the actual page after story, hero and header fragmen
     await page.locator(selector).click();
     await expect(page).toHaveURL(new RegExp(`${fragment}$`));
     const anchorUrl = page.url();
-    await page.locator('a[href="/design-system"]').click();
-    await expect(page.locator("#main")).toBeVisible();
+    await page.locator('footer a[href="/contact"]').click();
+    await expect(page.locator("#support-main")).toBeVisible();
     await page.goBack({ waitUntil: "commit" });
     await expect(page).toHaveURL(anchorUrl);
     await expect(page.locator("#place-title")).toBeVisible();

@@ -1,5 +1,5 @@
+import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { InquiryLetter } from "@/components/inquiry/inquiry-letter";
 import { VillaPicture } from "@/components/villa/villa-picture";
@@ -22,14 +22,7 @@ const [titlePrefix, ...titleRest] = detail.villa.name.split(" ");
 export default function FeaturedVillaPage() {
   return (
     <div className={`${styles.page} ${styles.featured}`}>
-      <a className="skip-link" href="#villa-title">تجاوز إلى المحتوى</a>
-      <header className={styles.header}>
-        <div className={`container ${styles.headerInner}`}>
-          <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
-          <Link href="/villas#collection-featured" prefetch={false} className="text-link">مجموعة الفلل <Icon name="arrow" /></Link>
-          <a className="text-link" href="#inquiry"><span>استفسر عن الإقامة</span> <Icon name="arrow" /></a>
-        </div>
-      </header>
+      <SiteHeader current={"featured"} skipTo="villa-title" action={{ href: "#inquiry", label: "استفسر عن الإقامة" }} />
       <main>
         <section data-villa-scene="A01" data-theme="dark" className={styles.hero} aria-labelledby="villa-title">
           <div className={`container ${styles.heroGrid}`}>
@@ -39,7 +32,7 @@ export default function FeaturedVillaPage() {
               <p className={styles.lead}>مساحة لوقتكم الخاص.</p>
               <p className={styles.notice}>معاينة خاصة؛ لا تصف الصور والمواصفات المؤقتة العقار الحقيقي.</p>
               <a href="#inquiry" className="button"><span>استفسر عن الإقامة</span> <Icon name="arrow" /></a>
-              <Link href="/villas#collection-featured" prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
+              <a href="/villas#collection-featured" className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></a>
             </div>
             <VillaPicture photo={detail.photos.hero} caption={detail.fixtureNote} priority className={styles.heroPicture} />
           </div>
@@ -118,13 +111,13 @@ export default function FeaturedVillaPage() {
           <h2 id="villa-related">أماكن أخرى من ثرا.</h2>
           <div className={styles.relatedGrid}>
             {collectionPreview.filter(({ villa }) => villa.key !== "featured").map(({ villa, art, media }) => (
-              <Link key={villa.key} href={villaPreviewPath(villa.key)} prefetch={false} className={styles.relatedLink}>
+              <a key={villa.key} href={villaPreviewPath(villa.key)} className={styles.relatedLink}>
                 <span className={styles.relatedImage}>
                   <img src={media.mobileSmall} width={480} height={Math.round(480 * art.mobileRatio[1] / art.mobileRatio[0])} loading="lazy" decoding="async" alt={art.alt} />
                 </span>
                 <span className={styles.relatedLabel}><span>{villa.name}</span><Icon name="arrow" /></span>
                 <span className={styles.notice}>{art.caption}</span>
-              </Link>
+              </a>
             ))}
           </div>
         </section>
@@ -136,14 +129,10 @@ export default function FeaturedVillaPage() {
               <p>تحدثوا معنا عن الفيلا المميزة.</p>
               <a href="#inquiry" className="button"><span>استفسر عن الإقامة</span> <Icon name="arrow" /></a>
               <a href={inquiry} data-detail-inquiry className="text-link" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب <Icon name="arrow" /></a>
-              <Link href="/villas" prefetch={false} className="text-link">اكتشفوا المجموعة <Icon name="arrow" /></Link>
+              <a href="/villas" className="text-link">اكتشفوا المجموعة <Icon name="arrow" /></a>
             </div>
           </div>
-          <footer className={`container ${styles.footer}`}>
-            <Link className="wordmark" href="/opening" prefetch={false}>ثرا</Link>
-            <span>أريحا، فلسطين</span>
-            <Link className="text-link" href="/villas#collection-featured" prefetch={false}>العودة إلى الفلل <Icon name="arrow" /></Link>
-          </footer>
+          <SiteFooter current={"featured"} backTo={"/villas#collection-featured"} />
         </section>
       </main>
       <VillaDetailMotion />

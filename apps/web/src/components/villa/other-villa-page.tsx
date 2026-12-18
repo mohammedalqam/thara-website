@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { SiteHeader, SiteFooter } from "@/components/navigation/site-chrome";
 import { Icon } from "@/components/ui/icon";
 import { InquiryRecovery } from "@/components/ui/inquiry-recovery";
 import { VillaPicture } from "./villa-picture";
@@ -22,14 +22,7 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
   const chapter = (number: string, label: string) => <p className="eyebrow">{label} / {number}</p>;
   return (
     <div className={`${shared.page} ${styles.page}`} data-villa-detail={villa.key} data-recipe={art.recipe}>
-      <a className="skip-link" href="#villa-title">تجاوز إلى المحتوى</a>
-      <header className={shared.header}>
-        <div className={`container ${shared.headerInner}`}>
-          <Link href="/opening" prefetch={false} className="wordmark" aria-label="ثرا، الرئيسية">ثرا<span lang="en">THARA</span></Link>
-          <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>مجموعة الفلل</span> <Icon name="arrow" /></Link>
-          <a href="#inquiry" className="text-link"><span>{"استفسر عن هذه الفيلا"}</span> <Icon name="arrow" /></a>
-        </div>
-      </header>
+      <SiteHeader current={villa.key} skipTo="villa-title" action={{ href: "#inquiry", label: "استفسر عن هذه الفيلا" }} />
       <main>
         <section data-villa-scene={scene(1)} data-theme={art.recipe === "edge" ? "dark" : undefined} className={styles.hero} aria-labelledby="villa-title">
           <div className={`container ${styles.heroInner}`}>
@@ -40,12 +33,12 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
               {horizon || album ? (
                 <div className={horizon ? styles.horizonActions : styles.albumActions}>
                   <a href="#inquiry" className="button"><span>استفسر عن هذه الفيلا</span> <Icon name="arrow" /></a>
-                  <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
+                  <a href={`/villas#${anchor}`} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></a>
                 </div>
               ) : (
                 <>
                   <a href="#inquiry" className="button"><span>{"استفسر عن هذه الفيلا"}</span> <Icon name="arrow" /></a>
-                  <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
+                  <a href={`/villas#${anchor}`} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></a>
                 </>
               )}
               <p className={shared.notice}>معاينة خاصة؛ المواصفات قيد الاعتماد.</p>
@@ -172,14 +165,14 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
           {chapter("٠٨", "مجموعة ثرا")}<h2 id="villa-related">فلل أخرى من ثرا</h2>
           <div className={`${shared.relatedGrid} ${styles.relatedGrid}`}>
             {collectionPreview.filter((entry) => entry.villa.key !== villa.key).map((entry) => (
-              <Link key={entry.villa.key} href={villaPreviewPath(entry.villa.key)} prefetch={false} className={shared.relatedLink} data-related-villa={entry.villa.key}>
+              <a key={entry.villa.key} href={villaPreviewPath(entry.villa.key)} className={shared.relatedLink} data-related-villa={entry.villa.key}>
                 <span className={shared.relatedImage}>
                   {/* eslint-disable-next-line @next/next/no-img-element -- local private preview */}
                   <img src={entry.media.mobileSmall} width={480} height={Math.round(480 * entry.art.mobileRatio[1] / entry.art.mobileRatio[0])} loading="lazy" decoding="async" alt={entry.art.alt} />
                 </span>
                 <span className={shared.relatedLabel}><span>{entry.villa.name}</span><Icon name="arrow" /></span>
                 <span className={shared.notice}>{entry.art.caption}</span>
-              </Link>
+              </a>
             ))}
           </div>
         </section>
@@ -189,14 +182,10 @@ export function OtherVillaPage({ detail }: { detail: OtherVillaDetail }) {
             <div>
               <p>تحدثوا معنا عن {villa.name}.</p>
               <a href={inquiry} data-detail-inquiry className="button" target="_blank" rel="noopener noreferrer"><span>{"استفسر عن هذه الفيلا"}</span> <Icon name="arrow" /></a>
-              <Link href={`/villas#${anchor}`} prefetch={false} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></Link>
+              <a href={`/villas#${anchor}`} className="text-link"><span>العودة إلى المجموعة</span> <Icon name="arrow" /></a>
             </div>
           </div>
-          <footer className={`container ${shared.footer}`}>
-            <Link href="/opening" prefetch={false} className="wordmark">ثرا</Link>
-            <span>أريحا، فلسطين</span>
-            <Link href="/villas" prefetch={false} className="text-link"><span>مجموعة الفلل</span> <Icon name="arrow" /></Link>
-          </footer>
+          <SiteFooter current={villa.key} backTo={`/villas#${anchor}`} />
         </section>
       </main>
       <OtherVillaMotion recipe={art.recipe} />
