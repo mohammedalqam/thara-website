@@ -103,8 +103,8 @@ try{
     await page.setViewportSize({width,height:width<768?568:900});await page.goto(base+"/",{waitUntil:"load"});
     const nav=page.locator(".opening-fallback-nav");
     expect(await nav.isVisible(),"no-JS navigation missing");
-    const g=await page.evaluate(()=>{const n=document.querySelector(".opening-fallback-nav"), h=document.querySelector("#opening");return {width:innerWidth,scroll:document.documentElement.scrollWidth,navScroll:n.scrollWidth,navClient:n.clientWidth,navBottom:n.getBoundingClientRect().bottom,openingTop:h.getBoundingClientRect().top,links:n.querySelectorAll("a").length};});
-    expect(g.scroll<=g.width&&g.navScroll<=g.navClient&&g.navBottom<=g.openingTop+1&&g.links>=12,"no-JS reflow "+JSON.stringify(g));
+    const g=await page.evaluate(()=>{const n=document.querySelector(".opening-fallback-nav"), h=document.querySelector("#opening");return {width:innerWidth,scroll:document.documentElement.scrollWidth,navScroll:n.scrollWidth,navClient:n.clientWidth,navBottom:n.getBoundingClientRect().bottom,openingTop:h.getBoundingClientRect().top,links:[...n.querySelectorAll("a")].map(a=>a.getAttribute("href"))};});
+    expect(g.scroll<=g.width&&g.navScroll<=g.navClient&&g.navBottom<=g.openingTop+1&&JSON.stringify(g.links)===JSON.stringify(["#booking","/villas","/owners","/about","/contact","/villas/preview-featured","/villas/preview-reef","/villas/preview-anaqa","/villas/preview-hudoo","/privacy","/terms"]),"no-JS reflow "+JSON.stringify(g));
     result.details.widths.push(g);
     if(width===320||width===390)await page.screenshot({path:path.join(dir,engine+"-no-js-"+width+".png"),fullPage:true});
    }
