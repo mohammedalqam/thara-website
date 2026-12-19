@@ -1,12 +1,7 @@
 name: THARA R19 focused navigation and cross-engine fallback
 
 on:
-  push:
-    branches:
-      - codex/r19-unified-integration
-    paths:
-      - '.github/workflows/thara-r19-focused.yml'
-      - 'docs/thara/qa/r19-navigation-fallback.mjs'
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -53,7 +48,7 @@ jobs:
           command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
           ffmpeg -version
           python -m venv "$RUNNER_TEMP/thara-py"
-          "$RUNNER_TEMP/thara-py/bin/pip" install Pillow
+          "$RUNNER_TEMP/thara-py/bin/pip" install Pillow==13.0.0
           export THARA_MEDIA_OUT="$PWD/apps/web/public/preview-media"
           for script in preview-media place-media featured-media gallery-fixtures home-complete-fixtures collection-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
             "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null

@@ -22,28 +22,48 @@ await check("Twenty repeated collection to details and browser Back",async()=>{
  for(let i=0;i<20;i++){
   await p.goto(base+"/villas");
   const key=keys[i%keys.length];
-  const link=p.locator(`#collection-${key} a[href="/villas/preview-${key}"]`);
+  const card=p.locator(`#collection-${key}`);
+  // Both the editorial image and the discovery CTA are independent valid links.
+  const link=i%8<4?card.locator(`[data-collection-photo-link="${key}"]`):card.locator(`a.button[href="/villas/preview-${key}"]`);
+  if(await link.count()!==1)throw Error("ambiguous targeted link "+key);
+  if(await link.getAttribute("href")!=="/villas/preview-"+key)throw Error("incorrect destination");
   await link.click({timeout:5000});
-  if(p.url()!==base+"/villas/preview-"+key)throw Error(p.url());
+  await p.waitForURL(base+"/villas/preview-"+key,{timeout:5000});
   await p.goBack();
-  if(p.url()!==base+"/villas")throw Error(p.url());
+  await p.waitForURL(base+"/villas",{timeout:5000});
  }
 });
 await check("Native link under image failure, reduced motion, direct deep link and new tab",async()=>{
  await p.route("**/preview-media/**",r=>r.abort());
  await p.goto(base+"/villas");
- const link=p.locator('#collection-featured a[href="/villas/preview-featured"]');
- const popupPromise=c.waitForEvent("page",{timeout:5000});
- await link.click({modifiers:["Control"],timeout:5000});
- const popup=await popupPromise;
- await popup.waitForLoadState("domcontentloaded");
- if(popup.url()!==base+"/villas/preview-featured")throw Error(popup.url());
+ const link=p.locator('#collection-featured [data-collection-photo-link="featured"]');
+ if(await link.count()!==1)throw Error("ambiguous photo link");
+ const [popup]=await Promise.all([c.waitForEvent("page",{timeout:5000}),link.click({modifiers:["Control"],timeout:5000})]);
+ await popup.waitForURL(base+"/villas/preview-featured",{timeout:5000});
  await popup.close();
  await link.click({timeout:5000});
- if(p.url()!==base+"/villas/preview-featured")throw Error(p.url());
+ await p.waitForURL(base+"/villas/preview-featured",{timeout:5000});
  await p.goto(base+"/villas#collection-reef");
  if(!p.url().endsWith("#collection-reef"))throw Error(p.url());
+ const reef=p.locator('#collection-reef a.button[href="/villas/preview-reef"]');
+ if(await reef.count()!==1)throw Error("missing discovery CTA");
+ await reef.click({timeout:5000});
+ await p.waitForURL(base+"/villas/preview-reef",{timeout:5000});
+ await p.goBack();
+ await p.waitForURL(base+"/villas#collection-reef",{timeout:5000});
  await p.unroute("**/preview-media/**");
+});
+await check("Slow image never gates native route and Back",async()=>{
+ const slow=async r=>{await new Promise(resolve=>setTimeout(resolve,3000));await r.continue().catch(()=>{});};
+ await p.route("**/preview-media/**",slow);
+ await p.goto(base+"/villas",{waitUntil:"domcontentloaded"});
+ const photo=p.locator('#collection-anaqa [data-collection-photo-link="anaqa"]');
+ // URL commits without waiting for slow destination images.
+ await photo.click({timeout:5000,noWaitAfter:true});
+ await p.waitForURL(base+"/villas/preview-anaqa",{waitUntil:"commit",timeout:5000});
+ await p.goBack({waitUntil:"commit"});
+ await p.waitForURL(base+"/villas",{waitUntil:"commit",timeout:5000});
+ await p.unroute("**/preview-media/**",slow);
 });
 await check("Phone native menu keyboard Escape and focus",async()=>{
  await p.setViewportSize({width:320,height:640});

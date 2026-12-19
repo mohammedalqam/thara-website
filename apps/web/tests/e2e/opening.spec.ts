@@ -276,7 +276,15 @@ test("opening: visits autoplay; manual pause survives SPA return and BFCache, re
   await page.waitForURL("**/opening");
   await page.waitForTimeout(350);
   await expect(film(page)).toHaveJSProperty("paused", true);
+  // Back can restore the previous footer scroll. Manual pause must persist
+  // even after the hero becomes visible again; autoplay is intentionally offscreen-gated.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(page.locator("#opening")).toBeInViewport({ ratio: 0.5 });
+  await page.waitForTimeout(350);
+  await expect(film(page)).toHaveJSProperty("paused", true);
+  await expect(page.getByRole("button", { name: "تشغيل الفيديو", exact: true })).toBeVisible();
   await page.reload();
+  await expect(page.locator("#opening")).toBeInViewport({ ratio: 0.5 });
   await expect(film(page)).toHaveJSProperty("paused", false);
   await expect(film(page)).toHaveAttribute("data-ready", "true");
   expect(await film(page).getAttribute("controls")).toBeNull();

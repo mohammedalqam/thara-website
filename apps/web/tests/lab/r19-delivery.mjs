@@ -45,12 +45,41 @@ for(const [width,height,kind] of [[1440,900,"desktop"],[390,844,"mobile"]]){
  await page.waitForTimeout(900);
  await page.locator('[data-owner-scene="O01"] a[href="#partner"]').click();
  await page.waitForTimeout(900);
+ const inquiry=page.locator('#partner [data-owner-inquiry]').first();
+ const [popup]=await Promise.all([page.waitForEvent("popup"), inquiry.click()]);
+ await popup.waitForLoadState();
+ if(!popup.url().startsWith("https://wa.me/")) throw Error("Invalid inquiry destination");
+ await popup.close();
+ await page.waitForTimeout(500);
  await page.locator('#partner a[href="/privacy"]').click();
  await page.waitForTimeout(700);
  await page.goBack();
  await page.waitForTimeout(900);
+ for(const key of ["reef","anaqa","hudoo"]){
+   await page.goto(base+"/villas#collection-"+key);
+   await page.locator(`#collection-${key} [data-collection-photo-link="${key}"]`).click();
+   await page.waitForURL(base+"/villas/preview-"+key);
+   await page.waitForTimeout(650);
+   await page.goBack();
+   await page.waitForURL(base+"/villas#collection-"+key);
+   await page.waitForTimeout(400);
+ }
  await context.close();
  await video.saveAs(join(root,kind+"-navigation.webm"));
 }
+// Record the explicitly reduced, failed-image fallback without any real message.
+const reduced=await browser.newContext({viewport:{width:390,height:844},reducedMotion:"reduce",recordVideo:{dir:root,size:{width:390,height:844}}});
+await reduced.route("**/preview-media/**",r=>r.abort());
+const fallback=await reduced.newPage();
+const fallbackVideo=fallback.video();
+await fallback.goto(base+"/villas");
+await fallback.locator('#collection-reef [data-collection-photo-link="reef"]').click();
+await fallback.waitForURL(base+"/villas/preview-reef");
+await fallback.waitForTimeout(800);
+await fallback.goBack();
+await fallback.waitForURL(base+"/villas");
+await fallback.waitForTimeout(800);
+await reduced.close();
+await fallbackVideo.saveAs(join(root,"reduced-image-failure.webm"));
 await browser.close();
 await writeFile(join(root,"visual-routes.json"),JSON.stringify(results,null,2));
