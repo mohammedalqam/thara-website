@@ -66,7 +66,7 @@ try{
   await record(b,engine,"inquiry-offline-rotation",async(page,ctx,result,wa)=>{
    for(const route of ["/","/villas/preview-featured"]){
     await page.setViewportSize({width:390,height:844});
-    await goto(page,route+"#booking");
+    await goto(page,route+(route==="/"?"#booking":"#inquiry"));
     const radio=page.locator('input[name="inquiry-topic"]').nth(1);
     await page.getByText("تفاصيل الفيلا",{exact:true}).first().tap();const before=await radio.isChecked();
     await ctx.setOffline(true);await page.setViewportSize({width:844,height:390});
@@ -88,9 +88,29 @@ try{
    const video=page.locator("video").first();await page.waitForTimeout(300);
    expect(await page.locator("h1").isVisible(),"title hidden on failure");
    const cta=page.locator(".opening-actions a[href='#booking']");expect(await cta.isVisible(),"inquiry hidden on failure");
-   await cta.tap();expect(page.url().endsWith("#booking"),"native fallback anchor failed");
+   await cta.tap();await page.waitForURL("**/#booking",{timeout:10000});
+   expect(page.url().endsWith("#booking"),"native fallback anchor failed");
+   await page.waitForFunction(()=>{const e=document.querySelector("#booking");return e&&e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().top<innerHeight;});
    result.videoPaused=await video.evaluate(e=>e.paused);expect(result.videoPaused,"video played during reduced failure");
   },{reducedMotion:"reduce"});
+ }
+ for(const [engine,b] of Object.entries(engines)){
+  const ctx=await b.newContext({javaScriptEnabled:false,viewport:{width:320,height:568},reducedMotion:"reduce"});
+  const page=await ctx.newPage();
+  const result={engine,name:"no-js-navigation-reflow",result:"PASS",details:{widths:[]}};
+  try{
+   for(const width of [320,360,390,430,768,1440,1920]){
+    await page.setViewportSize({width,height:width<768?568:900});await page.goto(base+"/",{waitUntil:"load"});
+    const nav=page.locator(".opening-fallback-nav");
+    expect(await nav.isVisible(),"no-JS navigation missing");
+    const g=await page.evaluate(()=>{const n=document.querySelector(".opening-fallback-nav"), h=document.querySelector("#opening");return {width:innerWidth,scroll:document.documentElement.scrollWidth,navScroll:n.scrollWidth,navClient:n.clientWidth,navBottom:n.getBoundingClientRect().bottom,openingTop:h.getBoundingClientRect().top,links:n.querySelectorAll("a").length};});
+    expect(g.scroll<=g.width&&g.navScroll<=g.navClient&&g.navBottom<=g.openingTop+1&&g.links>=12,"no-JS reflow "+JSON.stringify(g));
+    result.details.widths.push(g);
+    if(width===320||width===390)await page.screenshot({path:path.join(dir,engine+"-no-js-"+width+".png"),fullPage:true});
+   }
+  }catch(e){result.result="FAIL";result.error=String(e);}
+  finally{await ctx.close();}
+  reports.push(result);console.log("R20 JOURNEY",JSON.stringify(result));
  }
  // Actual CSS safe-area override support is feature-detected, not claimed as device test.
  await record(engines.chromium,"chromium","safe-area-long-title",async(page,ctx,result)=>{

@@ -92,6 +92,7 @@ jobs:
           journey_status=$?
           npm run test:e2e -- --reporter=line 2>&1 | tee "$R20_EVIDENCE_DIR/regression.log"
           regression_status=$?
+          if test "$regression_status" -ne 0 && test -d test-results; then cp -a test-results "$R20_EVIDENCE_DIR/regression-failure"; fi
           node ../../docs/thara/qa/r19-navigation-fallback.mjs chromium 2>&1 | tee "$R20_EVIDENCE_DIR/r19-fallback-chromium.log"
           chromium_status=$?
           node ../../docs/thara/qa/r19-navigation-fallback.mjs webkit 2>&1 | tee "$R20_EVIDENCE_DIR/r19-fallback-webkit.log"
