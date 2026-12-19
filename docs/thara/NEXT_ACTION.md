@@ -61,3 +61,6 @@ Await explicit owner review/acceptance. Only after a separate authorization may 
 
 ## Current R19 instruction — supersedes historical stops
 Finish qualification on integration branch PR36. Repair failures and rerun on exact runtime candidate, capture privately, review and document. Stop before R20/R21 or any merge/public release. See R19-DELIVERY.md.
+
+## 2026-12-19 — current R19 stop gate
+Complete run 50541390946 (only QA comparison correction after 210/210 E2E, 8/8 cross-engine and 16/16 static passed on identical app tree). Inspect original/integrated captures and attach final comparison evidence. Review R19; do not begin R20/R21, merge, publish or change hosting/DNS. The owner-only offline preview is available in THARA_R19_INTEGRATED_PRIVATE_PREVIEW.zip.

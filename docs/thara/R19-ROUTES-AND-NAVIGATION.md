@@ -32,3 +32,6 @@ No separate FAQ (P03 contextual); P04 and P07 excluded under DEC-V1-STATIC-01. N
 | N01 | native fallback; optional visual enhancement disabled until verified asset identity and crop (see contract) |
 
 Test evidence must be evaluated on the integrated SHA, not the separate developer branches.
+
+### 2026-12-19 route proof
+Run 50540359127 on e526c4302e14b09626d626093c91327b2b0e7d8c: all 7 integration tests pass, 48 preview route/viewport responses correct, no overflow, 16/16 static HTTP cases. Independent static anchor audit: 581 anchors (518 internal route/hash, 24 existing media links, 39 WhatsApp links not contacted), no missing targets. All four repeated-link/failure/slow/new-tab/focus checks successful in each Chromium and WebKit. See owner-only evidence; final QA-only comparison correction e2297630863dc1b3d23a4926986b9bf3cda0061c is rerunning.

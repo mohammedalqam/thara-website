@@ -61,3 +61,6 @@ R17-DELIVERY.md supersedes prior incomplete checkpoints.
 
 ## R19 — current integration gate (2026-12-18)
 Manager accepted R17 Qualified Preview and authorized R19 only. PR36 draft; two-parent merge, route integration candidate a7bde11adf6202c3593eb28a737a2210df74177d. Full integrated qualification in progress, not completed; see R19-DELIVERY.md. No production, R20/R21, main or developer ref changes.
+
+## R19 — functional qualification checkpoint, 2026-12-19
+R19 application e526c4302e14b09626d626093c91327b2b0e7d8c: 210/210 browser, 4/4 unit, 8/8 cross-engine fallback, 16/16 static HTTP; 48 viewport cases with no overflow. Original PR35 fixtures 13/13 exact SHA-256 recovered. Run 50540359127 overall failure solely from hidden responsive image in baseline comparison capture. Corrected QA only; full rerun 50541390946 at e2297630863dc1b3d23a4926986b9bf3cda0061c pending. H11/O01/O08 and privacy Back, H08, mobile 320, shared chrome verified. Private local export and visual evidence owner Library. R19 cannot close until comparison and final review complete; no R20/R21, main merge or publication.

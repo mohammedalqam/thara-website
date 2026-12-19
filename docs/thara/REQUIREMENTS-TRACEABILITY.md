@@ -53,14 +53,16 @@ Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad
 ## R19 integration — current gate
 | Required scope | Implementation | State |
 |---|---|---|
-| Unified source/history | real merge of PR35+PR34, PR32 reviewed | source merged; conflict log |
-| Shared chrome, active links, keyboard, focus, history | components/navigation, OpeningHeader variant, route manifest, native links and disclosure | browser pending |
-| H11 → O01 → O08 / WhatsApp; R16 privacy Back | same-tab owner route, #partner, existing safe links | browser pending |
-| H08 links A–D and collection | route allowlist and featured discovery | browser pending |
-| 320 header/contact | compact CSS and P02 spacing | visual/browser pending |
-| N01 06 §18 | DEC-R19-01 fail-closed native fallback; eligibility contract | visual deferred R21; not achieved |
+| Unified source/history | real merge of PR35+PR34, PR32 reviewed | exact merge and preservation ledger |
+| Shared chrome, active links, keyboard, focus, history | components/navigation, OpeningHeader variant, route manifest, native links and disclosure | PASS run 50540359127 |
+| H11 → O01 → O08 / WhatsApp; R16 privacy Back | same-tab owner route, #partner, existing safe links | PASS run 50540359127 |
+| H08 links A–D and collection | route allowlist and featured discovery | PASS run 50540359127 |
+| 320 header/contact | compact CSS and P02 spacing | PASS 48 viewport capture + E2E |
+| N01 06 §18 | DEC-R19-01 fail-closed native fallback; eligibility contract | native fallback PASS Chromium + WebKit; visual deferred R21, not achieved |
 | H10/H12 specifications | DEC-R19-02/03 conditional omission | retained plan; revisit R21 |
 | R17 legal/conditional/excluded | draft labels; P01/P02 retained; P03 contextual; P04/P07 absent | preview only |
-| Static routes and 404 | / primary; /opening compat; no redirects/DNS | prior integrated static run passed; exact new run pending |
-| 4 artboards, motion, e2e and recordings | branch-scoped private qualification workflow | pending |
+| Static routes and 404 | / primary; /opening compat; no redirects/DNS | PASS 16/16 HTTP, 581 anchor audit |
+| 4 artboards, motion, e2e and recordings | branch-scoped private qualification workflow | 210/210 E2E; 96 captures; 3 videos; PR35 final comparison rerun pending |
 | Deployment and content | DEC-V1-STATIC-01; no public release | prohibited until separate authority |
+
+Original R19 §N01: 20 repeated native navigation/Back per engine, slow/failing images, modifier tab, deep links, keyboard Escape/focus, reduced motion verified (run 50540359127). No additional cost or public deployment. Exact PR35 images 13/13, restoration proof in R19-PRESERVATION. Final full rerun 50541390946 at e2297630863dc1b3d23a4926986b9bf3cda0061c; not yet an overall pass.
