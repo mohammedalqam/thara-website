@@ -82,6 +82,24 @@ try{
    }
    expect(wa.length===2,"WhatsApp interception count "+wa.length);
   },{reducedMotion:"reduce"});
+  await record(b,engine,"history-after-fragments",async(page,ctx,result)=>{
+   result.fragments=[];
+   for(const selector of ["#about a",'.opening-actions a[href="#booking"]','.opening-actions a[href="#preview-collection"]']){
+    await goto(page,"/opening");
+    const link=page.locator(selector);
+    const hash=await link.getAttribute("href");
+    await link.tap();
+    await page.waitForURL("**/"+ "opening"+hash);
+    const anchorUrl=page.url();
+    await page.locator('footer a[href="/contact"]').tap();
+    await page.locator("#support-main").waitFor({state:"visible"});
+    await page.goBack({waitUntil:"domcontentloaded"});
+    await page.waitForURL(anchorUrl);
+    await page.locator("#place-title").waitFor({state:"visible"});
+    expect(await page.locator("h1").innerText().then(t=>t.replace(/\s+/g," ").trim())==="هنا، يتّسع الوقت.","wrong restored DOM");
+    result.fragments.push(hash);
+   }
+  },{reducedMotion:"reduce"});
   await record(b,engine,"reduced-media-failure",async(page,ctx,result)=>{
    await page.route("**/*.{mp4,webp}",r=>r.abort());
    await goto(page,"/");
