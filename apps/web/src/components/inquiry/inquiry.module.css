@@ -418,3 +418,89 @@
     border: 1px solid CanvasText;
   }
 }
+/* R12: a quiet correspondence desk between the dark folio and the next index. */
+.section:global([data-home-story="H07"]) {
+  padding-block: clamp(4rem, 6.5vw, 6.5rem) clamp(4rem, 6vw, 6rem);
+}
+:global([data-home-story="H07"]) .composition {
+  gap: 2.5rem;
+}
+:global([data-home-story="H07"]) .letter {
+  border-block-start-width: 1px;
+  padding: 1.5rem;
+}
+:global([data-home-story="H07"]) .letter:before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: 3rem;
+  block-size: 3px;
+  background: var(--color-olive);
+}
+:global([data-home-story="H07"]) .letterTop {
+  padding-block-end: 1.25rem;
+}
+:global([data-home-story="H07"]) .message {
+  min-block-size: 4.5em;
+  font-size: clamp(1.75rem, 2.35vw, 2.25rem);
+  margin-block: 1.5rem 1rem;
+}
+:global([data-home-story="H07"]) .signature {
+  margin-block-end: 1.5rem;
+}
+:global([data-home-story="H07"]) .copyStatus {
+  min-block-size: 2.75rem;
+}
+:global([data-home-story="H07"]) .letterFoot {
+  padding-block-start: 1rem;
+}
+@media (min-width: 1100px) {
+  :global([data-home-story="H07"]) .composition {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: 9%;
+    padding-block-start: 3.25rem;
+  }
+  :global([data-home-story="H07"]) .invitation h2 {
+    font-size: clamp(3.5rem, 5.8vw, 5.5rem);
+  }
+  :global([data-home-story="H07"]) .topics {
+    margin-block-start: 2rem;
+  }
+  :global([data-home-story="H07"]) .letterColumn {
+    padding-block-start: 3rem;
+  }
+  :global([data-home-story="H07"]) .letter {
+    padding: 2rem;
+  }
+}
+@media (max-width: 599px) {
+  :global([data-home-story="H07"]) .composition {
+    padding-block-start: 2rem;
+  }
+  :global([data-home-story="H07"]) .intro {
+    margin-block-start: 1rem;
+  }
+  :global([data-home-story="H07"]) .topics {
+    margin-block-start: 1.75rem;
+  }
+  :global([data-home-story="H07"]) .choice {
+    min-block-size: 4.75rem;
+  }
+  :global([data-home-story="H07"]) .letterColumn {
+    padding-inline: 0 0.5rem;
+  }
+  :global([data-home-story="H07"]) .letter {
+    padding: 1.25rem;
+  }
+  :global([data-home-story="H07"]) .address {
+    padding-block-start: 1.25rem;
+  }
+  :global([data-home-story="H07"]) .message {
+    min-block-size: 4.5em;
+    line-height: 1.7;
+  }
+  :global([data-home-story="H07"]) .handoffNote {
+    margin-block-start: 1rem;
+  }
+}

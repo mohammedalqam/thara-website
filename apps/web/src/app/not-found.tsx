@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 import { Icon } from "@/components/ui/icon";
 import { SupportShell } from "@/components/support/support-shell";
 import styles from "@/components/support/support.module.css";
@@ -11,7 +12,7 @@ export default function NotFound() {
           <p>لم نجد الصفحة التي تبحثون عنها. يمكنكم العودة إلى الرئيسية أو استكشاف الفلل.</p>
           <div className={styles.missingActions}>
             <a href="/villas" className="button">استكشف الفلل <Icon name="arrow" /></a>
-            <a href="/opening" className="text-link">العودة إلى الرئيسية <Icon name="arrow" /></a>
+            <a href="/" className="text-link">العودة إلى الرئيسية <Icon name="arrow" /></a>
           </div>
         </div>
         <div className={styles.missingArt} aria-hidden="true">

@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 import { legalDrafts, type LegalDraftKey } from "@/content/support-preview";
 import { SupportShell } from "./support-shell";
 import styles from "./support.module.css";
@@ -8,7 +9,7 @@ export function LegalPreview({ kind }: { kind: LegalDraftKey }) {
     <SupportShell paper current={kind}>
       <div className={`container ${styles.legal}`} data-support-scene={kind === "privacy" ? "P05" : "P06"} data-legal-status={draft.status}>
         <div className={styles.legalIntro}>
-          <a href="/opening" className="text-link">الرئيسية</a>
+          <a href="/" className="text-link">الرئيسية</a>
           <h1>{draft.title}</h1>
           <aside className={styles.noticeBox} aria-label="حالة الوثيقة">
             <strong>مسودة هيكلية غير معتمدة، وليست سياسة نافذة.</strong>

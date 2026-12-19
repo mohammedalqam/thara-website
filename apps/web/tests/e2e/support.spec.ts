@@ -232,7 +232,7 @@ test("R17 P08 real 404 for unknown paths and both native recovery links",async (
     expect(r.status(),path).toBe(404);
     expect(r.headers()["x-robots-tag"]).toContain("noindex");
   }
-  for(const [name,target] of [["استكشف الفلل","/villas"],["العودة إلى الرئيسية","/opening"]]){
+  for(const [name,target] of [["استكشف الفلل","/villas"],["العودة إلى الرئيسية","/"]]){
     const response=await page.goto("/missing-r17-test");
     expect(response?.status()).toBe(404);
     const scene=page.locator('[data-support-scene="P08"]');
@@ -248,7 +248,7 @@ test("R17 P08 real 404 for unknown paths and both native recovery links",async (
 });
 
 test("R17 private links resolve; no public indexing or new data collection",async ({page,request})=>{
-  const routes=["/opening","/villas","/villas/preview-featured","/villas/preview-reef","/villas/preview-anaqa","/villas/preview-hudoo","/owners","/about","/contact","/privacy","/terms"];
+  const routes=["/","/opening","/villas","/villas/preview-featured","/villas/preview-reef","/villas/preview-anaqa","/villas/preview-hudoo","/owners","/about","/contact","/privacy","/terms"];
   for(const route of routes){
     const r=await request.get(route);
     expect(r.status(),route).toBe(200);

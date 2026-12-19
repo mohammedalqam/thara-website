@@ -1,0 +1,589 @@
+{
+  "runtimeSource": "429741c4697b5854238040b5f77651640f34d006",
+  "fullRun": {
+    "startTime": "2026-12-16T09:00:04.486Z",
+    "duration": 809231.931,
+    "expected": 108,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  },
+  "affectedRetest": {
+    "startTime": "2026-12-16T09:19:19.586Z",
+    "duration": 91377.45,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "uniqueCasesVerified": 113,
+  "r09NewCases": 15,
+  "interpretation": "Coverage across full run and 5 documented affected-case reruns; not a claim that the first full invocation passed113/113. All original failed results are retained. Three ENOSPC cleanup errors, one transient animation snapshot race, one timeout; app source unchanged for rerun.",
+  "cases": [
+    {
+      "title": "RTL, typography, targets and reflow at 320",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 360",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 390",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 430",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 599",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 600",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 768",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 899",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 900",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 1024",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 1199",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 1200",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 1440",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "RTL, typography, targets and reflow at 1920",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "automated WCAG 2.2 AA checks in page, menu and dialog at four reference widths",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "modal trap, Escape, inert background, restoration and repeated menu lifecycle",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "local validation keeps values, communicates errors, and sends no external request",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "200% text resizing preserves reflow and dialog access",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "WOFF2 load and forced failure both keep connected Arabic text and working controls",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "reduced motion, forced colors and landscape remain usable",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "content works without JavaScript, unknown route is HTTP404 and preview never indexes",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "touch-only phone and tablet navigate without hover or losing the selected section",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "tooltip supports focus, pointer travel and Escape dismissal",
+      "file": "design-system.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 base keeps readable separate actions, explicit fixtures and RTL at 1440",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 base keeps readable separate actions, explicit fixtures and RTL at 768",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 base keeps readable separate actions, explicit fixtures and RTL at 390",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 base keeps readable separate actions, explicit fixtures and RTL at 320",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 server fallback contains complete media, safe links and visibly marked fixture facts",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A S02 reaches all three exact states and reverses while frame/actions remain pinned",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A pause/modal preserves reserved geometry and resumes the same progress",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A resize/reduced/200% remove sticky, extra range and clipping without stale resources",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A direct booking bypasses the reveal and Tab actions stay outside the mask",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A failed image keeps complete server geometry and truthful fallback",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A cleanup is local across repeated route returns",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06-A eligibility respects height, width, touch and unsupported animation fallback",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 refinement: v1 inquiry uses the existing WhatsApp number without booking API or automatic sending",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R06 refinement: static phone and reduced fallback do no synchronous stage geometry work on scroll",
+      "file": "featured.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 base: fixed geometry, Arabic, targets and axe at 1440",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 base: fixed geometry, Arabic, targets and axe at 768",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 base: fixed geometry, Arabic, targets and axe at 390",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 base: fixed geometry, Arabic, targets and axe at 320",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 base: no-JS photo grid, real full-image links and no invented villa identity",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: next/previous use exact DEC-H06 clips, 420ms and one announced image",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: late decode cannot replace a newer intent; 20 rapid choices stay coherent",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: failed replacement retains old image/count, retry and later navigation work",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 base: failed first image preserves dimensions and offers recovery",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: reduced and unsupported WAAPI keep direct selection usable",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: reduced motion switched mid-reveal finishes the chosen image",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: expanded original loads only on demand, 240/180ms dialog, Escape and exact focus return",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: dialog focus trap, RTL keys single-step, shared index and browser Back",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: expanded decode failure keeps old selection and navigation recovers",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: only current and next preload; no gallery autoplay, no full-size speculative loads",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07 A: phone real touch vertical scrolling, horizontal swipe and button alternative",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: font doubling, 200 percent zoom and visible dialog controls on 320px phone",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: scroll return preserves choice without replay or global scroll work",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: decode rejection, not just HTTP failure, keeps the previous photo",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: optional lightbox chunk failure leaves a focused full-photo link and usable gallery",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: owner motion pause completes a pending reveal without delaying selection",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: blocked client scripts keep all five full-image links available in server HTML",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: desktop text doubling reflows the folio instead of overlapping its photographic column",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: client-side route Back restores the committed photo; a fresh reload starts the gallery anew",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R07: settled responsive decode helpers do not accumulate detached DOM nodes",
+      "file": "gallery.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: readable RTL composition, controls and axe at 1440",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: readable RTL composition, controls and axe at 768",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: readable RTL composition, controls and axe at 390",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: readable RTL composition, controls and axe at 320",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: every editorial topic produces the matching visible message and correct external handoff",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: native keyboard radio navigation, visible focus and recovery disclosure",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: verified clipboard success is announced only after write resolves",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: denied clipboard gives a labelled selected manual fallback and retains topic on resize",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: a late copy result cannot announce stale text after a new topic",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: static external handoff survives no JavaScript",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: static external handoff survives blocked scripts",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: reduced/paused feedback is instant and 20 choices issue no operational requests",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: offline changes preserve context; outbound click is intercepted without contacting WhatsApp",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: the accepted opening action lands on H07 with sufficient header clearance",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R09: late client scripts cannot move the native letter or block topic choice",
+      "file": "inquiry.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "fallback before JavaScript; all four studies remain readable",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "phone never downloads GSAP, has native scroll and accessible reduced state",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "S03 commits only the latest explicit intent, independently of animation",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "pin is locally reverted at resize and mid-animation reduced preference",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "twenty client route cycles leave zero scene listeners, triggers and active work",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "pause, hidden/persisted lifecycle and navigation from an open modal",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "native RAF activity stops outside the scene, beyond scoped counters",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "S02 native timeline keeps exact three poses and does not collapse geometry under pause",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "S03 cancellation, readiness failure and offscreen completion preserve the committed view",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "S03 real image decode failure keeps the old picture; leaving during readiness cancels work",
+      "file": "motion.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: four compositions, native RTL fonts, first-screen actions, no horizontal overflow and axe",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: no JavaScript keeps poster, connected heading and genuine booking anchor",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: reduced motion and save-data never download film until explicit play",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: autoplay refusal retains poster and accepts explicit play with no late intro",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: visibility hysteresis, modal pause, manual intent and BFCache policy simulation",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: poster/video failure, font failure and 200% text do not remove content or actions",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: resize source, live reduced policy, focus return and landscape",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: coarse touch phone/tablet control playback, navigation and native menu",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: visits autoplay; manual pause survives SPA return and BFCache, reload starts a fresh visit",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: looping advances without interaction and the only media affordance remains a small accessible pause",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: intermediate breakpoints and 200% text reflow without losing booking or introducing horizontal scroll",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "opening: a pending below-fold font never blocks the ready first-screen film",
+      "file": "opening.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05 refinement: staggered Arabic ink stays separate from the paragraph and link",
+      "file": "story-refinement.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05 refinement: native wide-image depth is bounded, reversible and leaves the frame and text stationary",
+      "file": "story-refinement.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05 refinement: depth stops outside the frame and under an open menu",
+      "file": "story-refinement.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05 refinement: phone reading order and enlarged-text detail layout remain complete",
+      "file": "story-refinement.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05 refinement: unsupported timeline leaves a static, fully usable composition",
+      "file": "story-refinement.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: H01→H02→H03, direct identity, connected headings, original photos and axe across four artboards",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: mobile reading order and 4:5 crop; tablet/desktop 16:10 and an independent 3:4 detail",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: no JavaScript retains the complete journey, real images, useful anchors and a non-obscuring header",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: 200% text reflows at the four artboards and intermediate desktop/tablet breakpoints",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: exact quiet motion poses, 420ms, no opacity changes, one entry and no reverse replay",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: reduced motion and fast scroll keep every element visible without delayed intros",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: failed photos retain their alt and dimensions; font failure and 200% remain usable",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: keyboard has a genuine place anchor; route interruption cleans all story resources",
+      "file": "story.spec.ts",
+      "status": "passed"
+    },
+    {
+      "title": "R05: history restores the actual page after story, hero and header fragment navigation",
+      "file": "story.spec.ts",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+[
+  {
+    "label": "baseline",
+    "width": 1440,
+    "window": "navigation + fonts.ready + 1500ms; fresh browser context, no scroll or screenshots",
+    "html": 10601,
+    "js": 151398,
+    "css": 13270,
+    "font": 179640,
+    "shell": 354909,
+    "images": 342374,
+    "selectedImages": [
+      "/preview-media/opening-desktop.webp",
+      "/preview-media/place-rf-wide-1440.webp",
+      "/preview-media/place-detail-480.webp"
+    ],
+    "entries": [
+      {
+        "path": "/opening",
+        "type": "html",
+        "encoded": 10601,
+        "transfer": 10901,
+        "start": 0
+      },
+      {
+        "path": "/fonts/amiri-regular.woff2",
+        "type": "font",
+        "encoded": 83464,
+        "transfer": 83764,
+        "start": 115.29999999981374
+      },
+      {
+        "path": "/_next/static/chunks/3dt4ue9cunlob.css",
+        "type": "css",
+        "encoded": 5037,
+        "transfer": 5337,
+        "start": 115.90000000037253
+      },
+      {
+        "path": "/_next/static/chunks/2kzgmm9g_by36.css",
+        "type": "css",
+        "encoded": 5700,
+        "transfer": 6000,
+        "start": 115.90000000037253
+      },
+      {
+        "path": "/_next/static/chunks/16bgbj877p314.css",
+        "type": "css",
+        "encoded": 2533,
+        "transfer": 2833,
+        "start": 116.20000000018626
+      },
+      {
+        "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+        "type": "js",
+        "encoded": 1980,
+        "transfer": 2280,
+        "start": 116.5
+      },
+      {
+        "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+        "type": "js",
+        "encoded": 7684,
+        "transfer": 7984,
+        "start": 116.6000000005588
+      },
+      {
+        "path": "/_next/static/chunks/2kditb2q_1a8m.js",
+        "type": "js",
+        "encoded": 47518,
+        "transfer": 47818,
+        "start": 116.70000000018626
+      },
+      {
+        "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+        "type": "js",
+        "encoded": 4165,
+        "transfer": 4465,
+        "start": 116.79999999981374
+      },
+      {
+        "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+        "type": "js",
+        "encoded": 3515,
+        "transfer": 3815,
+        "start": 116.79999999981374
+      },
+      {
+        "path": "/_next/static/chunks/0rv3z29efv-iz.js",
+        "type": "js",
+        "encoded": 72258,
+        "transfer": 72558,
+        "start": 116.79999999981374
+      },
+      {
+        "path": "/_next/static/chunks/32rhhvf5rsp98.js",
+        "type": "js",
+        "encoded": 215,
+        "transfer": 515,
+        "start": 117
+      },
+      {
+        "path": "/_next/static/chunks/35w4sgc6zx59x.js",
+        "type": "js",
+        "encoded": 14063,
+        "transfer": 14363,
+        "start": 117
+      },
+      {
+        "path": "/preview-media/opening-desktop.webp",
+        "type": "image",
+        "encoded": 237676,
+        "transfer": 237976,
+        "start": 119.5
+      },
+      {
+        "path": "/fonts/thara-ui-regular.woff2",
+        "type": "font",
+        "encoded": 46992,
+        "transfer": 47292,
+        "start": 279.40000000037253
+      },
+      {
+        "path": "/fonts/thara-ui-medium.woff2",
+        "type": "font",
+        "encoded": 49184,
+        "transfer": 49484,
+        "start": 279.79999999981374
+      },
+      {
+        "path": "/preview-media/place-rf-wide-1440.webp",
+        "type": "image",
+        "encoded": 71376,
+        "transfer": 71676,
+        "start": 568.6000000005588
+      },
+      {
+        "path": "/preview-media/place-detail-480.webp",
+        "type": "image",
+        "encoded": 33322,
+        "transfer": 33622,
+        "start": 575.7000000001863
+      },
+      {
+        "path": "/preview-media/opening-desktop.mp4",
+        "type": "film",
+        "encoded": 1868037,
+        "transfer": 1868337,
+        "start": 924.6000000005588
+      }
+    ]
+  },
+  {
+    "label": "r09",
+    "width": 1440,
+    "window": "navigation + fonts.ready + 1500ms; fresh browser context, no scroll or screenshots",
+    "html": 14211,
+    "js": 153290,
+    "css": 14650,
+    "font": 179640,
+    "shell": 361791,
+    "images": 342374,
+    "selectedImages": [
+      "/preview-media/opening-desktop.webp",
+      "/preview-media/place-rf-wide-1440.webp",
+      "/preview-media/place-detail-480.webp"
+    ],
+    "entries": [
+      {
+        "path": "/opening",
+        "type": "html",
+        "encoded": 14211,
+        "transfer": 14511,
+        "start": 0
+      },
+      {
+        "path": "/fonts/amiri-regular.woff2",
+        "type": "font",
+        "encoded": 83464,
+        "transfer": 83764,
+        "start": 52.799999999813735
+      },
+      {
+        "path": "/_next/static/chunks/2kzgmm9g_by36.css",
+        "type": "css",
+        "encoded": 5700,
+        "transfer": 6000,
+        "start": 53.10000000055879
+      },
+      {
+        "path": "/_next/static/chunks/16bgbj877p314.css",
+        "type": "css",
+        "encoded": 2533,
+        "transfer": 2833,
+        "start": 53.299999999813735
+      },
+      {
+        "path": "/_next/static/chunks/2nohgolmcx-oo.css",
+        "type": "css",
+        "encoded": 6417,
+        "transfer": 6717,
+        "start": 53.299999999813735
+      },
+      {
+        "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+        "type": "js",
+        "encoded": 1980,
+        "transfer": 2280,
+        "start": 53.40000000037253
+      },
+      {
+        "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+        "type": "js",
+        "encoded": 7684,
+        "transfer": 7984,
+        "start": 53.5
+      },
+      {
+        "path": "/_next/static/chunks/2kditb2q_1a8m.js",
+        "type": "js",
+        "encoded": 47518,
+        "transfer": 47818,
+        "start": 53.5
+      },
+      {
+        "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+        "type": "js",
+        "encoded": 4165,
+        "transfer": 4465,
+        "start": 53.60000000055879
+      },
+      {
+        "path": "/_next/static/chunks/0rv3z29efv-iz.js",
+        "type": "js",
+        "encoded": 72258,
+        "transfer": 72558,
+        "start": 53.60000000055879
+      },
+      {
+        "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+        "type": "js",
+        "encoded": 3515,
+        "transfer": 3815,
+        "start": 53.700000000186265
+      },
+      {
+        "path": "/_next/static/chunks/1o1ti36jwt8w6.js",
+        "type": "js",
+        "encoded": 7583,
+        "transfer": 7883,
+        "start": 53.700000000186265
+      },
+      {
+        "path": "/preview-media/opening-desktop.webp",
+        "type": "image",
+        "encoded": 237676,
+        "transfer": 237976,
+        "start": 53.799999999813735
+      },
+      {
+        "path": "/_next/static/chunks/0-ligfcisljq5.js",
+        "type": "js",
+        "encoded": 8587,
+        "transfer": 8887,
+        "start": 53.799999999813735
+      },
+      {
+        "path": "/fonts/thara-ui-regular.woff2",
+        "type": "font",
+        "encoded": 46992,
+        "transfer": 47292,
+        "start": 148.5
+      },
+      {
+        "path": "/fonts/thara-ui-medium.woff2",
+        "type": "font",
+        "encoded": 49184,
+        "transfer": 49484,
+        "start": 148.70000000018626
+      },
+      {
+        "path": "/preview-media/place-rf-wide-1440.webp",
+        "type": "image",
+        "encoded": 71376,
+        "transfer": 71676,
+        "start": 366.1000000005588
+      },
+      {
+        "path": "/preview-media/place-detail-480.webp",
+        "type": "image",
+        "encoded": 33322,
+        "transfer": 33622,
+        "start": 366.29999999981374
+      },
+      {
+        "path": "/preview-media/opening-desktop.mp4",
+        "type": "film",
+        "encoded": 1868037,
+        "transfer": 1868337,
+        "start": 806.4000000003725
+      }
+    ]
+  },
+  {
+    "label": "baseline",
+    "width": 390,
+    "window": "navigation + fonts.ready + 1500ms; fresh browser context, no scroll or screenshots",
+    "html": 10601,
+    "js": 151398,
+    "css": 13270,
+    "font": 179640,
+    "shell": 354909,
+    "images": 140132,
+    "selectedImages": [
+      "/preview-media/opening-mobile.webp",
+      "/preview-media/place-rf-mobile-576.webp"
+    ],
+    "entries": [
+      {
+        "path": "/opening",
+        "type": "html",
+        "encoded": 10601,
+        "transfer": 10901,
+        "start": 0
+      },
+      {
+        "path": "/fonts/amiri-regular.woff2",
+        "type": "font",
+        "encoded": 83464,
+        "transfer": 83764,
+        "start": 32.200000000186265
+      },
+      {
+        "path": "/_next/static/chunks/2kzgmm9g_by36.css",
+        "type": "css",
+        "encoded": 5700,
+        "transfer": 6000,
+        "start": 57.80000000074506
+      },
+      {
+        "path": "/_next/static/chunks/3dt4ue9cunlob.css",
+        "type": "css",
+        "encoded": 5037,
+        "transfer": 5337,
+        "start": 58
+      },
+      {
+        "path": "/_next/static/chunks/16bgbj877p314.css",
+        "type": "css",
+        "encoded": 2533,
+        "transfer": 2833,
+        "start": 58.10000000055879
+      },
+      {
+        "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+        "type": "js",
+        "encoded": 1980,
+        "transfer": 2280,
+        "start": 58.10000000055879
+      },
+      {
+        "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+        "type": "js",
+        "encoded": 7684,
+        "transfer": 7984,
+        "start": 59.700000000186265
+      },
+      {
+        "path": "/_next/static/chunks/2kditb2q_1a8m.js",
+        "type": "js",
+        "encoded": 47518,
+        "transfer": 47818,
+        "start": 60
+      },
+      {
+        "path": "/_next/static/chunks/0rv3z29efv-iz.js",
+        "type": "js",
+        "encoded": 72258,
+        "transfer": 72558,
+        "start": 60.80000000074506
+      },
+      {
+        "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+        "type": "js",
+        "encoded": 4165,
+        "transfer": 4465,
+        "start": 61
+      },
+      {
+        "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+        "type": "js",
+        "encoded": 3515,
+        "transfer": 3815,
+        "start": 61.200000000186265
+      },
+      {
+        "path": "/_next/static/chunks/32rhhvf5rsp98.js",
+        "type": "js",
+        "encoded": 215,
+        "transfer": 515,
+        "start": 61.30000000074506
+      },
+      {
+        "path": "/_next/static/chunks/35w4sgc6zx59x.js",
+        "type": "js",
+        "encoded": 14063,
+        "transfer": 14363,
+        "start": 61.40000000037253
+      },
+      {
+        "path": "/preview-media/opening-mobile.webp",
+        "type": "image",
+        "encoded": 108382,
+        "transfer": 108682,
+        "start": 64
+      },
+      {
+        "path": "/fonts/thara-ui-regular.woff2",
+        "type": "font",
+        "encoded": 46992,
+        "transfer": 47292,
+        "start": 189
+      },
+      {
+        "path": "/fonts/thara-ui-medium.woff2",
+        "type": "font",
+        "encoded": 49184,
+        "transfer": 49484,
+        "start": 189.6000000005588
+      },
+      {
+        "path": "/preview-media/place-rf-mobile-576.webp",
+        "type": "image",
+        "encoded": 31750,
+        "transfer": 32050,
+        "start": 308.90000000037253
+      },
+      {
+        "path": "/preview-media/opening-mobile.mp4",
+        "type": "film",
+        "encoded": 978428,
+        "transfer": 978728,
+        "start": 759.4000000003725
+      }
+    ]
+  },
+  {
+    "label": "r09",
+    "width": 390,
+    "window": "navigation + fonts.ready + 1500ms; fresh browser context, no scroll or screenshots",
+    "html": 14211,
+    "js": 153290,
+    "css": 14650,
+    "font": 179640,
+    "shell": 361791,
+    "images": 140132,
+    "selectedImages": [
+      "/preview-media/opening-mobile.webp",
+      "/preview-media/place-rf-mobile-576.webp"
+    ],
+    "entries": [
+      {
+        "path": "/opening",
+        "type": "html",
+        "encoded": 14211,
+        "transfer": 14511,
+        "start": 0
+      },
+      {
+        "path": "/fonts/amiri-regular.woff2",
+        "type": "font",
+        "encoded": 83464,
+        "transfer": 83764,
+        "start": 41.5
+      },
+      {
+        "path": "/_next/static/chunks/2kzgmm9g_by36.css",
+        "type": "css",
+        "encoded": 5700,
+        "transfer": 6000,
+        "start": 45.40000000037253
+      },
+      {
+        "path": "/_next/static/chunks/2nohgolmcx-oo.css",
+        "type": "css",
+        "encoded": 6417,
+        "transfer": 6717,
+        "start": 47.299999999813735
+      },
+      {
+        "path": "/_next/static/chunks/16bgbj877p314.css",
+        "type": "css",
+        "encoded": 2533,
+        "transfer": 2833,
+        "start": 47.40000000037253
+      },
+      {
+        "path": "/_next/static/chunks/3b2e2hlmp0878.js",
+        "type": "js",
+        "encoded": 1980,
+        "transfer": 2280,
+        "start": 47.700000000186265
+      },
+      {
+        "path": "/_next/static/chunks/2mq-pu4_mzyzw.js",
+        "type": "js",
+        "encoded": 7684,
+        "transfer": 7984,
+        "start": 47.799999999813735
+      },
+      {
+        "path": "/_next/static/chunks/2kditb2q_1a8m.js",
+        "type": "js",
+        "encoded": 47518,
+        "transfer": 47818,
+        "start": 47.799999999813735
+      },
+      {
+        "path": "/_next/static/chunks/0rv3z29efv-iz.js",
+        "type": "js",
+        "encoded": 72258,
+        "transfer": 72558,
+        "start": 47.799999999813735
+      },
+      {
+        "path": "/_next/static/chunks/turbopack-2lihmh2pdnr2x.js",
+        "type": "js",
+        "encoded": 4165,
+        "transfer": 4465,
+        "start": 48
+      },
+      {
+        "path": "/_next/static/chunks/12zzghlqdi8c5.js",
+        "type": "js",
+        "encoded": 3515,
+        "transfer": 3815,
+        "start": 48
+      },
+      {
+        "path": "/preview-media/opening-mobile.webp",
+        "type": "image",
+        "encoded": 108382,
+        "transfer": 108682,
+        "start": 48.10000000055879
+      },
+      {
+        "path": "/_next/static/chunks/0-ligfcisljq5.js",
+        "type": "js",
+        "encoded": 8587,
+        "transfer": 8887,
+        "start": 48.10000000055879
+      },
+      {
+        "path": "/_next/static/chunks/1o1ti36jwt8w6.js",
+        "type": "js",
+        "encoded": 7583,
+        "transfer": 7883,
+        "start": 48.10000000055879
+      },
+      {
+        "path": "/fonts/thara-ui-regular.woff2",
+        "type": "font",
+        "encoded": 46992,
+        "transfer": 47292,
+        "start": 279.29999999981374
+      },
+      {
+        "path": "/fonts/thara-ui-medium.woff2",
+        "type": "font",
+        "encoded": 49184,
+        "transfer": 49484,
+        "start": 279.70000000018626
+      },
+      {
+        "path": "/preview-media/place-rf-mobile-576.webp",
+        "type": "image",
+        "encoded": 31750,
+        "transfer": 32050,
+        "start": 569.7999999998137
+      },
+      {
+        "path": "/preview-media/opening-mobile.mp4",
+        "type": "film",
+        "encoded": 978428,
+        "transfer": 978728,
+        "start": 956.7000000001863
+      }
+    ]
+  }
+]

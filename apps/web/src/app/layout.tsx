@@ -5,9 +5,9 @@ import "@/styles/fonts.css";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
-  title: "ثرا — نظام التصميم | معاينة R02",
+  title: "ثرا — فلل خاصة في أريحا",
   description:
-    "معاينة خاصة لنظام تصميم ثرا. عينات محلية، لا حجز أو إرسال فعلي.",
+    "معاينة خاصة لمجموعة ثرا. لا حجز أو إرسال فعلي.",
   robots: { index: false, follow: false, nocache: true },
   icons: { icon: "data:," },
 };
