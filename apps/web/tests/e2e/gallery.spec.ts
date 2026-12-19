@@ -246,6 +246,23 @@ test("R07 A: reduced motion switched mid-reveal finishes the chosen image", asyn
 test("R07 A: expanded original loads only on demand, 240/180ms dialog, Escape and exact focus return", async ({
   page,
 }) => {
+  // Observe the native animation at creation. Sampling getAnimations() after
+  // a 180ms close races the renderer and can inspect an already finished one.
+  await page.addInitScript(() => {
+    const timings: { closing: boolean; duration: unknown }[] = [];
+    (window as unknown as { dialogTimings: typeof timings }).dialogTimings =
+      timings;
+    const native = Element.prototype.animate;
+    Element.prototype.animate = function (frames, options) {
+      const animation = native.call(this, frames, options);
+      if (this instanceof HTMLDialogElement)
+        timings.push({
+          closing: this.hasAttribute("data-closing"),
+          duration: animation.effect?.getTiming().duration,
+        });
+      return animation;
+    };
+  });
   const expanded: string[] = [];
   page.on("request", (r) => {
     if (r.url().includes("-expanded.webp")) expanded.push(r.url());
@@ -257,8 +274,13 @@ test("R07 A: expanded original loads only on demand, 240/180ms dialog, Escape an
   const modal = page.getByRole("dialog", { name: "صور المكان" });
   await expect(modal).toBeVisible();
   expect(
-    await modal.evaluate(
-      (e) => e.getAnimations()[0]?.effect?.getTiming().duration,
+    await page.evaluate(
+      () =>
+        (
+          window as unknown as {
+            dialogTimings: { closing: boolean; duration: number }[];
+          }
+        ).dialogTimings.find((entry) => !entry.closing)?.duration,
     ),
   ).toBe(240);
   await expect.poll(() => expanded.length).toBeGreaterThan(0);
@@ -267,12 +289,18 @@ test("R07 A: expanded original loads only on demand, 240/180ms dialog, Escape an
     (await new AxeBuilder({ page }).include("dialog").analyze()).violations,
   ).toEqual([]);
   await page.keyboard.press("Escape");
-  await expect(modal).toHaveAttribute("data-closing", "true");
-  expect(
-    await modal.evaluate(
-      (e) => e.getAnimations()[0]?.effect?.getTiming().duration,
-    ),
-  ).toBe(180);
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          (
+            window as unknown as {
+              dialogTimings: { closing: boolean; duration: number }[];
+            }
+          ).dialogTimings.find((entry) => entry.closing)?.duration,
+      ),
+    )
+    .toBe(180);
   await expect(modal).toHaveCount(0);
   await expect(trigger).toBeFocused();
   expect(new URL(page.url()).hash).not.toBe("#gallery-view");
@@ -556,8 +584,8 @@ test("R07: client-side route Back restores the committed photo; a fresh reload s
   await ready(page);
   await choice(page, 3).click();
   await index(page, 3);
-  await page.locator('#preview-scope a[href="/design-system"]').click();
-  await page.waitForURL("**/design-system");
+  await page.locator('footer a[href="/contact"]').click();
+  await page.waitForURL("**/contact");
   await page.goBack();
   await index(page, 3);
   await expect(

@@ -1,8 +1,9 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
 "use client";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { Icon } from "@/components/ui/icon";
+import { primaryLinks, villaLinks, legalLinks } from "@/content/site-navigation";
 import { heroMedia } from "@/content/hero-media";
 export function OpeningHeader() {
   const [open, setOpen] = useState(false),
@@ -33,40 +34,38 @@ export function OpeningHeader() {
   }, []);
   return (
     <>
-      <Link className="skip-link" href="#opening-title" prefetch={false}>
+      <a className="skip-link" href="#opening-title">
         تجاوز إلى المحتوى
-      </Link>
+      </a>
       <header
         ref={header}
-        className="opening-header"
+        className="opening-header" data-site-header
         data-stone={stone}
         data-theme={stone ? undefined : "dark"}
       >
         <div className="container opening-header-inner">
-          <Link
+          <a
             className="opening-wordmark"
-            href="#opening"
-            prefetch={false}
-            aria-label="ثرا THARA، البداية"
+            href="/"
+            aria-label="ثرا THARA، البداية" aria-current="page"
           >
             ثرا<span lang="en">THARA</span>
-          </Link>
+          </a>
           <nav className="opening-nav" aria-label="القائمة الرئيسية">
-            <Link href="#preview-collection" prefetch={false}>
+            <a href="/villas">
               مجموعة الفلل
-            </Link>
-            <Link href="#preview-owners" prefetch={false}>
+            </a>
+            <a href="/owners">
               خدمات الملاك
-            </Link>
+            </a>
           </nav>
           <div className="opening-header-actions">
-            <Link
+            <a
               className="opening-booking-link"
               href="#booking"
-              prefetch={false}
             >
               استفسر عن الإقامة <Icon name="arrow" />
-            </Link>
+            </a>
             <button
               ref={trigger}
               className="opening-menu-trigger"
@@ -88,8 +87,8 @@ export function OpeningHeader() {
           aria-label="روابط ثرا دون JavaScript"
         >
           <a href="#booking">استفسر عن الإقامة</a>
-          <a href="#preview-collection">الفلل</a>
-          <a href="#preview-owners">للملاك</a>
+          <a href="/villas">الفلل</a>
+          <a href="/owners">للملاك</a><a href="/about">عن ثرا</a><a href="/contact">تواصل معنا</a>{villaLinks.map(link => <a key={link.key} href={link.href}>{link.label}</a>)}{legalLinks.map(link => <a key={link.key} href={link.href}>{link.label}</a>)}
         </nav>
       </noscript>
       <Dialog
@@ -103,22 +102,16 @@ export function OpeningHeader() {
           <div className="opening-menu-copy">
             <p className="eyebrow">إقامات خاصة في أريحا</p>
             <nav className="opening-menu-links" aria-label="قائمة ثرا">
-              {[
-                ["#opening", "البداية"],
-                ["#preview-collection", "مجموعة الفلل"],
-                ["#preview-owners", "خدمات الملاك"],
-                ["#booking", "استفسر عن الإقامة"],
-              ].map(([href, label], i) => (
-                <Link
+              {[...primaryLinks, ...villaLinks, ...legalLinks, { key: "inquiry", href: "#booking", label: "استفسر عن الإقامة" }].map(({ key, href, label }) => (
+                <a
                   href={href}
-                  key={href}
-                  prefetch={false}
+                  key={key}
+                  aria-current={key === "home" ? "page" : undefined}
                   onClick={() => setOpen(false)}
                 >
                   <span>{label}</span>
-                  <bdi aria-hidden="true">0{i + 1}</bdi>
                   <Icon name="arrow" />
-                </Link>
+                </a>
               ))}
             </nav>
             <p className="opening-menu-place">

@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
 import path from "node:path";
-const evidence = process.env.EVIDENCE_DIR ?? "/workspace/work/r02/evidence";
+const evidence = process.env.EVIDENCE_DIR ?? path.join(process.cwd(), "test-results", "legacy-evidence", "r02");
 test.beforeAll(async () => {
   await fs.mkdir(evidence, { recursive: true });
 });

@@ -642,3 +642,9 @@
     min-inline-size: min(45rem, 100%);
   }
 }
+
+/* R19: the original editorial menu accommodates the integrated route manifest. */
+.opening-menu-links a[aria-current="page"] { text-decoration: underline; text-underline-offset: .2em; }
+.opening-menu-links a { font-size: var(--type-h3); padding-block: .35rem; }
+.opening-menu-links { margin-block: var(--space-4); }
+.dialog--opening { overflow-y: auto; }

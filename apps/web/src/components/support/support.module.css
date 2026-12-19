@@ -181,3 +181,6 @@
   .legalActions, .legalIntro > a { display: none; }
   .noticeBox { border: 1px solid #555; }
 }
+
+/* R19: keep first contact action discoverable on a short 320px phone. */
+@media (max-width: 359px) { .contact { padding-block: 1.25rem; gap: .9rem; } .contact .copy { gap: .35rem; } .contact .copy h1 { font-size: 2rem; } .contact .copy p { font-size: .9rem; line-height: 1.5; } .contactRow { padding-block: .65rem; gap: .35rem; } .contactRow p { font-size: .9rem; line-height: 1.5; } .contactPolicies { gap: .25rem .65rem; } }

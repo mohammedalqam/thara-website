@@ -25,3 +25,49 @@
 | الذاكرة والآثار والتنظيف |06§21/11§03| nativecontrols وheap و300/30 و5motionprofiles | Fixednewleak؛ CPU4/field مفتوحة |
 | هويةA ورابط صفحتها |05V10/09§11| fixtures مأذونة وapprovedSlugnull | بوابات مواد وربط لاحقة |
 | DEC-V1 وحماية المشروع | قرار المالك الأحدث |static/inquiry وpreservation وPR25draft | محفوظ؛ لا نشر أو مرحلة لاحقة |
+
+
+## R09 — 2026-12-16
+
+اعتمد المالك R07 عند e9727758196d5baf4c7067d2e361ce63a73c7506، وأجّل R08 وفوّض R09 للاستفسار فقط وفق DEC-V1-STATIC-01. نُفذت الرسالة والاختيارات الأصلية والنسخ والتعافي دون API أو DB أو Backend. H01–H06 والأصول والخطوط محفوظة. لا حركة تمرير جديدة؛علامة الاختيار180ms وفورية عند تقليل الحركة.
+
+كود التشغيل d85b6581180650490a74a8ec1435bba87b4fa5fe في codex/r09-inquiry. التفاصيل المرتبطة بهذا السجل ومراجعها ونتائجها في R09-REVIEW.md وevidence/r09. الوظائف وميزانيات الملفات Pass-lab؛ الفن ينتظر المالك، وثبات أداء البدء P1 مفتوح. حالات التقويم والـquote وDB غير منطبقة في v1. لاR10 أو دمج أو نشر.
+
+
+## إكمال الرئيسية — R10 إلى R12
+
+أذن المالك بإكمال الصفحة الرئيسية وفق البرومبتات، مع فحوص ضرورية محدودة والتوقف بعدها. هذا تفويض R10 وR11.1–4 وR12، ويتقدم على التوقفات المرحلية القديمة؛ لا يمثل اعتماداً فنياً تلقائياً لـR09 أو الرئيسية. الفرع codex/home-complete؛الأساس التقني 44e30c13dd4cde74232505c18b4e0e162a7760ba؛كود التشغيل 4ab2203e86abf615cc3b6285b50dbc73805d70ee. آخر اعتماد بصري صريح R07 عند e9727758196d5baf4c7067d2e361ce63a73c7506.
+
+الرئيسية مكتملة للمعاينة بمواد مؤقتة، من H01 حتى H14 والتذييل؛H10 وH12 محذوفتان شرطياً لتكرار المعلومات وغياب الأدلة والقصة، دون إعادة ترقيم. لم تُبنَ صفحات المجموعة أو الفلل أو الملاك أو الدعم. لا دمج أو نشر أو استضافة/DB/محرك أو تكلفة جديدة. التوقف لمراجعة الرئيسية فقط. P1 ثبات الأداء والأجهزة/AT والمواد النهائية مفتوحة.
+
+التفصيل والأدلة في HOME-COMPLETE-REVIEW.md وevidence/home. S03 150ms hover/420ms decode-ready/180ms state،S04 عند25% من الصورة850/420/0. H10/H12 محذوفتان شرطياً دون إعادة ترقيم. أُصلح تجاوز320/200% في سطرH04 وإطارH11؛التفاصيل في سجل الفحص المحدود. لا مراجعة أداء موسعة جديدة.
+
+
+## R12 FINAL — 2026-12-16
+
+مصفوفة الفجوة/التعديل/المرجع فيR12-FINAL-REFINEMENT.md.04H07–14/06S03S04/07§10–11/08/14Q01–Q12وبرومبتاتR10–R12. الأدلةقبل/بعدوالتسجيلاتوالفحصالمحدود؛المراجعشاهدةحدودالمشاهدةفقط؛الفنللعميل.
+
+Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad3f491b78aca6918؛codex/r12-final-refinement. لا انتقال أو دمج أو نشر.
+
+
+## R19 integration — current gate
+| Required scope | Implementation | State |
+|---|---|---|
+| Unified source/history | real merge of PR35+PR34, PR32 reviewed | exact merge and preservation ledger |
+| Shared chrome, active links, keyboard, focus, history | components/navigation, OpeningHeader variant, route manifest, native links and disclosure | PASS run 50541390946 |
+| H11 → O01 → O08 / WhatsApp; R16 privacy Back | same-tab owner route, #partner, existing safe links | PASS run 50541390946 |
+| H08 links A–D and collection | route allowlist and featured discovery | PASS run 50541390946 |
+| 320 header/contact | compact CSS and P02 spacing | PASS 48 viewport capture + E2E |
+| N01 06 §18 | DEC-R19-01 fail-closed native fallback; eligibility contract | native fallback PASS Chromium + WebKit; visual deferred R21, not achieved |
+| H10/H12 specifications | DEC-R19-02/03 conditional omission | retained plan; revisit R21 |
+| R17 legal/conditional/excluded | draft labels; P01/P02 retained; P03 contextual; P04/P07 absent | preview only |
+| Static routes and 404 | / primary; /opening compat; no redirects/DNS | PASS 16/16 HTTP, 581 anchor audit |
+| 4 artboards, motion, e2e and recordings | branch-scoped private qualification workflow | 210/210 E2E; 96 captures; 3 videos; PR35 final comparison PASS 50541390946 |
+| Deployment and content | DEC-V1-STATIC-01; no public release | prohibited until separate authority |
+
+Original R19 §N01: 20 repeated native navigation/Back per engine, slow/failing images, modifier tab, deep links, keyboard Escape/focus, reduced motion verified (run 50541390946). No additional cost or public deployment. Exact PR35 images 13/13, restoration proof in R19-PRESERVATION. Final full rerun 50541390946 at e2297630863dc1b3d23a4926986b9bf3cda0061c; SUCCESS; manager technically accepted; visual/administrative review pending.
+
+
+## 2026-12-20 — R19 final delivery (technical qualification accepted; final administrative/visual review pending)
+Run 50541390946 SUCCESS on runtime `e2297630863dc1b3d23a4926986b9bf3cda0061c` ([Actions](https://github.com/mohammedalqam/thara-website/actions/runs/50541390946), job 155949810512). 210/210 Chromium E2E (7 R19), 4/4 unit, 8/8 dedicated Chromium/WebKit checks (4 each, 20 repeated traversals per engine), build/typecheck/lint (0 errors, 2 inherited warnings), static export; 16/16 HTTP (12×200, 4×404), 48 route/viewport cases with zero overflow. Final export independently audited: 581 anchors, 518 route/fragment, 24 media, 39 WhatsApp destinations not contacted, zero missing. 13/13 PR35 WebP derivatives byte/hash identical; 40 comparison composition records, 56 original comparison captures, 96 unified screenshots, three named navigation WebM recordings. Manager explicitly accepted technical qualification and independently checked documentation-only checkpoint 9e06f85c0a4aa85bf8772f272a01a58b74934613; visual/administrative acceptance remains requested.
+Full original-prompt and administrative acceptance matrix: R19-ORIGINAL-REQUIREMENTS.md. N01 animation is **deferred**, native fallback PASS; H10/H12 conditionally omitted as authorized; legal/content gates remain. No main merge, public deployment, DNS/hosting changes, production content approval, additional service/cost, R20 or R21 execution. Draft PR36 remains review-only.

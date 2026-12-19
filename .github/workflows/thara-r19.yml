@@ -1,0 +1,203 @@
+name: THARA R19 unified private qualification
+
+on:
+  push:
+    branches:
+      - codex/r19-unified-integration
+    paths:
+      - 'apps/web/**'
+      - '.github/workflows/thara-r19.yml'
+      - 'docs/thara/qa/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thara-r19
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/codex/r19-unified-integration'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      THARA_PREVIEW_ONLY: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: 'true'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: apps/web/.node-version
+      - name: Install locked web dependencies
+        working-directory: apps/web
+        run: |
+          npm install --global npm@11.19.1
+          node --version
+          npm --version
+          npm ci --no-audit --no-fund
+      - name: Build and essential source checks
+        working-directory: apps/web
+        run: |
+          npm run build
+          npm run typecheck
+          npm run lint
+          npm test
+      - name: Prepare all transient fixtures
+        run: |
+          command -v ffmpeg >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y ffmpeg; }
+          ffmpeg -version
+          python -m venv "$RUNNER_TEMP/thara-py"
+          "$RUNNER_TEMP/thara-py/bin/pip" install Pillow==13.0.0
+          export THARA_MEDIA_OUT="$PWD/apps/web/public/preview-media"
+          for script in preview-media place-media featured-media gallery-fixtures home-complete-fixtures collection-fixtures featured-detail-fixtures other-villa-fixtures owner-fixtures owner-refinement-fixtures; do
+            "$RUNNER_TEMP/thara-py/bin/python" "apps/web/scripts/prepare-${script}.py" >/dev/null
+          done
+          # Intermediate film frames and contact sheets are not site assets.
+          rm -rf "$THARA_MEDIA_OUT/desktop" "$THARA_MEDIA_OUT/mobile"
+          rm -f "$THARA_MEDIA_OUT"/first-*.png "$THARA_MEDIA_OUT"/R04-A-*.png
+      - name: Install Chromium and WebKit
+        working-directory: apps/web
+        run: |
+          npx --no-install playwright install --with-deps chromium webkit
+          CHROMIUM_PATH="$(node -p 'require("@playwright/test").chromium.executablePath()')"
+          printf 'CHROMIUM_PATH=%s\n' "$CHROMIUM_PATH" >> "$GITHUB_ENV"
+      - name: Reconstruct pinned PR35 comparison and preserve exact asset hashes
+        run: |
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
+          cp apps/web/public/preview-media/r19-home-fixtures.json "$RUNNER_TEMP/thara-r19-evidence/"
+          python docs/thara/qa/r19-preservation.py
+          git worktree add --detach "$RUNNER_TEMP/thara-pr35" b0d1a5d5bac517056bf86b3435e599f46e94616e
+          cp -a apps/web/public/preview-media "$RUNNER_TEMP/thara-pr35/apps/web/public/"
+          cd "$RUNNER_TEMP/thara-pr35/apps/web"
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Full combined regression and visual capture
+        working-directory: apps/web
+        run: |
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
+          server_pid=$!
+          (cd "$RUNNER_TEMP/thara-pr35/apps/web" && exec ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3001) > "$RUNNER_TEMP/thara-baseline.log" 2>&1 &
+          baseline_pid=$!
+          trap 'kill "$server_pid" "$baseline_pid" 2>/dev/null || true' EXIT
+          for i in {1..45}; do curl --fail --silent http://127.0.0.1:3001/opening >/dev/null && break; sleep 1; done
+          curl --fail --silent http://127.0.0.1:3001/opening >/dev/null
+          export EVIDENCE_DIR="$RUNNER_TEMP/thara-r19-evidence/legacy"
+          for i in {1..45}; do curl --fail --silent http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
+          curl --fail --silent http://127.0.0.1:3000/ >/dev/null
+          set +e
+          npm run test:e2e -- --reporter=line 2>&1 | tee "$RUNNER_TEMP/thara-r19-tests.log"
+          test_status=$?
+          node tests/lab/r19-delivery.mjs
+          visual_status=$?
+          cp "$RUNNER_TEMP/thara-r19-tests.log" "$RUNNER_TEMP/thara-r19-evidence/"
+          node ../../docs/thara/qa/r19-navigation-fallback.mjs chromium 2>&1 | tee "$RUNNER_TEMP/thara-r19-evidence/chromium-navigation.log"
+          chromium_status=$?
+          node ../../docs/thara/qa/r19-navigation-fallback.mjs webkit 2>&1 | tee "$RUNNER_TEMP/thara-r19-evidence/webkit-navigation.log"
+          webkit_status=$?
+          node ../../docs/thara/qa/r19-compare-home.mjs
+          comparison_status=$?
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/thara-r19-evidence/CANDIDATE.txt"
+          echo "Regression=$test_status visual=$visual_status Chromium=$chromium_status WebKit=$webkit_status PR35 comparison=$comparison_status"
+          test "$test_status" -eq 0 && test "$visual_status" -eq 0 && test "$chromium_status" -eq 0 && test "$webkit_status" -eq 0 && test "$comparison_status" -eq 0
+      - name: Verify private static export and HTTP 404
+        if: always()
+        working-directory: apps/web
+        run: |
+          THARA_STATIC_EXPORT=1 npm run build
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
+          python - <<'PY'
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from threading import Thread
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          import json,os
+          root=Path('out').resolve()
+          class Handler(SimpleHTTPRequestHandler):
+              def __init__(self,*a,**kw): super().__init__(*a,directory=str(root),**kw)
+              def do_GET(self):
+                  path=self.path.split('?')[0]
+                  if path != '/' and not (root/path.lstrip('/')).is_file():
+                      if (root/(path.lstrip('/')+'.html')).is_file(): self.path=path+'.html'
+                      else:
+                          self.send_response(404)
+                          self.send_header('Content-Type','text/html; charset=utf-8')
+                          self.end_headers()
+                          self.wfile.write((root/'404.html').read_bytes())
+                          return
+                  super().do_GET()
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          routes=['/','/opening','/villas','/villas/preview-featured','/villas/preview-reef','/villas/preview-anaqa','/villas/preview-hudoo','/owners','/about','/contact','/privacy','/terms']
+          result={}
+          for route,status in [(p,200) for p in routes]+[(p,404) for p in ['/unknown-r19','/faq','/checkout','/booking/status']]:
+              try: response=urlopen('http://127.0.0.1:'+str(server.server_port)+route)
+              except HTTPError as e: response=e
+              body=response.read().decode()
+              assert response.status==status,(route,response.status)
+              assert 'noindex' in body,route
+              if status==404: assert 'لم نجد هذا الطريق' in body,route
+              if route=='/': assert 'يتّسع الوقت' in body,route
+              result[route]=response.status
+          server.shutdown()
+          print('R19 static routes',json.dumps(result))
+          (Path(os.environ['RUNNER_TEMP'])/'thara-r19-evidence'/'static-routes.json').write_text(json.dumps(result,indent=2))
+          PY
+          # Save exact static candidate for offline authenticated review, not deployment.
+          tar -C out -czf "$RUNNER_TEMP/thara-r19-evidence/private-static-site.tar.gz" .
+      - name: Encrypt private review evidence
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
+          cat > "$RUNNER_TEMP/thara-r19-cert.pem" <<'CERT'
+          -----BEGIN CERTIFICATE-----
+          MIIEJzCCAo+gAwIBAgIUbqJZbduXKXE/zsO3nJh3FNKRG3swDQYJKoZIhvcNAQEL
+          BQAwIzEhMB8GA1UEAwwYVEhBUkEgUjE5IHByaXZhdGUgcmV2aWV3MB4XDTI2MTIx
+          ODE2MDAzNVoXDTI2MTIyNTE2MDAzNVowIzEhMB8GA1UEAwwYVEhBUkEgUjE5IHBy
+          aXZhdGUgcmV2aWV3MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEA72lT
+          TBr3WoGeSOXX3xt5KM7MPikdJgi3+/e/YwkGs9JPlNKaZfBANWFedYL30C5AVHBu
+          2YdTlzqR3Pf9LpkQB3sGMmK36i8syoiMutBeZamwoRhCey3gC2g9baUB54tLFG1O
+          7GvHnQnVeuXu5piJ2AYziuA1K2qtJjuvFUlwphCfGmuJZi5+auPsr4YpsR5EGa66
+          wxtWWAEvkik3dUlhAgoJipWsscELabMaJH/blmpqnYvfSEBosYzrrqKjwD2eMibj
+          WBzs3MxHbKaDH/rIxZ2gYifPmLTNGzMn+LaryE5OTlcjI3SGnj6EFk0cYjaqqhfH
+          wPIMXiNxfRPBk6aPDP8qpTkowwhxs0KQyqD1xXmGX8fusMwdfZKXckqZmGnHYPBS
+          9dQpVaFL7BmrkjDnKmkIihCNWHJTv7OLKQbMx+mQfq/UAzpxCtgIodl6gN24NmpV
+          DOwZe+ZP5nwolMMqOpySf/XKYhWs5+eL3BPLpgLROThPNDcrvU1gksvuAXi/AgMB
+          AAGjUzBRMB0GA1UdDgQWBBT0hhtO9w0u1NgdzDhHV/yiJcOR4TAfBgNVHSMEGDAW
+          gBT0hhtO9w0u1NgdzDhHV/yiJcOR4TAPBgNVHRMBAf8EBTADAQH/MA0GCSqGSIb3
+          DQEBCwUAA4IBgQDgDUnJCDx3nBR4zLj0OgrskmdZPrWRuqivNkPGodFBBgrr4fiT
+          cIS1i7fyaSB5Qy+a+My8OfvnkHs/pXiFQnbk6kkbua6ecCsg8rFN8u3fn4/mHwNA
+          daB8tdk2f881RsHi2mai8uivC3pyX7IfGLKRymOyywtPChw++PnPj9YF0jWMJjVD
+          p2kWfrtZdYvdujVMmF06yjD37UIJeLMd6CutUS+F4+KL0JWA2tNHk1mgwF9xIswy
+          AQZLM7ARCor/w7NKfEoOVYHM4JdDrVLdSICa14jgW5DNSH3bKwdDnUwFX2Q6PwgA
+          er490MmAedXfuzVScojZkKMNc7Wq0Srnn0KtfDKgaeNMIEkXmQL4l8HFxWpFs11c
+          sPoMEoFrQ2/Y9GVkHa9XmhRz7VW3r11kjDr6EhxCe11gSPfeCPvs46l4DAQ+Vilo
+          X/L9qBM6E9haXiguRRRHF6bqd/DOf3PakCQ7ZBrrvflTCcVdQ5xtzmw2qroLe33R
+          cNVYvADFrDUasI8=
+          -----END CERTIFICATE-----
+          CERT
+          tar -C "$RUNNER_TEMP/thara-r19-evidence" -czf "$RUNNER_TEMP/thara-r19.tar.gz" .
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/thara-r19.tar.gz" -out "$RUNNER_TEMP/thara-r19.cms" -outform DER "$RUNNER_TEMP/thara-r19-cert.pem"
+      - name: Retain encrypted evidence only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r19-private-review-encrypted
+          path: ${{ runner.temp }}/thara-r19.cms
+          retention-days: 3
+          if-no-files-found: error
+          compression-level: 0
+      - name: Remove generated private data
+        if: always()
+        run: |
+          rm -rf apps/web/public/preview-media apps/web/test-results apps/web/playwright-report apps/web/.next apps/web/out "$RUNNER_TEMP/thara-r19-evidence"
+          rm -f "$RUNNER_TEMP/thara-r19.tar.gz" "$RUNNER_TEMP/thara-r19.cms" "$RUNNER_TEMP/thara-r19-cert.pem" "$RUNNER_TEMP/thara-r19-tests.log" "$RUNNER_TEMP/thara-server.log"

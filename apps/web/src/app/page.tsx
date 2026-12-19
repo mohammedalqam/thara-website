@@ -1,4 +1,1 @@
-import { redirect } from "next/navigation";
-export default function PreviewEntry() {
-  redirect("/opening");
-}
+export { default, metadata } from "./opening/page";

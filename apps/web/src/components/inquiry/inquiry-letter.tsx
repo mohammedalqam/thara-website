@@ -5,11 +5,11 @@ import { InquiryClipboard } from "./inquiry-clipboard";
 import styles from "./inquiry.module.css";
 
 /** Stateless external handoff: no API, SDK, storage, PII collection or send claim. */
-export function InquiryLetter() {
+export function InquiryLetter({ home = false }: { home?: boolean }) {
   return (
     <div data-inquiry className={styles.composition}>
       <div className={styles.invitation}>
-        <p className={styles.kicker}>بداية الإقامة</p>
+        <p className={styles.kicker}>{home ? "من المكان، إلى الحديث." : "بداية الإقامة"}</p>
         <h2 id="inquiry-title">
           إقامتكم،
           <br />
@@ -70,7 +70,7 @@ export function InquiryLetter() {
               </span>
             ))}
           </p>
-          <p className={styles.signature}>ومن هنا، نكمل الحديث.</p>
+          <p className={styles.signature}>{home ? "التفاصيل تبدأ بسؤالكم." : "ومن هنا، نكمل الحديث."}</p>
           <div className={styles.handoff}>
             {inquiryTopics.map((item) => (
               <a

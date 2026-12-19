@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("R16 has eight preview scenes, without fabricated proof or submission", async ({ page }) => {
   await page.goto("/villas");
-  await page.getByRole("link", { name: "خدمات الملاك", exact: true }).click();
+  await page.locator("header").getByRole("link", { name: "خدمات الملاك", exact: true }).first().click();
   await expect(page).toHaveURL(/\/owners$/);
   await expect(page.locator("[data-owner-scene]")).toHaveCount(8);
   await expect(page.locator('[data-owner-scene="O04"]')).toHaveCount(0);
@@ -312,7 +312,8 @@ test("R16.close owner handoff privacy preview and collection entry, no actual ex
   await page.emulateMedia({reducedMotion:"reduce"});
   await page.route("https://wa.me/**",route=>route.abort());
   await page.goto("/villas");
-  await page.getByRole("link",{name:"خدمات الملاك",exact:true}).click();
+  await page.locator("header summary").click();
+  await page.locator("header details").getByRole("link",{name:"خدمات الملاك",exact:true}).click();
   await expect(page).toHaveURL(/\/owners$/);
   await page.locator('[data-owner-scene="O01"] a[href="#partner"]').click();
   await expect(page).toHaveURL(/#partner$/);

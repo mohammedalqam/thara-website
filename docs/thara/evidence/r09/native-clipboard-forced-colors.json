@@ -1,0 +1,6 @@
+{
+  "browser": "Chromium headless Linux; isolated granted clipboard permissions; no provider mock",
+  "forcedColors": "emulated active; native radio visible",
+  "clipboardTextMatched": true,
+  "result": "Pass-lab; not a physical device or screen-reader test"
+}

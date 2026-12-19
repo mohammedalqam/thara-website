@@ -1,7 +1,8 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import fs from "node:fs/promises";
-const out = process.env.EVIDENCE_DIR ?? "/workspace/work/r03/evidence";
+import path from "node:path";
+const out = process.env.EVIDENCE_DIR ?? path.join(process.cwd(), "test-results", "legacy-evidence", "r03");
 test.beforeAll(() => fs.mkdir(out, { recursive: true }));
 test("fallback before JavaScript; all four studies remain readable", async ({
   browser,

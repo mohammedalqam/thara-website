@@ -1,7 +1,7 @@
 {
   "package": "THARA_2027_DEVELOPER_HANDOFF_FINAL.zip",
   "packageSha256": "df3784e1826e56d5c8a9f916f1fa731e5848fa3f5567e8b8ed2a34d925005d7f",
-  "authority": "Original v1.0 archive unchanged. Owner accepts R06-REFINEMENT c8; authorizes all R07.base/A only. DEC-ART-01 and DEC-V1-STATIC-01 remain binding. R07 art awaits owner; no later phase/merge/publish.",
+  "authority": "Owner R12 FINAL: technical PR33 base accepted; homepage refinement only; preserveH01-H06 and other developer;art awaitsowner. No internal pages/merge/publish.",
   "sources": [
     {
       "path": "PROJECT-CONSTITUTION.md",
@@ -98,6 +98,26 @@
     {
       "path": "Documents/05_THARA_Full_Website_Page_Specifications_AR.md",
       "sha256": "cd3709edc5322dcb11aea90748528b18a7e6ad109747a32d48f89838ac8f53fe"
+    },
+    {
+      "path": "Execution_Prompts/R09.md",
+      "sha256": "128d7c57c2093a4326daf6b1df14bead1641203c13fcd3b8c6696fc69c5c9cae"
+    },
+    {
+      "path": "Execution_Prompts/R09-A.md",
+      "sha256": "ff0b7e042742c7476d8b0b993b66d70200d1bd3230648992844848b13091f471"
+    },
+    {
+      "path": "Execution_Prompts/R10.md",
+      "sha256": "b702b0bb2ce9924a7722c4371984a12d751f24105ee4ad00377ce3d98dd8be54"
+    },
+    {
+      "path": "Execution_Prompts/R11.md",
+      "sha256": "490459d20312c7008c421e1a50234f62722d23d3832cc60aed1e6f7bdfa20366"
+    },
+    {
+      "path": "Execution_Prompts/R12.md",
+      "sha256": "b5fe56dc2364dc051aebadcfc03178fb9e4e446e93462bf250f4bcb55b712f8f"
     }
   ],
   "ownerDecisionOverrides": [
