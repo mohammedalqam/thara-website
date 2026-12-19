@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense, type CSSProperties } from "react";
 import { heroMedia } from "@/content/hero-media";
 import { SiteHeader } from "@/components/navigation/site-chrome";
@@ -72,12 +73,16 @@ export default function OpeningPreview() {
                   فلل خاصة في أريحا، من مجموعة ثرا.
                 </p>
                 <div className="opening-actions">
-                  <a className="button" href="#booking">
+                  <Link className="button" href="#booking" prefetch={false}>
                     استفسر عن الإقامة <Icon name="arrow" />
-                  </a>
-                  <a className="text-link" href="#preview-collection">
+                  </Link>
+                  <Link
+                    className="text-link"
+                    href="#preview-collection"
+                    prefetch={false}
+                  >
                     اكتشف الفلل <Icon name="arrow" />
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>

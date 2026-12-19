@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- R19 native navigation fallback; no mandatory client router or transition. */
+import Link from "next/link";
 /* eslint-disable @next/next/no-img-element -- pre-optimized private original-photo derivatives */
 import { integratedHomeHref } from "@/content/home-link-contract";
 import { Icon } from "@/components/ui/icon";
@@ -239,7 +240,7 @@ export function HomeEnding() {
               <p>نتواصل</p>
               <a href="/owners">لأصحاب الفلل</a>
               <a href="#before-stay">قبل الإقامة</a>
-              <a href="/about">عن ثرا</a><a href="/contact">تواصل معنا</a>
+              <a href="/about">عن ثرا</a><Link href="/contact" prefetch={false}>تواصل معنا</Link>
               <SiteLinks links={legalLinks} current="home" />
               <a href={inquiryHref} target="_blank" rel="noopener noreferrer">
                 واتساب ثرا

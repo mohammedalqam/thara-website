@@ -93,7 +93,7 @@ try{
     const anchorUrl=page.url();
     await page.locator('footer a[href="/contact"]').tap();
     await page.locator("#support-main").waitFor({state:"visible"});
-    await page.goBack({waitUntil:"domcontentloaded"});
+    await page.goBack({waitUntil:"commit"});
     await page.waitForURL(anchorUrl);
     await page.locator("#place-title").waitFor({state:"visible"});
     expect(await page.locator("h1").innerText().then(t=>t.replace(/\s+/g," ").trim())==="هنا، يتّسع الوقت.","wrong restored DOM");
@@ -107,7 +107,7 @@ try{
    expect(await page.locator("h1").isVisible(),"title hidden on failure");
    const cta=page.locator(".opening-actions a[href='#booking']");expect(await cta.isVisible(),"inquiry hidden on failure");
    await cta.tap();await page.waitForURL("**/#booking",{timeout:10000});
-   expect(page.url().endsWith("#booking"),"native fallback anchor failed");
+   expect(page.url().endsWith("#booking"),"fallback CTA did not reach fragment");
    await page.waitForFunction(()=>{const e=document.querySelector("#booking");return e&&e.getBoundingClientRect().top>=0&&e.getBoundingClientRect().top<innerHeight;});
    result.videoPaused=await video.evaluate(e=>e.paused);expect(result.videoPaused,"video played during reduced failure");
   },{reducedMotion:"reduce"});
