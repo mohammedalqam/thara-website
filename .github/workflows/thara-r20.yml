@@ -69,19 +69,83 @@ jobs:
           npx --no-install playwright install --with-deps chromium webkit
           CHROMIUM_PATH="$(node -p 'require("@playwright/test").chromium.executablePath()')"
           printf 'CHROMIUM_PATH=%s\n' "$CHROMIUM_PATH" >> "$GITHUB_ENV"
-      - name: R20 baseline or final mobile audit
+      - name: Full R20 candidate audit and regression
         working-directory: apps/web
         run: |
-          mkdir -p "$RUNNER_TEMP/thara-r20-evidence"
+          mkdir -p "$RUNNER_TEMP/thara-r20-evidence/legacy"
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3000 > "$RUNNER_TEMP/thara-server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for i in {1..45}; do curl --fail --silent http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           curl --fail --silent http://127.0.0.1:3000/ >/dev/null
           export R20_EVIDENCE_DIR="$RUNNER_TEMP/thara-r20-evidence"
-          export R20_MODE=baseline
+          export EVIDENCE_DIR="$R20_EVIDENCE_DIR/legacy"
+          export R20_MODE=candidate
+          # R19 fallback script uses this variable for its own private evidence output.
+          mkdir -p "$RUNNER_TEMP/thara-r19-evidence"
           printf '%s\n' "$GITHUB_SHA" > "$R20_EVIDENCE_DIR/CANDIDATE.txt"
-          node ../../docs/thara/qa/r20-audit.mjs
+          set +e
+          set -o pipefail
+          node ../../docs/thara/qa/r20-audit.mjs 2>&1 | tee "$R20_EVIDENCE_DIR/r20-audit.log"
+          audit_status=$?
+          node ../../docs/thara/qa/r20-journeys.mjs 2>&1 | tee "$R20_EVIDENCE_DIR/r20-journeys.log"
+          journey_status=$?
+          npm run test:e2e -- --reporter=line 2>&1 | tee "$R20_EVIDENCE_DIR/regression.log"
+          regression_status=$?
+          node ../../docs/thara/qa/r19-navigation-fallback.mjs chromium 2>&1 | tee "$R20_EVIDENCE_DIR/r19-fallback-chromium.log"
+          chromium_status=$?
+          node ../../docs/thara/qa/r19-navigation-fallback.mjs webkit 2>&1 | tee "$R20_EVIDENCE_DIR/r19-fallback-webkit.log"
+          webkit_status=$?
+          node ../../docs/thara/qa/r20-performance.mjs 2>&1 | tee "$R20_EVIDENCE_DIR/performance.log"
+          performance_status=$?
+          echo "R20 statuses: audit=$audit_status journey=$journey_status regression=$regression_status Chromium=$chromium_status WebKit=$webkit_status performance=$performance_status"
+          test "$audit_status" -eq 0 && test "$journey_status" -eq 0 && test "$regression_status" -eq 0 && test "$chromium_status" -eq 0 && test "$webkit_status" -eq 0 && test "$performance_status" -eq 0
+      - name: Verify private static export and HTTP 404
+        if: always()
+        working-directory: apps/web
+        run: |
+          THARA_STATIC_EXPORT=1 npm run build
+          mkdir -p "$RUNNER_TEMP/thara-r20-evidence"
+          python - <<'PY'
+          from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+          from pathlib import Path
+          from threading import Thread
+          from urllib.request import urlopen
+          from urllib.error import HTTPError
+          import json,os
+          root=Path('out').resolve()
+          class Handler(SimpleHTTPRequestHandler):
+              def __init__(self,*a,**kw): super().__init__(*a,directory=str(root),**kw)
+              def do_GET(self):
+                  path=self.path.split('?')[0]
+                  if path != '/' and not (root/path.lstrip('/')).is_file():
+                      if (root/(path.lstrip('/')+'.html')).is_file(): self.path=path+'.html'
+                      else:
+                          self.send_response(404)
+                          self.send_header('Content-Type','text/html; charset=utf-8')
+                          self.end_headers()
+                          self.wfile.write((root/'404.html').read_bytes())
+                          return
+                  super().do_GET()
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          routes=['/','/opening','/villas','/villas/preview-featured','/villas/preview-reef','/villas/preview-anaqa','/villas/preview-hudoo','/owners','/about','/contact','/privacy','/terms']
+          result={}
+          for route,status in [(p,200) for p in routes]+[(p,404) for p in ['/unknown-r19','/faq','/checkout','/booking/status']]:
+              try: response=urlopen('http://127.0.0.1:'+str(server.server_port)+route)
+              except HTTPError as e: response=e
+              body=response.read().decode()
+              assert response.status==status,(route,response.status)
+              assert 'noindex' in body,route
+              if status==404: assert 'لم نجد هذا الطريق' in body,route
+              if route=='/': assert 'يتّسع الوقت' in body,route
+              result[route]=response.status
+          server.shutdown()
+          print('R20 static routes',json.dumps(result))
+          (Path(os.environ['RUNNER_TEMP'])/'thara-r20-evidence'/'static-routes.json').write_text(json.dumps(result,indent=2))
+          PY
+          # Save exact static candidate for offline authenticated review, not deployment.
+          tar -C out -czf "$RUNNER_TEMP/thara-r20-evidence/private-static-site.tar.gz" .
       - name: Encrypt private review evidence
         if: always()
         run: |

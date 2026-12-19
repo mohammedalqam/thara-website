@@ -1085,3 +1085,13 @@
 .footerBrand {
   flex-wrap: wrap;
 }
+
+
+/* R20: audited 12px captions/ownership labels and the narrow “عن ثرا”
+   footer hit area. Preserve the same scenes, content and colors. */
+@media (max-width: 899px) {
+  .mobileVilla figcaption, .indexStage figcaption, .stay figcaption,
+  .ownerImage figcaption, .footerBottom, .indexPlate, .indexEnd small,
+  .ownerServices span { font-size: var(--type-caption); }
+  .footer nav a, .footerBottom a { min-inline-size: 2.75rem; }
+}

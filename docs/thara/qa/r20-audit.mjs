@@ -82,11 +82,12 @@ async function runProfile(browser,engine,p){
       if(row.dir!=="rtl"||row.lang!=="ar")check(row,"rtl-language",row.dir);
       if(row.status!==(key==="404"?404:200))check(row,"http-status",row.status);
       if(row.skip.some(s=>s.hit&&!s.active))check(row,"unfocused-skip-visible",row.skip);
+      if(row.header?.height===0) check(row,"header-not-rendered-at-audit",row.header);
       if(row.header?.position==="fixed"&&row.heading&&row.heading.top>=0&&row.heading.top<row.header.height)check(row,"fixed-header-heading-overlap",{heading:row.heading,header:row.header});
       if(row.header?.scroll>row.header?.client+1)check(row,"header-overflow",row.header);
-      if(p.capture&&engine==="chromium"){
+      if((p.capture||p.scale)&&engine==="chromium"){
         await visual(page,`${mode}-${key}-${p.name}`);
-        if([320,390].includes(p.w)){
+        if([320,390].includes(p.w)&&p.capture){
           // Eager-load existing images for faithful full-page evidence without changing content.
           await page.evaluate(()=>{for(const i of document.images) if(i.loading==="lazy")i.loading="eager";});
           await page.waitForTimeout(240);
@@ -104,6 +105,10 @@ async function runProfile(browser,engine,p){
           await page.waitForTimeout(180);
           row.skipAfter=await scan(page);
           if(row.skipAfter.skip.some(s=>s.hit&&!s.active))check(row,"skip-visible-after-activation",row.skipAfter.skip);
+          await page.evaluate(()=>{document.activeElement?.blur();window.scrollTo(0,Math.floor(document.documentElement.scrollHeight/3));});
+          await page.waitForTimeout(100);
+          row.skipScrolled=(await scan(page)).skip;
+          if(row.skipScrolled.some(s=>s.hit&&!s.active))check(row,"unfocused-skip-visible-after-scroll",row.skipScrolled);
         }
       }
       if(row.issues.length)issueRows.push({engine,profile:p.name,key,issues:row.issues});
@@ -119,7 +124,7 @@ try{
     for(const p of (engine==="webkit"?profiles.filter(p=>p.capture||p.name==="landscape-844"||p.name==="text200-320"):profiles)){await runProfile(b,engine,p);console.log("R20 profile",engine,p.name,"done",all.length);}
   }));
   for(const [engine,browser] of Object.entries(engines)){
-    for(const key of ["home","featured","collection","owners","contact","privacy"]){
+    for(const key of ["home","featured","reef","anaqa","hudoo","collection","owners","contact","privacy"]){
       const route=routes.find(x=>x[0]===key)[1];
       const ctx=await browser.newContext({viewport:{width:320,height:568},deviceScaleFactor:1,isMobile:true,hasTouch:true,reducedMotion:"reduce",recordVideoDir:path.join(dir,"video-"+engine)});
       await ctx.route("**/*",r=>r.request().url().startsWith(base)?r.continue():r.abort());
@@ -153,11 +158,11 @@ try{
             const zoom=page.getByRole("link",{name:"عرض الصورة بحجم أكبر"}).first();
             if(await zoom.count()){
               await zoom.click();await page.waitForTimeout(200);
-              const dlg=page.locator("dialog[open]").first();if(!await dlg.isVisible())throw Error("gallery dialog did not open");
+              const dlg=page.locator("dialog[open]").first();await dlg.waitFor({state:"visible",timeout:10000});
               await page.setViewportSize({width:568,height:320});await page.waitForTimeout(120);
               await visual(page,`${mode}-${engine}-${key}-gallery-landscape`);
-              await page.keyboard.press("Escape");await page.waitForTimeout(250);
-              if(!await zoom.evaluate(e=>document.activeElement===e))throw Error("gallery focus not restored");
+              await page.keyboard.press("Escape");await dlg.waitFor({state:"hidden",timeout:10000});
+              await page.waitForFunction(e=>document.activeElement===e,await zoom.elementHandle());
               result.checks.push("20 gallery choices and rotated dialog/Escape/focus");
             }
           }
