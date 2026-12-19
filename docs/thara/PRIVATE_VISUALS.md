@@ -66,3 +66,14 @@ Page شخصية خاصة بعنوان «ثرا — R06-REFINEMENT | قبل وب�
 صفحة خاصة «ثرا صقل الرئيسية النهائي R12» للوحـات الأصلية والمقارنات والتسجيلات والتقرير. visual-manifestيسجلSHAوالأبعاد؛لاصورأوتتبعاتخاصةجديدةفيpublicأوGit. الرابطالشخصيفيالإيصال.
 
 Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad3f491b78aca6918؛codex/r12-final-refinement. لا انتقال أو دمج أو نشر.
+
+
+## 2026-12-20 — R19 final delivery (technical qualification accepted; final administrative/visual review pending)
+Final exact candidate e2297630863dc1b3d23a4926986b9bf3cda0061c, successful run 50541390946, encrypted CI evidence artifact 17331547767. Owner-only Library archives:
+- THARA_R19_INTEGRATED_PRIVATE_PREVIEW.zip
+- THARA_R19_VISUAL_1440_768.zip
+- THARA_R19_VISUAL_390_320.zip
+- THARA_R19_NAVIGATION_QA.zip
+- THARA_R19_PR35_COMPARISON.zip
+All four opening screenshots pixel-identical (mean absolute pixel difference 0). Original vs integrated H08 section +16px at 1440/768/390 and +44px at 320 due intentional addition of featured-villa discovery link; H09/H11/H13/H14 compare with unchanged source descriptors and recovered photo bytes; minor nonzero pixel differences and 1px H13 desktop height change are reported, not claimed identical. Four paired overview sheets viewed, showing preserved image crop/compositions; sticky header and skip-link may appear in both element captures following scroll/focus (not a claim of normal screenshot pixel parity). Original 56 captures, paired review sheets, 40 composition records, metrics JSON and recovery proof supplied privately. Final visual approval is for owner; identical temporary derivatives do not establish property identity or final rights.
+96 viewport/full captures, three navigation WebM (desktop/mobile/reduced image failure); route/static/fallback/regression logs. Local-only preview: extract; Python 3.9+; START-REVIEW.cmd (Windows) / python3 serve.py --open (macOS/Linux), http://127.0.0.1:8765/. No private links or asset contents committed to Git. No public deployment.

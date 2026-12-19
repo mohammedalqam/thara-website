@@ -147,3 +147,17 @@ R02-03 physical devices/AT and fieldCWV remain open; local WebKit is not Safari.
 | R16-H11-INTEGRATION | PR33 direct WA bypasses /owners | OPEN – transferred to R19 per owner; no PR33 change. |
 | R17-shared-nav | Header/footer wraps, P02 first action below 320×640 fold | R19 shared shell review, no overflow/loss. |
 | R17-content-final | P01/P02 approvals, P05/P06 policy, assets, rights, actual hosting | OPEN final; not a preview blocker. |
+
+
+## 2026-12-20 — R19 final delivery (technical qualification accepted; final administrative/visual review pending)
+| ID | Result |
+|---|---|
+| R16-H11-INTEGRATION | Fixed in integration only; same-tab /owners, #partner, safe intercepted WhatsApp PASS |
+| R17-shared-nav | Fixed shared chrome 320 wrap and P02 CTA; 48 route/viewport cases no overflow |
+| R16.close-privacy-back | Regression PASS |
+| R19-CI-50335807173 | Fixed strict selector: image and CTA tested independently; 20 traversals/engine |
+| R19-CI-legacy | Fixed portable evidence directory and visible hero reload test without weakening offscreen policy |
+| R19-QA-comparison | Fixed hidden responsive image capture; full successful run 50541390946 |
+| R19-N01-visual | Deferred DEC-R19-01; native fallback passed; final asset IDs/crops R21 |
+| R17-content-final | OPEN owner/legal/content gate; no fabricated facts |
+| R07-FINAL-06 / P1-PERF-FOLLOWUP | OPEN R21 assets/rights and device/field/release QA |

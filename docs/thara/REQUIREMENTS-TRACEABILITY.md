@@ -54,15 +54,20 @@ Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad
 | Required scope | Implementation | State |
 |---|---|---|
 | Unified source/history | real merge of PR35+PR34, PR32 reviewed | exact merge and preservation ledger |
-| Shared chrome, active links, keyboard, focus, history | components/navigation, OpeningHeader variant, route manifest, native links and disclosure | PASS run 50540359127 |
-| H11 → O01 → O08 / WhatsApp; R16 privacy Back | same-tab owner route, #partner, existing safe links | PASS run 50540359127 |
-| H08 links A–D and collection | route allowlist and featured discovery | PASS run 50540359127 |
+| Shared chrome, active links, keyboard, focus, history | components/navigation, OpeningHeader variant, route manifest, native links and disclosure | PASS run 50541390946 |
+| H11 → O01 → O08 / WhatsApp; R16 privacy Back | same-tab owner route, #partner, existing safe links | PASS run 50541390946 |
+| H08 links A–D and collection | route allowlist and featured discovery | PASS run 50541390946 |
 | 320 header/contact | compact CSS and P02 spacing | PASS 48 viewport capture + E2E |
 | N01 06 §18 | DEC-R19-01 fail-closed native fallback; eligibility contract | native fallback PASS Chromium + WebKit; visual deferred R21, not achieved |
 | H10/H12 specifications | DEC-R19-02/03 conditional omission | retained plan; revisit R21 |
 | R17 legal/conditional/excluded | draft labels; P01/P02 retained; P03 contextual; P04/P07 absent | preview only |
 | Static routes and 404 | / primary; /opening compat; no redirects/DNS | PASS 16/16 HTTP, 581 anchor audit |
-| 4 artboards, motion, e2e and recordings | branch-scoped private qualification workflow | 210/210 E2E; 96 captures; 3 videos; PR35 final comparison rerun pending |
+| 4 artboards, motion, e2e and recordings | branch-scoped private qualification workflow | 210/210 E2E; 96 captures; 3 videos; PR35 final comparison PASS 50541390946 |
 | Deployment and content | DEC-V1-STATIC-01; no public release | prohibited until separate authority |
 
-Original R19 §N01: 20 repeated native navigation/Back per engine, slow/failing images, modifier tab, deep links, keyboard Escape/focus, reduced motion verified (run 50540359127). No additional cost or public deployment. Exact PR35 images 13/13, restoration proof in R19-PRESERVATION. Final full rerun 50541390946 at e2297630863dc1b3d23a4926986b9bf3cda0061c; not yet an overall pass.
+Original R19 §N01: 20 repeated native navigation/Back per engine, slow/failing images, modifier tab, deep links, keyboard Escape/focus, reduced motion verified (run 50541390946). No additional cost or public deployment. Exact PR35 images 13/13, restoration proof in R19-PRESERVATION. Final full rerun 50541390946 at e2297630863dc1b3d23a4926986b9bf3cda0061c; SUCCESS; manager technically accepted; visual/administrative review pending.
+
+
+## 2026-12-20 — R19 final delivery (technical qualification accepted; final administrative/visual review pending)
+Run 50541390946 SUCCESS on runtime `e2297630863dc1b3d23a4926986b9bf3cda0061c` ([Actions](https://github.com/mohammedalqam/thara-website/actions/runs/50541390946), job 155949810512). 210/210 Chromium E2E (7 R19), 4/4 unit, 8/8 dedicated Chromium/WebKit checks (4 each, 20 repeated traversals per engine), build/typecheck/lint (0 errors, 2 inherited warnings), static export; 16/16 HTTP (12×200, 4×404), 48 route/viewport cases with zero overflow. Final export independently audited: 581 anchors, 518 route/fragment, 24 media, 39 WhatsApp destinations not contacted, zero missing. 13/13 PR35 WebP derivatives byte/hash identical; 40 comparison composition records, 56 original comparison captures, 96 unified screenshots, three named navigation WebM recordings. Manager explicitly accepted technical qualification and independently checked documentation-only checkpoint 9e06f85c0a4aa85bf8772f272a01a58b74934613; visual/administrative acceptance remains requested.
+Full original-prompt and administrative acceptance matrix: R19-ORIGINAL-REQUIREMENTS.md. N01 animation is **deferred**, native fallback PASS; H10/H12 conditionally omitted as authorized; legal/content gates remain. No main merge, public deployment, DNS/hosting changes, production content approval, additional service/cost, R20 or R21 execution. Draft PR36 remains review-only.
