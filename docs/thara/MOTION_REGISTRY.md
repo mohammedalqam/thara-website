@@ -87,3 +87,12 @@ N01 only for verified asset identity/compatible crop; optional enhancement remai
 
 ## 2026-12-20 — R19 final delivery (technical qualification accepted; final administrative/visual review pending)
 Existing motion regression and reduced-motion checks pass on e2297630863dc1b3d23a4926986b9bf3cda0061c; three private normal desktop/mobile and reduced/image-failure videos. N01 native navigation only; no claim shared-element animation implemented. R21 visual condition remains open. Physical device/frame timing not inferred.
+
+
+## R20 — 2026-12-20 — Qualified LAB Preview delivered for review (not owner-approved)
+- Candidate d6515646de52d39f9aaac61a7e170be38dcedbc9; branch codex/r20-mobile-qualification; Draft PR37; source fdfa830a5ecfecdd184a0e121d9f07b5d2f8f721. Run [50555472888 attempt 2](https://github.com/mohammedalqam/thara-website/actions/runs/50555472888/attempts/2) SUCCESS; job 155997736186, encrypted artifact 17337453909. Same runtime as attempt 1: no changes between attempts.
+- 377/377 geometry/RTL/status strict checks; 104 normal phone profiles with no small text/touch warning; 52 skip first-tab checks, 180 menu cycles, 18/18 groups, 13/13 journeys, 210/210 previous E2E, 8/8 fallback, 4/4 unit, 144/144 lab performance samples and 16/16 static HTTP. Build/typecheck/lint 0 errors (2 inherited warnings), static export PASS. 581 anchors, 0 missing; 256/256 media exact hashes. LCP max 1716ms, CLS max .04498, long-task max 116ms in lab. Prior candidate failures and transient attempt 1 CDP error retained.
+- R20-DELIVERY, R20-ACCEPTANCE-MATRIX (M01–12/B18/19), R20-DEFECT-LOG, R20-PAGE-AUDIT, R20-HANDOFF-TO-R21. 91 paired viewports at 320/360/390/430/768/1440/1920, full 320/390, motion/reduced/raw logs; local private export from identical runtime attempt 1. Physical iOS/Android, VoiceOver/TalkBack, system keyboard/pinch/address bar NOT RUN; field metrics and final content remain open. M06/B19 N/A under DEC-V1-STATIC-01. R19 accepted under DEC-R19-CLOSE-01, not self-approved R20.
+- STOP for manager review. No R21/R22, merge, DNS/public deploy, costs/new service or original branch modifications.
+
+S/H specs unchanged; normal/reduced journeys and existing gallery/video manual intent state confirmed 210/210 plus 13 new journeys. Native visual-matching N01 not fulfilled; DEC-R19-01 retained. H10/H12 conditional omissions preserved. Physical FPS and real-device motion not claimed.

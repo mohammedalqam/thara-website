@@ -16,3 +16,12 @@
 @media (min-width: 1000px) { .desktop { display: flex; } }
 @media (max-width: 359px) { .inner { gap: .35rem; } .action { font-size: .75rem; } .inner > :global(.wordmark) { font-size: 2rem; } }
 @media print { .header,.footer { display: none; } }
+
+
+/* R20: 320px audit measured the local CTA at 12px and logo at 27px
+   wide. Retain the single-row header by allowing normal wrapping. */
+@media (max-width: 899px) {
+  .inner > :global(.wordmark) { min-inline-size: 2.75rem; align-items: center; }
+  .action { font-size: var(--type-ui); overflow-wrap: anywhere; }
+  .menu summary { min-inline-size: 2.75rem; }
+}

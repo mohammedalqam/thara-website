@@ -304,21 +304,26 @@
 #opening-end {
   block-size: 1px;
 }
+/* No-script navigation follows normal document flow. The complete R19
+   route list must wrap rather than extend outside the viewport or cover H01. */
 .opening-fallback-nav {
-  position: absolute;
-  inset-block-start: var(--header-height);
-  inset-inline: 0;
-  z-index: var(--layer-header);
+  position: relative;
+  z-index: calc(var(--layer-header) - 1);
   background: var(--color-shadow);
   color: var(--color-stone);
   display: flex;
-  gap: var(--space-5);
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
   justify-content: center;
   padding: var(--space-2);
-  font-size: var(--type-caption);
+  padding-block-start: calc(var(--header-height) + var(--space-2));
+  font-size: var(--type-ui);
 }
 .opening-fallback-nav a {
   min-block-size: var(--target-min);
+  min-inline-size: var(--target-min);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
   display: inline-flex;
   align-items: center;
 }
@@ -648,3 +653,12 @@
 .opening-menu-links a { font-size: var(--type-h3); padding-block: .35rem; }
 .opening-menu-links { margin-block: var(--space-4); }
 .dialog--opening { overflow-y: auto; }
+
+
+/* R20: the phone wordmark's 34px hit area was below the 44px target. */
+@media (max-width: 899px) {
+  .opening-wordmark { min-inline-size: 2.75rem; justify-content: center; }
+  .opening-header-inner { min-inline-size: 0; }
+  .opening-header-actions { min-inline-size: 0; }
+  .opening-menu-trigger { flex-shrink: 0; }
+}

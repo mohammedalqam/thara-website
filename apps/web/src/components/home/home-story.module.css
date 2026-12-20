@@ -436,3 +436,9 @@
     background: CanvasText;
   }
 }
+
+
+/* R20 phone caption minimum; keep the qualified desktop typography. */
+@media (max-width: 899px) {
+  .previewNote { font-size: var(--type-caption); }
+}

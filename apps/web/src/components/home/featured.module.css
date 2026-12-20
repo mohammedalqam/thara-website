@@ -451,3 +451,16 @@
     border: 1px solid CanvasText;
   }
 }
+
+
+/* R20: measured H05 overflow at text-only 200% in both engines.
+   Let the column minimum follow enlarged text; the ordinary 320/390 grid
+   remains two columns. Long metrics can reflow rather than widen the page. */
+@media (max-width: 899px) {
+  .metrics { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9em), 1fr)); }
+  .metrics dd { min-inline-size: 0; }
+  .metrics bdi { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; }
+  .mediaNote, .statementInner > span, .living figcaption, .detail figcaption {
+    font-size: var(--type-caption);
+  }
+}

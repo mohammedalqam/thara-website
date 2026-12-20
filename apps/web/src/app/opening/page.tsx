@@ -21,9 +21,7 @@ export const metadata: Metadata = {
 export default function OpeningPreview() {
   return (
     <>
-      <Suspense>
-        <SiteHeader current="home" skipTo="opening-title" />
-      </Suspense>
+      <SiteHeader current="home" skipTo="opening-title" />
       <main>
         <section
           id="opening"
@@ -106,3 +104,4 @@ export default function OpeningPreview() {
     </>
   );
 }
+
