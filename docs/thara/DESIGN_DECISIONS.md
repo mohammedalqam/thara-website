@@ -79,3 +79,12 @@ Base b8984b3598d230b70dfa91b65b51115abddc2d64؛runtime 43be051595f9f946a7ebfdcad
 
 ## R19 manager decisions — 2026-12-18
 DEC-R19-02: H10 proof omitted conditionally (no approved proof); DEC-R19-03: H12 story omitted conditionally (not provided). Preserve original specifications, reconsider R21. R19 does not redesign accepted scenes; shared chrome preserves the home opening variant and editorial footer. P05/P06 remain marked drafts.
+
+
+## R20 — 2026-12-20 — Qualified LAB Preview delivered for review (not owner-approved)
+- Candidate d6515646de52d39f9aaac61a7e170be38dcedbc9; branch codex/r20-mobile-qualification; Draft PR37; source fdfa830a5ecfecdd184a0e121d9f07b5d2f8f721. Run [50555472888 attempt 2](https://github.com/mohammedalqam/thara-website/actions/runs/50555472888/attempts/2) SUCCESS; job 155997736186, encrypted artifact 17337453909. Same runtime as attempt 1: no changes between attempts.
+- 377/377 geometry/RTL/status strict checks; 104 normal phone profiles with no small text/touch warning; 52 skip first-tab checks, 180 menu cycles, 18/18 groups, 13/13 journeys, 210/210 previous E2E, 8/8 fallback, 4/4 unit, 144/144 lab performance samples and 16/16 static HTTP. Build/typecheck/lint 0 errors (2 inherited warnings), static export PASS. 581 anchors, 0 missing; 256/256 media exact hashes. LCP max 1716ms, CLS max .04498, long-task max 116ms in lab. Prior candidate failures and transient attempt 1 CDP error retained.
+- R20-DELIVERY, R20-ACCEPTANCE-MATRIX (M01–12/B18/19), R20-DEFECT-LOG, R20-PAGE-AUDIT, R20-HANDOFF-TO-R21. 91 paired viewports at 320/360/390/430/768/1440/1920, full 320/390, motion/reduced/raw logs; local private export from identical runtime attempt 1. Physical iOS/Android, VoiceOver/TalkBack, system keyboard/pinch/address bar NOT RUN; field metrics and final content remain open. M06/B19 N/A under DEC-V1-STATIC-01. R19 accepted under DEC-R19-CLOSE-01, not self-approved R20.
+- STOP for manager review. No R21/R22, merge, DNS/public deploy, costs/new service or original branch modifications.
+
+DEC-R19-CLOSE-01 manager: R19 integrated Qualified Preview administratively accepted, independent interaction to R20. R20 engineering only: preserve R19 link/state contract, responsive type/hit tokens, H05 relative grid, nonstreamed header, no-JS wrapping. No new aesthetic/owner decision and no R21 authority.
